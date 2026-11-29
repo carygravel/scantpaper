@@ -18,10 +18,11 @@ from unittest.mock import MagicMock
 import img2pdf
 import pikepdf
 import pytest
-from PIL import Image, ImageDraw, ImageFont
+from PIL import Image, ImageDraw
 
 from scantpaper import config
 from scantpaper.basethread import Request, Response
+from scantpaper.conftest import load_font_from
 from scantpaper.const import POINTS_PER_INCH
 from scantpaper.dependencies import (
     _ghostscript_rewrites_bilevel_to_flate,
@@ -103,43 +104,7 @@ def _has_rotated_text(content: bytes) -> bool:
     return False
 
 
-_FONT_PATHS = (
-    "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-    "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
-    "/usr/share/fonts/truetype/freefont/FreeSans.ttf",
-)
-
-
-def _try_font(path: str, size: int) -> ImageFont.FreeTypeFont | None:
-    """Return the font at ``path``, or None when it cannot be loaded."""
-    try:
-        return ImageFont.truetype(path, size)
-    except OSError:
-        return None
-
-
-def _load_font(size: int) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
-    """Return a font at ``size``, falling back to Pillow's built-in font."""
-    for path in _FONT_PATHS:
-        font = _try_font(path, size)
-        if font is not None:
-            return font
-    result = subprocess.run(
-        ["fc-match", "--format=%{file}", "sans:style=Regular"],
-        capture_output=True,
-        text=True,
-        timeout=5,
-        check=False,
-    )
-    if result.returncode == 0 and result.stdout.strip():
-        return ImageFont.truetype(result.stdout.strip(), size)
-    try:
-        return ImageFont.load_default(size=size)
-    except TypeError:
-        return ImageFont.load_default()
-
-
-def _create_large_bilevel_image() -> Image.Image:
+def _create_large_bilevel_image(font_path: str | None = None) -> Image.Image:
     """Create a page-sized bilevel image with enough content for JBIG2.
 
     OCRmyPDF's PDF/A step inlines very small images, which would leave the
@@ -148,7 +113,7 @@ def _create_large_bilevel_image() -> Image.Image:
     """
     image = Image.new("1", (2480, 3508), 1)
     draw = ImageDraw.Draw(image)
-    font = _load_font(120)
+    font = load_font_from(font_path, 120)
     for line in range(10):
         draw.text(
             (120, 200 + line * 300),
@@ -160,11 +125,11 @@ def _create_large_bilevel_image() -> Image.Image:
 
 
 @pytest.fixture(scope="session")
-def large_bilevel_pbm() -> Iterator[str]:
+def large_bilevel_pbm(test_font_path: str | None) -> Iterator[str]:
     """Return a session-scoped page-sized bilevel PBM."""
     fd, path = tempfile.mkstemp(suffix=".pbm")
     os.close(fd)
-    _create_large_bilevel_image().save(path, "PPM")
+    _create_large_bilevel_image(test_font_path).save(path, "PPM")
     yield path
     pathlib.Path(path).unlink()
 
@@ -226,53 +191,6 @@ def test_create_large_bilevel_image_is_page_sized() -> None:
     assert image.mode == "1"
     assert image.size == (2480, 3508)
     assert image.getextrema() == (0, 1), "page has text and paper"
-
-
-def test_load_font_falls_back_to_fontconfig(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """A missing font path falls back to fontconfig."""
-    real_truetype = ImageFont.truetype
-
-    def fake_truetype(path: str, size: int) -> object:
-        if path in _FONT_PATHS:
-            raise OSError
-        return real_truetype(_FONT_PATHS[0], size)
-
-    monkeypatch.setattr(ImageFont, "truetype", fake_truetype)
-    result = MagicMock(returncode=0, stdout="/usr/share/fonts/x.ttf")
-    monkeypatch.setattr(subprocess, "run", lambda *_a, **_k: result)
-    assert _load_font(12) is not None
-
-
-def test_load_font_falls_back_to_default(monkeypatch: pytest.MonkeyPatch) -> None:
-    """No font path and no fontconfig match fall back to Pillow's default."""
-    monkeypatch.setattr(
-        "scantpaper.tests.test_1111_save_pdf._try_font", lambda *_a, **_k: None
-    )
-    result = MagicMock(returncode=1, stdout="")
-    monkeypatch.setattr(subprocess, "run", lambda *_a, **_k: result)
-    assert _load_font(12) is not None
-
-
-def test_load_font_falls_back_to_bitmap_default(
-    monkeypatch: pytest.MonkeyPatch,
-) -> None:
-    """A Pillow without load_default(size=...) uses the bitmap font."""
-    real_load_default = ImageFont.load_default
-
-    def fake_default(**kwargs: object) -> object:
-        if kwargs:
-            raise TypeError
-        return real_load_default()
-
-    monkeypatch.setattr(
-        "scantpaper.tests.test_1111_save_pdf._try_font", lambda *_a, **_k: None
-    )
-    result = MagicMock(returncode=1, stdout="")
-    monkeypatch.setattr(subprocess, "run", lambda *_a, **_k: result)
-    monkeypatch.setattr(ImageFont, "load_default", fake_default)
-    assert _load_font(12) is not None
 
 
 def test_bilevel_canary_expectation_follows_capabilities() -> None:

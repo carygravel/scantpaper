@@ -56,6 +56,10 @@ cast("Any", Image).MAX_IMAGE_PIXELS = None
 
 WHITE = 255
 
+# A test-only override naming a font file. A set value is authoritative.
+_FONT_ENV = "SCANTPAPER_TEST_FONT"
+_FONT_PROBE_SIZE = 12
+
 # Fonts tried before asking fontconfig, in preference order.
 _FONT_PATHS = (
     "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
@@ -66,9 +70,92 @@ _FONT_PATHS = (
 logger = logging.getLogger(__name__)
 
 
+def _font_error(path: str) -> ValueError:
+    """Return the error for an override that is not a loadable font file."""
+    return ValueError(
+        f"{_FONT_ENV} names {path!r}, which cannot be loaded as a font; "
+        "unset it or point it at a font file"
+    )
+
+
+def _validate_font_file(path: str) -> None:
+    """Raise ValueError when path is not a loadable font file."""
+    if not pathlib.Path(path).is_file():
+        raise _font_error(path)
+    try:
+        ImageFont.truetype(path, _FONT_PROBE_SIZE)
+    except OSError as error:
+        raise _font_error(path) from error
+
+
+def _font_loads(path: str) -> bool:
+    """Return whether Pillow can load path as a font."""
+    try:
+        ImageFont.truetype(path, _FONT_PROBE_SIZE)
+    except OSError:
+        return False
+    return True
+
+
+def _fc_match_font() -> str | None:
+    """Return fontconfig's regular sans font, or None when unavailable."""
+    try:
+        result = subprocess.run(
+            ["fc-match", "--format=%{file}", "sans:style=Regular"],
+            capture_output=True,
+            text=True,
+            timeout=5,
+            check=False,
+        )
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    if result.returncode == 0 and result.stdout.strip():
+        return result.stdout.strip()
+    return None
+
+
+def resolve_test_font_path() -> str | None:
+    """Return the test font path, or None when only Pillow's default loads."""
+    override = os.environ.get(_FONT_ENV)
+    if override is not None:
+        _validate_font_file(override)
+        return override
+    for path in _FONT_PATHS:
+        if _font_loads(path):
+            return path
+    matched = _fc_match_font()
+    if matched is not None and _font_loads(matched):
+        return matched
+    return None
+
+
+def load_font_from(
+    path: str | None, size: int
+) -> ImageFont.FreeTypeFont | ImageFont.ImageFont:
+    """Load the font at path, or Pillow's default when path is None."""
+    if path is not None:
+        return ImageFont.truetype(path, size)
+    try:
+        return _load_default(size=size)
+    except TypeError:
+        return _load_default()
+
+
 def pytest_configure(config: pytest.Config) -> None:
     """Globals."""
     config.timeout = 10000
+    override = os.environ.get(_FONT_ENV)
+    if override is not None:
+        try:
+            _validate_font_file(override)
+        except ValueError as error:
+            raise pytest.UsageError(str(error)) from error
+
+
+@pytest.fixture(scope="session")
+def test_font_path() -> str | None:
+    """Return the font path shared by the image fixtures."""
+    return resolve_test_font_path()
 
 
 @pytest.fixture(autouse=True)
@@ -753,36 +840,11 @@ def _load_default(
     return ImageFont.load_default(**kwargs)
 
 
-def _create_qbfox_image() -> Image.Image:
+def _create_qbfox_image(font_path: str | None = None) -> Image.Image:
     """Create a rotated grayscale image with 'The quick brown fox' text."""
     font_size = 72
-    font = None
-    font_source = None
-    for path in _FONT_PATHS:
-        try:
-            font = ImageFont.truetype(path, font_size)
-            font_source = path
-            break
-        except OSError:
-            continue
-    if font is None:
-        result = subprocess.run(
-            ["fc-match", "--format=%{file}", "sans:style=Regular"],
-            capture_output=True,
-            text=True,
-            timeout=5,
-            check=False,
-        )
-        if result.returncode == 0 and result.stdout.strip():
-            font = ImageFont.truetype(result.stdout.strip(), font_size)
-            font_source = f"fc-match:{result.stdout.strip()}"
-    if font is None:
-        try:
-            font = _load_default(size=font_size)
-            font_source = "PIL load_default(size=72)"
-        except TypeError:
-            font = _load_default()
-            font_source = "PIL load_default() bitmap"
+    font = load_font_from(font_path, font_size)
+    font_source = font_path or "PIL default"
     print(f"[conftest] _create_qbfox_image: font_source={font_source}", flush=True)
     print(
         f"[conftest] _create_qbfox_image: Pillow version={Image.__version__}",
@@ -874,11 +936,13 @@ def rose_tif() -> Generator[str, None, None]:
 
 
 @pytest.fixture(scope="session")
-def rotated_qbfox_pnm() -> Generator[str, None, None]:
+def rotated_qbfox_pnm(
+    test_font_path: str | None,
+) -> Generator[str, None, None]:
     """Return a session-scoped image with quick brown fox text."""
     fd, path = tempfile.mkstemp(suffix=".pnm")
     os.close(fd)
-    _create_qbfox_image().save(path)
+    _create_qbfox_image(test_font_path).save(path)
     yield path
     pathlib.Path(path).unlink()
 

@@ -892,6 +892,21 @@ Xvfb), and the `openspec` CLI. The ligature-shaping tests also require
 `fpdf2` and `uharfbuzz`, and the JPEG 2000 tests require a Pillow built with
 JPEG 2000 support.
 
+By default the suite draws text with a system font found at a known path,
+then through `fc-match`, then with Pillow's built-in font. To use a
+specific font file instead, set `SCANTPAPER_TEST_FONT` to its path:
+
+```sh
+SCANTPAPER_TEST_FONT=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf \
+    PYTHONPATH=src pytest src/scantpaper/tests/test_conftest_helpers.py
+```
+
+A set value is authoritative: if the file is missing, unreadable or not a
+font, the run fails before any test starts instead of falling back. Leave
+it unset to keep the system discovery order; `fc-match` still honours
+`FONTCONFIG_FILE` and `FONTCONFIG_PATH`. Packagers can set the variable
+instead of patching the test files.
+
 A run that treats a skip as a failure is opt-in:
 
 ```sh
