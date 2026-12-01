@@ -30,12 +30,12 @@
 
 ## 4. Integration and quality gates
 
-- [ ] 4.1 Run the full `pytest` suite and confirm the coverage gate passes.
-- [ ] 4.2 Run `python3 dev/check_test_coverage.py` and confirm the counts are
+- [x] 4.1 Run the full `pytest` suite and confirm the coverage gate passes.
+- [x] 4.2 Run `python3 dev/check_test_coverage.py` and confirm the counts are
       at or below the recorded baseline.
-- [ ] 4.3 Run `ruff format` and `ruff check` and confirm both are clean.
-- [ ] 4.4 Run `ty check .` and confirm there are no diagnostics.
-- [ ] 4.5 Run `openspec validate --specs --strict --no-interactive` and
+- [x] 4.3 Run `ruff format` and `ruff check` and confirm both are clean.
+- [x] 4.4 Run `ty check .` and confirm there are no diagnostics.
+- [x] 4.5 Run `openspec validate --specs --strict --no-interactive` and
       `openspec validate --archived --no-interactive` and confirm both pass.
 
 ## Workflow follow-up
