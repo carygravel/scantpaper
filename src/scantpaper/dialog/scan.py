@@ -925,6 +925,9 @@ class Scan(PageControls):
         self._set_paper_sizes(self.paper_sizes)
 
     def _update_single_option(self, opt: Option) -> None:
+        if opt.cap & enums.CAP_INACTIVE:
+            return
+
         widget = self.option_widgets[opt.name]
         value = None
         if opt.type != enums.TYPE_BUTTON:
