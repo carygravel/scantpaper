@@ -446,6 +446,59 @@ def test_view_html(mocker: pytest.MockerFixture) -> None:
     assert "https://github.com/carygravel/scantpaper" in args[0]
 
 
+def test_read_config_uses_custom_file(
+    app_window: ApplicationWindow, mocker: pytest.MockerFixture, tmp_path: pathlib.Path
+) -> None:
+    """A config file selected on the command line replaces the default."""
+    custom = tmp_path / "customrc"
+    app_window.get_application().args.config_file = str(custom)
+    mock_read = mocker.patch(
+        "scantpaper.app_window.config.read_config", return_value={"Paper": {}}
+    )
+    mocker.patch("scantpaper.app_window.config.add_defaults")
+    mocker.patch("scantpaper.app_window.config.remove_invalid_paper")
+    mocker.patch("scantpaper.app_window.os.environ", {})
+
+    app_window._read_config()
+
+    mock_read.assert_called_once_with(str(custom))
+    assert app_window._configfile == str(custom)
+
+
+def test_read_config_custom_file_skips_legacy_copy(
+    app_window: ApplicationWindow, mocker: pytest.MockerFixture, tmp_path: pathlib.Path
+) -> None:
+    """A custom config file is not seeded from a legacy gscan2pdfrc."""
+    custom = tmp_path / "customrc"
+    app_window.get_application().args.config_file = str(custom)
+    mock_copy = mocker.patch("scantpaper.app_window.shutil.copy")
+    mocker.patch("scantpaper.app_window.config.read_config", return_value={"Paper": {}})
+    mocker.patch("scantpaper.app_window.config.add_defaults")
+    mocker.patch("scantpaper.app_window.config.remove_invalid_paper")
+
+    app_window._read_config()
+
+    mock_copy.assert_not_called()
+
+
+def test_read_config_uses_default_path(
+    app_window: ApplicationWindow, mocker: pytest.MockerFixture
+) -> None:
+    """Without a selected file, the XDG config directory is used."""
+    mocker.patch("scantpaper.app_window.os.environ", {"XDG_CONFIG_HOME": "/xdg/config"})
+    mocker.patch.object(pathlib.Path, "exists", autospec=True, return_value=False)
+    mock_read = mocker.patch(
+        "scantpaper.app_window.config.read_config", return_value={"Paper": {}}
+    )
+    mocker.patch("scantpaper.app_window.config.add_defaults")
+    mocker.patch("scantpaper.app_window.config.remove_invalid_paper")
+
+    app_window._read_config()
+
+    mock_read.assert_called_once_with("/xdg/config/scantpaperrc")
+    assert app_window._configfile == "/xdg/config/scantpaperrc"
+
+
 def test_read_config_migration(
     app_window: ApplicationWindow, mocker: pytest.MockerFixture
 ) -> None:

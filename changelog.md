@@ -1,3 +1,14 @@
+## 4.0.6 (unreleased)
+
+* The configuration file can now be chosen with `--config-file <path>`, so a
+  packaged installation, a source checkout and a test configuration can each
+  keep their own settings. A leading `~` is expanded and a relative path is
+  resolved against the current directory. The selected file is created if it
+  does not exist, and a missing parent directory is reported as an error. The
+  backup of an unreadable file is written next to the selected file, and the
+  legacy `gscan2pdfrc` import applies only to the default location.
+
+
 ## 4.0.5 (2026-11-28)
 
 * Dragging a page in the thumbnail panel to reorder it no longer crashes the

@@ -131,6 +131,23 @@ def _handle_exception(
 sys.excepthook = _handle_exception
 
 
+def _resolve_config_file(
+    parser: argparse.ArgumentParser, value: str | None
+) -> str | None:
+    """Expand, resolve and validate the --config-file value."""
+    if value is None:
+        return None
+    config_file = pathlib.Path(value).expanduser()
+    if not config_file.is_absolute():
+        config_file = pathlib.Path.cwd() / config_file
+    config_file = config_file.resolve()
+    if config_file.is_dir():
+        parser.error(f"--config-file {config_file} is a directory")
+    if not config_file.parent.is_dir():
+        parser.error(f"--config-file {config_file}: parent directory does not exist")
+    return str(config_file)
+
+
 def _parse_arguments() -> argparse.Namespace:
     """Parse command line arguments."""
     parser = argparse.ArgumentParser(
@@ -138,6 +155,7 @@ def _parse_arguments() -> argparse.Namespace:
         description="A GUI to produce PDFs or DjVus from scanned documents",
         epilog=f"Please see {LOCAL_DOCS_URI} for more detail",
     )
+    parser.add_argument("--config-file", metavar="PATH")
     parser.add_argument("--device", action="extend", nargs="+")
     parser.add_argument("--import", action="extend", nargs="+", dest="import_files")
     parser.add_argument("--import-all", action="extend", nargs="+")
@@ -163,6 +181,8 @@ def _parse_arguments() -> argparse.Namespace:
         "--fatal", action="store_const", dest="log_level", const=logging.CRITICAL
     )
     args = parser.parse_args()
+
+    args.config_file = _resolve_config_file(parser, args.config_file)
 
     if args.log:
         args.log = str(pathlib.Path(args.log).resolve())

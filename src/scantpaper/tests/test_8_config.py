@@ -784,6 +784,37 @@ def test_write_config_is_copied_and_never_writes_old() -> None:
         )
 
 
+def test_missing_custom_config_created_without_backup(
+    tmp_path: pathlib.Path,
+) -> None:
+    """A missing custom config file is created empty without a backup."""
+    rc = tmp_path / "customrc"
+
+    output = read_config(str(rc))
+
+    assert output == {}, "missing file starts from an empty config"
+    assert rc.exists(), "missing file is created"
+    assert rc.read_text(encoding="utf-8") == "", "created file is empty"
+    assert not pathlib.Path(f"{rc}.old").exists(), "no backup for an absent file"
+
+
+def test_unparseable_custom_config_backed_up_beside_it(
+    tmp_path: pathlib.Path,
+) -> None:
+    """An unparseable custom config is backed up next to itself."""
+    rc = tmp_path / "customrc"
+    rc.write_text("{broken", encoding="utf-8")
+    backup = pathlib.Path(f"{rc}.old")
+
+    output = read_config(str(rc))
+
+    assert backup.exists(), "the unreadable file is preserved beside itself"
+    assert not rc.exists(), "the unreadable file is moved to the backup"
+    assert any(str(backup) in message for message in output.load_warnings), (
+        "the message names the actual backup path"
+    )
+
+
 def test_legacy_null_image_type_migrated_to_default() -> None:
     """A legacy null image type is migrated to the application default."""
     with tempfile.TemporaryDirectory() as tmpdirname:

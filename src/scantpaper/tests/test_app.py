@@ -123,7 +123,83 @@ def test_parse_arguments_default(mocker: pytest.MockerFixture) -> None:
         args = _parse_arguments()
 
         assert args.log_level == logging.WARNING
+        assert args.config_file is None
         mock_basicconfig.assert_called_with(level=logging.WARNING)
+
+
+@pytest.mark.usefixtures("mock_deps")
+def test_parse_arguments_config_file_absolute(tmp_path: pathlib.Path) -> None:
+    """Test _parse_arguments with an absolute config file path."""
+    config_file = tmp_path / "scantpaperrc"
+    with patch("sys.argv", ["prog", "--config-file", str(config_file)]):
+        args = _parse_arguments()
+
+    assert args.config_file == str(config_file.resolve())
+
+
+@pytest.mark.usefixtures("mock_deps")
+def test_parse_arguments_config_file_expands_tilde(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: pathlib.Path
+) -> None:
+    """A tilde in the config file path is expanded against HOME."""
+    home = tmp_path / "home"
+    (home / "test-config").mkdir(parents=True)
+    monkeypatch.setenv("HOME", str(home))
+
+    with patch("sys.argv", ["prog", "--config-file", "~/test-config/scantpaperrc"]):
+        args = _parse_arguments()
+
+    assert args.config_file == str((home / "test-config" / "scantpaperrc").resolve())
+
+
+@pytest.mark.usefixtures("mock_deps")
+def test_parse_arguments_config_file_resolves_relative(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: pathlib.Path
+) -> None:
+    """A relative config file path is resolved against the working directory."""
+    (tmp_path / "test").mkdir()
+    monkeypatch.chdir(tmp_path)
+
+    with patch("sys.argv", ["prog", "--config-file", "test/scantpaperrc"]):
+        args = _parse_arguments()
+
+    assert args.config_file == str((tmp_path / "test" / "scantpaperrc").resolve())
+
+
+@pytest.mark.usefixtures("mock_deps")
+def test_parse_arguments_config_file_rejects_directory(
+    capsys: pytest.CaptureFixture[str], tmp_path: pathlib.Path
+) -> None:
+    """A directory cannot be used as the config file."""
+    with (
+        patch("sys.argv", ["prog", "--config-file", str(tmp_path)]),
+        pytest.raises(SystemExit) as excinfo,
+    ):
+        _parse_arguments()
+
+    assert excinfo.value.code == 2
+    error = capsys.readouterr().err
+    assert str(tmp_path) in error
+    assert "directory" in error
+
+
+@pytest.mark.usefixtures("mock_deps")
+def test_parse_arguments_config_file_rejects_missing_parent(
+    capsys: pytest.CaptureFixture[str], tmp_path: pathlib.Path
+) -> None:
+    """A missing parent directory is reported instead of being created."""
+    config_file = tmp_path / "missing" / "scantpaperrc"
+    with (
+        patch("sys.argv", ["prog", "--config-file", str(config_file)]),
+        pytest.raises(SystemExit) as excinfo,
+    ):
+        _parse_arguments()
+
+    assert excinfo.value.code == 2
+    error = capsys.readouterr().err
+    assert str(config_file) in error
+    assert "parent" in error
+    assert not config_file.parent.exists()
 
 
 @pytest.mark.usefixtures("mock_deps")

@@ -541,19 +541,24 @@ class ApplicationWindow(
 
     def _read_config(self) -> None:
         """Read the configuration file."""
-        # config files: XDG_CONFIG_HOME/scantpaperrc or HOME/.config/scantpaperrc
-        rcdir = (
-            os.environ["XDG_CONFIG_HOME"]
-            if "XDG_CONFIG_HOME" in os.environ
-            else f"{os.environ['HOME']}/.config"
-        )
-        self._configfile = f"{rcdir}/{PROG_NAME}rc"
-        old_configfile = f"{rcdir}/gscan2pdfrc"
-        if (
-            not pathlib.Path(self._configfile).exists()
-            and pathlib.Path(old_configfile).exists()
-        ):
-            shutil.copy(old_configfile, self._configfile)
+        arguments = getattr(self.get_application(), "args", None)
+        config_file = getattr(arguments, "config_file", None)
+        if isinstance(config_file, str):
+            self._configfile = config_file
+        else:
+            # config files: XDG_CONFIG_HOME/scantpaperrc or HOME/.config/scantpaperrc
+            rcdir = (
+                os.environ["XDG_CONFIG_HOME"]
+                if "XDG_CONFIG_HOME" in os.environ
+                else f"{os.environ['HOME']}/.config"
+            )
+            self._configfile = f"{rcdir}/{PROG_NAME}rc"
+            old_configfile = f"{rcdir}/gscan2pdfrc"
+            if (
+                not pathlib.Path(self._configfile).exists()
+                and pathlib.Path(old_configfile).exists()
+            ):
+                shutil.copy(old_configfile, self._configfile)
         self.settings = config.read_config(self._configfile)
         self._config_load_warnings = list(
             getattr(self.settings, "load_warnings", None) or ()

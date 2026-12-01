@@ -641,6 +641,13 @@ parameter.
 
 scantpaper supports the following options:
 
+- `--config-file <path>`
+    Uses the given file for the configuration instead of
+    `~/.config/scantpaperrc`. A leading `~` is expanded and a relative path is
+    resolved against the current directory. The file is created if it does not
+    exist, and its parent directory must already exist. This keeps a packaged
+    installation, a source checkout and a test configuration separate.
+
 - `--device <device> [...]`
     Specifies the device(s) to use, instead of getting the list from the SANE API. Useful for remote scanners. May be repeated, or given multiple space-separated devices.
 
@@ -676,7 +683,7 @@ scantpaper X.Y.Z
 
 ```sh
 $ scantpaper --help
-usage: scantpaper [-h] [--device DEVICE [DEVICE ...]]
+usage: scantpaper [-h] [--config-file PATH] [--device DEVICE [DEVICE ...]]
                   [--import IMPORT_FILES [IMPORT_FILES ...]]
                   [--import-all IMPORT_ALL [IMPORT_ALL ...]] [--locale LOCALE]
                   [--log LOG] [--version] [--debug] [--info] [--warn]
@@ -686,6 +693,7 @@ A GUI to produce PDFs or DjVus from scanned documents
 
 options:
   -h, --help            show this help message and exit
+  --config-file PATH
   --device DEVICE [DEVICE ...]
   --import IMPORT_FILES [IMPORT_FILES ...]
   --import-all IMPORT_ALL [IMPORT_ALL ...]
@@ -712,6 +720,9 @@ scantpaper --import ~/scans/document.pdf
 
 # Use a remote scanner
 scantpaper --device "net:scanner.example.com:6566"
+
+# Keep a test configuration away from the packaged installation
+scantpaper --config-file ~/.config/scantpaper-testrc
 ```
 
 Scanning is handled with SANE. PDF conversion uses `img2pdf` and `ocrmypdf`. TIFF export uses `libtiff`.
@@ -736,7 +747,22 @@ PYTHONPATH=src python3 -m scantpaper.app --debug
 
 ## Configuration
 
-scantpaper creates a config file at `~/.config/scantpaperrc`. The directory can be changed by setting `$XDG_CONFIG_HOME`. Preferences are usually set via **Edit → Preferences**.
+scantpaper creates a config file at `~/.config/scantpaperrc`. The directory
+can be changed by setting `$XDG_CONFIG_HOME`. Preferences are usually set via
+**Edit → Preferences**.
+
+Use `--config-file <path>` to read and write a different file, for example to
+keep the packaged and source versions apart:
+
+```sh
+scantpaper --config-file ~/.config/scantpaper-testrc
+```
+
+The file is created if it does not exist, and its parent directory must
+already exist. A leading `~` is expanded and a relative path is resolved
+against the current directory. The backup of an unreadable file is written
+next to the selected file, and the legacy `gscan2pdfrc` import applies only to
+the default location.
 
 If the config file cannot be read as JSON (for example after a partial write
 or a hand edit), scantpaper rescues as many recognised settings as it can and
