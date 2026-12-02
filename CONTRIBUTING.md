@@ -201,6 +201,87 @@ changes do not increase the number of uncovered or partially-covered lines.
 The only acceptable newly-uncovered lines are the type-only imports inside
 `if TYPE_CHECKING:` blocks, which by design never execute.
 
+### Mutation testing
+
+Mutation testing is an advisory developer check, not part of the required
+gate. It changes a line of shipped code in a small way and asks whether the
+test suite notices. A mutant the suite does not notice is a *survivor* and
+marks an assertion gap that coverage alone cannot see.
+
+Use a dedicated environment with Python 3.11 or newer. The tool is neither a
+shipping nor a `[test]` dependency, so install it from its pin:
+
+```bash
+python3 -m venv --system-site-packages /path/to/mutation-venv
+source /path/to/mutation-venv/bin/activate
+pip install -e '.[test]'
+pip install "pytest-gremlins==$(cut -d= -f2 dev/mutation-version)"
+```
+
+`--system-site-packages` lets the environment use the distribution's GTK,
+SANE and Tesseract bindings, which pip does not build.
+
+Run the curated targets from the repository root:
+
+```bash
+python3 dev/run_mutations.py
+```
+
+The first run builds a coverage map for the whole test tree, then tests each
+mutant in a fresh subprocess. To iterate on one module, pass `--target`
+(repeatable) to override the manifest:
+
+```bash
+python3 dev/run_mutations.py --target src/scantpaper/savethread.py
+```
+
+The runner writes `mutation-report/summary.json` and
+`mutation-report/summary.md`, copies the tool's raw report to
+`mutation-report/gremlins.json`, writes the HTML report under
+`mutation-report/html/`, and leaves the coverage gate's `.coverage` file
+untouched. The summary keeps the tool's killed, survived, error, timeout
+and pardoned verdicts separate; a verdict is never inferred from the
+`selected_tests` field, which the tool omits for cached results.
+
+Survivors are findings, not a failed run: the command exits 0 when the run
+completed, and non-zero only when the manifest, pin, installed tool, baseline
+suite, coverage pre-scan or report is unusable.
+
+The manifest records the initial target tiers:
+
+- `savethread.py`, `bboxtree.py`, `unpaper.py`, `tesseract.py` and
+  `config.py` are the initial targets.
+- `canvas.py`, `imageview.py`, `layer.py` and `docthread.py` are the next
+  tier.
+- `page.py`, `document.py` and `helpers.py` are avoided initially because
+  their fan-in makes survivors expensive to evaluate.
+
+Add a target by adding its path to the `targets` list in
+`dev/mutation-targets.toml`; the runner and the scheduled workflow both read
+that file, so no workflow change is needed. Only modules under
+`src/scantpaper` are accepted; test modules, `dev/` scripts and generated
+files are rejected.
+
+Leave a survivor visible unless it is genuinely equivalent or untestable.
+Record a suppression inline, with a reason (`equivalent`, `untestable` or
+`out_of_scope`) and a justification:
+
+```python
+condition = value > 0  # gremlin: pardon[equivalent] the branch is unreachable
+```
+
+Do not use `--gremlin-exclude` to hide a file or package. The summary reports
+the pardon count, and every pardon is reviewable in the source diff.
+
+Bump the pin by editing `dev/mutation-version`, reinstalling the pinned
+release in the dedicated environment, and recording the new version in the
+report. Scores from different tool versions, Python versions, OCRmyPDF
+versions or Ghostscript versions are not comparable; the report records all
+four so a comparison belongs to one environment. The scheduled
+`mutation-check` workflow runs the same manifest weekly on
+`ubuntu-26.04` with its system Python 3.14 and reports findings in one
+rolling issue; it never gates a pull request.
+
 ## Documentation
 
 If you are adding a new feature, please update the documentation to reflect the

@@ -1,4 +1,4 @@
-# Spec Delta
+# mutation-testing Specification
 
 ## Purpose
 
@@ -7,7 +7,7 @@ testing: which shipped code is mutated, how each mutant is classified, how
 survivors are triaged, and how the scheduled report is published without
 gating normal development.
 
-## ADDED Requirements
+## Requirements
 
 ### Requirement: Mutation testing targets shipped application code
 
@@ -28,17 +28,19 @@ third-party code.
 
 ### Requirement: Every generated mutant has an explicit outcome
 
-A run SHALL report every generated mutant as killed, survived, no-test,
-error, or timeout. It SHALL NOT silently drop a mutant. A mutant with no
-selected test SHALL be reported as no-test and SHALL NOT be counted as
-killed.
+A run SHALL report every generated mutant with the verdict the tool
+recorded: killed, survived, error, timeout, or pardoned. It SHALL NOT
+silently drop a mutant and SHALL NOT derive a verdict from a report field
+that the tool may omit. In particular, `pytest-gremlins` leaves
+`selected_tests` out of cached results, so the presence of that key SHALL
+NOT decide a mutant's category.
 
-#### Scenario: A mutant has no selected test
+#### Scenario: A cached result keeps its verdict
 
-- **WHEN** no collected test exercises a mutated line
-- **THEN** the report lists the mutant as no-test
-- **AND** the run summary shows the no-test count separately from killed
-  and survived
+- **WHEN** a run reuses tool cache rows that omit `selected_tests`
+- **THEN** each mutant keeps the verdict the tool recorded for it
+- **AND** the summary does not relabel cached kills or survivors as a
+  different outcome
 
 #### Scenario: The tool cannot classify a mutant
 

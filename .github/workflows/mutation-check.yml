@@ -1,0 +1,116 @@
+name: Mutation testing report
+
+on:
+  schedule:
+    # Weekly on Monday at 05:00 UTC. GitHub may delay a schedule and disables
+    # it after long repository inactivity. This is an advisory report, not a
+    # pull-request gate.
+    - cron: '0 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  mutation:
+    # Pin the runner and interpreter so the recorded environment is stable.
+    # ubuntu-26.04 ships Python 3.14, matching the resolute test job; the
+    # step below fails the job if that assumption changes.
+    runs-on: ubuntu-26.04
+    timeout-minutes: 360
+    env:
+      MUTATION_PIN: dev/mutation-version
+    steps:
+      - uses: actions/checkout@v7
+      - name: Verify the interpreter
+        run: |
+          python3 -c "import sys; assert sys.version_info[:2] == (3, 14), sys.version"
+      - name: Install system dependencies
+        run: |
+          # Keep this list aligned with the latest job in test.yml: the app
+          # suite needs GTK, SANE, Tesseract, OCRmyPDF's helpers and a display.
+          sudo apt-get update
+          sudo apt-get install -y appstream desktop-file-utils djvulibre-bin \
+            fonts-dejavu-core gettext gobject-introspection gir1.2-gtk-4.0 \
+            imagemagick jbig2 libtiff-tools poppler-utils \
+            python3-cysignals-bare python3-gi python3-gi-cairo python3-sane \
+            python3-tesserocr qpdf tesseract-ocr-eng tesseract-ocr-deu unpaper \
+            xauth xvfb
+          sudo locale-gen de_DE.UTF-8
+      - name: Install the mutation environment
+        run: |
+          python3 -m pip install --upgrade pip
+          pip install --upgrade pip setuptools wheel packaging build
+          pip install -e '.[test]'
+          # The pin is the same one a developer installs locally. The
+          # dedicated environment may resolve a newer pytest and coverage
+          # than the supported-floor test jobs; that is intentional, and the
+          # report records the versions it actually used.
+          pip install "pytest-gremlins==$(cut -d= -f2 "$MUTATION_PIN")"
+          python3 -c \
+            "import importlib.metadata as m; print(m.version('pytest-gremlins'))"
+      - name: Run the mutation check
+        env:
+          # The runner starts xvfb-run -a when no display is set.
+          DISPLAY: ""
+        run: |
+          python3 dev/run_mutations.py | tee mutation-run.log
+      - name: Publish the job summary
+        if: always()
+        run: |
+          if [ -f mutation-report/summary.md ]; then
+            cat mutation-report/summary.md >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "The mutation run did not produce a summary." \
+              >> "$GITHUB_STEP_SUMMARY"
+          fi
+      - name: Upload the mutation report
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: mutation-report
+          path: |
+            mutation-report/summary.json
+            mutation-report/summary.md
+            mutation-report/gremlins.json
+            mutation-report/html/
+            mutation-run.log
+          if-no-files-found: warn
+          retention-days: 30
+      - name: Report findings in a single issue
+        # Only a completed run may touch the issue: a failed run has no
+        # summary, and its previous issue must not look freshly verified.
+        if: success()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          label="mutation-testing"
+          gh label create "$label" \
+            --description "Surviving mutants from the mutation check" --force
+
+          number=$(gh issue list --label "$label" --state open --json number \
+            --jq '.[0].number // empty')
+
+          clean=$(python3 -c \
+            "import json; print(json.load(open('mutation-report/summary.json'))['clean'])")
+          survivors=$(python3 -c \
+            "import json; print(json.load(open('mutation-report/summary.json'))['totals']['survived'])")
+
+          if [ "$clean" = "True" ]; then
+            if [ -n "$number" ]; then
+              gh issue comment "$number" \
+                --body "The mutation check now reports no unpardoned survivors."
+              gh issue close "$number"
+            fi
+            exit 0
+          fi
+
+          title="Mutation testing: $survivors surviving mutants"
+          if [ -n "$number" ]; then
+            gh issue edit "$number" --title "$title" \
+              --body-file mutation-report/summary.md
+          else
+            gh issue create --title "$title" \
+              --body-file mutation-report/summary.md --label "$label"
+          fi

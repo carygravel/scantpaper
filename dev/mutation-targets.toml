@@ -1,0 +1,26 @@
+# Mutation-testing targets and run settings.
+#
+# Adding or removing a target is a change to this file only: the runner and
+# the scheduled workflow both read it, so no workflow edit is needed. Every
+# target must be a module under src/scantpaper; developer tooling, tests and
+# generated files are rejected by dev/run_mutations.py.
+#
+# The initial set is deliberately localised. Modules reached by dozens of
+# test files (page.py, document.py, helpers.py) are avoided until the score
+# is stable because their survivors are expensive to evaluate.
+targets = [
+  "src/scantpaper/savethread.py",
+  "src/scantpaper/bboxtree.py",
+  "src/scantpaper/unpaper.py",
+  "src/scantpaper/tesseract.py",
+  "src/scantpaper/config.py",
+]
+
+# Parallel gremlin workers. The GTK suite shares one X display, so four is a
+# conservative starting point; lower it if tests interfere.
+workers = 4
+
+# Seconds the coverage pre-scan may take before coverage-guided selection is
+# disabled, and seconds one mutant's test run may take.
+coverage_timeout = 600
+mutant_timeout = 120

@@ -97,6 +97,12 @@ This document provides essential context for anyone working on this project. Adh
     unexecuted statements with `python3 dev/check_test_coverage.py`; it runs
     in GitHub's `latest` job and ratchets partial branches at the recorded
     baseline.
+-   **Mutation testing:** an advisory developer-only check, not part of the
+    required gate. Run `python3 dev/run_mutations.py` from a Python 3.11+
+    environment with the pinned `pytest-gremlins` from
+    `dev/mutation-version`; see `CONTRIBUTING.md` for the environment, the
+    target tiers and the `# gremlin: pardon[...]` rule. Survivors are
+    findings and do not fail the run.
 -   **Translations:** Translation strings are marked with `_()` in the source.
     The full maintainer workflow, including setup, catalog refresh, coverage,
     the approval ledger, translation memory and the machine gate, is in

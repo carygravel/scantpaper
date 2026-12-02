@@ -19,3 +19,7 @@ po/scantpaper/scantpaper.pot
 .cache/
 po/translation-gate.json
 po/translation-gate.roles.json
+
+# Mutation-testing cache and reports (dev/run_mutations.py)
+.gremlins_cache/
+mutation-report/

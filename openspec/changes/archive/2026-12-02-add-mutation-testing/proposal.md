@@ -23,8 +23,8 @@ user installation and must not add a runtime dependency to the application.
   explicitly out of scope.
 - Add a curated target manifest and a thin runner under `dev/` that selects
   the targets, neutralises the normal coverage gate for the mutation run, and
-  emits a machine-readable report separating killed, survived, no-test,
-  error, and timeout outcomes.
+  emits a machine-readable report of the tool's killed, survived, error,
+  timeout and pardoned verdicts.
 - Add a scheduled advisory workflow that runs the curated targets, uploads
   the JSON and HTML reports, records a run summary, and files or updates one
   issue. It does not gate pull requests, and it exits non-zero only when the

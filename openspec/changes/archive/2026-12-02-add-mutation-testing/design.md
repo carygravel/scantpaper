@@ -86,9 +86,11 @@ A thin wrapper rather than a hand-written mutation engine. It:
    `src/scantpaper/tests` tree as the test selection so coverage-guided
    selection sees cross-cutting tests.
 3. Clears the normal `addopts` with `-o addopts=` so the coverage gate,
-   pytest-cov and pytest-timeout do not interfere, sets `PYTHONPATH=src`,
-   and points `COVERAGE_FILE` at a temporary file so the gate's `.coverage`
-   is untouched.
+   pytest-cov and pytest-timeout do not interfere, and sets `PYTHONPATH=src`.
+   `COVERAGE_FILE` alone is not enough: the tool's pre-scan deletes
+   `<rootdir>/.coverage` directly, so the runner copies the gate's data file
+   aside first and restores it after the run, whether the run passed or
+   failed.
 4. Runs under `xvfb-run -a` when `DISPLAY` is unset; uses the existing
    display otherwise.
 5. Passes `--gremlins`, the target list, `--gremlin-report=json` and
@@ -105,9 +107,11 @@ A thin wrapper rather than a hand-written mutation engine. It:
    unusable.
 
 The tool's JSON separates `zapped`, `survived`, `timeout`, `error` and
-`pardoned`; a per-result record with an empty `selected_tests` list is
-classified as no-test. The summary keeps those categories distinct and
-never folds no-test into killed.
+`pardoned`, and the summary keeps those verdicts distinct. A verdict is
+never inferred from `selected_tests`: the JSON reporter only writes that
+key for non-empty selections, and cached rows never carry it, so treating
+its absence as "no test" relabels every cache hit. The runner counts the
+status the tool recorded instead.
 
 ### Manifest: `dev/mutation-targets.toml`
 
@@ -146,9 +150,9 @@ run the wrapper, upload `mutation-report/`, and write the summary to the
 job page.
 
 The workflow keeps at most one open issue labelled `mutation-testing`. The
-issue body carries the score, the per-target table, no-test/error/timeout
-counts, the pardon count, the top survivors, the artifact link, and the
-recorded environment. It is updated in place and closed when a run has no
+issue body carries the score, the per-target table, error/timeout counts,
+the pardon count, the top survivors, the artifact link, and the recorded
+environment. It is updated in place and closed when a run has no
 unpardoned findings. A run that cannot complete fails the job and does not
 update the issue with a clean-looking result.
 
