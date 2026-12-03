@@ -6,7 +6,18 @@ from typing import Any, cast
 
 import pytest
 
-from scantpaper.bboxtree import HOCR_HEADER, VERSION, BBox, Bboxtree
+from scantpaper.bboxtree import (
+    HOCR_HEADER,
+    VERSION,
+    BBox,
+    Bboxtree,
+    HOCRParser,
+    PDFTextParser,
+    _crop_axis,
+    _group_words_into_lines,
+    _normalise_line,
+    _set_textangle,
+)
 from scantpaper.const import POINTS_PER_INCH
 
 
@@ -1536,3 +1547,180 @@ def test_from_hocr_keeps_first_non_empty_page() -> None:
     assert [box["text"] for box in tree.each_bbox() if box["type"] == "word"] == [
         "two"
     ], "second page is imported"
+
+
+def test_bbox_is_not_total() -> None:
+    """A bounding box entry may omit any of its optional fields."""
+    assert BBox.__total__ is False
+
+
+def test_json_allows_control_characters_in_strings() -> None:
+    """OCR text may contain raw control characters."""
+    tree = Bboxtree('["a\tb"]')
+
+    assert tree.bbox_tree == ["a\tb"]
+
+
+def test_valid_rejects_zero_page_width() -> None:
+    """A page with no width is invalid, like one with no height."""
+    tree = Bboxtree()
+    tree.from_text("The quick brown fox", 422, 61)
+    tree.bbox_tree[0]["bbox"][2] = 0
+
+    assert tree.valid() is False
+
+
+def test_valid_returns_a_boolean() -> None:
+    """valid() reports False rather than a bare return."""
+    tree = Bboxtree()
+    tree.from_text("The quick brown fox", 422, 61)
+    tree.bbox_tree[0]["bbox"][3] = 0
+
+    assert tree.valid() is False
+
+
+def test_bbox_is_leaf_at_the_last_index() -> None:
+    """The final bbox in a flat list is a leaf when it carries text."""
+    tree = Bboxtree()
+    bbox_list: list[BBox] = [
+        {"type": "word", "depth": 0, "bbox": [0, 0, 1, 1], "text": "a"},
+    ]
+
+    assert tree._bbox_is_leaf(bbox_list, 0) is True
+
+
+def test_single_angle_line_keeps_its_own_bbox() -> None:
+    """The one-angle fast path does not recompute the line bounding box."""
+    node: BBox = {
+        "type": "line",
+        "bbox": [9, 9, 19, 19],
+        "contents": [
+            {"type": "word", "bbox": [0, 0, 1, 1], "text": "a"},
+            {"type": "word", "bbox": [2, 0, 3, 1], "text": "b"},
+        ],
+    }
+
+    lines = _normalise_line(node, 0)
+
+    assert lines == [node]
+    assert lines[0]["bbox"] == [9, 9, 19, 19]
+
+
+def test_mixed_angle_line_keeps_explicit_zero_angle() -> None:
+    """A zero angle already present on the metadata line is preserved."""
+    node: BBox = {
+        "type": "line",
+        "textangle": 0,
+        "contents": [
+            {"type": "word", "bbox": [0, 0, 1, 1], "text": "a"},
+            {
+                "type": "word",
+                "bbox": [2, 0, 3, 1],
+                "text": "b",
+                "textangle": 90,
+            },
+        ],
+    }
+
+    lines = _normalise_line(node, 0)
+
+    assert lines[0]["textangle"] == 0
+    assert lines[1]["textangle"] == 90
+
+
+def test_set_textangle_default_does_not_keep_zero() -> None:
+    """Without keep_zero an angle of zero is cleared."""
+    node: BBox = {}
+
+    _set_textangle(node, 0)
+
+    assert "textangle" not in node
+
+
+def test_group_words_joins_centres_at_the_tolerance() -> None:
+    """A centre distance exactly at the tolerance still forms one line."""
+    words: list[BBox] = [
+        {"type": "word", "bbox": [0, 0, 10, 10], "text": "a"},
+        {"type": "word", "bbox": [0, 6, 10, 16], "text": "b"},
+    ]
+
+    assert _group_words_into_lines(words) == [words]
+
+
+def test_crop_axis_keeps_a_zero_size_overlap() -> None:
+    """A zero-sized box still inside the crop keeps its zero position."""
+    assert _crop_axis(0, 0, 0, 0) == (0, 0)
+
+
+def test_crop_axis_keeps_the_end_of_a_box_at_the_crop_edge() -> None:
+    """A box ending exactly at the crop edge is not trimmed to nothing."""
+    assert _crop_axis(5, 10, 0, 10) == (5, 10)
+
+
+def test_crop_axis_starts_at_the_near_crop_edge() -> None:
+    """A box starting exactly at the crop edge keeps its width."""
+    assert _crop_axis(0, 2, 2, 10) == (0, 0)
+
+
+def test_bbox_is_leaf_uses_the_next_sibling_from_the_last_box() -> None:
+    """The last box is a leaf even when the box before it is deeper."""
+    tree = Bboxtree()
+    bbox_list: list[BBox] = [
+        {"type": "word", "depth": 1, "bbox": [0, 0, 1, 1]},
+        {"type": "word", "depth": 0, "bbox": [0, 0, 1, 1], "text": "a"},
+    ]
+
+    assert tree._bbox_is_leaf(bbox_list, 1) is True
+
+
+def test_crop_returns_the_same_tree() -> None:
+    """crop() mutates and returns the tree so callers can chain it."""
+    tree = Bboxtree()
+    tree.from_text("The quick brown fox", 422, 61)
+
+    assert tree.crop(0, 0, 422, 61) is tree
+
+
+def test_single_baseline_coefficient_is_padded() -> None:
+    """A baseline with one coefficient is padded to the expected pair."""
+    parser = HOCRParser()
+    parser._parse_title("bbox 1 2 3 4; baseline 2487")
+
+    assert parser.data["baseline"] == [0, 2487]
+
+
+@pytest.mark.parametrize(
+    ("width", "height", "expected_width"),
+    [
+        (200, 50, 200),
+        (100, 100, 100),
+        (200, 100, 100),
+    ],
+    ids=["double-width-only", "matching-height-only", "double-page"],
+)
+def test_pdf_text_parser_double_width_detection(
+    width: int, height: int, expected_width: int
+) -> None:
+    """A page is only offset when both the width and height match."""
+    parser = PDFTextParser((72, 72), (100, 100))
+
+    parser.handle_starttag(
+        "page",
+        [("width", str(width)), ("height", str(height))],
+    )
+
+    assert parser.boxes[0]["bbox"][2] == expected_width
+
+
+def test_bbox_is_leaf_uses_the_following_sibling_depth() -> None:
+    """A box is a leaf when the next entry is not deeper than it."""
+    tree = Bboxtree()
+    bbox_list: list[BBox] = [
+        {"type": "page", "depth": 0, "bbox": [0, 0, 1, 1]},
+        {"type": "line", "depth": 1, "bbox": [0, 0, 1, 1]},
+        {"type": "word", "depth": 2, "bbox": [0, 0, 1, 1]},
+        {"type": "word", "depth": 1, "bbox": [0, 0, 1, 1], "text": "a"},
+        {"type": "line", "depth": 0, "bbox": [0, 0, 1, 1]},
+    ]
+
+    assert tree._bbox_is_leaf(bbox_list, 3) is True

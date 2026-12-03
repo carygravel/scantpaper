@@ -997,3 +997,82 @@ def test_tessdata_directory_defaults_to_empty() -> None:
         assert restored["tessdata directory"] == "/models/tessdata_best", (
             "and read back on the next launch"
         )
+
+
+def test_boolean_defaults_keep_their_explicit_values() -> None:
+    """Every boolean setting has a deliberate default value."""
+    expected = {
+        "window_maximize": True,
+        "downsample": False,
+        "cache options": True,
+        "restore window": True,
+        "set_timestamp": True,
+        "use_time": False,
+        "use_timezone": True,
+        "cache-device-list": True,
+        "warn-libusb-cache": True,
+        "unpaper on scan": False,
+        "allow-batch-flatbed": False,
+        "cancel-between-pages": False,
+        "adf-defaults-scan-all-pages": True,
+        "cycle sane handle": False,
+        "ignore-duplex-capabilities": False,
+        "alternate rotation": False,
+        "convert whitespace to underscores": False,
+        "view files toggle": True,
+        "threshold-before-ocr": False,
+        "OCR on scan": True,
+        "udt_on_scan": False,
+        "post_save_hook": False,
+        "auto-open-scan-dialog": True,
+        "close_dialog_on_save": True,
+    }
+
+    for key, value in expected.items():
+        assert DEFAULTS[key] is value, f"{key} defaults to {value}"
+
+
+def test_single_character_config_is_treated_as_corrupt(
+    tmp_path: pathlib.Path,
+) -> None:
+    """A one-character settings file is still backed up, not ignored."""
+    rc = tmp_path / "scantpaperrc"
+    rc.write_text("{", encoding="utf-8")
+
+    output = read_config(str(rc))
+
+    assert pathlib.Path(f"{rc}.old").exists(), "the corrupt file is backed up"
+    assert output.load_warnings, "the reset is reported to the user"
+
+
+def test_remove_invalid_paper_rejects_non_dict_with_known_keys() -> None:
+    """A non-dict paper entry is removed even if it names every edge key."""
+    paper: dict[str, object] = {"bad": ["x", "y", "t", "l"]}
+
+    remove_invalid_paper(paper)
+
+    assert paper == {}, "a list that happens to name the keys is not a paper entry"
+
+
+def test_import_metadata_without_datetime_keeps_other_fields() -> None:
+    """Metadata without a datetime still updates the text fields."""
+    config = ConfigDict({"version": "1.7.3"})
+
+    update_config_from_imported_metadata(config, {"title": "title"})
+
+    assert config == {"version": "1.7.3", "title": "title"}
+
+
+def test_import_metadata_with_use_time_keeps_the_time_of_day(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """With use_time enabled the imported offset keeps hours and minutes."""
+    mocker.patch("scantpaper.config.dt.datetime", MockedDateTime)
+    config = ConfigDict({"use_time": True, "datetime offset": timedelta(seconds=0)})
+    metadata: dict[str, object] = {
+        "datetime": datetime(2017, 12, 31, 12, 30, 15, tzinfo=_LOCAL_TZ),
+    }
+
+    update_config_from_imported_metadata(config, metadata)
+
+    assert config["datetime offset"] == timedelta(days=-1, seconds=45015)

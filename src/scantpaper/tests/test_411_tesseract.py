@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import dataclasses
 import pathlib
 import re
 import subprocess
@@ -14,8 +15,13 @@ from scantpaper.document import Document
 from scantpaper.helpers import Proc
 from scantpaper.loop_helpers import safe_mainloop
 from scantpaper.tesseract import (
+    ENGINE_MODE_LSTM,
     TesseractParameter,
+    _contains_traineddata,
     _iso639_1to3,
+    _nested_tessdata_dirs,
+    code2name,
+    engine_mode_name,
     find_system_tessdata_dir,
     get_tesseract_codes,
     get_tesseract_parameters,
@@ -719,3 +725,68 @@ def test_find_system_tessdata_dir_symlink(
     mocker.patch("scantpaper.tesseract.shutil.which", return_value=str(link))
 
     assert find_system_tessdata_dir() == str(real / "share" / "tessdata")
+
+
+def test_engine_mode_name_known_and_unknown() -> None:
+    """A known mode gets its label and an unknown one the default label."""
+    assert engine_mode_name(ENGINE_MODE_LSTM) == "LSTM only"
+    assert engine_mode_name("no-such-mode") == "Default"
+
+
+def test_code2name_returns_unknown_code_unchanged() -> None:
+    """A code that ISO 639 does not know is returned as-is."""
+    assert code2name("zzz") == "zzz"
+
+
+def test_contains_traineddata_handles_unreadable_directory(
+    tmp_path: pathlib.Path, mocker: pytest.MockerFixture
+) -> None:
+    """An unreadable directory is treated as containing no traineddata."""
+    mocker.patch.object(pathlib.Path, "iterdir", side_effect=OSError("denied"))
+
+    assert _contains_traineddata(tmp_path) is False
+
+
+def test_nested_tessdata_dirs_handles_unreadable_directory(
+    tmp_path: pathlib.Path, mocker: pytest.MockerFixture
+) -> None:
+    """An unreadable directory has no nested tessdata directories."""
+    mocker.patch.object(pathlib.Path, "iterdir", side_effect=OSError("denied"))
+
+    assert _nested_tessdata_dirs(tmp_path) == []
+
+
+def test_get_tesseract_codes_explicit_path_ignores_environment(
+    monkeypatch: pytest.MonkeyPatch, mocker: pytest.MockerFixture
+) -> None:
+    """An explicit tessdata path is not overridden by TESSDATA_PREFIX."""
+    monkeypatch.setenv("TESSDATA_PREFIX", "/not/a/tessdata/dir")
+    mock_resolve = mocker.patch("scantpaper.tesseract.resolve_tessdata_dir")
+    mock_exec = mocker.patch("scantpaper.tesseract.exec_command")
+    mock_exec.return_value = Proc(0, "eng\n", "")
+
+    assert get_tesseract_codes("/chosen/tessdata") == ["eng"]
+
+    mock_resolve.assert_not_called()
+    mock_exec.assert_called_once_with(
+        ["tesseract", "--list-langs", "--tessdata-dir", "/chosen/tessdata"]
+    )
+
+
+def test_tesseract_parameter_is_frozen() -> None:
+    """The parameter record cannot be changed after construction."""
+    parameter = TesseractParameter("name", "default", "description")
+
+    with pytest.raises(dataclasses.FrozenInstanceError):
+        parameter.__setattr__("name", "other")
+
+
+def test_get_tesseract_parameters_without_stdout(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """A successful command with no stdout yields no parameters."""
+    get_tesseract_parameters.cache_clear()
+    mock_exec = mocker.patch("scantpaper.tesseract.exec_command")
+    mock_exec.return_value = Proc(0, None, "not found")
+
+    assert get_tesseract_parameters() is None

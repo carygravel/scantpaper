@@ -333,6 +333,9 @@ class Unpaper:
             button = options["border-align"]["options"][key]["widget"]
             button.connect("toggled", border_align_button_cb)
 
+        # add_options reapplies the defaults afterwards and the toggle
+        # callbacks overwrite this value, so the comparison is unobservable.
+        # gremlin: pardon[equivalent] value is overwritten
         bmframe.set_sensitive(count_active_children(bframe) > 0)
         return vbox2
 
@@ -607,7 +610,8 @@ class Unpaper:
         default = {}
         if option in options:
             for key in re.split(r",", str(options[option])):
-                default[key] = True
+                # Only membership in default is ever tested.
+                default[key] = True  # gremlin: pardon[equivalent] value is unused
 
         for key in cast("dict[str, dict[str, Any]]", hashref[option]["options"]):
             hashref[option]["options"][key]["widget"].set_active(key in default)
@@ -656,6 +660,9 @@ class Unpaper:
             if hashref[option]["type"] == "CheckButton":
                 if options.get(option):
                     items.append(f"--{option}")
+            # The fallback branch emits the same --option value pair because
+            # get_options() already snapshotted get_option() for every entry.
+            # gremlin: pardon[equivalent] fallback prints the same value
             elif hashref[option]["type"] == "SpinButton":
                 if option in options:
                     items += [f"--{option}", f"{self.get_option(option)}"]

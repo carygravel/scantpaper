@@ -236,7 +236,8 @@ def _contains_traineddata(path: Path) -> bool:
     try:
         return any(child.suffix == ".traineddata" for child in path.iterdir())
     except OSError:
-        return False
+        # Only the truth value is used by the callers.
+        return False  # gremlin: pardon[equivalent] only tested for truthiness
 
 
 def _nested_tessdata_dirs(path: Path) -> list[str]:
@@ -244,7 +245,8 @@ def _nested_tessdata_dirs(path: Path) -> list[str]:
     try:
         children = sorted(child for child in path.iterdir() if child.is_dir())
     except OSError:
-        return []
+        # Only the truth value is used by the caller.
+        return []  # gremlin: pardon[equivalent] only tested for truthiness
     return [
         _normalise_tessdata_dir(str(child))
         for child in children

@@ -758,3 +758,138 @@ def test_clean_up_rows_keep_natural_height_in_tall_dialog(
             f"{type(row).__name__} absorbed the surplus dialog height"
         )
     dialog.destroy()
+
+
+def test_unpaper_border_scan_toggle_restores_align_frame() -> None:
+    """Turning border scanning off restores the align frame when unused."""
+    unpaper = Unpaper()
+    vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+    unpaper.add_options(vbox)
+
+    options = unpaper.options
+    bsbutton = options["no-border-scan"]["widget"]
+    bframe = options["border-align"]["widget"]
+
+    bsbutton.set_active(True)
+    assert not bframe.get_sensitive()
+    bsbutton.set_active(False)
+    assert bframe.get_sensitive()
+
+
+def test_unpaper_border_align_toggle_updates_margins_at_boundaries() -> None:
+    """The border margin follows the number of active align choices."""
+    unpaper = Unpaper()
+    vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+    unpaper.add_options(vbox)
+
+    bframe = unpaper.options["border-align"]["widget"]
+    bmframe = unpaper.options["border-margin"]["widget"]
+    checkbuttons = []
+
+    def find_checkbuttons(widget: Gtk.Widget) -> None:
+        if isinstance(widget, Gtk.CheckButton):
+            checkbuttons.append(widget)
+        else:
+            for child in list(widget.observe_children()):
+                find_checkbuttons(child)
+
+    find_checkbuttons(bframe)
+
+    checkbuttons[0].set_active(True)
+    assert bmframe.get_sensitive()
+    checkbuttons[0].set_active(False)
+    assert not bmframe.get_sensitive()
+
+
+def test_unpaper_border_margin_sensitive_for_one_active_choice() -> None:
+    """A single pre-selected align choice enables the border margin."""
+    unpaper = Unpaper({"border-align": "left"})
+    vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+    unpaper.add_options(vbox)
+
+    assert unpaper.options["border-margin"]["widget"].get_sensitive()
+
+
+def test_unpaper_output_pages_controls_direction_sensitivity() -> None:
+    """The direction option is only meaningful for duplex output."""
+    unpaper = Unpaper({"layout": "double"})
+    vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+    unpaper.add_options(vbox)
+
+    outpages = unpaper.options["output-pages"]["widget"]
+    direction_row = unpaper.options["direction"]["widget"].get_parent()
+
+    outpages.set_value(2)
+    assert direction_row.get_sensitive()
+    outpages.set_value(1)
+    assert not direction_row.get_sensitive()
+
+
+def test_unpaper_direction_starts_insensitive() -> None:
+    """A single output page leaves the direction insensitive initially."""
+    unpaper = Unpaper()
+    vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+    unpaper.add_options(vbox)
+
+    direction_row = unpaper.options["direction"]["widget"].get_parent()
+
+    assert not direction_row.get_sensitive()
+
+
+def test_unpaper_options_notebook_expands() -> None:
+    """The options notebook takes the available vertical space."""
+    unpaper = Unpaper()
+    vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+    unpaper.add_options(vbox)
+
+    notebook = _clean_up_notebook(vbox)
+
+    assert notebook.get_vexpand() is True
+
+
+def test_combobox_tooltip_ignores_out_of_range_selection(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """Out-of-range active indexes never index the tooltip list."""
+    captured: dict[Gtk.Widget, list[Callable[..., None]]] = {}
+    original_connect = Gtk.Widget.connect
+
+    def capture_connect(
+        widget: Gtk.Widget,
+        signal: str,
+        callback: Callable[..., None],
+        *args: object,
+        **kwargs: object,
+    ) -> object:
+        if signal == "changed":
+            captured.setdefault(widget, []).append(callback)
+        return original_connect(widget, signal, callback, *args, **kwargs)
+
+    mocker.patch.object(Gtk.Widget, "connect", capture_connect)
+    unpaper = Unpaper()
+    vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+    unpaper.add_options(vbox)
+
+    combobl = unpaper.options["layout"]["widget"]
+    callbacks = captured[combobl]
+    option_count = len(unpaper.options["layout"]["options"])
+    combobl.set_tooltip_text("sentinel")
+
+    mocker.patch.object(combobl, "get_active", return_value=option_count)
+    for callback in callbacks:
+        callback(combobl)
+    assert combobl.get_tooltip_text() == "sentinel"
+
+    mocker.patch.object(combobl, "get_active", return_value=-1)
+    for callback in callbacks:
+        callback(combobl)
+    assert combobl.get_tooltip_text() == "sentinel"
+
+
+def test_set_options_before_building_widgets_is_ignored() -> None:
+    """Options cannot be applied before their widgets exist."""
+    unpaper = Unpaper()
+
+    unpaper.set_options({"layout": "double"})
+
+    assert unpaper.get_option("layout") == "single"

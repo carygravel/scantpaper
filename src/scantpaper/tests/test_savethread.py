@@ -32,11 +32,13 @@ from scantpaper.savethread import (
     SaveThreadProgressBar,
     _add_annotations_to_pdf,
     _append_pdf,
+    _bbox2markup,
     _convert_bilevel_images_to_jbig2,
     _current_request_for_progress,
     _encrypt_pdf,
     _estimate_page_pdf_size,
     _fix_pdf_metadata,
+    _group4_filter_and_parms,
     _is_unconverted_bilevel_image,
     _jbig2_requested,
     _load_fpdf,
@@ -433,9 +435,12 @@ def test_save_pdf_rejects_oversized_output(
     ):
         mock_tempdir.return_value.__enter__.return_value = "/tmp/tempdir"
 
-        with pytest.raises(RuntimeError, match="2\\.0 GiB"):
+        with pytest.raises(RuntimeError) as excinfo:
             mock_thread_instance.do_save_pdf(request)
 
+        assert str(excinfo.value) == (
+            "The estimated PDF size (2.0 GiB) exceeds 2 GiB. Please save fewer pages."
+        )
         # Temp files must be cleaned up before the error is raised
         assert mock_path.return_value.unlink.called
 
@@ -719,6 +724,9 @@ def test_user_defined(
 
         assert mock_page_instance.image_object.save.called
         assert mock_run.called
+        assert mock_run.call_args.kwargs["check"] is True
+        assert mock_run.call_args.kwargs["capture_output"] is True
+        assert mock_run.call_args.kwargs["text"] is True
         assert mock_thread_instance.responses.put.called
 
 
@@ -845,6 +853,8 @@ def test_user_defined_batch_runs_once(
         args, kwargs = mock_run.call_args
         assert args[0] == "echo /tmp/1.png /tmp/2.png"
         assert kwargs["check"] is True
+        assert kwargs["capture_output"] is True
+        assert kwargs["text"] is True
         assert mock_replace.call_count == 2, "both changed pages replaced"
 
 
@@ -1096,6 +1106,7 @@ def test_post_save_hook() -> None:
         assert mock_run.called
         assert "echo" in mock_run.call_args[0][0]
         assert "/tmp/file" in mock_run.call_args[0][0]
+        assert mock_run.call_args.kwargs["check"] is True
 
 
 def test_encrypt_pdf() -> None:
@@ -1117,6 +1128,9 @@ def test_encrypt_pdf() -> None:
             "256",
             "--allow-insecure",
         ]
+        assert mock_run.call_args.kwargs["check"] is True
+        assert mock_run.call_args.kwargs["capture_output"] is True
+        assert mock_run.call_args.kwargs["text"] is True
 
 
 def test_encrypt_pdf_failure() -> None:
@@ -2339,3 +2353,485 @@ def test_embed_text_layer_omits_pdfa_request_for_jpeg_only_on_older(
             pathlib.Path("/tmp"), "/tmp/out.pdf", MagicMock(), has_lossless=False
         )
     assert "pdfa_image_compression" not in mock_pdf.call_args.kwargs
+
+
+def test_load_fpdf_returns_the_imported_module(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """_load_fpdf returns the module when the import succeeds."""
+    module = object()
+    mocker.patch("scantpaper.savethread.importlib.import_module", return_value=module)
+
+    assert _load_fpdf() is module
+
+
+def test_progressbar_exit_does_not_suppress_exceptions() -> None:
+    """The progress bar context manager does not hide exceptions."""
+    bar = SaveThreadProgressBar(request=MagicMock(), total=1, desc="Exit", unit="page")
+
+    assert bar.__exit__(None, None, None) is False
+
+
+def test_progressbar_factory_defaults_to_enabled() -> None:
+    """The OCRmyPDF hook leaves progress reporting enabled by default."""
+    _current_request_for_progress[0] = MagicMock()
+    try:
+        factory = get_progressbar_class()
+        bar = factory(total=1, desc="Hook", unit="page")
+        assert bar.disable is False
+    finally:
+        _current_request_for_progress[0] = None
+
+
+def test_embed_text_layer_fallback_returns_false_and_names_error(
+    tmp_path: pathlib.Path,
+) -> None:
+    """A failed text layer is reported and the original PDF is kept."""
+    origin = tmp_path / "origin.pdf"
+    origin.write_bytes(b"%PDF-origin")
+    output = tmp_path / "output.pdf"
+    request = MagicMock()
+
+    class _EmptyError(Exception):
+        """An exception whose str() is empty, like ocrmypdf's."""
+
+        @override
+        def __str__(self) -> str:
+            return ""
+
+    with (
+        patch(
+            "scantpaper.savethread.ocrmypdf.api._hocr_to_ocr_pdf",
+            side_effect=_EmptyError(),
+        ),
+        patch("scantpaper.savethread.logger.warning") as mock_warning,
+    ):
+        result = MockSaveThread()._embed_text_layer(
+            tmp_path, str(output), request, has_lossless=False
+        )
+
+    assert result is False
+    assert output.read_bytes() == b"%PDF-origin"
+    assert mock_warning.call_args[0][2] == "_EmptyError"
+
+
+def test_save_tiff_progress_uses_a_page_fraction(
+    mock_thread_instance: MockSaveThread, mock_page_instance: MagicMock
+) -> None:
+    """TIFF progress reports the current page as a fraction of the total."""
+    mock_thread_instance.mock_pages[1] = mock_page_instance
+    mock_thread_instance.mock_pages[2] = mock_page_instance
+    options = {
+        "dir": "/tmp",
+        "path": "/tmp/output.tif",
+        "list_of_pages": [1, 2],
+        "options": {},
+        "pidfile": "pidfile",
+    }
+    request = Request("save_tiff", (options,), mock_thread_instance.responses)
+
+    with (
+        patch("scantpaper.savethread.tempfile.NamedTemporaryFile"),
+        patch("scantpaper.savethread.exec_command_run"),
+        patch("scantpaper.savethread.pathlib.Path.unlink"),
+        patch("scantpaper.savethread._post_save_hook"),
+    ):
+        mock_thread_instance.do_save_tiff(request)
+
+    infos = [
+        call.args[0].info for call in mock_thread_instance.responses.put.call_args_list
+    ]
+    assert 1 / 3 in infos
+
+
+def test_save_hocr_without_a_body_skips_the_page(
+    mock_thread_instance: MockSaveThread, mock_page_instance: MagicMock
+) -> None:
+    """HOCR without a body is not copied into the output file."""
+    mock_page_instance.export_hocr.return_value = "no body here"
+    mock_thread_instance.mock_pages[1] = mock_page_instance
+    options = {"path": "/tmp/output.hocr", "list_of_pages": [1], "options": {}}
+    request = Request("save_hocr", (options,), mock_thread_instance.responses)
+
+    with (
+        patch("scantpaper.savethread.pathlib.Path.open", mock_open()) as mock_file,
+        patch("scantpaper.savethread._post_save_hook"),
+    ):
+        mock_thread_instance.do_save_hocr(request)
+
+    mock_file().write.assert_not_called()
+
+
+def test_group4_parms_mark_black_as_one() -> None:
+    """The CCITT Group 4 parameters use the PDF black-is-one convention."""
+    _filter, parms = _group4_filter_and_parms(10, 20)
+
+    dictionary = parms[0]
+    assert dictionary.BlackIs1 is True
+    assert int(dictionary.Columns) == 10
+    assert int(dictionary.Rows) == 20
+    assert int(dictionary.K) == -1
+
+
+def test_restore_bilevel_g4_does_not_save_without_changes(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """A PDF with nothing to restore is not rewritten."""
+    pdf = MagicMock()
+    pdf.__enter__.return_value = pdf
+    pdf.__exit__.return_value = False
+    pdf.pages = []
+    mocker.patch("scantpaper.savethread.pikepdf.open", return_value=pdf)
+
+    _restore_bilevel_g4("unused.pdf", pathlib.Path("/tmp"))
+
+    pdf.save.assert_not_called()
+
+
+def test_fix_pdf_metadata_leaves_the_producer_alone(temp_pdf: object) -> None:
+    """Pikepdf must not stamp its own producer onto the saved document."""
+    with pikepdf.Pdf.new() as pdf:
+        pdf.docinfo["/Producer"] = "original producer"
+        pdf.add_blank_page(page_size=(200, 200))
+        pdf.save(temp_pdf.name)
+
+    _fix_pdf_metadata(temp_pdf.name, remove_title=False)
+
+    with pikepdf.open(temp_pdf.name) as pdf:
+        assert str(pdf.docinfo["/Producer"]) == "original producer"
+        with pdf.open_metadata() as metadata:
+            assert metadata.get("pdf:Producer") is None
+            assert metadata.get("xmp:MetadataDate") is None
+
+
+def test_fix_pdf_metadata_preserves_pdfa_and_linearizes(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """The metadata fixup asks pikepdf to keep PDF/A and linearize."""
+    pdf = MagicMock()
+    pdf.__enter__.return_value = pdf
+    pdf.__exit__.return_value = False
+    pdf.docinfo = {}
+    mocker.patch("scantpaper.savethread.pikepdf.open", return_value=pdf)
+
+    _fix_pdf_metadata("output.pdf", remove_title=False)
+
+    pdf.save.assert_called_once_with("output.pdf", preserve_pdfa=True, linearize=True)
+
+
+@pytest.mark.parametrize(
+    ("moment", "raises"),
+    [
+        (dt.datetime(1970, 1, 1, tzinfo=dt.timezone.utc), False),
+        (dt.datetime(1970, 1, 1, 0, 0, 0, 500000, tzinfo=dt.timezone.utc), False),
+        (
+            dt.datetime(1969, 12, 31, 23, 59, 59, 500000, tzinfo=dt.timezone.utc),
+            True,
+        ),
+    ],
+    ids=["epoch", "just-after", "just-before"],
+)
+def test_set_timestamp_epoch_boundaries(moment: dt.datetime, *, raises: bool) -> None:
+    """Only timestamps before the epoch are rejected."""
+    options = {
+        "path": "/tmp/file",
+        "metadata": {"datetime": moment},
+        "options": {"set_timestamp": True},
+    }
+
+    with patch("scantpaper.savethread.os.utime") as mock_utime:
+        if raises:
+            with pytest.raises(ValueError, match="prior to 1970"):
+                _set_timestamp(options)
+            mock_utime.assert_not_called()
+        else:
+            _set_timestamp(options)
+            mock_utime.assert_called_once()
+
+
+def test_bbox2markup_flips_the_vertical_axis() -> None:
+    """The markup box is measured down from the top of the page."""
+    bbox = [0, 4, 10, 10]
+
+    assert _bbox2markup(100, 100, 100, bbox) == [
+        0,
+        100 - 10 / 100 * POINTS_PER_INCH,
+        10 / 100 * POINTS_PER_INCH,
+        100 - 10 / 100 * POINTS_PER_INCH,
+        0,
+        100 - 4 / 100 * POINTS_PER_INCH,
+        10 / 100 * POINTS_PER_INCH,
+        100 - 4 / 100 * POINTS_PER_INCH,
+    ]
+
+
+def test_add_annotations_skips_pages_and_empty_text() -> None:
+    """Only non-page boxes with text become annotations."""
+    page = MagicMock()
+    gs_page = MagicMock()
+    gs_page.get_resolution.return_value = (300, 300, "units")
+    gs_page.height = 1000
+
+    with (
+        patch("scantpaper.savethread.Bboxtree") as mock_bboxtree,
+        patch("scantpaper.savethread.px2pt", side_effect=lambda x, _y: x),
+    ):
+        mock_bboxtree.return_value.each_bbox.return_value = [
+            {"type": "page", "text": "page text", "bbox": [0, 0, 10, 10]},
+            {"type": "line", "text": "", "bbox": [0, 0, 10, 10]},
+            {"type": "line", "bbox": [0, 0, 10, 10]},
+        ]
+
+        _add_annotations_to_pdf(page, gs_page)
+
+    page.annotation.assert_not_called()
+
+
+def test_add_annotations_uses_the_configured_colour() -> None:
+    """The highlight colour is converted from the hex constant."""
+    page = MagicMock()
+    gs_page = MagicMock()
+    gs_page.get_resolution.return_value = (300, 300, "units")
+    gs_page.height = 1000
+
+    with (
+        patch("scantpaper.savethread.Bboxtree") as mock_bboxtree,
+        patch("scantpaper.savethread.px2pt", side_effect=lambda x, _y: x),
+    ):
+        mock_bboxtree.return_value.each_bbox.return_value = [
+            {"type": "line", "text": "foo", "bbox": [10, 10, 50, 50]},
+        ]
+
+        _add_annotations_to_pdf(page, gs_page)
+
+    color = page.annotation.return_value.markup.call_args.kwargs["color"]
+    assert color == pytest.approx([204 / 255, 207 / 255, 0.0])
+
+
+def test_save_djvu_progress_uses_a_page_fraction(
+    mock_thread_instance: MockSaveThread, mock_page_instance: MagicMock
+) -> None:
+    """DjVu progress reports the current page as a fraction of the total."""
+    mock_thread_instance.mock_pages[1] = mock_page_instance
+    mock_thread_instance.mock_pages[2] = mock_page_instance
+    options = {
+        "dir": "/tmp",
+        "path": "/tmp/output.djvu",
+        "list_of_pages": [1, 2],
+        "metadata": {"datetime": dt.datetime.now(_LOCAL_TZ)},
+        "options": {},
+        "pidfile": "pidfile",
+    }
+    request = Request("save_djvu", (options,), mock_thread_instance.responses)
+
+    with (
+        patch("scantpaper.savethread.tempfile.NamedTemporaryFile") as mock_temp,
+        patch("scantpaper.savethread.exec_command") as mock_exec,
+        patch("scantpaper.savethread.pathlib.Path.unlink"),
+        patch("scantpaper.savethread._set_timestamp"),
+        patch("scantpaper.savethread._post_save_hook"),
+        patch("scantpaper.savethread.exec_command_run"),
+    ):
+        mock_temp.return_value.__enter__.return_value.name = "/tmp/temp.djvu"
+        mock_exec.return_value.returncode = 0
+
+        mock_thread_instance.do_save_djvu(request)
+
+    infos = [
+        call.args[0].info for call in mock_thread_instance.responses.put.call_args_list
+    ]
+    assert 1 / 3 in infos
+    assert 2 / 3 in infos
+
+
+def test_save_djvu_metadata_run_is_checked(
+    mock_thread_instance: MockSaveThread, mock_page_instance: MagicMock
+) -> None:
+    """The djvu metadata command fails the save when it returns non-zero."""
+    mock_thread_instance.mock_pages[1] = mock_page_instance
+    options = {
+        "dir": "/tmp",
+        "path": "/tmp/output.djvu",
+        "list_of_pages": [1],
+        "metadata": {"datetime": dt.datetime.now(_LOCAL_TZ)},
+        "options": {},
+        "pidfile": "pidfile",
+    }
+    request = Request("save_djvu", (options,), mock_thread_instance.responses)
+
+    with (
+        patch("scantpaper.savethread.tempfile.NamedTemporaryFile") as mock_temp,
+        patch("scantpaper.savethread.exec_command") as mock_exec,
+        patch("scantpaper.savethread.pathlib.Path.unlink"),
+        patch("scantpaper.savethread._set_timestamp"),
+        patch("scantpaper.savethread._post_save_hook"),
+        patch("scantpaper.savethread.exec_command_run") as mock_run,
+    ):
+        mock_temp.return_value.__enter__.return_value.name = "/tmp/temp.djvu"
+        mock_exec.return_value.returncode = 0
+
+        mock_thread_instance.do_save_djvu(request)
+
+    assert mock_run.call_args.kwargs["check"] is True
+
+
+def test_save_tiff_marks_the_pages_saved(
+    mock_thread_instance: MockSaveThread, mock_page_instance: MagicMock
+) -> None:
+    """A successful TIFF save flags every page as saved."""
+    mock_thread_instance.mock_pages[1] = mock_page_instance
+    options = {
+        "dir": "/tmp",
+        "path": "/tmp/output.tif",
+        "list_of_pages": [1],
+        "options": {},
+        "pidfile": "pidfile",
+    }
+    request = Request("save_tiff", (options,), mock_thread_instance.responses)
+    saved_requests: list[Request] = []
+
+    with (
+        patch("scantpaper.savethread.tempfile.NamedTemporaryFile"),
+        patch("scantpaper.savethread.exec_command_run") as mock_run,
+        patch("scantpaper.savethread.pathlib.Path.unlink"),
+        patch("scantpaper.savethread._post_save_hook"),
+        patch.object(
+            mock_thread_instance,
+            "do_set_saved",
+            side_effect=saved_requests.append,
+        ),
+    ):
+        mock_thread_instance.do_save_tiff(request)
+
+    assert mock_run.call_args.kwargs["check"] is True
+    assert saved_requests[0].args == ([1], True)
+
+
+@pytest.mark.parametrize(
+    ("returncode", "stderr", "expects_error"),
+    [
+        (0, "", False),
+        (0, None, False),
+        (0, "warning", True),
+        (1, "", True),
+        (-1, "", True),
+    ],
+    ids=["clean", "no-stderr", "stderr-only", "rc-one", "rc-minus-one"],
+)
+def test_save_tiff_ps_error_conditions(
+    mock_thread_instance: MockSaveThread,
+    mock_page_instance: MagicMock,
+    *,
+    returncode: int,
+    stderr: str | None,
+    expects_error: bool,
+) -> None:
+    """The tiff2ps failure check reacts to either a non-zero code or stderr."""
+    mock_thread_instance.mock_pages[1] = mock_page_instance
+    options = {
+        "dir": "/tmp",
+        "path": "/tmp/output.tif",
+        "list_of_pages": [1],
+        "options": {"ps": "/tmp/output.ps"},
+        "pidfile": "pidfile",
+    }
+    request = Request("save_tiff", (options,), mock_thread_instance.responses)
+
+    with (
+        patch("scantpaper.savethread.tempfile.NamedTemporaryFile"),
+        patch("scantpaper.savethread.exec_command_run"),
+        patch("scantpaper.savethread.exec_command") as mock_exec,
+        patch("scantpaper.savethread.pathlib.Path.unlink"),
+        patch("scantpaper.savethread._post_save_hook"),
+    ):
+        mock_exec.return_value.returncode = returncode
+        mock_exec.return_value.stderr = stderr
+
+        mock_thread_instance.do_save_tiff(request)
+
+    errors = [
+        call.args[0]
+        for call in mock_thread_instance.responses.put.call_args_list
+        if call.args[0].type.name == "ERROR"
+    ]
+    assert bool(errors) is expects_error
+
+
+@pytest.mark.parametrize(
+    ("returncode", "stderr", "expects_error"),
+    [
+        (0, "", False),
+        (0, None, False),
+        (0, "warning", True),
+        (1, "", True),
+        (-1, "", True),
+    ],
+    ids=["clean", "no-stderr", "stderr-only", "rc-one", "rc-minus-one"],
+)
+def test_save_pdf_ps_error_conditions(
+    mock_thread_instance: MockSaveThread,
+    mock_page_instance: MagicMock,
+    *,
+    returncode: int,
+    stderr: str | None,
+    expects_error: bool,
+) -> None:
+    """The pdf2ps failure check reacts to either a non-zero code or stderr."""
+    mock_thread_instance.mock_pages[1] = mock_page_instance
+    options = {
+        "dir": "/tmp",
+        "path": "/tmp/output.pdf",
+        "list_of_pages": [1],
+        "metadata": {"datetime": dt.datetime.now(_LOCAL_TZ)},
+        "options": {"ps": "/tmp/output.ps", "pstool": "pdf2ps"},
+        "pidfile": "pidfile",
+    }
+    request = Request("save_pdf", (options,), mock_thread_instance.responses)
+
+    with (
+        patch("scantpaper.savethread.tempfile.TemporaryDirectory"),
+        patch("scantpaper.savethread.tempfile.NamedTemporaryFile"),
+        patch("scantpaper.savethread.open", mock_open()),
+        patch("scantpaper.savethread.img2pdf.convert", return_value=b"pdf_data"),
+        patch("scantpaper.savethread.ocrmypdf.api._pdf_to_hocr"),
+        patch("scantpaper.savethread.ocrmypdf.api._hocr_to_ocr_pdf"),
+        patch("scantpaper.savethread._fix_pdf_metadata"),
+        patch("scantpaper.savethread.os.remove"),
+        patch("scantpaper.savethread._set_timestamp"),
+        patch("scantpaper.savethread._post_save_hook"),
+        patch("scantpaper.savethread.pathlib.Path"),
+        patch("scantpaper.savethread.exec_command") as mock_exec,
+    ):
+        mock_exec.return_value.returncode = returncode
+        mock_exec.return_value.stderr = stderr
+
+        mock_thread_instance.do_save_pdf(request)
+
+    errors = [
+        call.args[0]
+        for call in mock_thread_instance.responses.put.call_args_list
+        if call.args[0].type.name == "ERROR"
+    ]
+    assert bool(errors) is expects_error
+
+
+def test_save_image_marks_the_pages_saved(
+    mock_thread_instance: MockSaveThread, mock_page_instance: MagicMock
+) -> None:
+    """A successful image save flags every page as saved."""
+    mock_thread_instance.mock_pages[1] = mock_page_instance
+    options = {"path": "/tmp/output.png", "list_of_pages": [1], "options": {}}
+    request = Request("save_image", (options,), mock_thread_instance.responses)
+    saved_requests: list[Request] = []
+
+    with (
+        patch("scantpaper.savethread._post_save_hook"),
+        patch.object(
+            mock_thread_instance,
+            "do_set_saved",
+            side_effect=saved_requests.append,
+        ),
+    ):
+        mock_thread_instance.do_save_image(request)
+
+    assert saved_requests[0].args == ([1], True)

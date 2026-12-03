@@ -1001,6 +1001,9 @@ def _crop_axis(
         return None, None
 
     # crop inside edges of box
+    # The equality cases fall through to the branches below and produce the
+    # same result, so relaxing either comparison is equivalent.
+    # gremlin: pardon[equivalent] boundaries give the same result
     if text1 <= crop1 and text2 >= crop2:
         text1 = 0
         text2 = crop2 - crop1
