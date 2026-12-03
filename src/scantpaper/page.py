@@ -6,6 +6,7 @@ import io
 import json
 import locale
 import logging
+import math
 import pathlib
 import re
 import subprocess
@@ -14,7 +15,7 @@ import uuid
 from typing import Any, cast
 
 import gi
-from PIL import Image, ImageFile
+from PIL import Image, ImageChops, ImageFile, ImageStat
 
 from scantpaper import config
 from scantpaper.bboxtree import Bboxtree
@@ -22,6 +23,12 @@ from scantpaper.const import (
     CM_PER_INCH,
     LOW_COLOUR_DEPTH_LEVELS,
     MM_PER_INCH,
+    PALETTE_ERROR_P99_MAX,
+    PALETTE_MAX_COLOURS,
+    PALETTE_SAMPLE_MAX,
+    PALETTE_SIZES,
+    PALETTE_TILE_GRID,
+    PALETTE_TILE_MEDIAN_MAX,
     POINTS_PER_INCH,
 )
 from scantpaper.helpers import exec_command
@@ -60,6 +67,7 @@ PDF_CODEC_JPEG = "jpeg"
 PDF_CODEC_JP2 = "jp2"
 PDF_CODEC_JBIG2 = "jb2"
 PDF_CODEC_FLATE = "flate"
+PDF_CODEC_PALETTE = "palette"
 
 # Colour modes that carry an alpha channel and therefore cannot use JPEG.
 ALPHA_MODES = ("RGBA", "LA", "PA")
@@ -98,30 +106,88 @@ def _codec_for_colour_model(image: Image.Image, continuous: str) -> str:
     return continuous
 
 
-def resolve_pdf_codec(image: Image.Image, compression: str | None) -> str:
-    """Resolve a compression option and colour model to a concrete PDF codec.
+def _explicit_pdf_encoding(
+    image: Image.Image, compression: str | None
+) -> tuple[str, int | None] | None:
+    """Return an explicit codec choice, or None for automatic compression."""
+    if compression == "g4":
+        return PDF_CODEC_G4, None
+    if compression in ("jpg", "jpeg"):
+        return PDF_CODEC_JPEG, None
+    if compression in ("jp2", "jpeg2000"):
+        return _codec_for_colour_model(image, PDF_CODEC_JP2), None
+    if compression == PDF_CODEC_JBIG2:
+        return _codec_for_colour_model(image, PDF_CODEC_G4), None
+    if compression not in (None, "", "auto"):
+        return PDF_CODEC_FLATE, None
+    return None
+
+
+def _palette_encoding(
+    image: Image.Image, quality: float | None
+) -> tuple[str, int | None] | None:
+    """Return the palette encoding for a P or RGB page, or None."""
+    if image.mode == "P":
+        used = _used_palette_entries(image)
+        if used <= PALETTE_MAX_COLOURS:
+            return PDF_CODEC_PALETTE, max(2, used)
+        return PDF_CODEC_JPEG, None
+    if image.mode == "RGB":
+        colours = auto_palette_size(image, quality)
+        if colours is not None:
+            return PDF_CODEC_PALETTE, colours
+        return PDF_CODEC_JPEG, None
+    return None
+
+
+def _auto_pdf_encoding(
+    image: Image.Image, quality: float | None
+) -> tuple[str, int | None]:
+    """Resolve automatic compression to a codec and palette size."""
+    if image.mode == "1":
+        return PDF_CODEC_G4, None
+    if _has_alpha(image):
+        return PDF_CODEC_FLATE, None
+    palette = _palette_encoding(image, quality)
+    if palette is not None:
+        return palette
+    if image.mode == "L":
+        codec = PDF_CODEC_FLATE if _is_low_colour_depth(image) else PDF_CODEC_JPEG
+        return codec, None
+    return _codec_for_colour_model(image, PDF_CODEC_JPEG), None
+
+
+def resolve_pdf_encoding(
+    image: Image.Image,
+    compression: str | None,
+    quality: float | None = None,
+) -> tuple[str, int | None]:
+    """Resolve a compression option and colour model to a codec and palette.
 
     ``auto`` (and an unset option) selects CCITT Group 4 for bilevel images,
     lossless Flate for images with an alpha channel or a posterised
-    grayscale image (few distinct intensity levels), and JPEG for other
-    continuous-tone images. ``jp2`` follows the same colour-model rules with
-    JPEG 2000 for continuous-tone images, and ``jb2`` with Group 4, so
-    every page is thresholded to bilevel and its stream is upgraded to
-    JBIG2 later. Explicit options map directly to their codec; anything
-    else falls back to lossless Flate.
+    grayscale image (few distinct intensity levels), indexed Flate for a
+    low-colour colour page, and JPEG for other continuous-tone images. The
+    palette size is returned alongside the codec when the result is
+    ``PDF_CODEC_PALETTE``; otherwise it is None. ``jp2`` follows the same
+    colour-model rules with JPEG 2000 for continuous-tone images, and
+    ``jb2`` with Group 4, so every page is thresholded to bilevel and its
+    stream is upgraded to JBIG2 later. Explicit options map directly to
+    their codec; anything else falls back to lossless Flate.
     """
-    if compression == "g4":
-        return PDF_CODEC_G4
-    if compression in ("jpg", "jpeg"):
-        return PDF_CODEC_JPEG
-    if compression in ("jp2", "jpeg2000"):
-        return _codec_for_colour_model(image, PDF_CODEC_JP2)
-    if compression == PDF_CODEC_JBIG2:
-        return _codec_for_colour_model(image, PDF_CODEC_G4)
-    if compression not in (None, "", "auto"):
-        return PDF_CODEC_FLATE
-    continuous = PDF_CODEC_FLATE if _is_low_colour_depth(image) else PDF_CODEC_JPEG
-    return _codec_for_colour_model(image, continuous)
+    explicit = _explicit_pdf_encoding(image, compression)
+    if explicit is not None:
+        return explicit
+    return _auto_pdf_encoding(image, quality)
+
+
+def resolve_pdf_codec(image: Image.Image, compression: str | None) -> str:
+    """Resolve a compression option and colour model to a concrete PDF codec.
+
+    See ``resolve_pdf_encoding`` for the full rule. This wrapper is for
+    callers that do not need the chosen palette size.
+    """
+    return resolve_pdf_encoding(image, compression)[0]
 
 
 def _encode_jpeg(image: Image.Image, quality: float) -> bytes:
@@ -147,6 +213,143 @@ def _encode_jp2(image: Image.Image, quality: int) -> bytes:
         quality_layers=[rate],
     )
     return img_byte_arr.getvalue()
+
+
+def _used_palette_entries(image: Image.Image) -> int:
+    """Return the number of used palette entries, or one above the cap."""
+    colours = image.getcolors(PALETTE_MAX_COLOURS + 1)
+    if colours is None:
+        return PALETTE_MAX_COLOURS + 1
+    return len(colours)
+
+
+def _max_channel_difference(first: Image.Image, second: Image.Image) -> Image.Image:
+    """Return an L image of the largest per-channel difference."""
+    difference = ImageChops.difference(first, second)
+    red, green, blue = difference.split()
+    return ImageChops.lighter(ImageChops.lighter(red, green), blue)
+
+
+def _percentile(histogram: list[int], fraction: float) -> int:
+    """Return the value at ``fraction`` of a 256-bin histogram."""
+    total = sum(histogram)
+    if total == 0:
+        return 0
+    target = math.ceil(fraction * total)
+    running = 0
+    for value, count in enumerate(histogram):
+        running += count
+        if running >= target:
+            return value
+    return len(histogram) - 1
+
+
+def _largest_tile_median(error: Image.Image, grid: int) -> float:
+    """Return the largest per-tile median of an L error image."""
+    width, height = error.size
+    columns = min(grid, width)
+    rows = min(grid, height)
+    worst = 0.0
+    for row in range(rows):
+        top = row * height // rows
+        bottom = (row + 1) * height // rows
+        for column in range(columns):
+            left = column * width // columns
+            right = (column + 1) * width // columns
+            tile = error.crop((left, top, right, bottom))
+            worst = max(worst, ImageStat.Stat(tile).median[0])
+    return worst
+
+
+# Largest per-channel spread still treated as grey content. A colour page with
+# a spot colour exceeds this; an RGB copy of a greyscale scan does not.
+_PALETTE_GRAYSCALE_TOLERANCE = 8
+
+
+def _is_effectively_grayscale(image: Image.Image) -> bool:
+    """Return True when an RGB image carries no meaningful colour."""
+    grey = image.convert("L").convert("RGB")
+    difference = ImageChops.difference(image, grey)
+    extrema = cast("tuple[tuple[int, int], ...]", difference.getextrema())
+    return max(band[1] for band in extrema) <= _PALETTE_GRAYSCALE_TOLERANCE
+
+
+def _encoded_size(image: Image.Image, fmt: str) -> int:
+    """Return the byte length of an encoded image."""
+    buffer = io.BytesIO()
+    image.save(buffer, format=fmt)
+    return len(buffer.getvalue())
+
+
+def _palette_is_smaller(
+    palette: Image.Image, sample: Image.Image, quality: float
+) -> bool:
+    """Return True when the palette PNG is smaller than the JPEG sample."""
+    return _encoded_size(palette, "PNG") < len(_encode_jpeg(sample, quality))
+
+
+def quantize_image(image: Image.Image, colours: int) -> Image.Image:
+    """Return an indexed-palette copy of ``image`` with at most ``colours``.
+
+    The image is mapped to the nearest palette entry without dithering. When
+    the image already carries no more colours than requested, its pixels are
+    preserved exactly; otherwise Pillow's octree quantizer chooses the palette.
+    """
+    if image.mode in ALPHA_MODES or image.mode in ("1", "CMYK"):
+        msg = f"Cannot reduce a {image.mode} image to a palette"
+        raise ValueError(msg)
+    colours = max(2, min(colours, PALETTE_MAX_COLOURS))
+    exact = image.getcolors(colours + 1)
+    target = colours if exact is None else max(2, len(exact))
+    return image.quantize(
+        colors=target,
+        method=Image.Quantize.FASTOCTREE,
+        dither=Image.Dither.NONE,
+    )
+
+
+def auto_palette_size(image: Image.Image, quality: float | None = None) -> int | None:
+    """Return the smallest palette size for a low-colour RGB page, or None.
+
+    A page that already has no more than the cap of distinct colours is
+    accepted without trial. Otherwise a decimated sample (nearest-neighbour,
+    so no new colours are invented) is quantized to 2, 4 and 16 colours and
+    accepted only when every tile keeps a low median error, the 99th-percentile
+    error is low, and the palette encodes smaller than the JPEG sample.
+    """
+    if image.mode != "RGB":
+        return None
+    exact = image.getcolors(PALETTE_MAX_COLOURS + 1)
+    if exact is not None and len(exact) <= PALETTE_MAX_COLOURS:
+        return max(2, len(exact))
+    if _is_effectively_grayscale(image):
+        return None
+    step = max(1, max(image.size) // PALETTE_SAMPLE_MAX)
+    sample = (
+        image
+        if step == 1
+        else image.resize(
+            (max(1, image.width // step), max(1, image.height // step)),
+            resample=Image.Resampling.NEAREST,
+        )
+    )
+    if quality is None:
+        quality = cast("float", config.DEFAULTS["quality"])
+    for colours in PALETTE_SIZES:
+        palette = sample.quantize(
+            colors=colours,
+            method=Image.Quantize.FASTOCTREE,
+            dither=Image.Dither.NONE,
+        )
+        error = _max_channel_difference(sample, palette.convert("RGB"))
+        if _percentile(error.histogram(), 0.99) > PALETTE_ERROR_P99_MAX:
+            continue
+        if _largest_tile_median(error, PALETTE_TILE_GRID) > PALETTE_TILE_MEDIAN_MAX:
+            continue
+        if not _palette_is_smaller(palette, sample, quality):
+            continue
+        return colours
+    return None
 
 
 def _to_bilevel(image: Image.Image) -> Image.Image:
@@ -272,6 +475,8 @@ class Page:
         if self.image_object.mode == "1":
             return self._to_png_bytes()
         if self.image_object.mode in ("RGBA", "LA", "PA"):
+            return self._to_png_bytes()
+        if self.image_object.mode == "P":
             return self._to_png_bytes()
         if _is_low_colour_depth(cast("Image.Image", self.image_object)):
             return self._to_png_bytes()
@@ -574,14 +779,22 @@ class Page:
         return xresolution, cast("Image.Image", self.image_object)
 
     def write_image_for_pdf(
-        self, filename: str, options: dict[str, Any] | None
+        self,
+        filename: str,
+        options: dict[str, Any] | None,
+        *,
+        codec: str | None = None,
+        palette_size: int | None = None,
     ) -> None:
         """Write the image as a file suitable for embedding in a PDF.
 
         The temporary file's format is chosen from the resolved codec and is
         detected by ``img2pdf`` from its content, not its suffix: JPEG bytes
         are embedded with DCTDecode, JPEG 2000 bytes with JPXDecode, 1-bit
-        PNM is transcoded to CCITT Group 4 and PNG is embedded with Flate.
+        PNM is transcoded to CCITT Group 4, an indexed PNG is embedded as
+        indexed Flate, and any other PNG is embedded with Flate. ``codec`` and
+        ``palette_size`` may be supplied by a caller that has already resolved
+        them; otherwise they are resolved here.
         """
         image = cast("Image.Image", self.image_object)
         opts: dict[str, Any] = {}
@@ -591,7 +804,8 @@ class Page:
         quality = cast("int | None", opts.get("quality"))
         if quality is None:
             quality = cast("int", config.DEFAULTS["quality"])
-        codec = resolve_pdf_codec(image, compression)
+        if codec is None:
+            codec, palette_size = resolve_pdf_encoding(image, compression, quality)
 
         # An unmodified imported JPEG is already in the desired encoding, so
         # embed the stored bytes verbatim rather than re-encoding them.
@@ -608,15 +822,27 @@ class Page:
             return
 
         resolution = cast("tuple[float, float, str]", self.resolution)
-        if (
+        downsample = bool(
             opts.get("downsample")
             and "downsample dpi" in opts
             and opts["downsample dpi"] < min(resolution[0], resolution[1])
-        ):
+        )
+        if downsample:
             width = int(self.width * opts["downsample dpi"] // resolution[0])
             height = int(self.height * opts["downsample dpi"] // resolution[1])
             image = _resize_image(image, (width, height))
 
+        self._write_encoded_image(image, filename, codec, palette_size, quality)
+
+    def _write_encoded_image(
+        self,
+        image: Image.Image,
+        filename: str,
+        codec: str,
+        palette_size: int | None,
+        quality: int,
+    ) -> None:
+        """Write ``image`` to ``filename`` with the resolved codec."""
         if codec == PDF_CODEC_G4:
             _to_bilevel(image).save(filename, format="PPM")
         elif codec == PDF_CODEC_JPEG:
@@ -628,6 +854,20 @@ class Page:
                 logger.warning("Falling back to Flate: JPEG 2000 encoding failed")
                 xresolution, yresolution, _units = self.get_resolution()
                 image.save(filename, format="PNG", dpi=(xresolution, yresolution))
+        elif codec == PDF_CODEC_PALETTE:
+            if palette_size is None:
+                palette_size = (
+                    _used_palette_entries(image)
+                    if image.mode == "P"
+                    else auto_palette_size(image, quality)
+                )
+            palette = (
+                image
+                if image.mode == "P"
+                else quantize_image(image, palette_size or PALETTE_MAX_COLOURS)
+            )
+            xresolution, yresolution, _units = self.get_resolution()
+            palette.save(filename, format="PNG", dpi=(xresolution, yresolution))
         else:
             xresolution, yresolution, _units = self.get_resolution()
             image.save(filename, format="PNG", dpi=(xresolution, yresolution))

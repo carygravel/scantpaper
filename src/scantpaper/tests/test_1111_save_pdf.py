@@ -1389,6 +1389,38 @@ def test_bilevel_page_jb2_without_encoder_falls_back_to_g4(
     assert "/JBIG2Decode" not in codecs, "no JBIG2 without the encoder"
 
 
+@pytest.mark.slow
+def test_auto_palette_page_is_indexed_flate(
+    tmp_path: pathlib.Path,
+    temp_db: object,
+    temp_pdf: object,
+    import_in_mainloop: Callable[[object, list[str]], None],
+) -> None:
+    """A low-colour page saves as indexed Flate and the PDF/A step keeps it."""
+    source = tmp_path / "form.png"
+    image = Image.new("RGB", (2480, 3508), (248, 249, 251))
+    draw = ImageDraw.Draw(image)
+    for y in range(80, 3400, 120):
+        draw.line([(200, y), (2200, y)], fill=(30, 90, 160), width=6)
+    for y in range(140, 3400, 120):
+        draw.rectangle([300, y - 30, 1600, y + 10], fill=(40, 40, 40))
+    image.save(source)
+
+    slist = Document(db=temp_db.name)
+    import_in_mainloop(slist, [str(source)])
+    _save_bilevel_pages(slist, temp_pdf.name, {"compression": "auto", "quality": 75})
+
+    with pikepdf.open(temp_pdf.name) as pdf:
+        page = pdf.pages[0]
+        images = _page_image_xobjects(page)
+        assert images, "page has an image XObject"
+        stream = images[0]
+        assert stream.get("/Filter") == pikepdf.Name("/FlateDecode")
+        colour_space = stream.get("/ColorSpace")
+        assert isinstance(colour_space, pikepdf.Array)
+        assert colour_space[0] == pikepdf.Name("/Indexed")
+
+
 @requires_jbig2()
 def test_save_pdf_auto_jbig2_preference_keeps_jpeg(
     rose_png: str,

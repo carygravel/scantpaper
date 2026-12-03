@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 import pytest
 from gi.repository import GdkPixbuf
-from PIL import Image, ImageFile
+from PIL import Image, ImageDraw, ImageFile
 
 from scantpaper import config
 from scantpaper.bboxtree import Bboxtree
@@ -20,6 +20,8 @@ from scantpaper.const import (
     A4_WIDTH_MM,
     LOW_COLOUR_DEPTH_LEVELS,
     MM_PER_INCH,
+    PALETTE_MAX_COLOURS,
+    PALETTE_SIZES,
     POINTS_PER_INCH,
     VERSION,
 )
@@ -30,9 +32,12 @@ from scantpaper.page import (
     PDF_CODEC_JBIG2,
     PDF_CODEC_JP2,
     PDF_CODEC_JPEG,
+    PDF_CODEC_PALETTE,
     Page,
     _is_low_colour_depth,
     _prepare_scale,
+    auto_palette_size,
+    quantize_image,
     resolve_pdf_codec,
 )
 
@@ -583,6 +588,127 @@ def test_is_low_colour_depth_ignores_colour() -> None:
     assert _is_low_colour_depth(image) is False
 
 
+def _colour_bands(colours: int, size: tuple[int, int] = (96, 96)) -> Image.Image:
+    """Return an RGB image carrying exactly ``colours`` distinct colours."""
+    row = Image.new("RGB", (size[0], 1))
+    band = max(1, size[0] // colours)
+    row.putdata(
+        [
+            (
+                (i // band) * 17 % 256,
+                (255 - (i // band) * 17) % 256,
+                (i // band) * 7 % 256,
+            )
+            for i in range(size[0])
+        ]
+    )
+    return row.resize(size, resample=Image.Resampling.NEAREST)
+
+
+def _photograph(size: tuple[int, int] = (128, 128)) -> Image.Image:
+    """Return a colour-noise image with no small usable palette."""
+    red = Image.effect_noise(size, 64)
+    green = Image.effect_noise(size, 64)
+    blue = Image.effect_noise(size, 64)
+    return Image.merge("RGB", (red, green, blue))
+
+
+def _noisy_form() -> Image.Image:
+    """Return a small low-colour form carrying JPEG noise."""
+    image = Image.new("RGB", (400, 560), (248, 249, 251))
+    draw = ImageDraw.Draw(image)
+    for y in range(40, 520, 40):
+        draw.line([(30, y), (370, y)], fill=(30, 90, 160), width=2)
+    for y in range(55, 520, 40):
+        draw.rectangle([50, y - 8, 250, y + 2], fill=(40, 40, 40))
+    buffer = io.BytesIO()
+    image.save(buffer, format="JPEG", quality=60)
+    buffer.seek(0)
+    return Image.open(buffer).convert("RGB")
+
+
+def test_quantize_image_preserves_exact_colours() -> None:
+    """A page already within the limit keeps its exact pixels."""
+    image = _colour_bands(3)
+    result = quantize_image(image, PALETTE_MAX_COLOURS)
+    assert result.mode == "P"
+    assert len(result.getcolors(PALETTE_MAX_COLOURS + 1) or []) == 3
+    assert result.convert("RGB").tobytes() == image.tobytes()
+
+
+def test_quantize_image_caps_colours() -> None:
+    """A photographic page is reduced to at most the requested colours."""
+    result = quantize_image(_photograph(), 4)
+    colours = result.getcolors(5)
+    assert colours is not None
+    assert len(colours) <= 4
+
+
+def test_quantize_image_preserves_spot_colours() -> None:
+    """Distinct spot colours survive exact-colour reduction."""
+    expected = {(255, 255, 255), (30, 90, 160), (200, 20, 30)}
+    image = Image.new("RGB", (30, 1))
+    image.putdata([sorted(expected)[i % 3] for i in range(30)])
+    result = quantize_image(image, 3)
+    actual = {colour for _count, colour in result.convert("RGB").getcolors(4) or []}
+    assert actual == expected
+
+
+def test_quantize_image_does_not_dither() -> None:
+    """A uniform area maps to one palette entry, not a dither pattern."""
+    image = Image.new("RGB", (100, 100), (128, 128, 128))
+    image.putpixel((0, 0), (0, 0, 0))
+    image.putpixel((1, 0), (255, 255, 255))
+    result = quantize_image(image, 2)
+    patch = result.crop((10, 10, 90, 90)).convert("RGB")
+    assert len(patch.getcolors(256) or []) == 1
+
+
+@pytest.mark.parametrize("mode", ["1", "RGBA", "CMYK"])
+def test_quantize_image_rejects_unsupported_modes(mode: str) -> None:
+    """Bilevel, alpha and CMYK pages are not quantized."""
+    with pytest.raises(ValueError, match="Cannot reduce"):
+        quantize_image(Image.new(mode, (4, 4)), 4)
+
+
+def test_quantize_image_accepts_palette_input() -> None:
+    """An existing palette can be reduced further."""
+    palette = quantize_image(_colour_bands(16), 16)
+    result = quantize_image(palette, 4)
+    colours = result.getcolors(5)
+    assert colours is not None
+    assert len(colours) <= 4
+
+
+@pytest.mark.parametrize("colours", PALETTE_SIZES)
+def test_auto_palette_size_exact(colours: int) -> None:
+    """An exact palette is detected with its own colour count."""
+    assert auto_palette_size(_colour_bands(colours)) == colours
+
+
+def test_auto_palette_size_noisy_form() -> None:
+    """A noisy low-colour form is detected."""
+    assert auto_palette_size(_noisy_form()) in PALETTE_SIZES
+
+
+def test_auto_palette_size_rejects_photograph() -> None:
+    """Photographic tone is not reduced to a small palette."""
+    assert auto_palette_size(_photograph()) is None
+    assert auto_palette_size(Image.linear_gradient("L").convert("RGB")) is None
+
+
+def test_auto_palette_size_rejects_photo_inset() -> None:
+    """A small photographic inset keeps the page on JPEG."""
+    image = _noisy_form()
+    image.paste(_photograph((60, 60)), (200, 200))
+    assert auto_palette_size(image) is None
+
+
+def test_auto_palette_size_ignores_non_rgb() -> None:
+    """Only RGB pages are palette candidates."""
+    assert auto_palette_size(Image.new("L", (16, 16))) is None
+
+
 def test_to_stored_bytes_grayscale_tiff_is_jpeg(temp_tif: object) -> None:
     """continuous-tone TIFF pages are stored as JPEG."""
     Image.linear_gradient("L").save(temp_tif.name)
@@ -619,6 +745,30 @@ def test_to_stored_bytes_rgba_is_png() -> None:
     image = Image.open(io.BytesIO(stored))
     assert image.format == "PNG"
     assert image.mode == "RGBA"
+
+
+def test_to_stored_bytes_palette_is_png() -> None:
+    """A reduced palette page is stored as a palette PNG."""
+    palette = quantize_image(_colour_bands(4), 4)
+    page = Page(image_object=palette)
+    stored = page.to_stored_bytes()
+    image = Image.open(io.BytesIO(stored))
+    assert image.format == "PNG"
+    assert image.mode == "P"
+    assert image.convert("RGB").tobytes() == palette.convert("RGB").tobytes()
+
+
+def test_to_stored_bytes_palette_reload_preserves_colours() -> None:
+    """A stored palette page reloads with the same palette and pixels."""
+    palette = quantize_image(_colour_bands(4), 4)
+    stored = Page(image_object=palette).to_stored_bytes()
+    reloaded = Page.from_bytes(stored)
+    assert reloaded.image_object.mode == "P"
+    assert (
+        reloaded.image_object.convert("RGB").tobytes()
+        == palette.convert("RGB").tobytes()
+    )
+    assert reloaded.to_stored_bytes() == stored
 
 
 def test_to_stored_bytes_jpeg_file_passthrough(temp_jpg: object) -> None:
@@ -809,16 +959,34 @@ def test_get_pixbuf_at_scale_antialiases_palette_source(
 )
 def test_resolve_pdf_codec(mode: str, compression: str | None, expected: str) -> None:
     """The resolver maps colour models and options to a concrete codec."""
-    image = Image.new(mode, (4, 4))
+    image = _photograph() if mode == "RGB" else Image.new(mode, (4, 4))
     assert resolve_pdf_codec(image, compression) == expected
 
 
+def test_resolve_pdf_codec_low_colour_rgb_is_palette() -> None:
+    """A low-colour RGB page resolves to indexed Flate under auto."""
+    image = _colour_bands(4)
+    assert resolve_pdf_codec(image, "auto") == PDF_CODEC_PALETTE
+    assert resolve_pdf_codec(image, None) == PDF_CODEC_PALETTE
+    # Explicit choices still force their codec.
+    assert resolve_pdf_codec(image, "jpg") == PDF_CODEC_JPEG
+    assert resolve_pdf_codec(image, "png") == PDF_CODEC_FLATE
+
+
 def test_resolve_pdf_codec_palette_transparency() -> None:
-    """A palette image with transparency resolves losslessly; otherwise JPEG."""
-    image = Image.new("P", (4, 4))
+    """A palette image with transparency resolves losslessly."""
+    image = Image.new("P", (17, 1))
+    image.putdata(list(range(17)))
     assert resolve_pdf_codec(image, "auto") == PDF_CODEC_JPEG
     image.info["transparency"] = 0
     assert resolve_pdf_codec(image, "auto") == PDF_CODEC_FLATE
+
+
+def test_resolve_pdf_codec_small_palette_is_palette() -> None:
+    """A palette page within the cap resolves to indexed Flate."""
+    image = Image.new("P", (4, 1))
+    image.putdata([0, 1, 2, 3])
+    assert resolve_pdf_codec(image, "auto") == PDF_CODEC_PALETTE
 
 
 def test_resolve_pdf_codec_continuous_tone_grayscale_is_jpeg() -> None:
@@ -861,6 +1029,70 @@ def test_write_image_for_pdf_flate_writes_png() -> None:
     assert output[:8] == b"\x89PNG\r\n\x1a\n", "PNG written for Flate"
     with Image.open(io.BytesIO(output)) as saved:
         assert saved.mode == "RGBA", "alpha preserved"
+
+
+def test_write_image_for_pdf_low_colour_auto_writes_indexed_png() -> None:
+    """Automatic compression writes a low-colour colour page as indexed PNG."""
+    page = Page(image_object=_colour_bands(4, (300, 300)))
+    page.resolution = (POINTS_PER_INCH, POINTS_PER_INCH, "PixelsPerInch")
+    with tempfile.NamedTemporaryFile(suffix=".png") as filename:
+        page.write_image_for_pdf(filename.name, {"options": {"compression": "auto"}})
+        with Image.open(filename.name) as saved:
+            assert saved.format == "PNG"
+            assert saved.mode == "P"
+            colours = saved.getcolors(5)
+            assert colours is not None
+            assert len(colours) <= 4
+
+
+def test_write_image_for_pdf_low_colour_jpeg_reencodes_as_palette() -> None:
+    """A low-colour imported JPEG is re-encoded instead of passed through."""
+    buffer = io.BytesIO()
+    _colour_bands(4, (300, 300)).save(buffer, format="JPEG", quality=92)
+    stored = buffer.getvalue()
+    page = Page.from_bytes(stored, original=True)
+    page.resolution = (POINTS_PER_INCH, POINTS_PER_INCH, "PixelsPerInch")
+    with tempfile.NamedTemporaryFile(suffix=".png") as filename:
+        page.write_image_for_pdf(filename.name, {"options": {"compression": "auto"}})
+        output = pathlib.Path(filename.name).read_bytes()
+    assert output != stored
+    assert output[:8] == b"\x89PNG\r\n\x1a\n"
+    with Image.open(io.BytesIO(output)) as saved:
+        assert saved.mode == "P"
+        colours = saved.getcolors(PALETTE_MAX_COLOURS + 1)
+        assert colours is not None
+        assert len(colours) <= PALETTE_MAX_COLOURS
+
+
+def test_write_image_for_pdf_palette_page_preserves_palette() -> None:
+    """An existing palette page is embedded without re-quantizing."""
+    palette = quantize_image(_colour_bands(4, (300, 300)), 4)
+    page = Page(image_object=palette)
+    page.resolution = (POINTS_PER_INCH, POINTS_PER_INCH, "PixelsPerInch")
+    with tempfile.NamedTemporaryFile(suffix=".png") as filename:
+        page.write_image_for_pdf(filename.name, {"options": {"compression": "auto"}})
+        with Image.open(filename.name) as saved:
+            assert saved.mode == "P"
+            assert saved.convert("RGB").tobytes() == palette.convert("RGB").tobytes()
+
+
+def test_write_image_for_pdf_downsample_palette_keeps_colour_count() -> None:
+    """A downsampled palette page keeps its own colour count."""
+    palette = quantize_image(_colour_bands(4, (300, 300)), 4)
+    page = Page(image_object=palette)
+    page.get_size()
+    page.resolution = (300, 300, "PixelsPerInch")
+    with tempfile.NamedTemporaryFile(suffix=".png") as filename:
+        page.write_image_for_pdf(
+            filename.name,
+            {"options": {"downsample": True, "downsample dpi": 150}},
+        )
+        with Image.open(filename.name) as saved:
+            assert saved.mode == "P"
+            assert saved.size == (150, 150)
+            colours = saved.getcolors(5)
+            assert colours is not None
+            assert len(colours) <= 4
 
 
 def test_write_image_for_pdf_quality_controls_jpeg() -> None:
@@ -946,9 +1178,9 @@ def test_write_image_for_pdf_jb2_matches_g4_threshold(mode: str) -> None:
 
 
 def test_write_image_for_pdf_stored_jpeg_passes_through() -> None:
-    """Stored JPEG bytes are written to the PDF without re-encoding."""
+    """A continuous-tone stored JPEG is written without re-encoding."""
     buf = io.BytesIO()
-    Image.new("RGB", (A4_WIDTH_MM, A4_HEIGHT_MM)).save(buf, format="JPEG", quality=92)
+    _photograph((A4_WIDTH_MM, A4_HEIGHT_MM)).save(buf, format="JPEG", quality=92)
     stored = buf.getvalue()
     page = Page.from_bytes(stored, original=True)
     page.resolution = (POINTS_PER_INCH, POINTS_PER_INCH, "PixelsPerInch")

@@ -93,6 +93,27 @@ MIN_BASELINE_COEFFICIENTS = 2
 # tends to produce a larger stream for it.
 LOW_COLOUR_DEPTH_LEVELS = 16
 
+# A colour page carrying at most this many distinct colours is a candidate for
+# an indexed palette. Automatic compression writes it as indexed Flate instead
+# of JPEG; the manual Reduce Colours tool uses the same cap.
+PALETTE_MAX_COLOURS = 16
+
+# Palette sizes tried in order for a noisy low-colour page. 8 colours is not
+# tried because it needs the same 4-bit index as 16 and would add no benefit.
+PALETTE_SIZES = (2, 4, 16)
+
+# The detector decimates a page to at most this many pixels on its longest
+# side, then rejects a candidate when any tile of a PALETTE_TILE_GRID square
+# grid has a high median error (a photo inset) or the 99th-percentile error is
+# high (a rare ink that would collapse).
+PALETTE_SAMPLE_MAX = 900
+PALETTE_TILE_GRID = 16
+PALETTE_TILE_MEDIAN_MAX = 12
+PALETTE_ERROR_P99_MAX = 48
+
+# Number of colours the Reduce Colours tool offers initially.
+DEFAULT_PALETTE_COLOURS = 16
+
 # Maximum difference, in pixels, between an hOCR page box and the target page
 # dimensions. One pixel covers rounding differences between PDF extraction and
 # hOCR export without hiding a real crop, rotation, or resample.

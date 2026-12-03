@@ -41,8 +41,9 @@ from scantpaper.page import (
     PDF_CODEC_JBIG2,
     PDF_CODEC_JP2,
     PDF_CODEC_JPEG,
+    PDF_CODEC_PALETTE,
     Page,
-    resolve_pdf_codec,
+    resolve_pdf_encoding,
 )
 
 if TYPE_CHECKING:
@@ -68,7 +69,9 @@ _2GIB = 2 * 1024 * 1024 * 1024
 _PDFA_LOSSLESS_VERSION = (17, 6)
 
 # Concrete PDF codecs whose image stream is lossless.
-_LOSSLESS_PDF_CODECS = frozenset({PDF_CODEC_FLATE, PDF_CODEC_G4, PDF_CODEC_JBIG2})
+_LOSSLESS_PDF_CODECS = frozenset(
+    {PDF_CODEC_FLATE, PDF_CODEC_G4, PDF_CODEC_JBIG2, PDF_CODEC_PALETTE}
+)
 
 
 def _parse_ocrmypdf_version(version: str) -> tuple[int, int]:
@@ -451,7 +454,11 @@ class SaveThread(Importhread):
                     }
                 )
 
-                codec = resolve_pdf_codec(page.image_object, opts.get("compression"))
+                codec, palette_size = resolve_pdf_encoding(
+                    page.image_object,
+                    opts.get("compression"),
+                    opts.get("quality"),
+                )
                 if codec in _LOSSLESS_PDF_CODECS:
                     saw_lossless = True
 
@@ -462,10 +469,15 @@ class SaveThread(Importhread):
                     suffix=".png",
                     delete=False,
                 ) as tmp:
-                    page.write_image_for_pdf(tmp.name, options)
+                    page.write_image_for_pdf(
+                        tmp.name,
+                        options,
+                        codec=codec,
+                        palette_size=palette_size,
+                    )
                     filenames.append(tmp.name)
                     estimated_size += _estimate_page_pdf_size(
-                        page.image_object, tmp.name, opts
+                        page.image_object, tmp.name, opts, codec=codec
                     )
 
                 # Write this page's hOCR sidecar while the page is in hand so
@@ -1056,10 +1068,20 @@ def _need_temp_pdf(options: dict[str, Any] | None) -> bool:
 
 
 def _estimate_page_pdf_size(
-    image: Image.Image, temp_filename: str, opts: dict[str, Any]
+    image: Image.Image,
+    temp_filename: str,
+    opts: dict[str, Any],
+    *,
+    codec: str | None = None,
 ) -> int:
     """Estimate a page's contribution to the output PDF size in bytes."""
-    codec = resolve_pdf_codec(image, opts.get("compression"))
+    if codec is None:
+        codec = resolve_pdf_encoding(
+            image, opts.get("compression"), opts.get("quality")
+        )[0]
+    if codec == PDF_CODEC_PALETTE:
+        # The palette PNG is the stream that is embedded, so its size is exact.
+        return pathlib.Path(temp_filename).stat().st_size
     if codec in (PDF_CODEC_JPEG, PDF_CODEC_JP2) and not opts.get("downsample"):
         # JPEG and JPEG 2000 are stored verbatim, so the written file size is
         # the size it will take in the PDF.

@@ -1,4 +1,4 @@
-## 4.0.6 (unreleased)
+## 4.1.0 (unreleased)
 
 * The configuration file can now be chosen with `--config-file <path>`, so a
   packaged installation, a source checkout and a test configuration can each
@@ -7,6 +7,24 @@
   does not exist, and a missing parent directory is reported as an error. The
   backup of an unreadable file is written next to the selected file, and the
   legacy `gscan2pdfrc` import applies only to the default location.
+* Low-colour colour pages, such as forms printed in one or two spot colours
+  with black type and pen marks, are now saved as indexed-palette Flate images
+  instead of JPEG under **Automatic** compression. The palette keeps distinct
+  spot colours, is capped at 16 colours, and uses a 1- or 2-bit index when the
+  page has only two or four colours. Continuous-tone photographs and pages with
+  a photographic inset still use JPEG, a page already reduced to a palette is
+  passed through unchanged, downsampling keeps the page's own colour count,
+  and the 2 GiB save estimate uses the encoded palette size. On a scanned
+  300 dpi business form this reduces a 595 KB JPEG page to about 176 KB in the
+  final PDF/A.
+* **Tools → Reduce Colours** reduces the selected or all pages to a chosen
+  number of colours from 2 to 16 (default 16). The reduction is destructive
+  but undoable as one step, keeps the text layer and annotations, and skips
+  transparent, CMYK and bilevel pages. The reduced page is stored as a palette
+  PNG, so the result survives a session reload and is embedded without further
+  loss. Fewer colours make smaller PDFs; 2, 4 and 16 are the efficient
+  choices. **Brightness / Contrast** and **Unsharp Mask** now accept palette
+  and bilevel pages by converting them to RGB first.
 
 
 ## 4.0.5 (2026-11-28)

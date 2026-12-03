@@ -17,6 +17,7 @@ from scantpaper.const import (
     _180_DEGREES,
     _LOCAL_TZ,
     DIALOG_ROW_SPACING,
+    PALETTE_MAX_COLOURS,
     PERCENT,
     SELECTOR_TOOL,
     SELECTORDRAGGER_TOOL,
@@ -158,6 +159,72 @@ class ToolsMenuMixins:
             ]
         )
         windowt.present()
+
+    def reduce_colours(
+        self, _action: Gio.SimpleAction, _param: GLib.Variant | None
+    ) -> None:
+        """Display page selector and reduce the colours of the pages."""
+        window = Dialog(
+            transient_for=self,
+            title=_("Reduce Colours"),
+        )
+
+        window.add_page_range()
+
+        hbox = Gtk.Box(spacing=DIALOG_ROW_SPACING)
+        vbox = window.get_content_area()
+        vbox.append(hbox)
+        label = Gtk.Label(label=_("Colours"))
+        hbox.append(label)
+        spinbutton = Gtk.SpinButton.new_with_range(2, PALETTE_MAX_COLOURS, 1)
+        spinbutton.set_value(self.settings["quantize colours"])
+        spinbutton.set_tooltip_text(
+            _(
+                "Reduce each page to at most this many colours. Fewer colours "
+                "make smaller PDFs; 2, 4 and 16 colours are the most efficient "
+                "choices."
+            )
+        )
+        hbox.append(spinbutton)
+
+        def reduce_colours_callback() -> None:
+            colours = int(spinbutton.get_value())
+            self.settings["quantize colours"] = colours
+            self.settings["Page range"] = window.page_range
+            pagelist = self.slist.get_page_index(
+                self.settings["Page range"], self._error_callback
+            )
+            if pagelist is None or len(pagelist) == 0:
+                return
+            self.slist.begin_undo_batch()
+            try:
+                for i in pagelist:
+
+                    def reduce_colours_finished_callback(
+                        response: Response,
+                    ) -> None:
+                        self.post_process_progress.finish(response)
+
+                    self.slist.reduce_colours(
+                        colours=colours,
+                        page=self.slist.data[i][2],
+                        queued_callback=self.post_process_progress.queued,
+                        started_callback=self.post_process_progress.update,
+                        running_callback=self.post_process_progress.update,
+                        finished_callback=reduce_colours_finished_callback,
+                        error_callback=self._error_callback,
+                        display_callback=self._display_callback,
+                    )
+            finally:
+                self.slist.end_undo_batch()
+
+        window.add_actions(
+            [
+                (_("_Apply"), reduce_colours_callback),
+                (_("_Cancel"), window.destroy),
+            ]
+        )
+        window.present()
 
     def brightness_contrast(
         self, _action: Gio.SimpleAction, _param: GLib.Variant | None

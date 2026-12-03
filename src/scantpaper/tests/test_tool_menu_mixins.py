@@ -236,6 +236,80 @@ def test_threshold_dialog_no_pages(
     mock_tool_window.slist.threshold.assert_not_called()
 
 
+def test_reduce_colours_dialog(
+    mocker: pytest.MockerFixture, mock_tool_window: object
+) -> None:
+    """Test the reduce_colours dialog."""
+    mock_dialog_cls = mocker.patch("scantpaper.tools_menu_mixins.Dialog")
+    mock_dialog_instance = mock_dialog_cls.return_value
+    mock_vbox = mocker.Mock()
+    mock_dialog_instance.get_content_area.return_value = mock_vbox
+
+    mock_tool_window.settings = {"quantize colours": 4}
+    mock_tool_window.slist.get_page_index.return_value = [0]
+    mock_tool_window.slist.data = [[0, 0, "uuid"]]
+
+    mock_tool_window.reduce_colours(None, None)
+
+    mock_dialog_cls.assert_called()
+
+    _trigger_apply(mock_dialog_instance)
+
+    mock_tool_window.slist.begin_undo_batch.assert_called_once()
+    mock_tool_window.slist.reduce_colours.assert_called_once()
+    call_kwargs = mock_tool_window.slist.reduce_colours.call_args[1]
+    assert call_kwargs["colours"] == 4
+    assert call_kwargs["page"] == "uuid"
+    mock_tool_window.slist.end_undo_batch.assert_called_once()
+
+    # Execute finished callback
+    finished_callback = call_kwargs["finished_callback"]
+    finished_callback("response")
+    mock_tool_window.post_process_progress.finish.assert_called_with("response")
+
+
+def test_reduce_colours_dialog_no_pages(
+    mocker: pytest.MockerFixture, mock_tool_window: object
+) -> None:
+    """Test the reduce_colours dialog with no pages selected."""
+    mock_dialog_cls = mocker.patch("scantpaper.tools_menu_mixins.Dialog")
+    mock_dialog_instance = mock_dialog_cls.return_value
+    mock_tool_window.settings = {"quantize colours": 4}
+    mock_tool_window.slist.get_page_index.return_value = []
+
+    mock_tool_window.reduce_colours(None, None)
+
+    _trigger_apply(mock_dialog_instance)
+
+    mock_tool_window.slist.reduce_colours.assert_not_called()
+
+
+def test_reduce_colours_dialog_colours_label(
+    mocker: pytest.MockerFixture, mock_tool_window: object
+) -> None:
+    """Test the reduce_colours dialog exposes a spaced colour limit row."""
+    mock_dialog_cls = mocker.patch("scantpaper.tools_menu_mixins.Dialog")
+    mock_dialog_instance = mock_dialog_cls.return_value
+    mock_vbox = mocker.Mock()
+    mock_dialog_instance.get_content_area.return_value = mock_vbox
+    mock_tool_window.settings = {"quantize colours": 4}
+
+    mock_tool_window.reduce_colours(None, None)
+
+    hbox = next(
+        call.args[0]
+        for call in mock_vbox.append.call_args_list
+        if isinstance(call.args[0], Gtk.Box)
+    )
+    labels = [
+        child.get_text()
+        for child in list(hbox.observe_children())
+        if isinstance(child, Gtk.Label)
+    ]
+    assert "Colours" in labels
+    assert hbox.get_spacing() == DIALOG_ROW_SPACING, "row widgets are spaced"
+
+
 def test_threshold_dialog_ink_strength_label(
     mocker: pytest.MockerFixture, mock_tool_window: object
 ) -> None:

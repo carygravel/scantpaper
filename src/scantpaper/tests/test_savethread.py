@@ -24,7 +24,7 @@ from scantpaper.bboxtree import Bboxtree
 from scantpaper.const import POINTS_PER_INCH
 from scantpaper.i18n import _
 from scantpaper.importthread import CancelledError
-from scantpaper.page import Page
+from scantpaper.page import PDF_CODEC_PALETTE, Page
 from scantpaper.savethread import (
     _2GIB,
     _JBIG2_OPTIONS,
@@ -2134,6 +2134,53 @@ def test_estimate_page_pdf_size_uses_stream_for_verbatim_codecs(
     assert _estimate_page_pdf_size(image, str(written), {"compression": "jp2"}) == 1234
 
 
+def test_estimate_page_pdf_size_uses_stream_for_palette(
+    tmp_path: pathlib.Path,
+) -> None:
+    """A palette page is embedded from its PNG, so the file size is exact."""
+    written = tmp_path / "page.png"
+    written.write_bytes(b"\x00" * 1234)
+    image = Image.new("RGB", (100, 100))
+    assert (
+        _estimate_page_pdf_size(
+            image, str(written), {"compression": "auto"}, codec=PDF_CODEC_PALETTE
+        )
+        == 1234
+    )
+
+
+def test_assemble_pdf_records_lossless_flag_for_palette(
+    tmp_path: pathlib.Path,
+) -> None:
+    """A low-colour RGB page is recorded as a lossless palette save."""
+
+    class OnePageThread(MockSaveThread):
+        """MockSaveThread returning one uniform RGB page."""
+
+        @override
+        def get_page(self, page_id: int | None = None, **kwargs: object) -> Page:
+            del page_id, kwargs
+            page = Page(image_object=Image.new("RGB", (8, 8)))
+            page.resolution = (300, 300, "PixelsPerInch")
+            return page
+
+    thread = OnePageThread()
+    options = {
+        "dir": str(tmp_path),
+        "path": str(tmp_path / "output.pdf"),
+        "list_of_pages": [1],
+        "options": {"compression": "auto"},
+    }
+    request = MagicMock()
+    request.data = MagicMock()
+    request.args = (options,)
+
+    with patch("scantpaper.savethread.img2pdf.convert", return_value=b"pdf_data"):
+        thread._assemble_pdf(tmp_path, options, request, metadata={})
+
+    assert thread._saw_lossless_image is True
+
+
 def test_estimate_page_pdf_size_uses_pixels_for_bilevel() -> None:
     """A JBIG2-requested bilevel page is estimated from pixel data."""
     image = Image.new("1", (10, 20))
@@ -2300,7 +2347,11 @@ def test_assemble_pdf_records_lossless_flag(
         @override
         def get_page(self, page_id: int | None = None, **kwargs: object) -> Page:
             del page_id, kwargs
-            page = Page(image_object=Image.new(mode, (8, 8)))
+            image = Image.new(mode, (8, 8))
+            if mode == "RGB" and compression == "auto":
+                # A grayscale photo keeps the automatic JPEG choice.
+                image = Image.effect_noise((8, 8), 64).convert("RGB")
+            page = Page(image_object=image)
             page.resolution = (300, 300, "PixelsPerInch")
             return page
 

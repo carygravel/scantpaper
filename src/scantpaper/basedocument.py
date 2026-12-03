@@ -927,6 +927,7 @@ for method_name_ in [
     "rotate",
     "analyse",
     "threshold",
+    "reduce_colours",
     "brightness_contrast",
     "negate",
     "unsharp",

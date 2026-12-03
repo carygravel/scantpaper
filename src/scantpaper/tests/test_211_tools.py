@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import pathlib
 import re
 import subprocess
 from typing import TYPE_CHECKING, cast
@@ -17,7 +18,6 @@ from scantpaper.document import Document
 from scantpaper.loop_helpers import safe_mainloop
 
 if TYPE_CHECKING:
-    import pathlib
     from collections.abc import Callable
 
     from scantpaper.basethread import Response
@@ -313,6 +313,174 @@ def test_threshold(
     assert len(page.mean) == 1, "depth == 1"
     assert re.search("ACCOUNT", page.text_layer), "OCR output still there"
     assert not slist.thread.pages_saved(), "modification removed saved tag"
+
+
+def test_reduce_colours(
+    import_in_mainloop: Callable[[object, list[str]], None],
+    set_saved_in_mainloop: Callable[..., None],
+    set_text_in_mainloop: Callable[[object, str, str], None],
+    temp_db: object,
+    rose_jpg: str,
+    get_page_sync: Callable[..., object],
+) -> None:
+    """Reduce a colour page to a palette and keep its text layer."""
+    slist = Document(db=temp_db.name)
+    import_in_mainloop(slist, [rose_jpg])
+    set_saved_in_mainloop(slist, 1, saved=True)
+    set_text_in_mainloop(
+        slist,
+        cast("str", cast("object", 1)),
+        '[{"bbox":["0","0","783","1057"],"id":"page_1",'
+        '"type":"page","depth":0},{"depth":1,"id":"word_1_2","type":"word",'
+        '"confidence":"93","text":"ACCOUNT","bbox":["218","84","401","109"]}]',
+    )
+
+    mlp = safe_mainloop(2000)
+    slist.reduce_colours(
+        colours=4,
+        page=slist.data[0][2],
+        finished_callback=lambda _response: mlp.quit(),
+    )
+    mlp.run()
+
+    page = get_page_sync(slist.thread, id=1)
+    assert page.image_object.mode == "P"
+    colours = page.image_object.getcolors(5)
+    assert colours is not None
+    assert len(colours) <= 4
+    assert re.search("ACCOUNT", page.text_layer), "OCR output still there"
+    assert not slist.thread.pages_saved(), "modification removed saved tag"
+
+
+def test_reduce_colours_undo_batch(
+    import_in_mainloop: Callable[[object, list[str]], None],
+    temp_db: object,
+    rose_jpg: str,
+    get_page_sync: Callable[..., object],
+    tmp_path: pathlib.Path,
+) -> None:
+    """A page-range reduction undoes as one step."""
+    images = []
+    with pathlib.Path(rose_jpg).open("rb") as fhd:
+        data = fhd.read()
+    for index in range(3):
+        path = tmp_path / f"{index}.jpg"
+        path.write_bytes(data)
+        images.append(str(path))
+
+    slist = Document(db=temp_db.name)
+    import_in_mainloop(slist, images)
+    pages = [slist.data[i][2] for i in range(3)]
+
+    slist.begin_undo_batch()
+    for page in pages:
+        mlp = safe_mainloop(2000)
+        slist.reduce_colours(
+            colours=4,
+            page=page,
+            finished_callback=lambda _response, loop=mlp: loop.quit(),
+        )
+        mlp.run()
+    slist.end_undo_batch()
+
+    mlp = safe_mainloop(2000)
+    slist.undo(finished_callback=mlp.quit)
+    mlp.run()
+
+    for page_id in (1, 2, 3):
+        page = get_page_sync(slist.thread, id=page_id)
+        assert page.image_object.mode == "RGB", "undo restored the original"
+
+
+def test_reduce_colours_skips_transparent(
+    import_in_mainloop: Callable[[object, list[str]], None],
+    temp_db: object,
+    rose_jpg: str,
+    get_page_sync: Callable[..., object],
+    tmp_path: pathlib.Path,
+) -> None:
+    """A transparent page is left unchanged while an RGB page is reduced."""
+    transparent = tmp_path / "transparent.png"
+    Image.new("RGBA", (40, 40), (255, 0, 0, 128)).save(transparent)
+    slist = Document(db=temp_db.name)
+    import_in_mainloop(slist, [rose_jpg, str(transparent)])
+
+    for index in (0, 1):
+        mlp = safe_mainloop(2000)
+        slist.reduce_colours(
+            colours=4,
+            page=slist.data[index][2],
+            finished_callback=lambda _response, loop=mlp: loop.quit(),
+        )
+        mlp.run()
+
+    rgb_page = get_page_sync(slist.thread, id=1)
+    alpha_page = get_page_sync(slist.thread, id=2)
+    assert rgb_page.image_object.mode == "P"
+    assert alpha_page.image_object.mode == "RGBA"
+
+
+def test_brightness_contrast_palette(
+    import_in_mainloop: Callable[[object, list[str]], None],
+    temp_db: object,
+    rose_jpg: str,
+    get_page_sync: Callable[..., object],
+) -> None:
+    """Brightness / Contrast accepts a reduced palette page."""
+    slist = Document(db=temp_db.name)
+    import_in_mainloop(slist, [rose_jpg])
+
+    mlp = safe_mainloop(2000)
+    slist.reduce_colours(
+        colours=4,
+        page=slist.data[0][2],
+        finished_callback=lambda _response: mlp.quit(),
+    )
+    mlp.run()
+
+    mlp = safe_mainloop(2000)
+    slist.brightness_contrast(
+        brightness=65,
+        contrast=65,
+        page=slist.data[0][2],
+        finished_callback=lambda _response: mlp.quit(),
+    )
+    mlp.run()
+
+    page = get_page_sync(slist.thread, id=1)
+    assert page.image_object.mode == "RGB", "palette converted for editing"
+
+
+def test_unsharp_bilevel(
+    import_in_mainloop: Callable[[object, list[str]], None],
+    temp_db: object,
+    rose_jpg: str,
+    get_page_sync: Callable[..., object],
+) -> None:
+    """Unsharp Mask accepts a thresholded bilevel page."""
+    slist = Document(db=temp_db.name)
+    import_in_mainloop(slist, [rose_jpg])
+
+    mlp = safe_mainloop(2000)
+    slist.threshold(
+        threshold=20,
+        page=slist.data[0][2],
+        finished_callback=lambda _response: mlp.quit(),
+    )
+    mlp.run()
+
+    mlp = safe_mainloop(2000)
+    slist.unsharp(
+        radius=1,
+        percent=200,
+        threshold=3,
+        page=slist.data[0][2],
+        finished_callback=lambda _response: mlp.quit(),
+    )
+    mlp.run()
+
+    page = get_page_sync(slist.thread, id=1)
+    assert page.image_object.mode == "RGB", "bilevel converted for editing"
 
 
 image_types = [

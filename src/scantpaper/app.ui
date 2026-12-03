@@ -444,6 +444,10 @@
         <attribute name="label" translatable="yes">_Threshold</attribute>
       </item>
       <item>
+        <attribute name="action">win.reduce-colours</attribute>
+        <attribute name="label" translatable="yes">_Reduce Colours</attribute>
+      </item>
+      <item>
         <attribute name="action">win.brightness-contrast</attribute>
         <attribute name="label" translatable="yes">_Brightness / Contrast</attribute>
       </item>

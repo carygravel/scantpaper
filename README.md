@@ -14,7 +14,8 @@ It is the Python rewrite (v3) of the popular
 
 - **Scan** single- or double-sided, with automatic interleaving
 - **OCR** with tesseract for searchable PDF/A, without the need for temporary files
-- **Edit** with crop, rotate, threshold, unsharp mask, and unpaper clean-up
+- **Edit** with crop, rotate, threshold, colour reduction, unsharp mask, and
+  unpaper clean-up
 - **Save** as PDF, DjVu, TIFF, PS, TXT, hOCR, or image files
 - **Recover** crashed sessions and restore them on the next start
 
@@ -222,11 +223,15 @@ next time scantpaper starts.
   as PDF, the progress bar tracks each page as it is written and reports the PDF
   conversion step. Imported images are stored in a compact format (JPEG for
   scanned pages, the original bytes for imported JPEG/PNG files, lossless PNG
-  for bilevel, transparent, or posterised grayscale pages). When saving as PDF,
+  for bilevel, transparent, or posterised grayscale pages, and palette PNG for
+  pages reduced by the **Reduce Colours** tool). When saving as PDF,
   the default **Automatic** compression picks an encoding per page: lossless
   CCITT Group 4 for bilevel pages, lossless Flate for images with transparency
-  or posterised (few-level) grayscale, and JPEG for other continuous-tone
-  colour or grayscale pages at the configured **Quality**.
+  or posterised (few-level) grayscale, an indexed palette with Flate for a
+  low-colour colour page (at most 16 colours, using 2 or 4 when the page needs
+  no more), and JPEG for other continuous-tone colour or grayscale pages at
+  the configured **Quality**. A page already reduced to a palette keeps that
+  palette when saved.
   The **Compression** menu also offers an explicit codec for every page:
   **G4**, **Flate**, **JPEG** and **JPEG 2000**,
   plus **JBIG2** when the optional `jbig2` encoder is installed. JPEG 2000
@@ -469,6 +474,11 @@ image view.
 ### Tools
 
 - **Threshold:** Binarize images. The value is an ink-strength cutoff: pixels that differ from the paper colour by more than the given percentage are rendered black, so coloured text and annotations (stamps, highlighters) on white paper are kept. The default is 20; values saved by older versions are migrated automatically.
+- **Reduce Colours:** Reduce the selected pages to at most a chosen number of
+  colours (2 to 16, default 16). It is destructive but undoable as one step,
+  preserves the text layer, and skips transparent, CMYK and bilevel pages.
+  Fewer colours make smaller PDFs; 2, 4 and 16 are the efficient choices. Use
+  **Threshold** instead for a pure black-and-white page.
 - **Brightness / Contrast:** Adjust brightness and contrast.
 - **Negate:** Invert colours.
 - **Unsharp mask:** Sharpen images.

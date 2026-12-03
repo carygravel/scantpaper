@@ -67,21 +67,39 @@ or editing, and images whose resolved compression differs from their stored
 encoding, SHALL be encoded according to the selected output compression.
 
 #### Scenario: Imported JPEG saved with automatic compression
-- **WHEN** saving a PDF with automatic compression for a page imported verbatim from a JPEG file and not modified since
-- **THEN** the stored JPEG bytes SHALL be written to the PDF without re-encoding
+
+- **WHEN** saving a PDF with automatic compression for a page imported
+  verbatim from a JPEG file and not modified since, and automatic compression
+  resolves it to JPEG
+- **THEN** the stored JPEG bytes SHALL be written to the PDF without
+  re-encoding
 - **AND** the PDF output SHALL embed the stored image stream natively
 
+#### Scenario: Imported low-colour JPEG saved with automatic compression
+
+- **WHEN** saving a PDF with automatic compression for a low-colour page
+  imported verbatim from a JPEG file and not modified since
+- **THEN** the page SHALL be re-encoded as an indexed palette image rather
+  than embedding the stored JPEG bytes
+
 #### Scenario: Imported PNG saved with automatic compression
-- **WHEN** saving a PDF with automatic compression for a page imported verbatim from a PNG file and not modified since
-- **THEN** the page SHALL be re-encoded according to the automatic compression selection rather than embedded verbatim
+
+- **WHEN** saving a PDF with automatic compression for a page imported
+  verbatim from a PNG file and not modified since
+- **THEN** the page SHALL be re-encoded according to the automatic compression
+  selection rather than embedded verbatim
 
 #### Scenario: Generated image saved with automatic compression
+
 - **WHEN** saving a PDF with automatic compression for a scanned or edited page
-- **THEN** the image SHALL be encoded according to the automatic compression selection rather than embedded verbatim
+- **THEN** the image SHALL be encoded according to the automatic compression
+  selection rather than embedded verbatim
 
 #### Scenario: PDF save with downsampling
+
 - **WHEN** saving a PDF with downsampling enabled
-- **THEN** the page SHALL be re-encoded at the target resolution regardless of provenance
+- **THEN** the page SHALL be re-encoded at the target resolution regardless of
+  provenance
 
 ### Requirement: Existing PNG sessions remain readable
 Sessions saved before this change store full-size images as PNG; those blobs SHALL remain readable.
@@ -89,3 +107,22 @@ Sessions saved before this change store full-size images as PNG; those blobs SHA
 #### Scenario: Open session with PNG blobs
 - **WHEN** a session created before this change is opened
 - **THEN** its PNG image blobs SHALL be loaded and displayed correctly
+
+### Requirement: Reduced-palette images are stored losslessly
+
+When a page image is a palette image produced by reducing its colours,
+scantpaper SHALL store the full-size image as a palette PNG. The stored
+palette and pixel colours SHALL be preserved exactly, and reopening the
+session SHALL NOT re-encode the image to JPEG.
+
+#### Scenario: A reduced page is stored as PNG
+
+- **WHEN** a page is reduced to a palette by the Reduce Colours tool
+- **THEN** the stored full-size image blob SHALL be a PNG
+- **AND** the blob SHALL carry the page's palette
+
+#### Scenario: A reduced page reloads without change
+
+- **WHEN** a session containing a reduced-palette page is reopened
+- **THEN** the page image SHALL be the same palette image
+- **AND** its pixel colours SHALL be unchanged

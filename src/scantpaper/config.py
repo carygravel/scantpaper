@@ -13,7 +13,12 @@ import sys
 from types import SimpleNamespace
 from typing import Any, cast
 
-from scantpaper.const import _LOCAL_TZ, DEFAULT_FOCUS_ZOOM, SELECTORDRAGGER_TOOL
+from scantpaper.const import (
+    _LOCAL_TZ,
+    DEFAULT_FOCUS_ZOOM,
+    DEFAULT_PALETTE_COLOURS,
+    SELECTORDRAGGER_TOOL,
+)
 from scantpaper.helpers import slurp
 from scantpaper.i18n import _
 
@@ -90,6 +95,7 @@ DEFAULTS = {
     "brightness tool": 65,
     "contrast tool": 65,
     "threshold tool": 20,
+    "quantize colours": DEFAULT_PALETTE_COLOURS,
     "Blank threshold": 0.005,  # Blank page standard deviation threshold
     "Dark threshold": 0.12,  # Dark page mean threshold
     "OCR on scan": True,

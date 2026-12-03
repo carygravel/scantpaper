@@ -28,7 +28,7 @@ from scantpaper.config import (
     update_config_from_imported_metadata,
     write_config,
 )
-from scantpaper.const import DEFAULT_FOCUS_ZOOM
+from scantpaper.const import DEFAULT_FOCUS_ZOOM, DEFAULT_PALETTE_COLOURS
 from scantpaper.helpers import slurp
 
 if TYPE_CHECKING:
@@ -45,6 +45,17 @@ class MockedDateTime(datetime):
     def now(cls, tz: tzinfo | None = None) -> MockedDateTime:
         """Now."""
         return cls(2018, 1, 1, 0, 0, 0, tzinfo=tz)
+
+
+def test_quantize_colours_default_and_preserved() -> None:
+    """The Reduce Colours setting defaults to 16 and keeps a stored value."""
+    config = ConfigDict({})
+    add_defaults(config)
+    assert config["quantize colours"] == DEFAULT_PALETTE_COLOURS
+
+    stored = ConfigDict({"quantize colours": 4})
+    add_defaults(stored)
+    assert stored["quantize colours"] == 4
 
 
 def test_config() -> None:

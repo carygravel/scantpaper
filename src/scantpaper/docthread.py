@@ -30,7 +30,7 @@ from scantpaper.const import (
 from scantpaper.helpers import exec_command_run
 from scantpaper.i18n import _
 from scantpaper.importthread import _note_callbacks
-from scantpaper.page import Page
+from scantpaper.page import Page, _has_alpha, quantize_image
 from scantpaper.savethread import SaveThread
 from scantpaper.tesseract import (
     ENGINE_MODE_COMBINED,
@@ -1589,6 +1589,39 @@ class DocThread(SaveThread):
             }
         )
 
+    def reduce_colours(self, **kwargs: object) -> uuid.UUID:
+        """Reduce a page to a small palette."""
+        callbacks = _note_callbacks(kwargs)
+        return self.send("reduce_colours", kwargs, **callbacks)
+
+    def do_reduce_colours(self, request: Request) -> None:
+        """Reduce a page to at most a chosen number of colours."""
+        options = cast("dict[str, Any]", request.args[0])
+        page = self.get_page(id=options["page"])
+        self.check_cancelled()
+
+        colours = int(options["colours"])
+        logger.info("Reduce colours of %s to %s", page.id, colours)
+
+        image = cast("Image.Image", page.image_object)
+        if image.mode in ("1", "CMYK") or _has_alpha(image):
+            # Bilevel pages are already at most two colours; alpha would be
+            # discarded by the quantizer; CMYK quantization is unsupported.
+            return
+        page.image_object = quantize_image(image, colours)
+        self.check_cancelled()
+
+        page.dirty_time = dt.datetime.now(_LOCAL_TZ)  # flag as dirty
+        page.saved = False
+        page.original = False
+        request.data(
+            {
+                "type": "page",
+                "row": self.replace_page(page, cast("int", page.id)),
+                "replace": page.id,
+            }
+        )
+
     def brightness_contrast(self, **kwargs: object) -> uuid.UUID:
         """Adjust brightness and contrast."""
         callbacks = _note_callbacks(kwargs)
@@ -1607,6 +1640,8 @@ class DocThread(SaveThread):
         )
         self.check_cancelled()
 
+        if page.image_object.mode in ("P", "1"):
+            page.image_object = page.image_object.convert("RGB")
         page.image_object = ImageEnhance.Brightness(
             cast("Image.Image", page.image_object)
         ).enhance(brightness)
@@ -1669,6 +1704,8 @@ class DocThread(SaveThread):
             percent,
             threshold,
         )
+        if page.image_object.mode in ("P", "1"):
+            page.image_object = page.image_object.convert("RGB")
         page.image_object = page.image_object.filter(
             ImageFilter.UnsharpMask(radius=radius, percent=percent, threshold=threshold)
         )

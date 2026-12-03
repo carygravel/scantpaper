@@ -611,6 +611,7 @@ def test_init_actions(app_window: ApplicationWindow) -> None:
     assert "quit" in actions
     assert "tooltype" in actions
     assert "clear-image-selection" in actions
+    assert "reduce-colours" in actions
     assert not app_window._actions["clear-image-selection"].get_enabled()
 
     # Check initial state
@@ -830,6 +831,7 @@ def test_update_uimanager(app_window: ApplicationWindow) -> None:
     assert not app_window._actions["save"].get_enabled()
     assert not app_window._actions["import-hocr"].get_enabled()
     assert not app_window._actions["crop-dialog"].get_enabled()
+    assert not app_window._actions["reduce-colours"].get_enabled()
 
     # Simulate selection and data
     app_window.slist.get_selected_indices.return_value = [0]
@@ -840,6 +842,7 @@ def test_update_uimanager(app_window: ApplicationWindow) -> None:
     assert app_window._actions["save"].get_enabled()
     assert app_window._actions["import-hocr"].get_enabled()
     assert app_window._actions["crop-dialog"].get_enabled()
+    assert app_window._actions["reduce-colours"].get_enabled()
 
 
 def test_scoped_actions_remain_available_with_text_focus(
