@@ -28,6 +28,9 @@ context: |
 
 rules:
   proposal:
-    - Keep proposals focused on one user-visible behavior; split large ideas into separate changes.
+    - Keep proposals focused on one user-visible behavior; split large ideas
+      into separate changes.
   tasks:
-    - Reflect the async/cancellation/progress conventions from context; break jobs into chunks that fit the pytest workflow.
+    - Reflect the async/cancellation/progress conventions from context; break
+      jobs into chunks that fit the pytest workflow.
+skillsScope: project
