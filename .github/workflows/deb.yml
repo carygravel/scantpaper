@@ -99,11 +99,21 @@ jobs:
           apt-get update
           apt-get install -y --no-install-recommends \
             ca-certificates \
+            curl \
             git \
             lintian \
-            autopkgtest \
             passwd \
             python3
+
+      # autopkgtest 6.6 requires a testbed with the revert capability to test
+      # local binaries (Debian #1155835), which the null backend does not
+      # provide. 6.7 fixes this, but is not uploaded yet; install 6.5 until it
+      # is, then drop this step and use the archive package again.
+      - name: Install autopkgtest 6.5
+        run: |
+          curl -fsSL -o /tmp/autopkgtest_6.5_all.deb \
+            https://snapshot.debian.org/archive/debian/20261128T000000Z/pool/main/a/autopkgtest/autopkgtest_6.5_all.deb
+          apt-get install -y --no-install-recommends /tmp/autopkgtest_6.5_all.deb
 
       - name: Checkout code
         uses: actions/checkout@v7
