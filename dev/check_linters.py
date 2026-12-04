@@ -70,11 +70,12 @@ class ValidationResult:
 
 @dataclass
 class ToolStatus:
-    """One tool's versions, validation results and verdict."""
+    """One tool's versions, validation commands and verdict."""
 
     pinned: str
     installed: str | None
     latest: str
+    commands: tuple[str, ...]
     validations: list[ValidationResult]
     state: str
 
@@ -306,6 +307,17 @@ def _bump_commands(tools: dict[str, ToolStatus]) -> list[str]:
     return commands
 
 
+def _adopt_commands(tools: dict[str, ToolStatus]) -> list[str]:
+    """Return the uv installs and gate commands that adopt the new pins."""
+    commands: list[str] = []
+    for tool, status in sorted(tools.items()):
+        version = status.latest if status.changed else status.pinned
+        commands.append(f"uv tool install '{tool}=={version}'")
+    for _, status in sorted(tools.items()):
+        commands.extend(status.commands)
+    return commands
+
+
 def _markdown(tools: dict[str, ToolStatus], overall: str) -> str:
     """Render the report as the body of a GitHub issue."""
     lines = [*_tool_lines(tools), ""]
@@ -354,7 +366,7 @@ def _markdown(tools: dict[str, ToolStatus], overall: str) -> str:
         "",
         "```sh",
         *commands,
-        "python3 -m pytest",
+        *_adopt_commands(tools),
         "```",
         "",
         "This issue closes itself once every pin matches the latest release.",
@@ -551,6 +563,7 @@ def main() -> int:
                     read_installed(tool),
                 ),
                 latest=latest,
+                commands=commands,
                 validations=results,
                 state=classify(pins[tool], latest, results),
             )

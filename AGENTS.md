@@ -262,18 +262,27 @@ This document provides essential context for anyone working on this project. Adh
     until it is ready; do not add an exemption to the gate. Run all five
     before pushing.
 -   **Lint tools:** The ruff and ty versions CI installs are recorded once, in
-    `dev/lint-versions` (one `tool=version` line each); install exactly those
-    releases locally (the same `$()` substitution `test.yml` uses), never
-    whatever PyPI calls latest, so local linting and type checking match CI.
-    The scheduled `lint-check` workflow compares the pins with PyPI's latest
+    `dev/lint-versions` (one `tool=version` line each). Install exactly those
+    releases as uv tools, using the pin file as the source of truth, so local
+    linting and type checking match CI:
+
+    ```sh
+    uv tool install "ruff==$(grep '^ruff=' dev/lint-versions | cut -d= -f2)"
+    uv tool install "ty==$(grep '^ty=' dev/lint-versions | cut -d= -f2)"
+    ```
+
+    Never install whatever PyPI calls latest. `uv tool install` isolates the
+    tool, not the project: `ty check .` resolves imports from the project's
+    environment, so the project dependencies must already be installed. The
+    scheduled `lint-check` workflow compares the pins with PyPI's latest
     releases, installs the candidates in a throwaway venv, validates them with
     `ruff check .`, `ruff format --check .` and `ty check .`, and keeps one
     issue labelled `lint-update` naming each tool's state; it closes itself
     once the pins match. Run the same check locally with
-    `python3 dev/check_linters.py` (`--json` for the machine report). Adopt
-    a reported release by editing `dev/lint-versions` and reinstalling as
-    above; a blocked candidate means the code or `pyproject.toml` needs
-    changes before the bump.
+    `python3 dev/check_linters.py` (`--json` for the machine report). Adopt a
+    reported release by editing `dev/lint-versions` and reinstalling as above;
+    a blocked candidate means the code or `pyproject.toml` needs changes
+    before the bump.
 -   **imports:** The project uses package-absolute imports for first-party
     modules: import statements always carry a leading `scantpaper` prefix,
     e.g. `from scantpaper.const import VERSION`.

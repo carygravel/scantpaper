@@ -202,6 +202,38 @@ def test_validating_candidate_is_safe_to_upgrade(tmp_path: Path) -> None:
     assert payload["tools"]["ruff"]["validations"][0]["ok"] is True
     assert "safe to upgrade" in payload["markdown"]
     assert "dev/lint-versions" in payload["markdown"]
+    assert "uv tool install 'ruff==0.17.0'" in payload["markdown"]
+    assert "pytest" not in payload["markdown"]
+
+
+def test_adopt_commands_install_the_pins_and_run_every_gate() -> None:
+    """The recipe installs every pin as a uv tool, then runs the gates."""
+    check = _load_check()
+    tools = {
+        "ruff": check.ToolStatus(
+            pinned="0.16.7",
+            installed="0.16.7",
+            latest="0.16.7",
+            commands=("ruff check .", "ruff format --check ."),
+            validations=[],
+            state=check.CURRENT,
+        ),
+        "ty": check.ToolStatus(
+            pinned="0.0.85",
+            installed="0.0.85",
+            latest="0.0.86",
+            commands=("ty check .",),
+            validations=[],
+            state=check.UPDATE_SAFE,
+        ),
+    }
+    assert check._adopt_commands(tools) == [
+        "uv tool install 'ruff==0.16.7'",
+        "uv tool install 'ty==0.0.86'",
+        "ruff check .",
+        "ruff format --check .",
+        "ty check .",
+    ]
 
 
 def test_failing_validation_blocks_the_update(tmp_path: Path) -> None:
