@@ -2181,6 +2181,53 @@ def test_assemble_pdf_records_lossless_flag_for_palette(
     assert thread._saw_lossless_image is True
 
 
+def test_assemble_pdf_jpeg_fallback_is_not_lossless(
+    tmp_path: pathlib.Path,
+) -> None:
+    """A palette candidate that writes JPEG does not set the lossless flag."""
+
+    def sixteen_colour_noise() -> Image.Image:
+        colours = [
+            ((index * 37) % 256, (index * 91) % 256, (index * 53) % 256)
+            for index in range(16)
+        ]
+        data = []
+        for y in range(200):
+            for x in range(200):
+                value = (x * 73856093) ^ (y * 19349663)
+                value = (value ^ (value >> 13)) * 1274126177
+                data.append(colours[(value ^ (value >> 16)) % 16])
+        image = Image.new("RGB", (200, 200))
+        image.putdata(data)
+        return image
+
+    class OnePageThread(MockSaveThread):
+        """MockSaveThread returning one 16-colour page."""
+
+        @override
+        def get_page(self, page_id: int | None = None, **kwargs: object) -> Page:
+            del page_id, kwargs
+            page = Page(image_object=sixteen_colour_noise())
+            page.resolution = (300, 300, "PixelsPerInch")
+            return page
+
+    thread = OnePageThread()
+    options = {
+        "dir": str(tmp_path),
+        "path": str(tmp_path / "output.pdf"),
+        "list_of_pages": [1],
+        "options": {"compression": "auto", "quality": 10},
+    }
+    request = MagicMock()
+    request.data = MagicMock()
+    request.args = (options,)
+
+    with patch("scantpaper.savethread.img2pdf.convert", return_value=b"pdf_data"):
+        thread._assemble_pdf(tmp_path, options, request, metadata={})
+
+    assert thread._saw_lossless_image is False
+
+
 def test_estimate_page_pdf_size_uses_pixels_for_bilevel() -> None:
     """A JBIG2-requested bilevel page is estimated from pixel data."""
     image = Image.new("1", (10, 20))

@@ -459,8 +459,6 @@ class SaveThread(Importhread):
                     opts.get("compression"),
                     opts.get("quality"),
                 )
-                if codec in _LOSSLESS_PDF_CODECS:
-                    saw_lossless = True
 
                 # store the filename and not the tempfile object to avoid potentially
                 # holding many open filehandles
@@ -469,15 +467,17 @@ class SaveThread(Importhread):
                     suffix=".png",
                     delete=False,
                 ) as tmp:
-                    page.write_image_for_pdf(
+                    actual_codec = page.write_image_for_pdf(
                         tmp.name,
                         options,
                         codec=codec,
                         palette_size=palette_size,
                     )
+                    if actual_codec in _LOSSLESS_PDF_CODECS:
+                        saw_lossless = True
                     filenames.append(tmp.name)
                     estimated_size += _estimate_page_pdf_size(
-                        page.image_object, tmp.name, opts, codec=codec
+                        page.image_object, tmp.name, opts, codec=actual_codec
                     )
 
                 # Write this page's hOCR sidecar while the page is in hand so

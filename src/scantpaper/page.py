@@ -948,6 +948,43 @@ class Page:
             )
         return xresolution, cast("Image.Image", self.image_object)
 
+    def _original_jpeg_bytes(
+        self, compression: str | None, opts: dict[str, Any]
+    ) -> bytes | None:
+        """Return stored JPEG bytes when they would be embedded verbatim."""
+        if (
+            self.original
+            and compression in (None, "", "auto")
+            and not opts.get("downsample")
+            and self._stored_bytes is not None
+            and self.image_object is not None
+            and self.image_object.format == "JPEG"
+        ):
+            return cast("bytes", self._stored_bytes)
+        return None
+
+    def _write_palette_or_jpeg(
+        self,
+        image: Image.Image,
+        filename: str,
+        palette_size: int,
+        quality: int,
+        jpeg_bytes: bytes | None,
+    ) -> str:
+        """Write the smaller of a palette PNG and the JPEG candidate."""
+        palette = quantize_image(image, palette_size)
+        xresolution, yresolution, _units = self.get_resolution()
+        buffer = io.BytesIO()
+        palette.save(buffer, format="PNG", dpi=(xresolution, yresolution))
+        png_bytes = buffer.getvalue()
+        if jpeg_bytes is None:
+            jpeg_bytes = _encode_jpeg(image, quality)
+        if len(jpeg_bytes) < len(png_bytes):
+            pathlib.Path(filename).write_bytes(jpeg_bytes)
+            return PDF_CODEC_JPEG
+        pathlib.Path(filename).write_bytes(png_bytes)
+        return PDF_CODEC_PALETTE
+
     def write_image_for_pdf(
         self,
         filename: str,
@@ -955,7 +992,7 @@ class Page:
         *,
         codec: str | None = None,
         palette_size: int | None = None,
-    ) -> None:
+    ) -> str:
         """Write the image as a file suitable for embedding in a PDF.
 
         The temporary file's format is chosen from the resolved codec and is
@@ -964,7 +1001,9 @@ class Page:
         PNM is transcoded to CCITT Group 4, an indexed PNG is embedded as
         indexed Flate, and any other PNG is embedded with Flate. ``codec`` and
         ``palette_size`` may be supplied by a caller that has already resolved
-        them; otherwise they are resolved here.
+        them; otherwise they are resolved here. Returns the codec actually
+        written, which may differ from ``codec`` when an automatic palette is
+        larger than its JPEG alternative.
         """
         image = cast("Image.Image", self.image_object)
         opts: dict[str, Any] = {}
@@ -977,19 +1016,13 @@ class Page:
         if codec is None:
             codec, palette_size = resolve_pdf_encoding(image, compression, quality)
 
+        stored_jpeg = self._original_jpeg_bytes(compression, opts)
+
         # An unmodified imported JPEG is already in the desired encoding, so
         # embed the stored bytes verbatim rather than re-encoding them.
-        if (
-            self.original
-            and codec == PDF_CODEC_JPEG
-            and compression in (None, "", "auto")
-            and not opts.get("downsample")
-            and self._stored_bytes is not None
-            and image.format == "JPEG"
-        ):
-            with pathlib.Path(filename).open("wb") as fhd:
-                fhd.write(self._stored_bytes)
-            return
+        if codec == PDF_CODEC_JPEG and stored_jpeg is not None:
+            pathlib.Path(filename).write_bytes(stored_jpeg)
+            return PDF_CODEC_JPEG
 
         resolution = cast("tuple[float, float, str]", self.resolution)
         downsample = bool(
@@ -1002,7 +1035,22 @@ class Page:
             height = int(self.height * opts["downsample dpi"] // resolution[1])
             image = _resize_image(image, (width, height))
 
-        self._write_encoded_image(image, filename, codec, palette_size, quality)
+        if (
+            codec == PDF_CODEC_PALETTE
+            and image.mode == "RGB"
+            and compression in (None, "", "auto")
+        ):
+            if palette_size is None:
+                palette_size = auto_palette_size(image, quality)
+            return self._write_palette_or_jpeg(
+                image,
+                filename,
+                palette_size or PALETTE_MAX_COLOURS,
+                quality,
+                stored_jpeg,
+            )
+
+        return self._write_encoded_image(image, filename, codec, palette_size, quality)
 
     def _write_encoded_image(
         self,
@@ -1011,12 +1059,14 @@ class Page:
         codec: str,
         palette_size: int | None,
         quality: int,
-    ) -> None:
+    ) -> str:
         """Write ``image`` to ``filename`` with the resolved codec."""
         if codec == PDF_CODEC_G4:
             _to_bilevel(image).save(filename, format="PPM")
+            written = PDF_CODEC_G4
         elif codec == PDF_CODEC_JPEG:
             pathlib.Path(filename).write_bytes(_encode_jpeg(image, quality))
+            written = PDF_CODEC_JPEG
         elif codec == PDF_CODEC_JP2:
             try:
                 pathlib.Path(filename).write_bytes(_encode_jp2(image, quality))
@@ -1024,23 +1074,24 @@ class Page:
                 logger.warning("Falling back to Flate: JPEG 2000 encoding failed")
                 xresolution, yresolution, _units = self.get_resolution()
                 image.save(filename, format="PNG", dpi=(xresolution, yresolution))
+                written = PDF_CODEC_FLATE
+            else:
+                written = PDF_CODEC_JP2
         elif codec == PDF_CODEC_PALETTE:
-            if palette_size is None:
-                palette_size = (
-                    _used_palette_entries(image)
-                    if image.mode == "P"
-                    else auto_palette_size(image, quality)
-                )
-            palette = (
-                image
-                if image.mode == "P"
-                else quantize_image(image, palette_size or PALETTE_MAX_COLOURS)
-            )
+            if image.mode == "P":
+                palette = image
+            else:
+                if palette_size is None:
+                    palette_size = auto_palette_size(image, quality)
+                palette = quantize_image(image, palette_size or PALETTE_MAX_COLOURS)
             xresolution, yresolution, _units = self.get_resolution()
             palette.save(filename, format="PNG", dpi=(xresolution, yresolution))
+            written = PDF_CODEC_PALETTE
         else:
             xresolution, yresolution, _units = self.get_resolution()
             image.save(filename, format="PNG", dpi=(xresolution, yresolution))
+            written = PDF_CODEC_FLATE
+        return written
 
     def write_image_for_djvu(self, filename: str, options: dict[str, Any]) -> None:
         """Save the image as a DjVu file."""

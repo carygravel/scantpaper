@@ -228,12 +228,14 @@ next time scantpaper starts.
   the default **Automatic** compression picks an encoding per page: lossless
   CCITT Group 4 for bilevel pages, lossless Flate for images with transparency
   or posterised (few-level) grayscale, an indexed palette with Flate for a
-  low-colour colour page (at most 16 colours, using 2 or 4 when the page needs
-  no more), and JPEG for other continuous-tone colour or grayscale pages at
-  the configured **Quality**. The palette reserves entries for significant spot
-  colours, such as a small logo or stamp, before spending the rest on the paper,
-  black text and greys; a page whose spot colours cannot fit is saved as JPEG
-  instead. A page already reduced to a palette keeps that palette when saved.
+  low-colour colour page when that stream is smaller than JPEG (at most 16
+  colours, using 2 or 4 when the page needs no more), and JPEG for other
+  continuous-tone colour or grayscale pages at the configured **Quality**. The
+  palette reserves entries for significant spot colours, such as a small logo
+  or stamp, before spending the rest on the paper, black text and greys; a
+  page whose spot colours cannot fit is saved as JPEG instead. A page with 16
+  or fewer distinct colours also falls back to JPEG when that is smaller. A
+  page already reduced to a palette keeps that palette when saved.
   The **Compression** menu also offers an explicit codec for every page:
   **G4**, **Flate**, **JPEG** and **JPEG 2000**,
   plus **JBIG2** when the optional `jbig2` encoder is installed. JPEG 2000

@@ -629,6 +629,26 @@ def _photograph(size: tuple[int, int] = (128, 128)) -> Image.Image:
     return Image.merge("RGB", (red, green, blue))
 
 
+def _sixteen_colour_noise(
+    size: tuple[int, int] = (200, 200),
+) -> Image.Image:
+    """Return a deterministic high-frequency image with 16 colours."""
+    colours = [
+        ((index * 37) % 256, (index * 91) % 256, (index * 53) % 256)
+        for index in range(16)
+    ]
+    width, height = size
+    data = []
+    for y in range(height):
+        for x in range(width):
+            value = (x * 73856093) ^ (y * 19349663)
+            value = (value ^ (value >> 13)) * 1274126177
+            data.append(colours[(value ^ (value >> 16)) % 16])
+    image = Image.new("RGB", size)
+    image.putdata(data)
+    return image
+
+
 def _noisy_form() -> Image.Image:
     """Return a small low-colour form carrying JPEG noise."""
     image = Image.new("RGB", (400, 560), (248, 249, 251))
@@ -1350,16 +1370,112 @@ def test_spot_palette_page_is_indexed_flate(tmp_path: pathlib.Path) -> None:
             assert bytes(rgb) in lookup
 
 
+@pytest.mark.slow
+def test_jpeg_fallback_page_is_dct_encoded(tmp_path: pathlib.Path) -> None:
+    """A 16-colour low-quality page embeds as JPEG, not indexed Flate."""
+    page = Page(image_object=_sixteen_colour_noise())
+    page.resolution = (300, 300, "PixelsPerInch")
+    png = tmp_path / "fallback.png"
+    page.write_image_for_pdf(
+        str(png), {"options": {"compression": "auto", "quality": 10}}
+    )
+    pdf = tmp_path / "fallback.pdf"
+    pdf.write_bytes(img2pdf.convert(str(png)))
+
+    with pikepdf.open(pdf) as document:
+        xobjects = document.pages[0].obj.get("/Resources").get("/XObject")
+        images = [
+            obj
+            for _key, obj in xobjects.items()
+            if isinstance(obj, pikepdf.Stream)
+            and obj.get("/Subtype") == pikepdf.Name("/Image")
+        ]
+        assert images, "page has an image XObject"
+        assert images[0].get("/Filter") == pikepdf.Name("/DCTDecode")
+
+
 def test_write_image_for_pdf_palette_page_preserves_palette() -> None:
     """An existing palette page is embedded without re-quantizing."""
     palette = quantize_image(_colour_bands(4, (300, 300)), 4)
     page = Page(image_object=palette)
     page.resolution = (POINTS_PER_INCH, POINTS_PER_INCH, "PixelsPerInch")
     with tempfile.NamedTemporaryFile(suffix=".png") as filename:
-        page.write_image_for_pdf(filename.name, {"options": {"compression": "auto"}})
+        codec = page.write_image_for_pdf(
+            filename.name, {"options": {"compression": "auto"}}
+        )
+        assert codec == PDF_CODEC_PALETTE
         with Image.open(filename.name) as saved:
             assert saved.mode == "P"
             assert saved.convert("RGB").tobytes() == palette.convert("RGB").tobytes()
+
+
+def test_write_image_for_pdf_prefers_jpeg_when_smaller(
+    tmp_path: pathlib.Path,
+) -> None:
+    """A 16-colour page falls back to JPEG when that is smaller."""
+    page = Page(image_object=_sixteen_colour_noise())
+    page.resolution = (300, 300, "PixelsPerInch")
+    target = tmp_path / "page.png"
+    codec = page.write_image_for_pdf(
+        str(target), {"options": {"compression": "auto", "quality": 10}}
+    )
+    assert codec == PDF_CODEC_JPEG
+    with Image.open(target) as saved:
+        assert saved.format == "JPEG"
+
+
+def test_write_image_for_pdf_prefers_palette_when_smaller(
+    tmp_path: pathlib.Path,
+) -> None:
+    """A low-colour form stays on the smaller palette stream."""
+    page = Page(image_object=_spot_logo_form())
+    page.resolution = (300, 300, "PixelsPerInch")
+    target = tmp_path / "page.png"
+    codec = page.write_image_for_pdf(str(target), {"options": {"compression": "auto"}})
+    assert codec == PDF_CODEC_PALETTE
+    with Image.open(target) as saved:
+        assert saved.format == "PNG"
+        assert saved.mode == "P"
+
+
+def test_write_image_for_pdf_explicit_flate_ignores_size(
+    tmp_path: pathlib.Path,
+) -> None:
+    """An explicit Flate choice is not replaced by a smaller JPEG."""
+    page = Page(image_object=_sixteen_colour_noise())
+    page.resolution = (300, 300, "PixelsPerInch")
+    target = tmp_path / "page.png"
+    codec = page.write_image_for_pdf(
+        str(target), {"options": {"compression": "png", "quality": 10}}
+    )
+    assert codec == PDF_CODEC_FLATE
+    with Image.open(target) as saved:
+        assert saved.format == "PNG"
+
+
+def test_write_image_for_pdf_downsample_prefers_jpeg(
+    tmp_path: pathlib.Path,
+) -> None:
+    """Downsampling compares the downsampled palette and JPEG streams."""
+    page = Page(image_object=_sixteen_colour_noise((400, 400)))
+    page.get_size()
+    page.resolution = (300, 300, "PixelsPerInch")
+    target = tmp_path / "page.png"
+    codec = page.write_image_for_pdf(
+        str(target),
+        {
+            "options": {
+                "compression": "auto",
+                "quality": 10,
+                "downsample": True,
+                "downsample dpi": 150,
+            }
+        },
+    )
+    assert codec == PDF_CODEC_JPEG
+    with Image.open(target) as saved:
+        assert saved.format == "JPEG"
+        assert saved.size == (200, 200)
 
 
 def test_write_image_for_pdf_palette_codec_resolves_size() -> None:
@@ -1375,6 +1491,46 @@ def test_write_image_for_pdf_palette_codec_resolves_size() -> None:
             assert colours is not None
             assert len(colours) <= 4
             assert saved.convert("RGB").tobytes() == palette.convert("RGB").tobytes()
+
+
+def test_write_image_for_pdf_rgb_palette_codec_resolves_size(
+    tmp_path: pathlib.Path,
+) -> None:
+    """An RGB palette codec resolves its own size and stays palette."""
+    image = _colour_bands(4, (300, 300))
+    page = Page(image_object=image)
+    page.resolution = (POINTS_PER_INCH, POINTS_PER_INCH, "PixelsPerInch")
+    target = tmp_path / "page.png"
+    codec = page.write_image_for_pdf(str(target), None, codec=PDF_CODEC_PALETTE)
+    assert codec == PDF_CODEC_PALETTE
+    with Image.open(target) as saved:
+        assert saved.mode == "P"
+        colours = saved.getcolors(5)
+        assert colours is not None
+        assert len(colours) <= 4
+
+
+@pytest.mark.parametrize("palette_size", [None, 4])
+def test_write_image_for_pdf_explicit_palette_codec_quantizes_rgb(
+    tmp_path: pathlib.Path, palette_size: int | None
+) -> None:
+    """An explicit palette codec quantizes an RGB page without comparing."""
+    image = _colour_bands(4, (300, 300))
+    page = Page(image_object=image)
+    page.resolution = (POINTS_PER_INCH, POINTS_PER_INCH, "PixelsPerInch")
+    target = tmp_path / "page.png"
+    codec = page.write_image_for_pdf(
+        str(target),
+        {"options": {"compression": "png"}},
+        codec=PDF_CODEC_PALETTE,
+        palette_size=palette_size,
+    )
+    assert codec == PDF_CODEC_PALETTE
+    with Image.open(target) as saved:
+        assert saved.mode == "P"
+        colours = saved.getcolors(5)
+        assert colours is not None
+        assert len(colours) <= 4
 
 
 def test_write_image_for_pdf_downsample_palette_keeps_colour_count() -> None:
