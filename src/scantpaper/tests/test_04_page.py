@@ -1335,7 +1335,7 @@ def test_spot_palette_page_is_indexed_flate(tmp_path: pathlib.Path) -> None:
         xobjects = document.pages[0].obj.get("/Resources").get("/XObject")
         images = [
             obj
-            for obj in xobjects.values()
+            for _key, obj in xobjects.items()
             if isinstance(obj, pikepdf.Stream)
             and obj.get("/Subtype") == pikepdf.Name("/Image")
         ]
