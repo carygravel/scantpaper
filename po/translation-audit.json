@@ -3,12 +3,12 @@
   "snapshot": "1a3037183eadc10004f7f4d6228bd7f9192aa2ec",
   "snapshot_date": "2026-02-28",
   "totals": {
-    "shipped": 22465,
+    "shipped": 22613,
     "unchanged": 9649,
-    "model-changed": 3270,
-    "model-added": 9546,
+    "model-changed": 3271,
+    "model-added": 9693,
     "approved": 9664,
-    "pending": 12801,
+    "pending": 12949,
     "restored": 4
   },
   "languages": {
@@ -33,132 +33,132 @@
       "has_snapshot": 1
     },
     "ca": {
-      "shipped": 671,
+      "shipped": 675,
       "unchanged": 212,
       "model-changed": 252,
-      "model-added": 207,
+      "model-added": 211,
       "approved": 212,
-      "pending": 459,
+      "pending": 463,
       "restored": 0,
       "has_snapshot": 1
     },
     "cs": {
-      "shipped": 672,
+      "shipped": 676,
       "unchanged": 404,
       "model-changed": 60,
-      "model-added": 208,
+      "model-added": 212,
       "approved": 405,
-      "pending": 267,
+      "pending": 271,
       "restored": 1,
       "has_snapshot": 1
     },
     "da": {
-      "shipped": 671,
+      "shipped": 675,
       "unchanged": 313,
       "model-changed": 9,
-      "model-added": 349,
+      "model-added": 353,
       "approved": 313,
-      "pending": 358,
+      "pending": 362,
       "restored": 0,
       "has_snapshot": 1
     },
     "de": {
-      "shipped": 676,
+      "shipped": 680,
       "unchanged": 462,
       "model-changed": 0,
-      "model-added": 214,
+      "model-added": 218,
       "approved": 462,
-      "pending": 214,
+      "pending": 218,
       "restored": 0,
       "has_snapshot": 1
     },
     "el": {
-      "shipped": 672,
+      "shipped": 676,
       "unchanged": 282,
       "model-changed": 40,
-      "model-added": 350,
+      "model-added": 354,
       "approved": 282,
-      "pending": 390,
+      "pending": 394,
       "restored": 0,
       "has_snapshot": 1
     },
     "en_GB": {
-      "shipped": 676,
+      "shipped": 680,
       "unchanged": 406,
       "model-changed": 0,
-      "model-added": 270,
+      "model-added": 274,
       "approved": 406,
-      "pending": 270,
+      "pending": 274,
       "restored": 0,
       "has_snapshot": 1
     },
     "en_US": {
-      "shipped": 669,
+      "shipped": 680,
       "unchanged": 0,
       "model-changed": 0,
-      "model-added": 669,
+      "model-added": 680,
       "approved": 0,
-      "pending": 669,
+      "pending": 680,
       "restored": 0,
       "has_snapshot": 0
     },
     "es": {
-      "shipped": 675,
+      "shipped": 679,
       "unchanged": 439,
       "model-changed": 23,
-      "model-added": 213,
+      "model-added": 217,
       "approved": 439,
-      "pending": 236,
+      "pending": 240,
       "restored": 0,
       "has_snapshot": 1
     },
     "eu": {
-      "shipped": 672,
+      "shipped": 676,
       "unchanged": 311,
       "model-changed": 11,
-      "model-added": 350,
+      "model-added": 354,
       "approved": 311,
-      "pending": 361,
+      "pending": 365,
       "restored": 0,
       "has_snapshot": 1
     },
     "fa": {
-      "shipped": 672,
+      "shipped": 677,
       "unchanged": 20,
-      "model-changed": 301,
-      "model-added": 351,
+      "model-changed": 302,
+      "model-added": 355,
       "approved": 20,
-      "pending": 652,
+      "pending": 657,
       "restored": 0,
       "has_snapshot": 1
     },
     "fi": {
-      "shipped": 673,
+      "shipped": 677,
       "unchanged": 465,
       "model-changed": 0,
-      "model-added": 208,
+      "model-added": 212,
       "approved": 465,
-      "pending": 208,
+      "pending": 212,
       "restored": 0,
       "has_snapshot": 1
     },
     "fr": {
-      "shipped": 673,
+      "shipped": 677,
       "unchanged": 356,
       "model-changed": 105,
-      "model-added": 212,
+      "model-added": 216,
       "approved": 356,
-      "pending": 317,
+      "pending": 321,
       "restored": 0,
       "has_snapshot": 1
     },
     "gl": {
-      "shipped": 671,
+      "shipped": 676,
       "unchanged": 342,
       "model-changed": 122,
-      "model-added": 207,
+      "model-added": 212,
       "approved": 342,
-      "pending": 329,
+      "pending": 334,
       "restored": 0,
       "has_snapshot": 1
     },
@@ -173,202 +173,202 @@
       "has_snapshot": 1
     },
     "he": {
-      "shipped": 669,
+      "shipped": 674,
       "unchanged": 138,
       "model-changed": 183,
-      "model-added": 348,
+      "model-added": 353,
       "approved": 138,
-      "pending": 531,
+      "pending": 536,
       "restored": 0,
       "has_snapshot": 1
     },
     "hr": {
-      "shipped": 669,
+      "shipped": 673,
       "unchanged": 114,
       "model-changed": 205,
-      "model-added": 350,
+      "model-added": 354,
       "approved": 114,
-      "pending": 555,
+      "pending": 559,
       "restored": 0,
       "has_snapshot": 1
     },
     "hu": {
-      "shipped": 669,
+      "shipped": 673,
       "unchanged": 465,
       "model-changed": 0,
-      "model-added": 204,
+      "model-added": 208,
       "approved": 465,
-      "pending": 204,
+      "pending": 208,
       "restored": 0,
       "has_snapshot": 1
     },
     "it": {
-      "shipped": 672,
+      "shipped": 676,
       "unchanged": 397,
       "model-changed": 64,
-      "model-added": 211,
+      "model-added": 215,
       "approved": 409,
-      "pending": 263,
+      "pending": 267,
       "restored": 1,
       "has_snapshot": 1
     },
     "ja": {
-      "shipped": 664,
+      "shipped": 668,
       "unchanged": 218,
       "model-changed": 104,
-      "model-added": 342,
+      "model-added": 346,
       "approved": 218,
-      "pending": 446,
+      "pending": 450,
       "restored": 0,
       "has_snapshot": 1
     },
     "ko": {
-      "shipped": 662,
+      "shipped": 667,
       "unchanged": 127,
       "model-changed": 195,
-      "model-added": 340,
+      "model-added": 345,
       "approved": 127,
-      "pending": 535,
+      "pending": 540,
       "restored": 0,
       "has_snapshot": 1
     },
     "nb": {
-      "shipped": 672,
+      "shipped": 676,
       "unchanged": 227,
       "model-changed": 95,
-      "model-added": 350,
+      "model-added": 354,
       "approved": 227,
-      "pending": 445,
+      "pending": 449,
       "restored": 0,
       "has_snapshot": 1
     },
     "nl": {
-      "shipped": 670,
+      "shipped": 675,
       "unchanged": 277,
       "model-changed": 45,
-      "model-added": 348,
+      "model-added": 353,
       "approved": 277,
-      "pending": 393,
+      "pending": 398,
       "restored": 0,
       "has_snapshot": 1
     },
     "oc": {
-      "shipped": 669,
+      "shipped": 674,
       "unchanged": 36,
       "model-changed": 424,
-      "model-added": 209,
+      "model-added": 214,
       "approved": 36,
-      "pending": 633,
+      "pending": 638,
       "restored": 0,
       "has_snapshot": 1
     },
     "pl": {
-      "shipped": 669,
+      "shipped": 673,
       "unchanged": 290,
       "model-changed": 32,
-      "model-added": 347,
+      "model-added": 351,
       "approved": 290,
-      "pending": 379,
+      "pending": 383,
       "restored": 0,
       "has_snapshot": 1
     },
     "pt": {
-      "shipped": 671,
+      "shipped": 675,
       "unchanged": 146,
       "model-changed": 175,
-      "model-added": 350,
+      "model-added": 354,
       "approved": 146,
-      "pending": 525,
+      "pending": 529,
       "restored": 0,
       "has_snapshot": 1
     },
     "pt_BR": {
-      "shipped": 671,
+      "shipped": 675,
       "unchanged": 296,
       "model-changed": 167,
-      "model-added": 208,
+      "model-added": 212,
       "approved": 296,
-      "pending": 375,
+      "pending": 379,
       "restored": 0,
       "has_snapshot": 1
     },
     "ru": {
-      "shipped": 671,
+      "shipped": 675,
       "unchanged": 464,
       "model-changed": 1,
-      "model-added": 206,
+      "model-added": 210,
       "approved": 465,
-      "pending": 206,
+      "pending": 210,
       "restored": 1,
       "has_snapshot": 1
     },
     "sk": {
-      "shipped": 671,
+      "shipped": 675,
       "unchanged": 429,
       "model-changed": 34,
-      "model-added": 208,
+      "model-added": 212,
       "approved": 429,
-      "pending": 242,
+      "pending": 246,
       "restored": 0,
       "has_snapshot": 1
     },
     "sl": {
-      "shipped": 668,
+      "shipped": 673,
       "unchanged": 225,
       "model-changed": 97,
-      "model-added": 346,
+      "model-added": 351,
       "approved": 225,
-      "pending": 443,
+      "pending": 448,
       "restored": 0,
       "has_snapshot": 1
     },
     "sv": {
-      "shipped": 667,
+      "shipped": 671,
       "unchanged": 278,
       "model-changed": 125,
-      "model-added": 264,
+      "model-added": 268,
       "approved": 278,
-      "pending": 389,
+      "pending": 393,
       "restored": 0,
       "has_snapshot": 1
     },
     "tr": {
-      "shipped": 670,
+      "shipped": 674,
       "unchanged": 406,
       "model-changed": 35,
-      "model-added": 229,
+      "model-added": 233,
       "approved": 406,
-      "pending": 264,
+      "pending": 268,
       "restored": 0,
       "has_snapshot": 1
     },
     "uk": {
-      "shipped": 673,
+      "shipped": 677,
       "unchanged": 464,
       "model-changed": 1,
-      "model-added": 208,
+      "model-added": 212,
       "approved": 465,
-      "pending": 208,
+      "pending": 212,
       "restored": 1,
       "has_snapshot": 1
     },
     "zh_CN": {
-      "shipped": 666,
+      "shipped": 672,
       "unchanged": 247,
       "model-changed": 73,
-      "model-added": 346,
+      "model-added": 352,
       "approved": 247,
-      "pending": 419,
+      "pending": 425,
       "restored": 0,
       "has_snapshot": 1
     },
     "zh_TW": {
-      "shipped": 669,
+      "shipped": 673,
       "unchanged": 53,
       "model-changed": 292,
-      "model-added": 324,
+      "model-added": 328,
       "approved": 53,
-      "pending": 616,
+      "pending": 620,
       "restored": 0,
       "has_snapshot": 1
     }
@@ -3320,6 +3320,30 @@
     },
     {
       "language": "ca",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "ca",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "ca",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
+      "msgid_plural": null
+    },
+    {
+      "language": "ca",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
@@ -3980,6 +4004,14 @@
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "Edit annotations",
+      "msgid_plural": null
+    },
+    {
+      "language": "ca",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Reduce Colours",
       "msgid_plural": null
     },
     {
@@ -5875,6 +5907,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "cs",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "cs",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
+      "msgid_plural": null
+    },
+    {
+      "language": "cs",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Blur Radius.",
       "msgid_plural": null
     },
@@ -6140,6 +6196,14 @@
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "Edit annotations",
+      "msgid_plural": null
+    },
+    {
+      "language": "cs",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Reduce Colours",
       "msgid_plural": null
     },
     {
@@ -8627,6 +8691,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "da",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "da",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
+      "msgid_plural": null
+    },
+    {
+      "language": "da",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Brightness / Contrast",
       "msgid_plural": null
     },
@@ -8988,6 +9076,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Edit annotations",
+      "msgid_plural": null
+    },
+    {
+      "language": "da",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Reduce Colours",
       "msgid_plural": null
     },
     {
@@ -10579,6 +10675,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "de",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "de",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
+      "msgid_plural": null
+    },
+    {
+      "language": "de",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Blur Radius.",
       "msgid_plural": null
     },
@@ -10740,6 +10860,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "_Clear image selection",
+      "msgid_plural": null
+    },
+    {
+      "language": "de",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Reduce Colours",
       "msgid_plural": null
     },
     {
@@ -12435,6 +12563,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "es",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "es",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
+      "msgid_plural": null
+    },
+    {
+      "language": "es",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Blur Radius.",
       "msgid_plural": null
     },
@@ -12620,6 +12772,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "_Clear image selection",
+      "msgid_plural": null
+    },
+    {
+      "language": "es",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Reduce Colours",
       "msgid_plural": null
     },
     {
@@ -14899,6 +15059,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "fr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "fr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
+      "msgid_plural": null
+    },
+    {
+      "language": "fr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Blur Radius.",
       "msgid_plural": null
     },
@@ -15164,6 +15348,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "_Clear image selection",
+      "msgid_plural": null
+    },
+    {
+      "language": "fr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Reduce Colours",
       "msgid_plural": null
     },
     {
@@ -16979,6 +17171,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "it",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "it",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
+      "msgid_plural": null
+    },
+    {
+      "language": "it",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Blur Radius.",
       "msgid_plural": null
     },
@@ -17244,6 +17460,14 @@
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "Edit annotations",
+      "msgid_plural": null
+    },
+    {
+      "language": "it",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Reduce Colours",
       "msgid_plural": null
     },
     {
@@ -20059,6 +20283,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "ja",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "ja",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
+      "msgid_plural": null
+    },
+    {
+      "language": "ja",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Brightness / Contrast",
       "msgid_plural": null
     },
@@ -20788,6 +21036,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Edit annotations",
+      "msgid_plural": null
+    },
+    {
+      "language": "ja",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Reduce Colours",
       "msgid_plural": null
     },
     {
@@ -23808,6 +24064,14 @@
     },
     {
       "language": "ko",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No crashed sessions found.",
+      "msgid_plural": null
+    },
+    {
+      "language": "ko",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
@@ -24204,6 +24468,30 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "_Apply",
+      "msgid_plural": null
+    },
+    {
+      "language": "ko",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "ko",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "ko",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
       "msgid_plural": null
     },
     {
@@ -25044,6 +25332,14 @@
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "Zoom to _fit",
+      "msgid_plural": null
+    },
+    {
+      "language": "ko",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Reduce Colours",
       "msgid_plural": null
     },
     {
@@ -27723,6 +28019,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Did you mean %(path)s?",
+      "msgid_plural": null
+    },
+    {
+      "language": "nl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "tessdata directory not found",
       "msgid_plural": null
     },
@@ -27836,6 +28140,30 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "_Apply",
+      "msgid_plural": null
+    },
+    {
+      "language": "nl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "nl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "nl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
       "msgid_plural": null
     },
     {
@@ -28220,6 +28548,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Edit annotations",
+      "msgid_plural": null
+    },
+    {
+      "language": "nl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Reduce Colours",
       "msgid_plural": null
     },
     {
@@ -30867,6 +31203,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "pl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "pl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
+      "msgid_plural": null
+    },
+    {
+      "language": "pl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Brightness / Contrast",
       "msgid_plural": null
     },
@@ -31252,6 +31612,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Edit annotations",
+      "msgid_plural": null
+    },
+    {
+      "language": "pl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Reduce Colours",
       "msgid_plural": null
     },
     {
@@ -34715,6 +35083,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Brightness / Contrast",
       "msgid_plural": null
     },
@@ -35436,6 +35828,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Edit annotations",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Reduce Colours",
       "msgid_plural": null
     },
     {
@@ -38139,6 +38539,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt_BR",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt_BR",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt_BR",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Blur Radius.",
       "msgid_plural": null
     },
@@ -38468,6 +38892,14 @@
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "Edit annotations",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt_BR",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Reduce Colours",
       "msgid_plural": null
     },
     {
@@ -39995,6 +40427,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "ru",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "ru",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
+      "msgid_plural": null
+    },
+    {
+      "language": "ru",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Blur Radius.",
       "msgid_plural": null
     },
@@ -40140,6 +40596,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "_Clear image selection",
+      "msgid_plural": null
+    },
+    {
+      "language": "ru",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Reduce Colours",
       "msgid_plural": null
     },
     {
@@ -42832,6 +43296,30 @@
     },
     {
       "language": "sv",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "sv",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "sv",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
+      "msgid_plural": null
+    },
+    {
+      "language": "sv",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
@@ -43196,6 +43684,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Edit annotations",
+      "msgid_plural": null
+    },
+    {
+      "language": "sv",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Reduce Colours",
       "msgid_plural": null
     },
     {
@@ -44771,6 +45267,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "uk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "uk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
+      "msgid_plural": null
+    },
+    {
+      "language": "uk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Blur Radius.",
       "msgid_plural": null
     },
@@ -44916,6 +45436,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "_Clear image selection",
+      "msgid_plural": null
+    },
+    {
+      "language": "uk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Reduce Colours",
       "msgid_plural": null
     },
     {
@@ -45716,6 +46244,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "JBIG2",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_CN",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Compress bilevel images with JBIG2 encoding.",
       "msgid_plural": null
     },
     {
@@ -47707,6 +48243,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%(variable)s names a file that cannot be read: %(path)s",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_CN",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "You are using locale '%s'.",
       "msgid_plural": null
     },
@@ -47772,6 +48316,30 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "_Apply",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_CN",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_CN",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_CN",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
       "msgid_plural": null
     },
     {
@@ -48220,6 +48788,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Edit annotations",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_CN",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Reduce Colours",
       "msgid_plural": null
     },
     {
@@ -50139,6 +50715,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_GB",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_GB",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_GB",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Blur Radius.",
       "msgid_plural": null
     },
@@ -50411,6 +51011,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "_Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_GB",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Open images",
       "msgid_plural": null
     },
@@ -50444,6 +51052,62 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Clear image selection",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_US",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "GUI to produce PDFs or DjVus from scanned documents",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_US",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Only two clicks are required to scan several pages and then save all or a selection as a PDF or DjVu file, including metadata if required.",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_US",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "scantpaper can control regular or sheet-fed (ADF) scanners with SANE via libimage-sane-perl, scanimage or scanadf, and can scan multiple pages at once.",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_US",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "It presents a thumbnail view of scanned pages, and permits simple operations such as cropping, rotating and deleting pages.",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_US",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "OCR can be used to recognise text in the scans, and the output embedded in the PDF or DjVu.",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_US",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "The resulting document may be saved as a PDF, DjVu, multipage TIFF file, or single page image file.",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_US",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "A GUI to aid the scan-to-PDF process",
       "msgid_plural": null
     },
     {
@@ -54443,6 +55107,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_US",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_US",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_US",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Brightness / Contrast",
       "msgid_plural": null
     },
@@ -55572,6 +56260,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "_Threshold",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_US",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Reduce Colours",
       "msgid_plural": null
     },
     {
@@ -57267,6 +57963,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "hu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "hu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
+      "msgid_plural": null
+    },
+    {
+      "language": "hu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Blur Radius.",
       "msgid_plural": null
     },
@@ -57412,6 +58132,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "_Clear image selection",
+      "msgid_plural": null
+    },
+    {
+      "language": "hu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Reduce Colours",
       "msgid_plural": null
     },
     {
@@ -58931,6 +59659,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "fi",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "fi",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
+      "msgid_plural": null
+    },
+    {
+      "language": "fi",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Blur Radius.",
       "msgid_plural": null
     },
@@ -59076,6 +59828,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "_Clear image selection",
+      "msgid_plural": null
+    },
+    {
+      "language": "fi",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Reduce Colours",
       "msgid_plural": null
     },
     {
@@ -60867,6 +61627,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "sk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "sk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
+      "msgid_plural": null
+    },
+    {
+      "language": "sk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Blur Radius.",
       "msgid_plural": null
     },
@@ -61012,6 +61796,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "_Clear image selection",
+      "msgid_plural": null
+    },
+    {
+      "language": "sk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Reduce Colours",
       "msgid_plural": null
     },
     {
@@ -62827,6 +63619,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "tr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "tr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
+      "msgid_plural": null
+    },
+    {
+      "language": "tr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Blur Radius.",
       "msgid_plural": null
     },
@@ -63108,6 +63924,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Edit annotations",
+      "msgid_plural": null
+    },
+    {
+      "language": "tr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Reduce Colours",
       "msgid_plural": null
     },
     {
@@ -66155,6 +66979,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "nb",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "nb",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
+      "msgid_plural": null
+    },
+    {
+      "language": "nb",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Brightness / Contrast",
       "msgid_plural": null
     },
@@ -66643,6 +67491,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "_Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "nb",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "_Brightness / Contrast",
       "msgid_plural": null
     },
@@ -66820,6 +67676,14 @@
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "No pages selected",
+      "msgid_plural": null
+    },
+    {
+      "language": "gl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "The setting %(key)s is %(value)r and cannot be used as %(type)s, so it has been left unchanged.",
       "msgid_plural": null
     },
     {
@@ -69051,6 +69915,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "gl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "gl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
+      "msgid_plural": null
+    },
+    {
+      "language": "gl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Blur Radius.",
       "msgid_plural": null
     },
@@ -69300,6 +70188,14 @@
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "Edit annotations",
+      "msgid_plural": null
+    },
+    {
+      "language": "gl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Reduce Colours",
       "msgid_plural": null
     },
     {
@@ -71803,6 +72699,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "eu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "eu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
+      "msgid_plural": null
+    },
+    {
+      "language": "eu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Brightness / Contrast",
       "msgid_plural": null
     },
@@ -72164,6 +73084,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Edit annotations",
+      "msgid_plural": null
+    },
+    {
+      "language": "eu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Reduce Colours",
       "msgid_plural": null
     },
     {
@@ -74907,6 +75835,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "el",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "el",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
+      "msgid_plural": null
+    },
+    {
+      "language": "el",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Brightness / Contrast",
       "msgid_plural": null
     },
@@ -75284,6 +76236,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Edit annotations",
+      "msgid_plural": null
+    },
+    {
+      "language": "el",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Reduce Colours",
       "msgid_plural": null
     },
     {
@@ -78027,6 +78987,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Could not remove %(count)d crashed session.",
+      "msgid_plural": "Could not remove %(count)d crashed sessions."
+    },
+    {
+      "language": "sl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "GraphicsMagick is being used in ImageMagick compatibility mode.",
       "msgid_plural": null
     },
@@ -78356,6 +79324,30 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "_Apply",
+      "msgid_plural": null
+    },
+    {
+      "language": "sl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "sl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "sl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
       "msgid_plural": null
     },
     {
@@ -78804,6 +79796,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Edit annotations",
+      "msgid_plural": null
+    },
+    {
+      "language": "sl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Reduce Colours",
       "msgid_plural": null
     },
     {
@@ -82435,6 +83435,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "hr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "hr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
+      "msgid_plural": null
+    },
+    {
+      "language": "hr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Brightness / Contrast",
       "msgid_plural": null
     },
@@ -83252,6 +84276,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Edit annotations",
+      "msgid_plural": null
+    },
+    {
+      "language": "hr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Reduce Colours",
       "msgid_plural": null
     },
     {
@@ -86867,6 +87899,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "The tessdata directory cannot be read: %(path)s",
+      "msgid_plural": null
+    },
+    {
+      "language": "he",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "No Tesseract language data was found in the tessdata directory: %(path)s",
       "msgid_plural": null
     },
@@ -86996,6 +88036,30 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "_Apply",
+      "msgid_plural": null
+    },
+    {
+      "language": "he",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "he",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "he",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
       "msgid_plural": null
     },
     {
@@ -87515,6 +88579,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "_Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "he",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "_Brightness / Contrast",
       "msgid_plural": null
     },
@@ -87772,6 +88844,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Save image and Save as PDF both require imagemagick",
+      "msgid_plural": null
+    },
+    {
+      "language": "oc",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Save image requires libtiff",
       "msgid_plural": null
     },
     {
@@ -91488,6 +92568,30 @@
     },
     {
       "language": "oc",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "oc",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "oc",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
+      "msgid_plural": null
+    },
+    {
+      "language": "oc",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
@@ -92484,6 +93588,14 @@
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "_Threshold",
+      "msgid_plural": null
+    },
+    {
+      "language": "oc",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Reduce Colours",
       "msgid_plural": null
     },
     {
@@ -96627,6 +97739,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "fa",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "fa",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
+      "msgid_plural": null
+    },
+    {
+      "language": "fa",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Brightness / Contrast",
       "msgid_plural": null
     },
@@ -97140,6 +98276,14 @@
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "Align to edge",
+      "msgid_plural": null
+    },
+    {
+      "language": "fa",
+      "category": "model-changed",
+      "reason": "model-changed with no human text",
+      "msgctxt": null,
+      "msgid": "Edge to which to align the page.",
       "msgid_plural": null
     },
     {
@@ -97676,6 +98820,14 @@
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "_Threshold",
+      "msgid_plural": null
+    },
+    {
+      "language": "fa",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Reduce Colours",
       "msgid_plural": null
     },
     {
@@ -101592,6 +102744,30 @@
     },
     {
       "language": "zh_TW",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_TW",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_TW",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_TW",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
@@ -102624,6 +103800,14 @@
     },
     {
       "language": "zh_TW",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_TW",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
@@ -102826,6 +104010,6 @@
     }
   ],
   "notes": [
-    "The planning estimate of 13,615 shipped, 2,240 model-added and 1,467 model-changed covered the catalogs with a pre-2026 snapshot. The measured snapshot-covered total is 21796 with 9546 model-added and 3270 model-changed; the remaining difference is a boundary in the estimate, not an unaccounted entry. The report also measures 669 entries in en_US, which has no snapshot, so the grand total is 22465."
+    "The planning estimate of 13,615 shipped, 2,240 model-added and 1,467 model-changed covered the catalogs with a pre-2026 snapshot. The measured snapshot-covered total is 21933 with 9693 model-added and 3271 model-changed; the remaining difference is a boundary in the estimate, not an unaccounted entry. The report also measures 680 entries in en_US, which has no snapshot, so the grand total is 22613."
   ]
 }
