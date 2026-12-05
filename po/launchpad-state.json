@@ -1,231 +1,237 @@
 {
   "series": "trunk",
   "pot": "scantpaper",
-  "captured": "2026-11-27T18:28:42.472960+00:00",
+  "captured": "2026-12-05T16:03:03.432113+00:00",
   "template": {
-    "date_last_updated": "2026-10-11T09:45:21.437164+00:00",
-    "etag": "\"6f35b84e103d568aa0d348c596207feb5eaaeeca-b3450e699ee1748c459556f2cd999e097bac3789\""
+    "date_last_updated": "2026-12-05T16:02:01.958294+00:00",
+    "etag": "\"8d764cfd659ce13b9b75c7659284a567a1a033f0-27be05b1119c455cc80f0e2655530061b47ce2fb\"",
+    "message_count": 680
   },
   "languages": {
     "ab": {
       "last_changed": "2026-07-10 20:20:50",
-      "untranslated": 550,
+      "untranslated": 680,
       "suggestions": 0
     },
     "af": {
-      "last_changed": "2026-09-27 15:24:49",
-      "untranslated": 550,
+      "last_changed": "2026-12-05 16:00:25",
+      "untranslated": 680,
       "suggestions": 0
     },
     "ar": {
-      "last_changed": "2026-09-27 15:24:49",
-      "untranslated": 550,
+      "last_changed": "2026-12-05 16:00:35",
+      "untranslated": 680,
       "suggestions": 0
     },
     "be": {
-      "last_changed": "2026-09-27 14:10:56",
-      "untranslated": 493,
+      "last_changed": "2026-12-05 16:00:40",
+      "untranslated": 624,
       "suggestions": 0
     },
     "bg": {
-      "last_changed": "2026-09-27 14:11:01",
-      "untranslated": 403,
+      "last_changed": "2026-12-05 16:00:44",
+      "untranslated": 534,
       "suggestions": 0
     },
     "ca": {
-      "last_changed": "2026-09-27 14:11:14",
-      "untranslated": 37,
-      "suggestions": 0
+      "last_changed": "2026-12-05 16:00:50",
+      "untranslated": 1,
+      "suggestions": 141
     },
     "cs": {
-      "last_changed": "2026-09-27 14:12:29",
-      "untranslated": 32,
-      "suggestions": 0
+      "last_changed": "2026-12-05 16:00:58",
+      "untranslated": 1,
+      "suggestions": 60
     },
     "da": {
-      "last_changed": "2026-09-27 14:12:45",
-      "untranslated": 36,
-      "suggestions": 0
+      "last_changed": "2026-12-05 16:01:07",
+      "untranslated": 0,
+      "suggestions": 100
     },
     "de": {
-      "last_changed": "2026-11-08 15:29:35",
+      "last_changed": "2026-12-05 16:01:18",
       "untranslated": 0,
       "suggestions": 0
     },
     "el": {
-      "last_changed": "2026-09-27 14:13:29",
-      "untranslated": 266,
+      "last_changed": "2026-12-05 16:02:59",
+      "untranslated": 4,
       "suggestions": 0
     },
     "en_GB": {
-      "last_changed": "2026-09-27 14:13:37",
-      "untranslated": 21,
+      "last_changed": "2026-12-05 16:03:05",
+      "untranslated": 0,
       "suggestions": 0
     },
     "es": {
-      "last_changed": "2026-09-27 14:14:31",
-      "untranslated": 28,
-      "suggestions": 0
+      "last_changed": "2026-12-05 16:03:07",
+      "untranslated": 1,
+      "suggestions": 46
     },
     "eu": {
-      "last_changed": "2026-09-27 14:14:44",
-      "untranslated": 236,
+      "last_changed": "2026-12-05 16:03:14",
+      "untranslated": 4,
       "suggestions": 0
     },
     "fa": {
-      "last_changed": "2026-09-27 14:14:57",
-      "untranslated": 530,
+      "last_changed": "2026-12-05 16:03:21",
+      "untranslated": 3,
       "suggestions": 0
     },
     "fi": {
-      "last_changed": "2026-09-27 14:15:25",
-      "untranslated": 82,
+      "last_changed": "2026-12-05 16:03:21",
+      "untranslated": 3,
       "suggestions": 0
     },
     "fr": {
-      "last_changed": "2026-09-27 14:15:39",
-      "untranslated": 28,
-      "suggestions": 0
+      "last_changed": "2026-12-05 16:03:26",
+      "untranslated": 1,
+      "suggestions": 97
     },
     "gl": {
-      "last_changed": "2026-09-27 14:15:57",
-      "untranslated": 206,
+      "last_changed": "2026-12-05 16:03:34",
+      "untranslated": 4,
       "suggestions": 0
     },
     "gu": {
-      "last_changed": "2026-09-27 14:16:18",
-      "untranslated": 410,
+      "last_changed": "2026-12-05 16:03:39",
+      "untranslated": 542,
       "suggestions": 0
     },
     "he": {
-      "last_changed": "2026-09-27 14:16:27",
-      "untranslated": 411,
+      "last_changed": "2026-12-05 16:03:44",
+      "untranslated": 6,
       "suggestions": 0
     },
     "hi": {
-      "last_changed": "2026-09-27 15:24:49",
-      "untranslated": 550,
+      "last_changed": "2026-12-05 16:03:46",
+      "untranslated": 680,
       "suggestions": 0
     },
     "hr": {
-      "last_changed": "2026-09-27 14:16:33",
-      "untranslated": 435,
+      "last_changed": "2026-12-05 16:03:49",
+      "untranslated": 7,
       "suggestions": 0
     },
     "hu": {
-      "last_changed": "2026-09-27 14:16:39",
-      "untranslated": 82,
+      "last_changed": "2026-12-05 16:03:51",
+      "untranslated": 7,
       "suggestions": 0
     },
     "id": {
-      "last_changed": "2026-09-27 15:24:49",
-      "untranslated": 550,
+      "last_changed": "2026-12-05 16:03:57",
+      "untranslated": 680,
+      "suggestions": 0
+    },
+    "ie": {
+      "last_changed": "2026-11-30 09:38:47",
+      "untranslated": 426,
       "suggestions": 0
     },
     "it": {
-      "last_changed": "2026-09-27 16:07:54",
-      "untranslated": 27,
-      "suggestions": 11
+      "last_changed": "2026-12-05 16:04:03",
+      "untranslated": 1,
+      "suggestions": 73
     },
     "ja": {
-      "last_changed": "2026-09-27 14:16:49",
-      "untranslated": 38,
-      "suggestions": 0
+      "last_changed": "2026-12-05 16:04:11",
+      "untranslated": 2,
+      "suggestions": 167
     },
     "ko": {
-      "last_changed": "2026-09-27 14:17:17",
-      "untranslated": 43,
-      "suggestions": 0
+      "last_changed": "2026-12-05 16:04:20",
+      "untranslated": 2,
+      "suggestions": 177
     },
     "nb": {
-      "last_changed": "2026-09-27 14:17:42",
-      "untranslated": 322,
+      "last_changed": "2026-12-05 16:04:27",
+      "untranslated": 4,
       "suggestions": 0
     },
     "nl": {
-      "last_changed": "2026-09-27 14:17:49",
-      "untranslated": 36,
-      "suggestions": 0
+      "last_changed": "2026-12-05 16:04:29",
+      "untranslated": 0,
+      "suggestions": 115
     },
     "oc": {
-      "last_changed": "2026-09-27 14:18:24",
-      "untranslated": 514,
+      "last_changed": "2026-12-05 16:04:36",
+      "untranslated": 6,
       "suggestions": 0
     },
     "pl": {
-      "last_changed": "2026-09-27 14:18:30",
-      "untranslated": 37,
-      "suggestions": 0
+      "last_changed": "2026-12-05 16:04:37",
+      "untranslated": 1,
+      "suggestions": 104
     },
     "pt": {
-      "last_changed": "2026-09-27 14:18:51",
-      "untranslated": 39,
-      "suggestions": 0
+      "last_changed": "2026-12-05 16:04:48",
+      "untranslated": 1,
+      "suggestions": 205
     },
     "pt_BR": {
-      "last_changed": "2026-09-27 14:19:19",
-      "untranslated": 31,
-      "suggestions": 0
+      "last_changed": "2026-12-05 16:01:33",
+      "untranslated": 1,
+      "suggestions": 104
     },
     "ro": {
-      "last_changed": "2026-09-27 15:24:50",
-      "untranslated": 550,
+      "last_changed": "2026-12-05 16:01:48",
+      "untranslated": 680,
       "suggestions": 0
     },
     "ru": {
-      "last_changed": "2026-09-27 14:19:37",
-      "untranslated": 26,
-      "suggestions": 0
+      "last_changed": "2026-12-05 16:01:53",
+      "untranslated": 0,
+      "suggestions": 27
     },
     "sk": {
-      "last_changed": "2026-09-27 14:21:24",
-      "untranslated": 118,
+      "last_changed": "2026-12-05 16:02:15",
+      "untranslated": 5,
       "suggestions": 0
     },
     "sl": {
-      "last_changed": "2026-09-27 14:21:34",
-      "untranslated": 324,
+      "last_changed": "2026-12-05 16:02:11",
+      "untranslated": 7,
       "suggestions": 0
     },
     "sr": {
-      "last_changed": "2026-09-27 15:24:50",
-      "untranslated": 550,
+      "last_changed": "2026-12-05 16:02:30",
+      "untranslated": 680,
       "suggestions": 0
     },
     "sv": {
-      "last_changed": "2026-09-27 14:21:41",
-      "untranslated": 38,
-      "suggestions": 0
+      "last_changed": "2026-12-05 16:02:24",
+      "untranslated": 1,
+      "suggestions": 99
     },
     "tr": {
-      "last_changed": "2026-09-27 14:21:58",
-      "untranslated": 141,
+      "last_changed": "2026-12-05 16:02:35",
+      "untranslated": 6,
       "suggestions": 0
     },
     "uk": {
-      "last_changed": "2026-09-27 14:22:20",
-      "untranslated": 26,
-      "suggestions": 0
+      "last_changed": "2026-12-05 16:02:39",
+      "untranslated": 1,
+      "suggestions": 27
     },
     "vi": {
-      "last_changed": "2026-09-27 15:24:50",
-      "untranslated": 550,
+      "last_changed": "2026-12-05 16:02:46",
+      "untranslated": 680,
       "suggestions": 0
     },
     "zh_CN": {
-      "last_changed": "2026-09-27 14:22:32",
-      "untranslated": 38,
-      "suggestions": 0
+      "last_changed": "2026-12-05 16:02:50",
+      "untranslated": 1,
+      "suggestions": 151
     },
     "zh_TW": {
-      "last_changed": "2026-09-27 14:22:50",
-      "untranslated": 496,
+      "last_changed": "2026-12-05 16:02:58",
+      "untranslated": 7,
       "suggestions": 0
     }
   },
   "uploaded_pot": {
-    "msgid_count": 676,
-    "digest": "2dbb9048f7ce03c1b0b75f88c4dd429ce48a347128a8d58b8299fea466b16dcc",
+    "msgid_count": 680,
+    "digest": "71c52ee13f0da5f9e3380f4e60b7b0f3e2a8ad6a08a720f7fc7e10144fe61945",
     "msgids": [
       "# Output pages",
       "# Pages",
@@ -300,6 +306,7 @@
       "Clear image selection",
       "Clears all pages",
       "Close dialog on save",
+      "Colours",
       "Combined",
       "Compress bilevel images with CCITT Group 4 encoding.",
       "Compress bilevel images with JBIG2 encoding.",
@@ -607,6 +614,8 @@
       "Raw line",
       "Really cache libusb device names?",
       "Redo",
+      "Reduce Colours",
+      "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
       "Regular expression matched case-insensitively against the device label and backend name, e.g. Camera or v4l:.*",
       "Reload recursion limit (%(limit)d) exceeded: %(reloads)d reloads for %(options)d scan options. Please file a bug, attaching a log file reproducing the problem.",
       "Remove %(option)s from the profile",
@@ -863,6 +872,7 @@
       "_Print",
       "_Quit",
       "_Redo",
+      "_Reduce Colours",
       "_Restore",
       "_Save",
       "_Select",
@@ -903,6 +913,7 @@
       "x",
       "y",
       "μs"
-    ]
+    ],
+    "recorded_at": "2026-12-05T15:52:51.034477+00:00"
   }
 }

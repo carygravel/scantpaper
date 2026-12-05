@@ -66,7 +66,13 @@
    It carries the new pot and every catalog, not just the pot, so the
    translations merged or corrected locally reach Rosetta along with the new
    strings. `dist/` is ignored by git.
-   After the upload, record the template's message set as the baseline for the
+   Launchpad may queue the uploaded files as **Needs Review** with no import
+   target selected. If it does, log in to the
+   [filtered import queue](https://translations.launchpad.net/scantpaper/trunk/+imports?field.filter_status=NEEDS_REVIEW),
+   select the `scantpaper` template for each entry and approve the import. The
+   `.pot` is in the queue, so the template does not move until it is reviewed;
+   confirm the filtered queue is empty before continuing. After the upload and
+   the queue review, record the template's message set as the baseline for the
    local staleness check, then wait for Launchpad's import queue to settle and
    advance the upstream baseline, so the next run reports neither a stale pot
    nor our own import as upstream work
@@ -74,6 +80,8 @@
    python3 dev/check_launchpad.py --record-pot
    python3 dev/check_launchpad.py --update --wait
    ```
+   If new entries still need review, `--update --wait` prints the filtered
+   queue URL; resolve them and rerun the command.
 1. Tag the release and push the tag. The tag is what identifies a release:
    the RPM workflows render the spec and source archive from the pushed tag,
    with no release-time spec edit.

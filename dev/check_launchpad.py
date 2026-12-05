@@ -1079,6 +1079,31 @@ def _expected_upload_count(previous: dict[str, object]) -> int | None:
     return count if isinstance(count, int) else None
 
 
+def _import_queue_review_url(imports_url: str, status: str) -> str:
+    """Return the import queue filtered to one blocking status."""
+    separator = "&" if "?" in imports_url else "?"
+    return f"{imports_url}{separator}field.filter_status={status}"
+
+
+def _report_unsuccessful_imports(
+    unsuccessful: dict[str, int], imports_url: str
+) -> None:
+    """Report blocking import-queue entries and how to resolve them."""
+    names = ", ".join(
+        f"{status} x{count}" for status, count in sorted(unsuccessful.items())
+    )
+    print(
+        "[FAIL] refusing to update the baseline: the import queue "
+        f"reports unsuccessful entries: {names}"
+    )
+    status = next(iter(sorted(unsuccessful)))
+    print(
+        "Resolve them at "
+        f"{_import_queue_review_url(imports_url, status)} (log in), then "
+        "rerun --update --wait."
+    )
+
+
 def _queued_state(
     result: CheckResult, options: UpdateOptions
 ) -> tuple[TemplateState, dict[str, LanguageState]] | None:
@@ -1097,13 +1122,7 @@ def _queued_state(
         )
         return None
     if queue.unsuccessful:
-        names = ", ".join(
-            f"{status} x{count}" for status, count in sorted(queue.unsuccessful.items())
-        )
-        print(
-            "[FAIL] refusing to update the baseline: the import queue "
-            f"reports unsuccessful entries: {names}"
-        )
+        _report_unsuccessful_imports(queue.unsuccessful, options.imports_url)
         return None
     if result.template is None or result.languages is None:
         return None
@@ -1117,6 +1136,16 @@ def _waited_state(
     expected = _expected_upload_count(previous)
     if expected is None:
         print("[FAIL] refusing to wait: no uploaded pot is recorded")
+        return None
+    queue, queue_problem = _read_import_queue(options.imports_url)
+    if queue is None or queue_problem is not None:
+        print(
+            "[FAIL] refusing to update the baseline: "
+            f"{queue_problem or 'the import queue was not determined'}"
+        )
+        return None
+    if queue.unsuccessful:
+        _report_unsuccessful_imports(queue.unsuccessful, options.imports_url)
         return None
     settled, problem = _wait_for_settle(
         read_queue=lambda: _read_import_queue(options.imports_url),

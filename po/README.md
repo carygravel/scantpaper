@@ -896,16 +896,18 @@ python3 dev/check_launchpad.py --update
 python3 dev/check_launchpad.py --record-pot
 ```
 
-`--update` refuses while the public import queue has pending or failed
-entries. After an upload, wait for the queue to settle and advance the
-baseline in one step:
+`--update` refuses while the public import queue has pending, failed or
+needs-review entries. After an upload, wait for the queue to settle and
+advance the baseline in one step:
 
 ```sh
 python3 dev/check_launchpad.py --update --wait
 ```
 
 `--wait` polls the queue and the template until the recorded upload has
-landed; `--timeout` and `--poll-interval` control the wait.
+landed; `--timeout` and `--poll-interval` control the wait. If entries need
+review, the command prints the filtered queue URL; log in, select the
+`scantpaper` template for each entry and approve the import, then rerun it.
 
 The scheduled `translations-check` workflow runs the same check daily.
 

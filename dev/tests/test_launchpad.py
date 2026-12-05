@@ -956,6 +956,8 @@ def test_update_refuses_an_unsuccessful_import(tmp_path: Path) -> None:
     )
     assert result.returncode == 1
     assert "FAILED x1" in result.stdout
+    assert "field.filter_status=FAILED" in result.stdout
+    assert "rerun --update --wait" in result.stdout
 
 
 def test_update_wait_advances_when_the_queue_is_settled(tmp_path: Path) -> None:
@@ -1024,6 +1026,26 @@ def test_update_wait_refuses_an_unsuccessful_import(tmp_path: Path) -> None:
     )
     assert result.returncode == 1
     assert "BLOCKED x1" in result.stdout
+    assert "field.filter_status=BLOCKED" in result.stdout
+    assert "rerun --update --wait" in result.stdout
+
+
+def test_update_wait_reports_the_needs_review_queue_url(tmp_path: Path) -> None:
+    """A needs-review upload prints the filtered queue and the next step."""
+    result = _run(
+        tmp_path,
+        "--update",
+        "--wait",
+        "--timeout",
+        "0",
+        baseline=_import_baseline(),
+        api=_import_api(),
+        imports=_import_row("NEEDS_REVIEW"),
+    )
+    assert result.returncode == 1
+    assert "NEEDS_REVIEW x1" in result.stdout
+    assert "field.filter_status=NEEDS_REVIEW" in result.stdout
+    assert "rerun --update --wait" in result.stdout
 
 
 def test_update_wait_refuses_an_unreadable_queue(tmp_path: Path) -> None:
