@@ -1,4 +1,4 @@
-## 4.1.0 (unreleased)
+## 4.1.0 (2026-12-05)
 
 * The configuration file can now be chosen with `--config-file <path>`, so a
   packaged installation, a source checkout and a test configuration can each
