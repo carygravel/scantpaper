@@ -23227,6 +23227,159 @@
       "deployment": "opencode/deepseek-v4.1-flash",
       "approval_date": "2026-11-26",
       "msgstr": "scantpaper može upravljati običnim skenerima ili skenerima s automatskim podavačem dokumenata (ADF) putem SANE-a koristeći libimage-sane-perl, scanimage ili scanadf i može skenirati više stranica odjednom."
+    },
+    {
+      "language": "hr",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null,
+      "translation_sha256": "1335b94ee3ca56276166973c673eb93d2b6e151c2fe6542528ba7743fd0415fc",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "minimax"
+          ]
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "bcf90a55f6d2166241a2a09c843f4f9c14845211e53bbf4c492cf3027cdc95f2",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-05",
+      "msgstr": "Boje"
+    },
+    {
+      "language": "hr",
+      "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null,
+      "translation_sha256": "4e20138e1abc068828901f5ee55c04f59402243d57d9a1fbb6f3884c9e5264f4",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "deployment": "opencode/glm-5.3",
+          "verdict": "A"
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "33e6fe29e68ead7d36cdeb82092b8ef3cac50c37834b4a59c47143761b197f01",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-05",
+      "msgstr": "Smanjite boje"
+    },
+    {
+      "language": "hr",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
+      "msgid_plural": null,
+      "translation_sha256": "dba8530cdc1445e12f2f6c08b3f1bcd0add64b1246167e03a759b1f17f40a4c0",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "deployment": "opencode/glm-5.3",
+          "verdict": "A"
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "backtranslation": true,
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "a0115d3e729187e5698e86cfd29832ab0f592c5214d84fb7c1ef082357f76054",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-05",
+      "msgstr": "Smanjite svaku stranicu na najviše ovoliko boja. Manje boja stvara manje PDF-ove; 2, 4 i 16 boja najučinkovitiji su izbori."
+    },
+    {
+      "language": "hr",
+      "msgctxt": null,
+      "msgid": "_Reduce Colours",
+      "msgid_plural": null,
+      "translation_sha256": "9f8f3a9a072e1d1167b3730484001e6361b17a307f78459e2bd94993b8381b07",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "minimax"
+          ]
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "79a73fd2b1ef9cf3ee5ce4827abd922466865a3343df7695ddef8833ec306b18",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-05",
+      "msgstr": "_Smanji boje"
     }
   ],
   "qualifications": [
@@ -33414,6 +33567,74 @@
       "total_cost_usd": 0.002478,
       "latency_ms": 22953.821,
       "evidence_sha256": "4c114824886b2b0602b70c8667efd4d4d0796201b9dacb5cdc54e21dca1ff921"
+    },
+    {
+      "action": "gate",
+      "language": "hr",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2026-12-05T10:48:56+00:00",
+      "winning_deployment": "opencode/deepseek-v4.1-flash",
+      "winning_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "proposers": [
+        "opencode/deepseek-v4.1-flash",
+        "opencode/minimax-m3"
+      ],
+      "call_count": 2,
+      "total_cost_usd": 0.0002,
+      "latency_ms": 3337.62,
+      "evidence_sha256": "2b6b2248803ef25fb2d56de4e2a95023945804e004e09b2e99bc347796d0902c"
+    },
+    {
+      "action": "gate",
+      "language": "hr",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2026-12-05T10:49:13+00:00",
+      "winning_deployment": "opencode/deepseek-v4.1-flash",
+      "winning_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "proposers": [
+        "opencode/deepseek-v4.1-flash",
+        "opencode/minimax-m3"
+      ],
+      "call_count": 3,
+      "total_cost_usd": 0.003261,
+      "latency_ms": 18396.494,
+      "evidence_sha256": "ff75f15e13d63143c1d93ae791c600b6af116e966fdac2b03b2bbbc99686c5b9"
+    },
+    {
+      "action": "gate",
+      "language": "hr",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2026-12-05T10:49:35+00:00",
+      "winning_deployment": "opencode/deepseek-v4.1-flash",
+      "winning_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "proposers": [
+        "opencode/deepseek-v4.1-flash",
+        "opencode/minimax-m3"
+      ],
+      "call_count": 4,
+      "total_cost_usd": 0.006536,
+      "latency_ms": 26847.284,
+      "evidence_sha256": "ee377a53c07a4728abf144b232d0bd3db94d088f285a24994c08271bde7aa3cd"
+    },
+    {
+      "action": "gate",
+      "language": "hr",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2026-12-05T10:49:42+00:00",
+      "winning_deployment": "opencode/deepseek-v4.1-flash",
+      "winning_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "proposers": [
+        "opencode/deepseek-v4.1-flash",
+        "opencode/minimax-m3"
+      ],
+      "call_count": 2,
+      "total_cost_usd": 0.000838,
+      "latency_ms": 9552.4,
+      "evidence_sha256": "182afe2e86af0a0beb3f060e9fdc9bf8996c63194d5091f078e9e60c00e49e82"
     }
   ]
 }

@@ -20970,6 +20970,163 @@
       "deployment": "opencode/deepseek-v4.1-flash",
       "approval_date": "2026-11-26",
       "msgstr": "scantpaper kan styre vanlige eller arkmatede (ADF)-skannere med SANE via libimage-sane-perl, scanimage eller scanadf, og kan skanne flere sider samtidig."
+    },
+    {
+      "language": "nb",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null,
+      "translation_sha256": "6b54a622bd41453d3b377a9c21ed9da907e3025f1d8c77c1e5a3fae12ab699ec",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "minimax"
+          ]
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "ec3fe9abde0f34f0c05770701643f02c44535416374f87678620ca5631582513",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-05",
+      "msgstr": "Farger"
+    },
+    {
+      "language": "nb",
+      "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null,
+      "translation_sha256": "eea99034aa50671424f870ec867f80d55e05fdfbb788f15a8ec38c9de93977d1",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "minimax"
+          ]
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "83bf3bd893abf4b8bf9ab987713cae12abbb0714b4c12e2314615ec8274238dd",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-05",
+      "msgstr": "Reduser farger"
+    },
+    {
+      "language": "nb",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
+      "msgid_plural": null,
+      "translation_sha256": "3842e23462f8f5336fcbf3a2f845567908020e1e1da2cf647ee90d673eb61109",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "deployment": "opencode/glm-5.3",
+          "verdict": "B"
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "backtranslation": true,
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "361962203f59feef009e69718049a9e9a406e6d439455976a2c6efc37d62335f",
+      "model_release": "minimax/minimax-m3@2026-06-01",
+      "deployment": "opencode/minimax-m3",
+      "approval_date": "2026-12-05",
+      "msgstr": "Reduser hver side til maksimalt dette antallet farger. Færre farger gir mindre PDF-filer; 2, 4 og 16 farger er de mest effektive valgene."
+    },
+    {
+      "language": "nb",
+      "msgctxt": null,
+      "msgid": "_Reduce Colours",
+      "msgid_plural": null,
+      "translation_sha256": "bcba1c153558d8978600d699d699b3fdf20f284aead75a503d60fc5713b395e7",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "minimax"
+          ]
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "b4e55aed894574c0f8d3f046d51d49c6300bcaa8b68ca5ed79ea68ff39c8b121",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-05",
+      "msgstr": "_Reduser farger"
     }
   ],
   "qualifications": [
@@ -28811,6 +28968,74 @@
       "total_cost_usd": 0.003827,
       "latency_ms": 31131.687,
       "evidence_sha256": "314021862fc5eafbbfefc9ee6403e4a5e8cabd55533f7ac6e105e78e2bb5c6bc"
+    },
+    {
+      "action": "gate",
+      "language": "nb",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2026-12-05T10:54:09+00:00",
+      "winning_deployment": "opencode/deepseek-v4.1-flash",
+      "winning_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "proposers": [
+        "opencode/deepseek-v4.1-flash",
+        "opencode/minimax-m3"
+      ],
+      "call_count": 2,
+      "total_cost_usd": 0.000146,
+      "latency_ms": 3821.96,
+      "evidence_sha256": "5308326391ff1e75da5d8da22e9f94001e1d41b6f4259f169791c21a3cb8465c"
+    },
+    {
+      "action": "gate",
+      "language": "nb",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2026-12-05T10:54:14+00:00",
+      "winning_deployment": "opencode/deepseek-v4.1-flash",
+      "winning_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "proposers": [
+        "opencode/deepseek-v4.1-flash",
+        "opencode/minimax-m3"
+      ],
+      "call_count": 2,
+      "total_cost_usd": 0.000328,
+      "latency_ms": 7436.097,
+      "evidence_sha256": "5df464c5910a26e618c7e96b76eb4cdc429cd2b71961d4ddebd3fbc732235ac2"
+    },
+    {
+      "action": "gate",
+      "language": "nb",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2026-12-05T10:54:35+00:00",
+      "winning_deployment": "opencode/minimax-m3",
+      "winning_release": "minimax/minimax-m3@2026-06-01",
+      "proposers": [
+        "opencode/deepseek-v4.1-flash",
+        "opencode/minimax-m3"
+      ],
+      "call_count": 4,
+      "total_cost_usd": 0.005879,
+      "latency_ms": 25881.904,
+      "evidence_sha256": "c15467c93326cf0f9c2dfca6af49e9b44b6b5ac92e93a4fd20b7a601856bc5a9"
+    },
+    {
+      "action": "gate",
+      "language": "nb",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2026-12-05T10:54:38+00:00",
+      "winning_deployment": "opencode/deepseek-v4.1-flash",
+      "winning_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "proposers": [
+        "opencode/deepseek-v4.1-flash",
+        "opencode/minimax-m3"
+      ],
+      "call_count": 2,
+      "total_cost_usd": 0.000399,
+      "latency_ms": 5372.574,
+      "evidence_sha256": "ab10ed0e98bf80c83e0d43e64493d5ac0a02c1e644be9cb95f7a97d82d6ff775"
     }
   ]
 }

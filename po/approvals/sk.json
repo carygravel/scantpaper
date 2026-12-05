@@ -16321,6 +16321,159 @@
       "deployment": "opencode/deepseek-v4.1-flash",
       "approval_date": "2026-11-26",
       "msgstr": "Grafické rozhranie na vytváranie PDF alebo DjVu zo skenovaných dokumentov"
+    },
+    {
+      "language": "sk",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null,
+      "translation_sha256": "7d2f637a98eab3689ecf18593a8806a9d5681f563c7b61a10f0a49b8d4892eeb",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "minimax"
+          ]
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "2a1e4d71700e29f96450106bf0d7129a6933089c720b3ffc3a984242cb953e55",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-05",
+      "msgstr": "Farby"
+    },
+    {
+      "language": "sk",
+      "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null,
+      "translation_sha256": "10e8a1cf618e2fe1642f16f3dd0e72c1bd1da602871a5c78db86c47d0169a4a3",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "deployment": "opencode/glm-5.3",
+          "verdict": "A"
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "65a7df1aa755566979a83e367ddb33c7da815a2cbda767f002e38626d498530c",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-05",
+      "msgstr": "Znížiť počet farieb"
+    },
+    {
+      "language": "sk",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
+      "msgid_plural": null,
+      "translation_sha256": "1e56f82c450003987b46f059357b083ca221ca3382030bd1fbe40c902cc7995f",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "deployment": "opencode/glm-5.3",
+          "verdict": "B"
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "backtranslation": true,
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "287732c7519a2e6d456cca469bc68d5e1adfaa923526bb9e3a6d49e363300389",
+      "model_release": "minimax/minimax-m3@2026-06-01",
+      "deployment": "opencode/minimax-m3",
+      "approval_date": "2026-12-05",
+      "msgstr": "Znížte počet farieb na každej strane na maximálne toľko. Menej farieb vytvára menšie súbory PDF; 2, 4 a 16 farieb sú najefektívnejšie voľby."
+    },
+    {
+      "language": "sk",
+      "msgctxt": null,
+      "msgid": "_Reduce Colours",
+      "msgid_plural": null,
+      "translation_sha256": "7f9b68bfc3705abc94c6a52e988c828841bb78f1e82c9f73793eb5b834380c4f",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "minimax"
+          ]
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "fac647f64adf2f46c438a4de59138daba3607b2cdfdeafb027c717c1abf98fa3",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-05",
+      "msgstr": "_Znížiť farby"
     }
   ],
   "qualifications": [
@@ -20915,6 +21068,74 @@
       "total_cost_usd": 0.001744,
       "latency_ms": 20898.464,
       "evidence_sha256": "968d67e746afb5e0eee434287ed4b704a72fa6c6152be29850c63c17b517ccf2"
+    },
+    {
+      "action": "gate",
+      "language": "sk",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2026-12-05T11:02:38+00:00",
+      "winning_deployment": "opencode/deepseek-v4.1-flash",
+      "winning_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "proposers": [
+        "opencode/deepseek-v4.1-flash",
+        "opencode/minimax-m3"
+      ],
+      "call_count": 2,
+      "total_cost_usd": 0.000126,
+      "latency_ms": 2705.435,
+      "evidence_sha256": "12ac2d57500cd39f9022d6cfb56b84e8343c7224ad4d1abab4008ade15043de7"
+    },
+    {
+      "action": "gate",
+      "language": "sk",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2026-12-05T11:02:48+00:00",
+      "winning_deployment": "opencode/deepseek-v4.1-flash",
+      "winning_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "proposers": [
+        "opencode/deepseek-v4.1-flash",
+        "opencode/minimax-m3"
+      ],
+      "call_count": 3,
+      "total_cost_usd": 0.001615,
+      "latency_ms": 11956.774,
+      "evidence_sha256": "1df08c426b6470a2364ce03c06d0483e67ac4f12fd86dd452bdecb1afdac2ed8"
+    },
+    {
+      "action": "gate",
+      "language": "sk",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2026-12-05T11:03:18+00:00",
+      "winning_deployment": "opencode/minimax-m3",
+      "winning_release": "minimax/minimax-m3@2026-06-01",
+      "proposers": [
+        "opencode/deepseek-v4.1-flash",
+        "opencode/minimax-m3"
+      ],
+      "call_count": 4,
+      "total_cost_usd": 0.01195,
+      "latency_ms": 33961.1,
+      "evidence_sha256": "ceb55848d1256a17c8cc57aca39a26ecf7e05dbe8ddb93b922ed5b8079405e79"
+    },
+    {
+      "action": "gate",
+      "language": "sk",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2026-12-05T11:03:26+00:00",
+      "winning_deployment": "opencode/deepseek-v4.1-flash",
+      "winning_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "proposers": [
+        "opencode/deepseek-v4.1-flash",
+        "opencode/minimax-m3"
+      ],
+      "call_count": 2,
+      "total_cost_usd": 0.001294,
+      "latency_ms": 12195.298,
+      "evidence_sha256": "0bb280c33e28a0639a305031301e7848ac12e551bbedad6f53e6753e3f06f5ce"
     }
   ]
 }

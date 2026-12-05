@@ -20362,6 +20362,237 @@
       "deployment": "opencode/deepseek-v4.1-flash",
       "approval_date": "2026-11-26",
       "msgstr": "可以使用 OCR 识别扫描件中的文本，并将输出嵌入到 PDF 或 DjVu 中。"
+    },
+    {
+      "language": "zh_CN",
+      "msgctxt": null,
+      "msgid": "%(variable)s names a file that cannot be read: %(path)s",
+      "msgid_plural": null,
+      "translation_sha256": "6f46931b724df0422068bca270339ed8c8ec58828130f5d44cf0d023a0e7def3",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "deployment": "opencode/glm-5.3",
+          "verdict": "A"
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "backtranslation": true,
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "0222c762c304705dbe9b7812cd899c6cda58e77895bcba7be736b313beea37a7",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-05",
+      "msgstr": "%(variable)s 指定的文件无法读取：%(path)s"
+    },
+    {
+      "language": "zh_CN",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null,
+      "translation_sha256": "bc4d307179a68c5ca155121c0dbee5d97738a03a9e383af3735a4675f78bac59",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "minimax"
+          ]
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "04ea284a3e7578650faffdcad41624180ff695e87a85182cde05e6a418dc0438",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-05",
+      "msgstr": "颜色"
+    },
+    {
+      "language": "zh_CN",
+      "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null,
+      "translation_sha256": "6605f014e7512a76fb96f2aedf1f7079fa0a4fb537cbed4f29b3389ce46a71c7",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "minimax"
+          ]
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "fe70c46320e7e8899a54ddabfa1879ecf8793ad26d17d8e08f95199a159ee69d",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-05",
+      "msgstr": "减少颜色"
+    },
+    {
+      "language": "zh_CN",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
+      "msgid_plural": null,
+      "translation_sha256": "e497068293b6d154efe5c75f6dd9c2143db9f55e30a47cf5f57e2c67620849b6",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "deployment": "opencode/glm-5.3",
+          "verdict": "B"
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "backtranslation": true,
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "f670ee794a1e68733a80f909c22772ba6c6808d245e67413d04ca1d01b439feb",
+      "model_release": "minimax/minimax-m3@2026-06-01",
+      "deployment": "opencode/minimax-m3",
+      "approval_date": "2026-12-05",
+      "msgstr": "将每页颜色数量减少到不超过此值。颜色越少，生成的 PDF 文件越小；2、4 和 16 色是最高效的选择。"
+    },
+    {
+      "language": "zh_CN",
+      "msgctxt": null,
+      "msgid": "Compress bilevel images with JBIG2 encoding.",
+      "msgid_plural": null,
+      "translation_sha256": "5550404e137a37e6934377804b72a992e1a5f287f70142e4e74b6eb6a364c660",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "minimax"
+          ]
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "backtranslation": true,
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "78a411cf16f186eb01189d18ae25cb35973ed59e653009f9642cec476c9467e5",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-05",
+      "msgstr": "使用 JBIG2 编码压缩二值图像。"
+    },
+    {
+      "language": "zh_CN",
+      "msgctxt": null,
+      "msgid": "_Reduce Colours",
+      "msgid_plural": null,
+      "translation_sha256": "808cf98e1b8e3a7c63fec746f1c289a5fd22e1620dbf82e2dd8ede3559ea032d",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "deployment": "opencode/glm-5.3",
+          "verdict": "A"
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "9f56f9fe4f7c4674b238fe4f6e58e46388e756d7efc9406259fd37b9bcfda146",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-05",
+      "msgstr": "减少颜色(_R)"
     }
   ],
   "qualifications": [
@@ -28254,6 +28485,176 @@
       "total_cost_usd": 0.002503,
       "latency_ms": 21195.673,
       "evidence_sha256": "474e6e228d32027c5bc3f17451575cef90f821db2c29f5badc2b62961e1c772e"
+    },
+    {
+      "action": "gate",
+      "language": "zh_CN",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2026-12-05T11:09:53+00:00",
+      "winning_deployment": "opencode/deepseek-v4.1-flash",
+      "winning_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "proposers": [
+        "opencode/deepseek-v4.1-flash",
+        "opencode/minimax-m3"
+      ],
+      "call_count": 4,
+      "total_cost_usd": 0.004148,
+      "latency_ms": 23093.82,
+      "evidence_sha256": "a73d4c92049022e6f949aa04d055052b7ae6f6cb019ac363efcb92e06c246a65"
+    },
+    {
+      "action": "gate",
+      "language": "zh_CN",
+      "outcome": "abstained",
+      "reason": "back-translation changed the meaning",
+      "timestamp": "2026-12-05T11:10:12+00:00",
+      "winning_deployment": null,
+      "winning_release": null,
+      "proposers": [
+        "opencode/deepseek-v4.1-flash",
+        "opencode/minimax-m3"
+      ],
+      "call_count": 4,
+      "total_cost_usd": 0.00658,
+      "latency_ms": 21326.611,
+      "evidence_sha256": "bb55a1eb877cc539b21a1a293b9a5894286ea3a603eb9050d318c2fe40c9ee47"
+    },
+    {
+      "action": "gate",
+      "language": "zh_CN",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2026-12-05T11:10:14+00:00",
+      "winning_deployment": "opencode/deepseek-v4.1-flash",
+      "winning_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "proposers": [
+        "opencode/deepseek-v4.1-flash",
+        "opencode/minimax-m3"
+      ],
+      "call_count": 2,
+      "total_cost_usd": 0.000171,
+      "latency_ms": 3234.677,
+      "evidence_sha256": "b0d7efead10d88a542306b3635c7352b4fb212c5a5e07f363a6c9594aa7756e8"
+    },
+    {
+      "action": "gate",
+      "language": "zh_CN",
+      "outcome": "abstained",
+      "reason": "back-translation changed the meaning",
+      "timestamp": "2026-12-05T11:10:21+00:00",
+      "winning_deployment": null,
+      "winning_release": null,
+      "proposers": [
+        "opencode/deepseek-v4.1-flash",
+        "opencode/minimax-m3"
+      ],
+      "call_count": 3,
+      "total_cost_usd": 0.001665,
+      "latency_ms": 8323.646,
+      "evidence_sha256": "18ec0de099acfb0eb00ea5761eb9b18f5f087a735a0ee4618bb801f93dd8a6c1"
+    },
+    {
+      "action": "gate",
+      "language": "zh_CN",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2026-12-05T11:10:24+00:00",
+      "winning_deployment": "opencode/deepseek-v4.1-flash",
+      "winning_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "proposers": [
+        "opencode/deepseek-v4.1-flash",
+        "opencode/minimax-m3"
+      ],
+      "call_count": 2,
+      "total_cost_usd": 0.00037,
+      "latency_ms": 4468.111,
+      "evidence_sha256": "68b2aadbe0d63c1d0d7200ba759ce0af833500a6e4bd92375d640e536f361631"
+    },
+    {
+      "action": "gate",
+      "language": "zh_CN",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2026-12-05T11:10:36+00:00",
+      "winning_deployment": "opencode/minimax-m3",
+      "winning_release": "minimax/minimax-m3@2026-06-01",
+      "proposers": [
+        "opencode/deepseek-v4.1-flash",
+        "opencode/minimax-m3"
+      ],
+      "call_count": 4,
+      "total_cost_usd": 0.004936,
+      "latency_ms": 14450.085,
+      "evidence_sha256": "fbab16bfdd16eff859858ec7ad179c18e9c7cf7cbd1f707b75baace0e0e06784"
+    },
+    {
+      "action": "gate",
+      "language": "zh_CN",
+      "outcome": "abstained",
+      "reason": "judge timed out",
+      "timestamp": "2026-12-05T11:12:43+00:00",
+      "winning_deployment": null,
+      "winning_release": null,
+      "proposers": [
+        "opencode/deepseek-v4.1-flash",
+        "opencode/minimax-m3"
+      ],
+      "call_count": 2,
+      "total_cost_usd": 0.001265,
+      "latency_ms": 10162.119,
+      "evidence_sha256": "c085df8f491dffeea34a1fe3f6b2db7bb0e4eba8d4523c8994b158d7e46d8feb"
+    },
+    {
+      "action": "gate",
+      "language": "zh_CN",
+      "outcome": "abstained",
+      "reason": "back-translation changed the meaning",
+      "timestamp": "2026-12-05T11:14:53+00:00",
+      "winning_deployment": null,
+      "winning_release": null,
+      "proposers": [
+        "opencode/deepseek-v4.1-flash",
+        "opencode/minimax-m3"
+      ],
+      "call_count": 4,
+      "total_cost_usd": 0.004043,
+      "latency_ms": 13466.422,
+      "evidence_sha256": "09372d9c7c7bdd17d6b8244b27bda9f2f729a9320a2a93a9cae463d7015a9371"
+    },
+    {
+      "action": "gate",
+      "language": "zh_CN",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2026-12-05T11:15:00+00:00",
+      "winning_deployment": "opencode/deepseek-v4.1-flash",
+      "winning_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "proposers": [
+        "opencode/deepseek-v4.1-flash",
+        "opencode/minimax-m3"
+      ],
+      "call_count": 3,
+      "total_cost_usd": 0.002277,
+      "latency_ms": 9304.26,
+      "evidence_sha256": "40dfc161307b45799e615ecd76e56478fbcba38700c72e057cecb16ba0ce5f5b"
+    },
+    {
+      "action": "gate",
+      "language": "zh_CN",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2026-12-05T11:15:21+00:00",
+      "winning_deployment": "opencode/deepseek-v4.1-flash",
+      "winning_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "proposers": [
+        "opencode/deepseek-v4.1-flash",
+        "opencode/minimax-m3"
+      ],
+      "call_count": 3,
+      "total_cost_usd": 0.003854,
+      "latency_ms": 27646.707,
+      "evidence_sha256": "7c421da9be78eedc2b38db7b4ee9c255dd211ce6f5c6ea488bb5b6822619a635"
     }
   ]
 }

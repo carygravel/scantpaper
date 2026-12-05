@@ -66,67 +66,67 @@ msgstr ""
 "Sortutako dokumentua PDF, DjVu, orrialde anitzeko TIFF fitxategi edo "
 "orrialde bakarreko irudi-fitxategi gisa gorde daiteke."
 
-#: org.scantpaper.desktop:4
+#: org.scantpaper.desktop:3
 #, fuzzy
 msgid "A GUI to aid the scan-to-PDF process"
 msgstr "PDFra eskaneatzeko prozesuan laguntzeko GUIa"
 
-#: app_window.py:751
+#: app_window.py:758
 msgid "Warning: missing packages"
 msgstr "Abisua: paketeak galdu dira"
 
-#: app_window.py:827
+#: app_window.py:834
 msgid "Image"
 msgstr "Irudia"
 
-#: app_window.py:828 layer.py:197
+#: app_window.py:835 layer.py:197
 msgid "Text layer"
 msgstr "Testu-geruza"
 
-#: app_window.py:830
+#: app_window.py:837
 msgid "Annotations"
 msgstr "Anotazioak"
 
-#: app_window.py:1294
+#: app_window.py:1302
 #, python-format
 msgid "%(mb)dMb free in %(name)s."
 msgid_plural "%(mb)dMb free in %(name)s."
 msgstr[0] "%(mb)dMb libre %(name)s(e)n."
 msgstr[1] "%(mb)dMb libre %(name)s(e)n."
 
-#: app_window.py:1322 helpers.py:531
+#: app_window.py:1330 helpers.py:531
 msgid "Messages"
 msgstr "Mezuak"
 
-#: app_window.py:1405
+#: app_window.py:1413
 msgid "Error opening the last device used."
 msgstr "Errorea erabilitako azken gailua irekitzean."
 
-#: app_window.py:1407
+#: app_window.py:1415
 msgid "There was an error opening the last device used."
 msgstr "Errore bat gertatu da erabilitako azken gailua irekitzean."
 
-#: app_window.py:1410
+#: app_window.py:1418
 msgid "Whoops! I forgot to turn it on. Try again now."
 msgstr "Ups! Piztea ahaztu zait. Saiatu berriro orain."
 
-#: app_window.py:1416 dialog/scan.py:534
+#: app_window.py:1424 dialog/scan.py:534
 msgid "Rescan for devices"
 msgstr "Berriro eskaneatu gailuen bila"
 
-#: app_window.py:1419
+#: app_window.py:1427
 msgid "Restart scantpaper."
 msgstr "Berrabiarazi scantpaper."
 
-#: app_window.py:1423
+#: app_window.py:1431
 msgid "Just ignore the error. I don't need the scanner yet."
 msgstr "Ez ikusi errorea. Ez dut oraindik eskanerraren beharrik."
 
-#: app_window.py:1427 dialog/preferences.py:189
+#: app_window.py:1435 dialog/preferences.py:189
 msgid "Cache device list"
 msgstr "Gailuen zerrenda cachean gorde"
 
-#: app_window.py:1430 dialog/__init__.py:214 session_mixins.py:524
+#: app_window.py:1438 dialog/__init__.py:214 session_mixins.py:524
 msgid "Don't show this message again"
 msgstr "Ez erakutsi mezu hau berriro"
 
@@ -142,23 +142,23 @@ msgstr "Orrialderik ez prozesatzeko"
 msgid "No pages selected"
 msgstr "Orrialderik ez hautaturik"
 
-#: config.py:113
+#: config.py:119
 msgid "A3"
 msgstr "A3"
 
-#: config.py:119
+#: config.py:125
 msgid "A4"
 msgstr "A4 formatua ( 8.27 × 11.69 hazbete)"
 
-#: config.py:125
+#: config.py:131
 msgid "US Letter"
 msgstr "US Letter formatua"
 
-#: config.py:131
+#: config.py:137
 msgid "US Legal"
 msgstr "US Legal formatua"
 
-#: config.py:276
+#: config.py:282
 #, python-format
 msgid ""
 "The setting %(key)s is %(value)r and cannot be used as %(type)s, so it has "
@@ -167,7 +167,7 @@ msgstr ""
 "%(key)s ezarpena %(value)r da eta ezin da %(type)s gisa erabili, beraz, "
 "aldatu gabe utzi da."
 
-#: config.py:312
+#: config.py:318
 #, python-format
 msgid ""
 "The settings file %(filename)s could not be read in full. These settings "
@@ -178,7 +178,7 @@ msgstr ""
 "leheneratu dira: %(settings)s. Gainerakoak beren balio lehenetsietara "
 "berrezarri dira. Babeskopia bat %(backup)s izenarekin gorde da."
 
-#: config.py:323
+#: config.py:329
 #, python-format
 msgid ""
 "The settings file %(filename)s could not be read, so all settings have been "
@@ -189,7 +189,7 @@ msgstr ""
 " lehenetsitara berrezarri dira. Jatorrizko fitxategiaren babeskopia "
 "%(backup)s gisa gorde da."
 
-#: dependencies.py:166 tests/test_app_window.py:880
+#: dependencies.py:166 tests/test_app_window.py:936
 msgid "Save image and Save as PDF both require imagemagick"
 msgstr "Gorde irudia eta Gorde PDF gisa, biek imagemagick behar dute"
 
@@ -197,7 +197,7 @@ msgstr "Gorde irudia eta Gorde PDF gisa, biek imagemagick behar dute"
 msgid "Save image requires libtiff"
 msgstr "Irudia gordetzeak libtiff behar du"
 
-#: dependencies.py:178 tests/test_app_window.py:881
+#: dependencies.py:178 tests/test_app_window.py:937
 msgid "Save as DjVu requires djvulibre-bin"
 msgstr "DjVu gisa gordetzeak djvulibre-bin behar du"
 
@@ -206,19 +206,19 @@ msgstr "DjVu gisa gordetzeak djvulibre-bin behar du"
 msgid "Email as PDF requires xdg-email"
 msgstr "PDFa posta elektronikoz bidaltzeko xdg-email behar da"
 
-#: dependencies.py:189 tests/test_app_window.py:882
+#: dependencies.py:189 tests/test_app_window.py:938
 msgid "unpaper missing"
 msgstr "unpaper falta da"
 
-#: dependencies.py:191 tests/test_app_window.py:883
+#: dependencies.py:191 tests/test_app_window.py:939
 msgid "OCR requires tesseract"
 msgstr "OCR-k tesseract behar du"
 
-#: dependencies.py:196 tests/test_app_window.py:884
+#: dependencies.py:196 tests/test_app_window.py:940
 msgid "PDF encryption requires qpdf"
 msgstr "PDF zifratzeak qpdf behar du"
 
-#: dependencies.py:202 tests/test_app_window.py:885
+#: dependencies.py:202 tests/test_app_window.py:941
 msgid "JBIG2 PDF compression requires jbig2"
 msgstr "JBIG2 PDF konpresioak jbig2 behar du"
 
@@ -326,7 +326,7 @@ msgstr "Moztutako zatiaren altuera."
 msgid "Crop"
 msgstr "Moztu"
 
-#: dialog/crop.py:161 tools_menu_mixins.py:286
+#: dialog/crop.py:161 tools_menu_mixins.py:353
 msgid "pixels"
 msgstr "pixel"
 
@@ -345,18 +345,19 @@ msgstr "Orrialdeak hOCR orrialdeekin parekatzen dira ordenan."
 
 #: dialog/importhocr.py:62 dialog/preferences.py:84 dialog/save.py:869
 #: edit_menu_mixins.py:123 layer.py:256 scan_menu_item_mixins.py:455
-#: tests/test_dialog_buttons.py:53 tools_menu_mixins.py:650
-#: tools_menu_mixins.py:721 tools_menu_mixins.py:824 tools_menu_mixins.py:990
+#: tests/test_dialog_buttons.py:53 tools_menu_mixins.py:717
+#: tools_menu_mixins.py:788 tools_menu_mixins.py:891 tools_menu_mixins.py:1057
 msgid "_OK"
 msgstr "_Ados"
 
 #: dialog/importhocr.py:62 dialog/preferences.py:84 dialog/save.py:870
 #: edit_menu_mixins.py:123 file_menu_mixins.py:410 layer.py:259 progress.py:43
 #: scan_menu_item_mixins.py:456 session_mixins.py:173
-#: tests/test_dialog_buttons.py:53 tools_menu_mixins.py:157
-#: tools_menu_mixins.py:227 tools_menu_mixins.py:265 tools_menu_mixins.py:368
-#: tools_menu_mixins.py:410 tools_menu_mixins.py:543 tools_menu_mixins.py:650
-#: tools_menu_mixins.py:721 tools_menu_mixins.py:824 tools_menu_mixins.py:990
+#: tests/test_dialog_buttons.py:53 tools_menu_mixins.py:158
+#: tools_menu_mixins.py:224 tools_menu_mixins.py:294 tools_menu_mixins.py:332
+#: tools_menu_mixins.py:435 tools_menu_mixins.py:477 tools_menu_mixins.py:610
+#: tools_menu_mixins.py:717 tools_menu_mixins.py:788 tools_menu_mixins.py:891
+#: tools_menu_mixins.py:1057
 msgid "_Cancel"
 msgstr "_Utzi"
 
@@ -1189,7 +1190,7 @@ msgid "Scan profiles"
 msgstr "Eskaneatze profilak"
 
 #: dialog/scan.py:481 file_menu_mixins.py:344 file_menu_mixins.py:828
-#: tests/test_icon_buttons.py:117 app.ui:120 app.ui:250 app.ui:540
+#: tests/test_icon_buttons.py:117 app.ui:120 app.ui:250 app.ui:544
 msgid "Save"
 msgstr "Gorde"
 
@@ -1419,16 +1420,16 @@ msgstr "hOCR orrialdea %(current)i inportatzen, %(total)i(e)tik"
 msgid "Analysing page %(current)i of %(total)i"
 msgstr "Orrialdea aztertzen: %(current)i / %(total)i"
 
-#: docthread.py:1800
+#: docthread.py:1837
 msgid "No tesseract language specified"
 msgstr "Ez da tesseract hizkuntzarik zehaztu"
 
-#: docthread.py:1832
+#: docthread.py:1869
 #, python-format
 msgid "Failed to initialise OCR with the %(mode)s engine mode: %(error)s"
 msgstr "Ezin izan da OCR hasieratu %(mode)s motor moduarekin: %(error)s"
 
-#: docthread.py:1844 postprocess_controls.py:605
+#: docthread.py:1881 postprocess_controls.py:605
 #, python-format
 msgid "Unknown Tesseract option: %(variable)s"
 msgstr "Tesseract aukera ezezaguna: %(variable)s"
@@ -1852,7 +1853,7 @@ msgstr ""
 "Kontrastea handitu OCR erabili baino lehen. Honek ez dio bilduman gordetako "
 "irudiei kalte egingo, OCR motorrari lagundu ahal dio."
 
-#: postprocess_controls.py:520 tools_menu_mixins.py:122
+#: postprocess_controls.py:520 tools_menu_mixins.py:123
 msgid ""
 "Pixels that differ from the paper colour by more than this percentage are "
 "rendered black. Higher values only keep stronger marks."
@@ -1980,28 +1981,28 @@ msgstr "%(current)i / %(total)i prozesua (%(process)s)"
 msgid "Process %(current)i of %(total)i"
 msgstr "%(current)i/%(total)i prozesatzen"
 
-#: savethread.py:210
+#: savethread.py:213
 msgid "Processing PDF"
 msgstr "PDFa prozesatzen"
 
-#: savethread.py:283
+#: savethread.py:286
 msgid "Embedding text layer"
 msgstr "Testu-geruza txertatzen"
 
-#: savethread.py:341
+#: savethread.py:344
 msgid "Setting up PDF"
 msgstr "PDFa doitzen"
 
-#: savethread.py:409 tests/test_savethread.py:1822
+#: savethread.py:412 tests/test_savethread.py:1836
 msgid "Converting to JBIG2"
 msgstr "JBIG2ra bihurtzen"
 
-#: savethread.py:447 savethread.py:615
+#: savethread.py:450 savethread.py:627
 #, python-format
 msgid "Writing page %(current)i of %(total)i"
 msgstr "%(total)i orrialdetik %(current)i. orrialdea idazten"
 
-#: savethread.py:498
+#: savethread.py:510
 #, python-format
 msgid ""
 "The estimated PDF size (%.1f GiB) exceeds 2 GiB. Please save fewer pages."
@@ -2009,38 +2010,38 @@ msgstr ""
 "PDFaren estimatutako tamaina (%.1f GiB) 2 GiB baino handiagoa da.  Mesedez, "
 "gorde orrialde gutxiago."
 
-#: savethread.py:521 tests/test_savethread.py:1599
+#: savethread.py:533 tests/test_savethread.py:1613
 msgid "Writing PDF"
 msgstr "PDFa idazten"
 
-#: savethread.py:571
+#: savethread.py:583
 msgid "Converting to PS"
 msgstr "Bihurtzen PS (postscript) horretara"
 
-#: savethread.py:584
+#: savethread.py:596
 #, python-format
 msgid "Error converting PDF to PS: %s"
 msgstr "Errorea PDFa PSra bihurtzean: %s"
 
-#: savethread.py:628
+#: savethread.py:640
 msgid "Merging DjVu"
 msgstr "Batu DjVu"
 
-#: savethread.py:635
+#: savethread.py:647
 #, python-format
 msgid "Error merging DjVu: %s"
 msgstr "Errorea DjVu batzean: %s"
 
-#: savethread.py:729
+#: savethread.py:741
 #, python-format
 msgid "Error converting TIFF to PS: %s"
 msgstr "Errorea TIFF PSra bihurtzean: %s"
 
-#: savethread.py:877
+#: savethread.py:889
 msgid "Error copying page"
 msgstr "Errorea orrialdea kopiatzerakoan"
 
-#: savethread.py:948 tools_menu_mixins.py:840
+#: savethread.py:960 tools_menu_mixins.py:907
 #, python-format
 msgid ""
 "Batch mode cannot be used with '%(tool)s' because it uses %(variable)s. Run "
@@ -2049,7 +2050,7 @@ msgstr ""
 "Lote modua ezin da erabili '%(tool)s'-rekin, %(variable)s erabiltzen "
 "duelako. Exekutatu orrialde bat aldi bakoitzean horren ordez."
 
-#: savethread.py:1009
+#: savethread.py:1021
 msgid ""
 "No pages were modified. If the tool was already running (for example GIMP), "
 "it may have opened the images in the existing instance."
@@ -2057,31 +2058,31 @@ msgstr ""
 "Ez da orrialderik aldatu. Tresna jada martxan bazegoen (adibidez, GIMP), "
 "baliteke irudiak lehendik dagoen instantzian ireki izana."
 
-#: savethread.py:1018
+#: savethread.py:1030
 #, python-format
 msgid "'%(tool)s' failed with status %(status)s."
 msgstr "'%(tool)s'(e)k huts egin du %(status)s egoerarekin."
 
-#: savethread.py:1024
+#: savethread.py:1036
 #, python-format
 msgid "Error running '%(tool)s': %(error)s."
 msgstr "Errorea '%(tool)s' exekutatzean: %(error)s."
 
-#: savethread.py:1294
+#: savethread.py:1316
 #, python-format
 msgid "Error prepending PDF: %s"
 msgstr "Errorea PDFa aurretik gehitzean: %s"
 
-#: savethread.py:1302
+#: savethread.py:1324
 #, python-format
 msgid "Error appending PDF: %s"
 msgstr "Errorea PDFa eranstean: %s"
 
-#: savethread.py:1311
+#: savethread.py:1333
 msgid "Error creating backup of PDF"
 msgstr "Errorea PDFaren babeskopia sortzean"
 
-#: savethread.py:1385
+#: savethread.py:1407
 #, python-format
 msgid "Error encrypting PDF: %s"
 msgstr "Errorea PDFa zifratzean: %s"
@@ -2315,38 +2316,38 @@ msgstr "Legatua"
 msgid "Combined"
 msgstr "Konbinatua"
 
-#: tesseract.py:260
+#: tesseract.py:262
 #, python-format
 msgid "The tessdata directory does not exist: %(path)s"
 msgstr "tessdata direktorioa ez da existitzen: %(path)s"
 
-#: tesseract.py:262
+#: tesseract.py:264
 #, python-format
 msgid "The tessdata path is not a directory: %(path)s"
 msgstr "tessdata bidea ez da direktorio bat: %(path)s"
 
-#: tesseract.py:264
+#: tesseract.py:266
 #, python-format
 msgid "The tessdata directory cannot be read: %(path)s"
 msgstr "Tessdata direktorioa ezin da irakurri: %(path)s"
 
-#: tesseract.py:268
+#: tesseract.py:270
 #, python-format
 msgid ""
 "No Tesseract language data was found in the tessdata directory: %(path)s"
 msgstr ""
 "Ez da Tesseract hizkuntza-daturik aurkitu tessdata direktorioan: %(path)s"
 
-#: tesseract.py:272
+#: tesseract.py:274
 #, python-format
 msgid "Did you mean %(path)s?"
 msgstr "%(path)s esan nahi duzu?"
 
-#: tesseract.py:322
+#: tesseract.py:324
 msgid "tessdata directory not found"
 msgstr "tessdata direktorioa ez da aurkitu"
 
-#: tesseract.py:388
+#: tesseract.py:390
 #, python-format
 msgid ""
 "'%(flag)s' is a Tesseract command-line option; this field accepts engine "
@@ -2355,7 +2356,7 @@ msgstr ""
 "'%(flag)s' Tesseract-en komando-lerroko aukera bat da; eremu honek motor-"
 "parametroak onartzen ditu name=value forman soilik."
 
-#: tesseract.py:393
+#: tesseract.py:395
 #, python-format
 msgid ""
 "'%(flag)s' is a Tesseract command-line option; use '%(variable)s=%(value)s' "
@@ -2364,29 +2365,29 @@ msgstr ""
 "'%(flag)s' Tesseract komando-lerroko aukera bat da; erabili "
 "'%(variable)s=%(value)s' horren ordez."
 
-#: tesseract.py:413 tesseract.py:420
+#: tesseract.py:415 tesseract.py:422
 #, python-format
 msgid "Invalid Tesseract option on line %(line)s: %(text)s"
 msgstr "Tesseract-en aukera baliogabea %(line)s lerroan: %(text)s"
 
-#: tesseract.py:435
+#: tesseract.py:437
 #, python-format
 msgid "%(variable)s names a file that does not exist: %(path)s"
 msgstr ""
 "%(variable)s(e)k existitzen ez den fitxategi bat izendatzen du: %(path)s"
 
-#: tesseract.py:440
+#: tesseract.py:442
 #, python-format
 msgid "%(variable)s names a file that cannot be read: %(path)s"
 msgstr ""
 "%(variable)s(e)k irakurri ezin den fitxategi bat izendatzen du: %(path)s"
 
-#: tesseract.py:567 tesseract.py:581 tesseract.py:594
+#: tesseract.py:569 tesseract.py:583 tesseract.py:596
 #, python-format
 msgid "You are using locale '%s'."
 msgstr "%s lokala erabiltzen ari zara."
 
-#: tesseract.py:570
+#: tesseract.py:572
 msgid ""
 "scantpaper does not currently know which tesseract language package would be"
 " necessary for that locale."
@@ -2394,13 +2395,13 @@ msgstr ""
 "scantpaperek ez daki une honetan zein tesseract hizkuntza-pakete beharko "
 "litzatekeen kokaleku horretarako."
 
-#: tesseract.py:574
+#: tesseract.py:576
 msgid "Please contact the developers to add support for that locale."
 msgstr ""
 "Mesedez, jarri harremanetan garatzaileekin hizkuntza horrentzako euskarria "
 "gehitzeko."
 
-#: tesseract.py:585
+#: tesseract.py:587
 #, python-format
 msgid ""
 "Please install tesseract package 'tesseract-ocr-%(package)s' and restart "
@@ -2410,135 +2411,153 @@ msgstr ""
 "berrabiarazi scantpaper, %(language)s hizkuntzarako OCRa tesseract-ekin "
 "egiteko."
 
-#: tesseract.py:596
+#: tesseract.py:598
 #, python-format
 msgid "There is no tesseract package for %s"
 msgstr "Ez dago tesseract paketerik %s(r)entzat"
 
-#: tesseract.py:598
+#: tesseract.py:600
 msgid "If this is in error, please contact the scantpaper developers."
 msgstr ""
 "Hau akatsa bada, jarri harremanetan scantpaper-en garatzaileekin, mesedez."
 
-#: tests/test_savethread.py:1589
+#: tests/test_savethread.py:1603
 msgid "Writing page"
 msgstr "Idazketa-orria"
 
-#: tools_menu_mixins.py:105 tools_menu_mixins.py:298
+#: tools_menu_mixins.py:106 tools_menu_mixins.py:365
 msgid "Threshold"
 msgstr "Atalasea (kontrastearen muga)"
 
-#: tools_menu_mixins.py:115
+#: tools_menu_mixins.py:116
 msgid "Ink strength"
 msgstr "Tintaren indarra"
 
-#: tools_menu_mixins.py:156 tools_menu_mixins.py:226 tools_menu_mixins.py:265
-#: tools_menu_mixins.py:368 tools_menu_mixins.py:410 tools_menu_mixins.py:533
+#: tools_menu_mixins.py:157 tools_menu_mixins.py:223 tools_menu_mixins.py:293
+#: tools_menu_mixins.py:332 tools_menu_mixins.py:435 tools_menu_mixins.py:477
+#: tools_menu_mixins.py:600
 msgid "_Apply"
 msgstr "_Aplikatu"
 
-#: tools_menu_mixins.py:168
+#: tools_menu_mixins.py:169
+msgid "Reduce Colours"
+msgstr "Murriztu Koloreak"
+
+#: tools_menu_mixins.py:177
+msgid "Colours"
+msgstr "Koloreak"
+
+#: tools_menu_mixins.py:183
+msgid ""
+"Reduce each page to at most this many colours. Fewer colours make smaller "
+"PDFs; 2, 4 and 16 colours are the most efficient choices."
+msgstr ""
+"Murriztu orri bakoitza gehienez kolore kopuru honetara. Kolore gutxiagok PDF"
+" txikiagoak egiten dituzte; 2, 4 eta 16 kolore dira aukerarik "
+"eraginkorrenak."
+
+#: tools_menu_mixins.py:235
 msgid "Brightness / Contrast"
 msgstr "Distira / Kontrastea"
 
-#: tools_menu_mixins.py:179
+#: tools_menu_mixins.py:246
 msgid "Brightness"
 msgstr "Distira"
 
-#: tools_menu_mixins.py:190
+#: tools_menu_mixins.py:257
 msgid "Contrast"
 msgstr "Kontrastea"
 
-#: tools_menu_mixins.py:236
+#: tools_menu_mixins.py:303
 msgid "Negate"
 msgstr "Negatiboa egin"
 
-#: tools_menu_mixins.py:273
+#: tools_menu_mixins.py:340
 msgid "Unsharp mask"
 msgstr "Desenfokatze-maskara"
 
-#: tools_menu_mixins.py:284
+#: tools_menu_mixins.py:351
 msgid "Radius"
 msgstr "Erradioa"
 
-#: tools_menu_mixins.py:288
+#: tools_menu_mixins.py:355
 msgid "Blur Radius."
 msgstr "Lausotze-erradioa."
 
-#: tools_menu_mixins.py:291
+#: tools_menu_mixins.py:358
 msgid "Percentage"
 msgstr "Ehunekoa"
 
-#: tools_menu_mixins.py:295
+#: tools_menu_mixins.py:362
 msgid "Unsharp strength, in percent."
 msgstr "Zorroztasunaren indarra, ehunekotan."
 
-#: tools_menu_mixins.py:303
+#: tools_menu_mixins.py:370
 msgid ""
 "Threshold controls the minimum brightness change that will be sharpened."
 msgstr "Atalaseak zorroztuko den distira-aldaketa minimoa kontrolatzen du."
 
-#: tools_menu_mixins.py:459
+#: tools_menu_mixins.py:526
 msgid "Split"
 msgstr "Zatitu"
 
-#: tools_menu_mixins.py:468
+#: tools_menu_mixins.py:535
 msgid "Direction"
 msgstr "Norabidea"
 
-#: tools_menu_mixins.py:473
+#: tools_menu_mixins.py:540
 msgid "Vertically"
 msgstr "Bertikalki"
 
-#: tools_menu_mixins.py:474
+#: tools_menu_mixins.py:541
 msgid "Split the page vertically into left and right pages."
 msgstr "Zatitu orria bertikalki ezkerreko eta eskuineko orrialdeetan."
 
-#: tools_menu_mixins.py:478
+#: tools_menu_mixins.py:545
 msgid "Horizontally"
 msgstr "Horizontalki"
 
-#: tools_menu_mixins.py:479
+#: tools_menu_mixins.py:546
 msgid "Split the page horizontally into top and bottom pages."
 msgstr "Zatitu orria horizontalki goiko eta beheko orrietan."
 
-#: tools_menu_mixins.py:502
+#: tools_menu_mixins.py:569
 msgid "Position"
 msgstr "Posizioa"
 
-#: tools_menu_mixins.py:605
+#: tools_menu_mixins.py:672
 msgid "unpaper"
 msgstr "unpaper (garbitu paper itxurako atzeko planoa)"
 
-#: tools_menu_mixins.py:664
+#: tools_menu_mixins.py:731
 msgid "OCR"
 msgstr "OCR (karaktere-ezagutze optikoa)"
 
-#: tools_menu_mixins.py:777
+#: tools_menu_mixins.py:844
 msgid "User-defined tools"
 msgstr "Erabiltzaileak hautaturiko tresnak"
 
-#: tools_menu_mixins.py:786
+#: tools_menu_mixins.py:853
 msgid "Selected tool"
 msgstr "Hautatutako tresna"
 
-#: tools_menu_mixins.py:790
+#: tools_menu_mixins.py:857
 msgid "Process selected pages at once"
 msgstr "Prozesatu hautatutako orrialdeak aldi berean"
 
-#: tools_menu_mixins.py:891 app.ui:125
+#: tools_menu_mixins.py:958 app.ui:125
 msgid "Email as PDF"
 msgstr "Bidali posta-e mezua PDF formatuarekin"
 
-#: tools_menu_mixins.py:970
+#: tools_menu_mixins.py:1037
 msgid "Error creating email"
 msgstr "Errorea posta-e mezua sortzerakoan"
 
-#: tools_menu_mixins.py:1026
+#: tools_menu_mixins.py:1093
 msgid "To aid the scan-to-PDF process"
 msgstr "Laguntzeko eskaneatze-bihurtu-PDF  prozesuan"
 
-#: tools_menu_mixins.py:1027
+#: tools_menu_mixins.py:1094
 msgid "Copyright 2006--2026 Jeffrey Ratcliffe"
 msgstr "Egile-eskubideak 2006--2026 Jeffrey Ratcliffe"
 
@@ -2781,15 +2800,15 @@ msgstr ""
 "eskalako irudi bat zuri-beltzeko irudi modura bihurtzen denean ere erabili "
 "ohi da."
 
-#: unpaper.py:370
+#: unpaper.py:373
 msgid "Deskew"
 msgstr "Desokertu"
 
-#: unpaper.py:374
+#: unpaper.py:377
 msgid "Border"
 msgstr "Ertza"
 
-#: unpaper.py:385
+#: unpaper.py:388
 msgid "Filters"
 msgstr "Iragazkiak"
 
@@ -2809,27 +2828,27 @@ msgstr "Hautatu & mugitu"
 msgid "Zoom 100%"
 msgstr "Zooma 100%"
 
-#: app.ui:40 app.ui:708
+#: app.ui:40 app.ui:712
 msgid "Zoom to fit"
 msgstr "Doitzeko zooma"
 
-#: app.ui:45 app.ui:718
+#: app.ui:45 app.ui:722
 msgid "Zoom in"
 msgstr "Handiagotu zooma"
 
-#: app.ui:50 app.ui:728
+#: app.ui:50 app.ui:732
 msgid "Zoom out"
 msgstr "Txikiagotu zooma"
 
-#: app.ui:58 app.ui:161 app.ui:427 app.ui:761 menu.ui:143
+#: app.ui:58 app.ui:161 app.ui:427 app.ui:765 menu.ui:143
 msgid "Rotate 90° clockwise"
 msgstr "Biratu 90º erlojuaren norabidean"
 
-#: app.ui:63 app.ui:166 app.ui:431 app.ui:751 menu.ui:147
+#: app.ui:63 app.ui:166 app.ui:431 app.ui:755 menu.ui:147
 msgid "Rotate 180°"
 msgstr "Biratu 180º"
 
-#: app.ui:68 app.ui:171 app.ui:435 app.ui:741 menu.ui:151
+#: app.ui:68 app.ui:171 app.ui:435 app.ui:745 menu.ui:151
 msgid "Rotate 90° anticlockwise"
 msgstr "Biratu 90º erlojuaren kontrako norabidean"
 
@@ -2845,7 +2864,7 @@ msgstr "Kopiatu"
 msgid "Paste"
 msgstr "Itsatsi"
 
-#: app.ui:130 app.ui:560
+#: app.ui:130 app.ui:564
 msgid "Print"
 msgstr "Inprimatu"
 
@@ -3033,115 +3052,119 @@ msgstr "_Tresnak"
 msgid "_Threshold"
 msgstr "_Muga"
 
-#: app.ui:448 menu.ui:164
+#: app.ui:448
+msgid "_Reduce Colours"
+msgstr "_Murriztu koloreak"
+
+#: app.ui:452 menu.ui:164
 msgid "_Brightness / Contrast"
 msgstr "_Argitasuna / Kontrastea"
 
-#: app.ui:452 menu.ui:168
+#: app.ui:456 menu.ui:168
 msgid "_Negate"
 msgstr "_Negatiboa egin"
 
-#: app.ui:456 menu.ui:172
+#: app.ui:460 menu.ui:172
 msgid "_Unsharp Mask"
 msgstr "_Fokatze maskara"
 
-#: app.ui:460 menu.ui:176
+#: app.ui:464 menu.ui:176
 msgid "_Crop"
 msgstr "_Moztu"
 
-#: app.ui:466 menu.ui:180
+#: app.ui:470 menu.ui:180
 msgid "_Clean up"
 msgstr "_Garbitu (ezabatu)"
 
-#: app.ui:470 menu.ui:184
+#: app.ui:474 menu.ui:184
 msgid "_Split"
 msgstr "_Zatitu"
 
-#: app.ui:474 menu.ui:188
+#: app.ui:478 menu.ui:188
 msgid "_OCR"
 msgstr "_OCR"
 
-#: app.ui:480 menu.ui:192
+#: app.ui:484 menu.ui:192
 msgid "U_ser-defined"
 msgstr "E_rabiltzaileak definitua"
 
-#: app.ui:485 app.ui:488 menu.ui:198 menu.ui:201
+#: app.ui:489 app.ui:492 menu.ui:198 menu.ui:201
 msgid "_Help"
 msgstr "_Laguntza"
 
-#: app.ui:492 menu.ui:205
+#: app.ui:496 menu.ui:205
 msgid "_About"
 msgstr "_Honi buruz"
 
-#: app.ui:510
+#: app.ui:514
 msgid "Clears all pages"
 msgstr "Ezabatu orrialde guztiak"
 
-#: app.ui:520
+#: app.ui:524
 msgid "Open images"
 msgstr "Ireki irudiak"
 
-#: app.ui:530
+#: app.ui:534
 msgid "Scan document"
 msgstr "Eskaneatu dokumentua"
 
-#: app.ui:550
+#: app.ui:554
 msgid "Attach as PDF to a new email"
 msgstr "Erantsi PDF legez posta-e mezu berri batean"
 
-#: app.ui:573
+#: app.ui:577
 msgid "Undo"
 msgstr "Desegin"
 
-#: app.ui:583
+#: app.ui:587
 msgid "Redo"
 msgstr "Berregin"
 
-#: app.ui:596
+#: app.ui:600
 msgid "Cut selection"
 msgstr "Ebaki hautapena"
 
-#: app.ui:606
+#: app.ui:610
 msgid "Copy selection"
 msgstr "Kopiatu hautapena"
 
-#: app.ui:616
+#: app.ui:620
 msgid "Paste selection"
 msgstr "Itsatsi hautapena"
 
-#: app.ui:626
+#: app.ui:630
 msgid "Delete selected pages"
 msgstr "Ezabatu hautaturiko orrialdeak"
 
-#: app.ui:639
+#: app.ui:643
 msgid "Select all pages"
 msgstr "Hautatu orrialde guztiak"
 
-#: app.ui:652
+#: app.ui:656
 msgid "Use the pan tool"
 msgstr "Erabili mugitzeko tresna"
 
-#: app.ui:663
+#: app.ui:667
 msgid "Use the rectangular selection tool"
 msgstr "Erabili erraktanguluak hautatzeko tresna"
 
-#: app.ui:674
+#: app.ui:678
 msgid "Use the combined select and pan tool"
 msgstr "Erabili hautatzeko eta desplazatzeko tresna konbinatua"
 
-#: app.ui:685
+#: app.ui:689
 msgid "Clear image selection"
 msgstr "Garbitu irudiaren hautapena"
 
-#: app.ui:698
+#: app.ui:702
 msgid "Zoom to 100%"
 msgstr "Zooma %100"
 
-#: app.ui:774
+#: app.ui:778
 msgid "Crop selection"
 msgstr "Moztu hautapena"
 
-#: app.ui:787
+#: app.ui:791
 msgid "Quit"
 msgstr "Irten"
 

@@ -19672,6 +19672,155 @@
       "deployment": "opencode/deepseek-v4.1-flash",
       "approval_date": "2026-11-26",
       "msgstr": "Το έγγραφο που προκύπτει μπορεί να αποθηκευτεί ως PDF, DjVu, αρχείο TIFF πολλών σελίδων ή αρχείο εικόνας μίας σελίδας."
+    },
+    {
+      "language": "el",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null,
+      "translation_sha256": "c4684c7589f2ab35c392b0f301c8e2cfd35a088afaf85e82b20f077581e23fb4",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "minimax"
+          ]
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "0f2239b5486f5fdd4d8b13b92629e996532dd6fab476cdddf00e22b287761c09",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-05",
+      "msgstr": "Χρώματα"
+    },
+    {
+      "language": "el",
+      "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null,
+      "translation_sha256": "fbaed56dd460dc4a29f005ed223506070d1a649fab0aba9bc1b2e1c0a5e2c106",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "deployment": "opencode/glm-5.3",
+          "verdict": "A"
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "475112332e4f90b32f7ac9bcd753895495567d906cba625fdeed869dd029d6d7",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-05",
+      "msgstr": "Μείωση χρωμάτων"
+    },
+    {
+      "language": "el",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
+      "msgid_plural": null,
+      "translation_sha256": "2a1b26196a039dee1bd530dd7605f696e5a3d36205d60d484c266fd445ae235c",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "deployment": "opencode/glm-5.3",
+          "verdict": "A"
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "backtranslation": true,
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "e1dcab3388c723186154ed255cf5c0a43773f121f2156b1f9e9d1e0f9788b704",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-05",
+      "msgstr": "Περιορίστε κάθε σελίδα σε το πολύ τόσα χρώματα. Τα λιγότερα χρώματα δημιουργούν μικρότερα PDF· τα 2, 4 και 16 χρώματα είναι οι πιο αποδοτικές επιλογές."
+    },
+    {
+      "language": "el",
+      "msgctxt": null,
+      "msgid": "_Reduce Colours",
+      "msgid_plural": null,
+      "translation_sha256": "0db1e56c1d16cc46e31c36f13c0979a070b3e2fa334567d6113e52998afbfecd",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "deployment": "opencode/glm-5.3",
+          "verdict": "A"
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "caab29f4392ea8f749944841c813119985966fd095f5deee625465c8658c95f9",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-05",
+      "msgstr": "_Μείωση χρωμάτων"
     }
   ],
   "qualifications": [
@@ -26731,6 +26880,91 @@
       "total_cost_usd": 0.002206,
       "latency_ms": 25350.093,
       "evidence_sha256": "7baebffcd24df1bd04dca5f01ba57b26378c5363b39a340f3f1d782bdc9606a7"
+    },
+    {
+      "action": "gate",
+      "language": "el",
+      "outcome": "abstained",
+      "reason": "back-translation changed the meaning",
+      "timestamp": "2026-12-05T10:39:27+00:00",
+      "winning_deployment": null,
+      "winning_release": null,
+      "proposers": [
+        "opencode/deepseek-v4.1-flash",
+        "opencode/minimax-m3"
+      ],
+      "call_count": 4,
+      "total_cost_usd": 0.004795,
+      "latency_ms": 17243.012,
+      "evidence_sha256": "bb16ccfccde795503884a61f381d1aa2b2bcc474301cd0c8d371f8f6e1af7598"
+    },
+    {
+      "action": "gate",
+      "language": "el",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2026-12-05T10:39:29+00:00",
+      "winning_deployment": "opencode/deepseek-v4.1-flash",
+      "winning_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "proposers": [
+        "opencode/deepseek-v4.1-flash",
+        "opencode/minimax-m3"
+      ],
+      "call_count": 2,
+      "total_cost_usd": 0.000219,
+      "latency_ms": 3217.923,
+      "evidence_sha256": "61a92d5d01cb3d2abfb0c562d068203a39d3b0e56d053885b702278dd5d4ef5d"
+    },
+    {
+      "action": "gate",
+      "language": "el",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2026-12-05T10:39:35+00:00",
+      "winning_deployment": "opencode/deepseek-v4.1-flash",
+      "winning_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "proposers": [
+        "opencode/deepseek-v4.1-flash",
+        "opencode/minimax-m3"
+      ],
+      "call_count": 3,
+      "total_cost_usd": 0.001218,
+      "latency_ms": 7770.723,
+      "evidence_sha256": "77463564d0aad1c515a7e11c8a02cd9ceaae5204b7295eac5b80d58d85c29a9a"
+    },
+    {
+      "action": "gate",
+      "language": "el",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2026-12-05T10:40:00+00:00",
+      "winning_deployment": "opencode/deepseek-v4.1-flash",
+      "winning_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "proposers": [
+        "opencode/deepseek-v4.1-flash",
+        "opencode/minimax-m3"
+      ],
+      "call_count": 4,
+      "total_cost_usd": 0.007437,
+      "latency_ms": 30506.625,
+      "evidence_sha256": "2797f141f8c0e560ef9af3cb3d1f01c6bc0a42dabdbe7e394a946a6967667937"
+    },
+    {
+      "action": "gate",
+      "language": "el",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2026-12-05T10:40:07+00:00",
+      "winning_deployment": "opencode/deepseek-v4.1-flash",
+      "winning_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "proposers": [
+        "opencode/deepseek-v4.1-flash",
+        "opencode/minimax-m3"
+      ],
+      "call_count": 3,
+      "total_cost_usd": 0.001952,
+      "latency_ms": 9832.541,
+      "evidence_sha256": "8f5dda3f551708060da4c2bc8d58de284598b610e6cd13c3fefbf50da64b616d"
     }
   ]
 }

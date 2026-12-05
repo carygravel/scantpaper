@@ -56,65 +56,65 @@ msgid ""
 "single page image file."
 msgstr "產生的文件可儲存為 PDF、DjVu、多頁 TIFF 檔案或單頁影像檔案。"
 
-#: org.scantpaper.desktop:4
+#: org.scantpaper.desktop:3
 msgid "A GUI to aid the scan-to-PDF process"
 msgstr "協助掃描成 PDF 流程的圖形使用者介面"
 
-#: app_window.py:751
+#: app_window.py:758
 msgid "Warning: missing packages"
 msgstr "警告：缺少套件"
 
-#: app_window.py:827
+#: app_window.py:834
 msgid "Image"
 msgstr "圖片"
 
-#: app_window.py:828 layer.py:197
+#: app_window.py:835 layer.py:197
 msgid "Text layer"
 msgstr "文字圖層"
 
-#: app_window.py:830
+#: app_window.py:837
 msgid "Annotations"
 msgstr "註解"
 
-#: app_window.py:1294
+#: app_window.py:1302
 #, python-format
 msgid "%(mb)dMb free in %(name)s."
 msgid_plural "%(mb)dMb free in %(name)s."
 msgstr[0] "%(name)s 中有 %(mb)dMb 可用。"
 
-#: app_window.py:1322 helpers.py:531
+#: app_window.py:1330 helpers.py:531
 msgid "Messages"
 msgstr "訊息"
 
-#: app_window.py:1405
+#: app_window.py:1413
 msgid "Error opening the last device used."
 msgstr "開啟上次使用的裝置時發生錯誤。"
 
-#: app_window.py:1407
+#: app_window.py:1415
 msgid "There was an error opening the last device used."
 msgstr "開啟上次使用的裝置時發生錯誤。"
 
-#: app_window.py:1410
+#: app_window.py:1418
 msgid "Whoops! I forgot to turn it on. Try again now."
 msgstr "哎呀！我忘記把它開啟了。現在再試一次。"
 
-#: app_window.py:1416 dialog/scan.py:534
+#: app_window.py:1424 dialog/scan.py:534
 msgid "Rescan for devices"
 msgstr "重新掃描裝置"
 
-#: app_window.py:1419
+#: app_window.py:1427
 msgid "Restart scantpaper."
 msgstr "重新啟動 scantpaper。"
 
-#: app_window.py:1423
+#: app_window.py:1431
 msgid "Just ignore the error. I don't need the scanner yet."
 msgstr "直接忽略這個錯誤就好。我還不需要掃描器。"
 
-#: app_window.py:1427 dialog/preferences.py:189
+#: app_window.py:1435 dialog/preferences.py:189
 msgid "Cache device list"
 msgstr "快取裝置清單"
 
-#: app_window.py:1430 dialog/__init__.py:214 session_mixins.py:524
+#: app_window.py:1438 dialog/__init__.py:214 session_mixins.py:524
 msgid "Don't show this message again"
 msgstr "不要再顯示此訊息"
 
@@ -130,30 +130,30 @@ msgstr "沒有可處理的頁面"
 msgid "No pages selected"
 msgstr "未選取任何頁面"
 
-#: config.py:113
+#: config.py:119
 msgid "A3"
 msgstr "A3"
 
-#: config.py:119
+#: config.py:125
 msgid "A4"
 msgstr "A4"
 
-#: config.py:125
+#: config.py:131
 msgid "US Letter"
 msgstr "美式 Letter"
 
-#: config.py:131
+#: config.py:137
 msgid "US Legal"
 msgstr "美國法律"
 
-#: config.py:276
+#: config.py:282
 #, python-format
 msgid ""
 "The setting %(key)s is %(value)r and cannot be used as %(type)s, so it has "
 "been left unchanged."
 msgstr "設定 %(key)s 的值為 %(value)r，無法作為 %(type)s 使用，因此保持不變。"
 
-#: config.py:312
+#: config.py:318
 #, python-format
 msgid ""
 "The settings file %(filename)s could not be read in full. These settings "
@@ -162,7 +162,7 @@ msgid ""
 msgstr ""
 "設定檔 %(filename)s 無法完整讀取。以下設定已還原：%(settings)s。其餘設定已重設為預設值。備份已儲存為 %(backup)s。"
 
-#: config.py:323
+#: config.py:329
 #, python-format
 msgid ""
 "The settings file %(filename)s could not be read, so all settings have been "
@@ -170,7 +170,7 @@ msgid ""
 "%(backup)s."
 msgstr "無法讀取設定檔 %(filename)s，因此所有設定都已重設為預設值。原始檔案的備份已儲存為 %(backup)s。"
 
-#: dependencies.py:166 tests/test_app_window.py:880
+#: dependencies.py:166 tests/test_app_window.py:936
 msgid "Save image and Save as PDF both require imagemagick"
 msgstr "儲存影像和另存為 PDF 皆需要 imagemagick"
 
@@ -178,7 +178,7 @@ msgstr "儲存影像和另存為 PDF 皆需要 imagemagick"
 msgid "Save image requires libtiff"
 msgstr "儲存影像需要 libtiff"
 
-#: dependencies.py:178 tests/test_app_window.py:881
+#: dependencies.py:178 tests/test_app_window.py:937
 msgid "Save as DjVu requires djvulibre-bin"
 msgstr "另存為 DjVu 需要 djvulibre-bin"
 
@@ -186,19 +186,19 @@ msgstr "另存為 DjVu 需要 djvulibre-bin"
 msgid "Email as PDF requires xdg-email"
 msgstr "以電子郵件傳送 PDF 需要 xdg-email"
 
-#: dependencies.py:189 tests/test_app_window.py:882
+#: dependencies.py:189 tests/test_app_window.py:938
 msgid "unpaper missing"
 msgstr "缺少 unpaper"
 
-#: dependencies.py:191 tests/test_app_window.py:883
+#: dependencies.py:191 tests/test_app_window.py:939
 msgid "OCR requires tesseract"
 msgstr "OCR 需要 tesseract"
 
-#: dependencies.py:196 tests/test_app_window.py:884
+#: dependencies.py:196 tests/test_app_window.py:940
 msgid "PDF encryption requires qpdf"
 msgstr "PDF 加密需要 qpdf"
 
-#: dependencies.py:202 tests/test_app_window.py:885
+#: dependencies.py:202 tests/test_app_window.py:941
 msgid "JBIG2 PDF compression requires jbig2"
 msgstr "JBIG2 PDF 壓縮需要 jbig2"
 
@@ -300,7 +300,7 @@ msgstr "裁切的高度。"
 msgid "Crop"
 msgstr "裁切"
 
-#: dialog/crop.py:161 tools_menu_mixins.py:286
+#: dialog/crop.py:161 tools_menu_mixins.py:353
 msgid "pixels"
 msgstr "像素"
 
@@ -319,18 +319,19 @@ msgstr "頁面會依序與 hOCR 頁面配對。"
 
 #: dialog/importhocr.py:62 dialog/preferences.py:84 dialog/save.py:869
 #: edit_menu_mixins.py:123 layer.py:256 scan_menu_item_mixins.py:455
-#: tests/test_dialog_buttons.py:53 tools_menu_mixins.py:650
-#: tools_menu_mixins.py:721 tools_menu_mixins.py:824 tools_menu_mixins.py:990
+#: tests/test_dialog_buttons.py:53 tools_menu_mixins.py:717
+#: tools_menu_mixins.py:788 tools_menu_mixins.py:891 tools_menu_mixins.py:1057
 msgid "_OK"
 msgstr "_確定"
 
 #: dialog/importhocr.py:62 dialog/preferences.py:84 dialog/save.py:870
 #: edit_menu_mixins.py:123 file_menu_mixins.py:410 layer.py:259 progress.py:43
 #: scan_menu_item_mixins.py:456 session_mixins.py:173
-#: tests/test_dialog_buttons.py:53 tools_menu_mixins.py:157
-#: tools_menu_mixins.py:227 tools_menu_mixins.py:265 tools_menu_mixins.py:368
-#: tools_menu_mixins.py:410 tools_menu_mixins.py:543 tools_menu_mixins.py:650
-#: tools_menu_mixins.py:721 tools_menu_mixins.py:824 tools_menu_mixins.py:990
+#: tests/test_dialog_buttons.py:53 tools_menu_mixins.py:158
+#: tools_menu_mixins.py:224 tools_menu_mixins.py:294 tools_menu_mixins.py:332
+#: tools_menu_mixins.py:435 tools_menu_mixins.py:477 tools_menu_mixins.py:610
+#: tools_menu_mixins.py:717 tools_menu_mixins.py:788 tools_menu_mixins.py:891
+#: tools_menu_mixins.py:1057
 msgid "_Cancel"
 msgstr "取消(_Q)"
 
@@ -1129,7 +1130,7 @@ msgid "Scan profiles"
 msgstr "掃描設定檔"
 
 #: dialog/scan.py:481 file_menu_mixins.py:344 file_menu_mixins.py:828
-#: tests/test_icon_buttons.py:117 app.ui:120 app.ui:250 app.ui:540
+#: tests/test_icon_buttons.py:117 app.ui:120 app.ui:250 app.ui:544
 msgid "Save"
 msgstr "儲存"
 
@@ -1354,16 +1355,16 @@ msgstr "正在匯入 hOCR 頁面 %(current)i，共 %(total)i 頁"
 msgid "Analysing page %(current)i of %(total)i"
 msgstr "正在分析第 %(current)i 頁，共 %(total)i 頁"
 
-#: docthread.py:1800
+#: docthread.py:1837
 msgid "No tesseract language specified"
 msgstr "未指定 Tesseract 語言"
 
-#: docthread.py:1832
+#: docthread.py:1869
 #, python-format
 msgid "Failed to initialise OCR with the %(mode)s engine mode: %(error)s"
 msgstr "無法使用 %(mode)s 引擎模式初始化 OCR：%(error)s"
 
-#: docthread.py:1844 postprocess_controls.py:605
+#: docthread.py:1881 postprocess_controls.py:605
 #, python-format
 msgid "Unknown Tesseract option: %(variable)s"
 msgstr "未知的 Tesseract 選項：%(variable)s"
@@ -1775,7 +1776,7 @@ msgid ""
 "passed to the OCR engine, and not the image stored."
 msgstr "在執行 OCR 之前對影像進行閾值處理。這只會影響傳遞給 OCR 引擎的影像，而不會影響儲存的影像。"
 
-#: postprocess_controls.py:520 tools_menu_mixins.py:122
+#: postprocess_controls.py:520 tools_menu_mixins.py:123
 msgid ""
 "Pixels that differ from the paper colour by more than this percentage are "
 "rendered black. Higher values only keep stronger marks."
@@ -1889,102 +1890,102 @@ msgstr "處理第 %(current)i 個，共 %(total)i 個 (%(process)s)"
 msgid "Process %(current)i of %(total)i"
 msgstr "處理第 %(current)i 個，共 %(total)i 個"
 
-#: savethread.py:210
+#: savethread.py:213
 msgid "Processing PDF"
 msgstr "正在處理 PDF"
 
-#: savethread.py:283
+#: savethread.py:286
 msgid "Embedding text layer"
 msgstr "嵌入文字圖層"
 
-#: savethread.py:341
+#: savethread.py:344
 msgid "Setting up PDF"
 msgstr "正在設定 PDF"
 
-#: savethread.py:409 tests/test_savethread.py:1822
+#: savethread.py:412 tests/test_savethread.py:1836
 msgid "Converting to JBIG2"
 msgstr "正在轉換為 JBIG2"
 
-#: savethread.py:447 savethread.py:615
+#: savethread.py:450 savethread.py:627
 #, python-format
 msgid "Writing page %(current)i of %(total)i"
 msgstr "正在寫入第 %(current)i 頁，共 %(total)i 頁"
 
-#: savethread.py:498
+#: savethread.py:510
 #, python-format
 msgid ""
 "The estimated PDF size (%.1f GiB) exceeds 2 GiB. Please save fewer pages."
 msgstr "預估的 PDF 大小（%.1f GiB）超過 2 GiB。請儲存較少的頁面。"
 
-#: savethread.py:521 tests/test_savethread.py:1599
+#: savethread.py:533 tests/test_savethread.py:1613
 msgid "Writing PDF"
 msgstr "正在寫入 PDF"
 
-#: savethread.py:571
+#: savethread.py:583
 msgid "Converting to PS"
 msgstr "正在轉換為 PS"
 
-#: savethread.py:584
+#: savethread.py:596
 #, python-format
 msgid "Error converting PDF to PS: %s"
 msgstr "將 PDF 轉換為 PS 時發生錯誤：%s"
 
-#: savethread.py:628
+#: savethread.py:640
 msgid "Merging DjVu"
 msgstr "正在合併 DjVu"
 
-#: savethread.py:635
+#: savethread.py:647
 #, python-format
 msgid "Error merging DjVu: %s"
 msgstr "合併 DjVu 時發生錯誤：%s"
 
-#: savethread.py:729
+#: savethread.py:741
 #, python-format
 msgid "Error converting TIFF to PS: %s"
 msgstr "將 TIFF 轉換為 PS 時發生錯誤：%s"
 
-#: savethread.py:877
+#: savethread.py:889
 msgid "Error copying page"
 msgstr "複製頁面時發生錯誤"
 
-#: savethread.py:948 tools_menu_mixins.py:840
+#: savethread.py:960 tools_menu_mixins.py:907
 #, python-format
 msgid ""
 "Batch mode cannot be used with '%(tool)s' because it uses %(variable)s. Run "
 "it one page at a time instead."
 msgstr "批次模式無法搭配 '%(tool)s' 使用，因為它使用了 %(variable)s。請改為一次執行一頁。"
 
-#: savethread.py:1009
+#: savethread.py:1021
 msgid ""
 "No pages were modified. If the tool was already running (for example GIMP), "
 "it may have opened the images in the existing instance."
 msgstr "未修改任何頁面。如果工具已在執行中（例如 GIMP），它可能已在現有執行個體中開啟影像。"
 
-#: savethread.py:1018
+#: savethread.py:1030
 #, python-format
 msgid "'%(tool)s' failed with status %(status)s."
 msgstr "'%(tool)s' 失敗，狀態為 %(status)s。"
 
-#: savethread.py:1024
+#: savethread.py:1036
 #, python-format
 msgid "Error running '%(tool)s': %(error)s."
 msgstr "執行 '%(tool)s' 時發生錯誤：%(error)s。"
 
-#: savethread.py:1294
+#: savethread.py:1316
 #, python-format
 msgid "Error prepending PDF: %s"
 msgstr "前置 PDF 時發生錯誤：%s"
 
-#: savethread.py:1302
+#: savethread.py:1324
 #, python-format
 msgid "Error appending PDF: %s"
 msgstr "附加 PDF 時發生錯誤：%s"
 
-#: savethread.py:1311
+#: savethread.py:1333
 msgid "Error creating backup of PDF"
 msgstr "建立 PDF 備份時發生錯誤"
 
-#: savethread.py:1385
+#: savethread.py:1407
 #, python-format
 msgid "Error encrypting PDF: %s"
 msgstr "PDF 加密時發生錯誤：%s"
@@ -2204,81 +2205,81 @@ msgstr "舊版"
 msgid "Combined"
 msgstr "合併"
 
-#: tesseract.py:260
+#: tesseract.py:262
 #, python-format
 msgid "The tessdata directory does not exist: %(path)s"
 msgstr "tessdata 目錄不存在：%(path)s"
 
-#: tesseract.py:262
+#: tesseract.py:264
 #, python-format
 msgid "The tessdata path is not a directory: %(path)s"
 msgstr "tessdata 路徑不是目錄：%(path)s"
 
-#: tesseract.py:264
+#: tesseract.py:266
 #, python-format
 msgid "The tessdata directory cannot be read: %(path)s"
 msgstr "無法讀取 tessdata 目錄：%(path)s"
 
-#: tesseract.py:268
+#: tesseract.py:270
 #, python-format
 msgid ""
 "No Tesseract language data was found in the tessdata directory: %(path)s"
 msgstr "在 tessdata 目錄中找不到 Tesseract 語言資料：%(path)s"
 
-#: tesseract.py:272
+#: tesseract.py:274
 #, python-format
 msgid "Did you mean %(path)s?"
 msgstr "您是指 %(path)s 嗎？"
 
-#: tesseract.py:322
+#: tesseract.py:324
 msgid "tessdata directory not found"
 msgstr "找不到 tessdata 目錄"
 
-#: tesseract.py:388
+#: tesseract.py:390
 #, python-format
 msgid ""
 "'%(flag)s' is a Tesseract command-line option; this field accepts engine "
 "parameters in name=value form only."
 msgstr "'%(flag)s' 是 Tesseract 命令列選項；此欄位僅接受 name=value 形式的引擎參數。"
 
-#: tesseract.py:393
+#: tesseract.py:395
 #, python-format
 msgid ""
 "'%(flag)s' is a Tesseract command-line option; use '%(variable)s=%(value)s' "
 "instead."
 msgstr "'%(flag)s' 是 Tesseract 的命令列選項；請改用 '%(variable)s=%(value)s'。"
 
-#: tesseract.py:413 tesseract.py:420
+#: tesseract.py:415 tesseract.py:422
 #, python-format
 msgid "Invalid Tesseract option on line %(line)s: %(text)s"
 msgstr "第 %(line)s 行的 Tesseract 選項無效：%(text)s"
 
-#: tesseract.py:435
+#: tesseract.py:437
 #, python-format
 msgid "%(variable)s names a file that does not exist: %(path)s"
 msgstr "%(variable)s 指定的檔案不存在：%(path)s"
 
-#: tesseract.py:440
+#: tesseract.py:442
 #, python-format
 msgid "%(variable)s names a file that cannot be read: %(path)s"
 msgstr "%(variable)s 所指的檔案無法讀取：%(path)s"
 
-#: tesseract.py:567 tesseract.py:581 tesseract.py:594
+#: tesseract.py:569 tesseract.py:583 tesseract.py:596
 #, python-format
 msgid "You are using locale '%s'."
 msgstr "您目前使用的語言環境為「%s」。"
 
-#: tesseract.py:570
+#: tesseract.py:572
 msgid ""
 "scantpaper does not currently know which tesseract language package would be"
 " necessary for that locale."
 msgstr "scantpaper 目前不知道該地區設定需要哪個 tesseract 語言套件。"
 
-#: tesseract.py:574
+#: tesseract.py:576
 msgid "Please contact the developers to add support for that locale."
 msgstr "請聯絡開發人員，以新增對該地區設定的支援。"
 
-#: tesseract.py:585
+#: tesseract.py:587
 #, python-format
 msgid ""
 "Please install tesseract package 'tesseract-ocr-%(package)s' and restart "
@@ -2287,134 +2288,149 @@ msgstr ""
 "請安裝 tesseract 套件「tesseract-ocr-%(package)s」，並重新啟動 scantpaper，以便使用 tesseract "
 "對 %(language)s 進行 OCR。"
 
-#: tesseract.py:596
+#: tesseract.py:598
 #, python-format
 msgid "There is no tesseract package for %s"
 msgstr "沒有適用於 %s 的 tesseract 套件"
 
-#: tesseract.py:598
+#: tesseract.py:600
 msgid "If this is in error, please contact the scantpaper developers."
 msgstr "如果這是錯誤的，請聯絡 scantpaper 開發人員。"
 
-#: tests/test_savethread.py:1589
+#: tests/test_savethread.py:1603
 msgid "Writing page"
 msgstr "寫作頁面"
 
-#: tools_menu_mixins.py:105 tools_menu_mixins.py:298
+#: tools_menu_mixins.py:106 tools_menu_mixins.py:365
 msgid "Threshold"
 msgstr "閾值"
 
-#: tools_menu_mixins.py:115
+#: tools_menu_mixins.py:116
 msgid "Ink strength"
 msgstr "墨水濃度"
 
-#: tools_menu_mixins.py:156 tools_menu_mixins.py:226 tools_menu_mixins.py:265
-#: tools_menu_mixins.py:368 tools_menu_mixins.py:410 tools_menu_mixins.py:533
+#: tools_menu_mixins.py:157 tools_menu_mixins.py:223 tools_menu_mixins.py:293
+#: tools_menu_mixins.py:332 tools_menu_mixins.py:435 tools_menu_mixins.py:477
+#: tools_menu_mixins.py:600
 msgid "_Apply"
 msgstr "_套用"
 
-#: tools_menu_mixins.py:168
+#: tools_menu_mixins.py:169
+msgid "Reduce Colours"
+msgstr "減少色彩"
+
+#: tools_menu_mixins.py:177
+msgid "Colours"
+msgstr "顏色"
+
+#: tools_menu_mixins.py:183
+msgid ""
+"Reduce each page to at most this many colours. Fewer colours make smaller "
+"PDFs; 2, 4 and 16 colours are the most efficient choices."
+msgstr "將每一頁的色彩數減少至最多此數量。色彩越少，PDF 檔案越小；2、4 和 16 色是效率最高的選擇。"
+
+#: tools_menu_mixins.py:235
 msgid "Brightness / Contrast"
 msgstr "亮度 / 對比"
 
-#: tools_menu_mixins.py:179
+#: tools_menu_mixins.py:246
 msgid "Brightness"
 msgstr "亮度"
 
-#: tools_menu_mixins.py:190
+#: tools_menu_mixins.py:257
 msgid "Contrast"
 msgstr "對比"
 
-#: tools_menu_mixins.py:236
+#: tools_menu_mixins.py:303
 msgid "Negate"
 msgstr "否定"
 
-#: tools_menu_mixins.py:273
+#: tools_menu_mixins.py:340
 msgid "Unsharp mask"
 msgstr "非銳化遮罩"
 
-#: tools_menu_mixins.py:284
+#: tools_menu_mixins.py:351
 msgid "Radius"
 msgstr "半徑"
 
-#: tools_menu_mixins.py:288
+#: tools_menu_mixins.py:355
 msgid "Blur Radius."
 msgstr "模糊半徑"
 
-#: tools_menu_mixins.py:291
+#: tools_menu_mixins.py:358
 msgid "Percentage"
 msgstr "百分比"
 
-#: tools_menu_mixins.py:295
+#: tools_menu_mixins.py:362
 msgid "Unsharp strength, in percent."
 msgstr "銳利化強度，以百分比表示。"
 
-#: tools_menu_mixins.py:303
+#: tools_menu_mixins.py:370
 msgid ""
 "Threshold controls the minimum brightness change that will be sharpened."
 msgstr "閾值控制將進行銳化處理的最小亮度變化。"
 
-#: tools_menu_mixins.py:459
+#: tools_menu_mixins.py:526
 msgid "Split"
 msgstr "分割"
 
-#: tools_menu_mixins.py:468
+#: tools_menu_mixins.py:535
 msgid "Direction"
 msgstr "方向"
 
-#: tools_menu_mixins.py:473
+#: tools_menu_mixins.py:540
 msgid "Vertically"
 msgstr "垂直"
 
-#: tools_menu_mixins.py:474
+#: tools_menu_mixins.py:541
 msgid "Split the page vertically into left and right pages."
 msgstr "將頁面垂直分割為左頁和右頁。"
 
-#: tools_menu_mixins.py:478
+#: tools_menu_mixins.py:545
 msgid "Horizontally"
 msgstr "水平"
 
-#: tools_menu_mixins.py:479
+#: tools_menu_mixins.py:546
 msgid "Split the page horizontally into top and bottom pages."
 msgstr "將頁面水平分割為上下兩個頁面。"
 
-#: tools_menu_mixins.py:502
+#: tools_menu_mixins.py:569
 msgid "Position"
 msgstr "位置"
 
-#: tools_menu_mixins.py:605
+#: tools_menu_mixins.py:672
 msgid "unpaper"
 msgstr "unpaper"
 
-#: tools_menu_mixins.py:664
+#: tools_menu_mixins.py:731
 msgid "OCR"
 msgstr "光學字元辨識"
 
-#: tools_menu_mixins.py:777
+#: tools_menu_mixins.py:844
 msgid "User-defined tools"
 msgstr "使用者自訂工具"
 
-#: tools_menu_mixins.py:786
+#: tools_menu_mixins.py:853
 msgid "Selected tool"
 msgstr "已選取的工具"
 
-#: tools_menu_mixins.py:790
+#: tools_menu_mixins.py:857
 msgid "Process selected pages at once"
 msgstr "一次處理選取的頁面"
 
-#: tools_menu_mixins.py:891 app.ui:125
+#: tools_menu_mixins.py:958 app.ui:125
 msgid "Email as PDF"
 msgstr "以 PDF 格式傳送"
 
-#: tools_menu_mixins.py:970
+#: tools_menu_mixins.py:1037
 msgid "Error creating email"
 msgstr "建立電子郵件時發生錯誤"
 
-#: tools_menu_mixins.py:1026
+#: tools_menu_mixins.py:1093
 msgid "To aid the scan-to-PDF process"
 msgstr "加速掃描至 PDF 流程"
 
-#: tools_menu_mixins.py:1027
+#: tools_menu_mixins.py:1094
 msgid "Copyright 2006--2026 Jeffrey Ratcliffe"
 msgstr "著作權 2006--2026 Jeffrey Ratcliffe"
 
@@ -2643,15 +2659,15 @@ msgid ""
 "grayscale image to black-and-white mode."
 msgstr "亮度比例低於此值時，像素會被視為黑色（非灰色）。灰色濾鏡會使用此值。將灰階影像轉換為黑白模式時，也會使用此值。"
 
-#: unpaper.py:370
+#: unpaper.py:373
 msgid "Deskew"
 msgstr "校正歪斜"
 
-#: unpaper.py:374
+#: unpaper.py:377
 msgid "Border"
 msgstr "邊框"
 
-#: unpaper.py:385
+#: unpaper.py:388
 msgid "Filters"
 msgstr "篩選器"
 
@@ -2671,27 +2687,27 @@ msgstr "選擇與平移"
 msgid "Zoom 100%"
 msgstr "縮放 100%"
 
-#: app.ui:40 app.ui:708
+#: app.ui:40 app.ui:712
 msgid "Zoom to fit"
 msgstr "符合頁面"
 
-#: app.ui:45 app.ui:718
+#: app.ui:45 app.ui:722
 msgid "Zoom in"
 msgstr "放大"
 
-#: app.ui:50 app.ui:728
+#: app.ui:50 app.ui:732
 msgid "Zoom out"
 msgstr "縮小"
 
-#: app.ui:58 app.ui:161 app.ui:427 app.ui:761 menu.ui:143
+#: app.ui:58 app.ui:161 app.ui:427 app.ui:765 menu.ui:143
 msgid "Rotate 90° clockwise"
 msgstr "順時針旋轉 90°"
 
-#: app.ui:63 app.ui:166 app.ui:431 app.ui:751 menu.ui:147
+#: app.ui:63 app.ui:166 app.ui:431 app.ui:755 menu.ui:147
 msgid "Rotate 180°"
 msgstr "旋轉 180°"
 
-#: app.ui:68 app.ui:171 app.ui:435 app.ui:741 menu.ui:151
+#: app.ui:68 app.ui:171 app.ui:435 app.ui:745 menu.ui:151
 msgid "Rotate 90° anticlockwise"
 msgstr "逆時針旋轉 90°"
 
@@ -2707,7 +2723,7 @@ msgstr "複製"
 msgid "Paste"
 msgstr "貼上"
 
-#: app.ui:130 app.ui:560
+#: app.ui:130 app.ui:564
 msgid "Print"
 msgstr "列印"
 
@@ -2895,115 +2911,119 @@ msgstr "工具(_T)"
 msgid "_Threshold"
 msgstr "_閾值"
 
-#: app.ui:448 menu.ui:164
+#: app.ui:448
+msgid "_Reduce Colours"
+msgstr "減少顏色(_R)"
+
+#: app.ui:452 menu.ui:164
 msgid "_Brightness / Contrast"
 msgstr "_亮度 / 對比"
 
-#: app.ui:452 menu.ui:168
+#: app.ui:456 menu.ui:168
 msgid "_Negate"
 msgstr "_否定"
 
-#: app.ui:456 menu.ui:172
+#: app.ui:460 menu.ui:172
 msgid "_Unsharp Mask"
 msgstr "_非銳化遮罩"
 
-#: app.ui:460 menu.ui:176
+#: app.ui:464 menu.ui:176
 msgid "_Crop"
 msgstr "_裁剪"
 
-#: app.ui:466 menu.ui:180
+#: app.ui:470 menu.ui:180
 msgid "_Clean up"
 msgstr "_清理"
 
-#: app.ui:470 menu.ui:184
+#: app.ui:474 menu.ui:184
 msgid "_Split"
 msgstr "_分割"
 
-#: app.ui:474 menu.ui:188
+#: app.ui:478 menu.ui:188
 msgid "_OCR"
 msgstr "_OCR"
 
-#: app.ui:480 menu.ui:192
+#: app.ui:484 menu.ui:192
 msgid "U_ser-defined"
 msgstr "使_用者定義"
 
-#: app.ui:485 app.ui:488 menu.ui:198 menu.ui:201
+#: app.ui:489 app.ui:492 menu.ui:198 menu.ui:201
 msgid "_Help"
 msgstr "說明(_H)"
 
-#: app.ui:492 menu.ui:205
+#: app.ui:496 menu.ui:205
 msgid "_About"
 msgstr "關於(_A)"
 
-#: app.ui:510
+#: app.ui:514
 msgid "Clears all pages"
 msgstr "清除所有頁面"
 
-#: app.ui:520
+#: app.ui:524
 msgid "Open images"
 msgstr "開啟圖片"
 
-#: app.ui:530
+#: app.ui:534
 msgid "Scan document"
 msgstr "掃描文件"
 
-#: app.ui:550
+#: app.ui:554
 msgid "Attach as PDF to a new email"
 msgstr "以 PDF 格式附加到新郵件"
 
-#: app.ui:573
+#: app.ui:577
 msgid "Undo"
 msgstr "復原"
 
-#: app.ui:583
+#: app.ui:587
 msgid "Redo"
 msgstr "重做"
 
-#: app.ui:596
+#: app.ui:600
 msgid "Cut selection"
 msgstr "剪下選取範圍"
 
-#: app.ui:606
+#: app.ui:610
 msgid "Copy selection"
 msgstr "複製選取範圍"
 
-#: app.ui:616
+#: app.ui:620
 msgid "Paste selection"
 msgstr "貼上選取內容"
 
-#: app.ui:626
+#: app.ui:630
 msgid "Delete selected pages"
 msgstr "刪除所選頁面"
 
-#: app.ui:639
+#: app.ui:643
 msgid "Select all pages"
 msgstr "全選頁面"
 
-#: app.ui:652
+#: app.ui:656
 msgid "Use the pan tool"
 msgstr "使用平移工具"
 
-#: app.ui:663
+#: app.ui:667
 msgid "Use the rectangular selection tool"
 msgstr "使用矩形選取工具"
 
-#: app.ui:674
+#: app.ui:678
 msgid "Use the combined select and pan tool"
 msgstr "使用合併的選取與平移工具"
 
-#: app.ui:685
+#: app.ui:689
 msgid "Clear image selection"
 msgstr "清除圖片選取"
 
-#: app.ui:698
+#: app.ui:702
 msgid "Zoom to 100%"
 msgstr "實際大小"
 
-#: app.ui:774
+#: app.ui:778
 msgid "Crop selection"
 msgstr "裁剪選取範圍"
 
-#: app.ui:787
+#: app.ui:791
 msgid "Quit"
 msgstr "退出"
 

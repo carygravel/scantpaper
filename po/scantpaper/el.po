@@ -67,70 +67,70 @@ msgstr ""
 "Το έγγραφο που προκύπτει μπορεί να αποθηκευτεί ως PDF, DjVu, αρχείο TIFF "
 "πολλών σελίδων ή αρχείο εικόνας μίας σελίδας."
 
-#: org.scantpaper.desktop:4
+#: org.scantpaper.desktop:3
 #, fuzzy
 msgid "A GUI to aid the scan-to-PDF process"
 msgstr ""
 "Γραφικό περιβάλλον χρήστη για τη διευκόλυνση της διαδικασίας σάρωσης σε PDF"
 
-#: app_window.py:751
+#: app_window.py:758
 msgid "Warning: missing packages"
 msgstr "Προσοχή: πακέτα που λείπουν"
 
-#: app_window.py:827
+#: app_window.py:834
 msgid "Image"
 msgstr "Εικόνα"
 
-#: app_window.py:828 layer.py:197
+#: app_window.py:835 layer.py:197
 msgid "Text layer"
 msgstr "Επίπεδο κειμένου"
 
-#: app_window.py:830
+#: app_window.py:837
 msgid "Annotations"
 msgstr "Σχολιασμοί"
 
-#: app_window.py:1294
+#: app_window.py:1302
 #, python-format
 msgid "%(mb)dMb free in %(name)s."
 msgid_plural "%(mb)dMb free in %(name)s."
 msgstr[0] "%(mb)dMb ελεύθερο στο %(name)s."
 msgstr[1] "%(mb)dMb ελεύθερα στο %(name)s."
 
-#: app_window.py:1322 helpers.py:531
+#: app_window.py:1330 helpers.py:531
 msgid "Messages"
 msgstr "Μηνύματα"
 
-#: app_window.py:1405
+#: app_window.py:1413
 msgid "Error opening the last device used."
 msgstr "Σφάλμα κατά το άνοιγμα της τελευταίας συσκευής που χρησιμοποιήθηκε."
 
-#: app_window.py:1407
+#: app_window.py:1415
 msgid "There was an error opening the last device used."
 msgstr ""
 "Παρουσιάστηκε σφάλμα κατά το άνοιγμα της τελευταίας συσκευής που "
 "χρησιμοποιήθηκε."
 
-#: app_window.py:1410
+#: app_window.py:1418
 msgid "Whoops! I forgot to turn it on. Try again now."
 msgstr "Ουπς! Ξέχασα να το ενεργοποιήσω. Δοκιμάστε ξανά τώρα."
 
-#: app_window.py:1416 dialog/scan.py:534
+#: app_window.py:1424 dialog/scan.py:534
 msgid "Rescan for devices"
 msgstr "Νέα σάρωση για συσκευές"
 
-#: app_window.py:1419
+#: app_window.py:1427
 msgid "Restart scantpaper."
 msgstr "Επανεκκινήστε το scantpaper."
 
-#: app_window.py:1423
+#: app_window.py:1431
 msgid "Just ignore the error. I don't need the scanner yet."
 msgstr "Απλά αγνοήστε το σφάλμα. Δεν χρειάζομαι τον σαρωτή ακόμα."
 
-#: app_window.py:1427 dialog/preferences.py:189
+#: app_window.py:1435 dialog/preferences.py:189
 msgid "Cache device list"
 msgstr "Λίστα συσκευών προσωρινής μνήμης"
 
-#: app_window.py:1430 dialog/__init__.py:214 session_mixins.py:524
+#: app_window.py:1438 dialog/__init__.py:214 session_mixins.py:524
 msgid "Don't show this message again"
 msgstr "Να μην εμφανισθεί ξανά αυτό το μήνυμα"
 
@@ -146,23 +146,23 @@ msgstr "Δεν υπάρχουν σελίδες προς επεξεργασία"
 msgid "No pages selected"
 msgstr "Δεν έχουν επιλεγεί σελίδες"
 
-#: config.py:113
+#: config.py:119
 msgid "A3"
 msgstr "A3"
 
-#: config.py:119
+#: config.py:125
 msgid "A4"
 msgstr "A4"
 
-#: config.py:125
+#: config.py:131
 msgid "US Letter"
 msgstr "Επιστολή με Αμερικανικά πρότυπα"
 
-#: config.py:131
+#: config.py:137
 msgid "US Legal"
 msgstr "Νομικής φύσεως (ΗΠΑ)"
 
-#: config.py:276
+#: config.py:282
 #, python-format
 msgid ""
 "The setting %(key)s is %(value)r and cannot be used as %(type)s, so it has "
@@ -171,7 +171,7 @@ msgstr ""
 "Η ρύθμιση %(key)s είναι %(value)r και δεν μπορεί να χρησιμοποιηθεί ως "
 "%(type)s, επομένως έχει παραμείνει αμετάβλητη."
 
-#: config.py:312
+#: config.py:318
 #, python-format
 msgid ""
 "The settings file %(filename)s could not be read in full. These settings "
@@ -183,7 +183,7 @@ msgstr ""
 "προεπιλεγμένες τιμές τους. Ένα αντίγραφο ασφαλείας αποθηκεύτηκε ως "
 "%(backup)s."
 
-#: config.py:323
+#: config.py:329
 #, python-format
 msgid ""
 "The settings file %(filename)s could not be read, so all settings have been "
@@ -194,7 +194,7 @@ msgstr ""
 "όλες οι ρυθμίσεις έχουν επαναφερθεί στις προεπιλεγμένες τιμές τους. Ένα "
 "αντίγραφο ασφαλείας του αρχικού αρχείου έχει αποθηκευτεί ως %(backup)s."
 
-#: dependencies.py:166 tests/test_app_window.py:880
+#: dependencies.py:166 tests/test_app_window.py:936
 msgid "Save image and Save as PDF both require imagemagick"
 msgstr ""
 "Η αποθήκευση εικόνας και η αποθήκευση ως PDF απαιτούν και οι δύο το "
@@ -204,7 +204,7 @@ msgstr ""
 msgid "Save image requires libtiff"
 msgstr "Η αποθήκευση εικόνας απαιτεί libtiff"
 
-#: dependencies.py:178 tests/test_app_window.py:881
+#: dependencies.py:178 tests/test_app_window.py:937
 msgid "Save as DjVu requires djvulibre-bin"
 msgstr "Η αποθήκευση ως DjVu απαιτεί το djvulibre-bin"
 
@@ -212,19 +212,19 @@ msgstr "Η αποθήκευση ως DjVu απαιτεί το djvulibre-bin"
 msgid "Email as PDF requires xdg-email"
 msgstr "Η αποστολή email ως PDF απαιτεί xdg-email"
 
-#: dependencies.py:189 tests/test_app_window.py:882
+#: dependencies.py:189 tests/test_app_window.py:938
 msgid "unpaper missing"
 msgstr "Λείπει το unpaper"
 
-#: dependencies.py:191 tests/test_app_window.py:883
+#: dependencies.py:191 tests/test_app_window.py:939
 msgid "OCR requires tesseract"
 msgstr "Το OCR απαιτεί το tesseract"
 
-#: dependencies.py:196 tests/test_app_window.py:884
+#: dependencies.py:196 tests/test_app_window.py:940
 msgid "PDF encryption requires qpdf"
 msgstr "Η κρυπτογράφηση PDF απαιτεί qpdf"
 
-#: dependencies.py:202 tests/test_app_window.py:885
+#: dependencies.py:202 tests/test_app_window.py:941
 msgid "JBIG2 PDF compression requires jbig2"
 msgstr "Η συμπίεση PDF με JBIG2 απαιτεί το jbig2"
 
@@ -332,7 +332,7 @@ msgstr "Το ύψος της περιοχής αποκοπής (crop)"
 msgid "Crop"
 msgstr "Αποκοπή"
 
-#: dialog/crop.py:161 tools_menu_mixins.py:286
+#: dialog/crop.py:161 tools_menu_mixins.py:353
 msgid "pixels"
 msgstr "εικονοστοιχεία"
 
@@ -351,18 +351,19 @@ msgstr "Οι σελίδες αντιστοιχίζονται με τις σελ�
 
 #: dialog/importhocr.py:62 dialog/preferences.py:84 dialog/save.py:869
 #: edit_menu_mixins.py:123 layer.py:256 scan_menu_item_mixins.py:455
-#: tests/test_dialog_buttons.py:53 tools_menu_mixins.py:650
-#: tools_menu_mixins.py:721 tools_menu_mixins.py:824 tools_menu_mixins.py:990
+#: tests/test_dialog_buttons.py:53 tools_menu_mixins.py:717
+#: tools_menu_mixins.py:788 tools_menu_mixins.py:891 tools_menu_mixins.py:1057
 msgid "_OK"
 msgstr "_ΟΚ"
 
 #: dialog/importhocr.py:62 dialog/preferences.py:84 dialog/save.py:870
 #: edit_menu_mixins.py:123 file_menu_mixins.py:410 layer.py:259 progress.py:43
 #: scan_menu_item_mixins.py:456 session_mixins.py:173
-#: tests/test_dialog_buttons.py:53 tools_menu_mixins.py:157
-#: tools_menu_mixins.py:227 tools_menu_mixins.py:265 tools_menu_mixins.py:368
-#: tools_menu_mixins.py:410 tools_menu_mixins.py:543 tools_menu_mixins.py:650
-#: tools_menu_mixins.py:721 tools_menu_mixins.py:824 tools_menu_mixins.py:990
+#: tests/test_dialog_buttons.py:53 tools_menu_mixins.py:158
+#: tools_menu_mixins.py:224 tools_menu_mixins.py:294 tools_menu_mixins.py:332
+#: tools_menu_mixins.py:435 tools_menu_mixins.py:477 tools_menu_mixins.py:610
+#: tools_menu_mixins.py:717 tools_menu_mixins.py:788 tools_menu_mixins.py:891
+#: tools_menu_mixins.py:1057
 msgid "_Cancel"
 msgstr "_Ακύρωση"
 
@@ -1199,7 +1200,7 @@ msgid "Scan profiles"
 msgstr "Προφίλ σάρωσης"
 
 #: dialog/scan.py:481 file_menu_mixins.py:344 file_menu_mixins.py:828
-#: tests/test_icon_buttons.py:117 app.ui:120 app.ui:250 app.ui:540
+#: tests/test_icon_buttons.py:117 app.ui:120 app.ui:250 app.ui:544
 msgid "Save"
 msgstr "Αποθήκευση"
 
@@ -1432,17 +1433,17 @@ msgstr "Εισαγωγή σελίδας hOCR %(current)i από %(total)i"
 msgid "Analysing page %(current)i of %(total)i"
 msgstr "Ανάλυση σελίδας %(current)i από %(total)i"
 
-#: docthread.py:1800
+#: docthread.py:1837
 msgid "No tesseract language specified"
 msgstr "Δεν έχει καθοριστεί γλώσσα tesseract"
 
-#: docthread.py:1832
+#: docthread.py:1869
 #, python-format
 msgid "Failed to initialise OCR with the %(mode)s engine mode: %(error)s"
 msgstr ""
 "Αποτυχία αρχικοποίησης του OCR με τη λειτουργία μηχανής %(mode)s: %(error)s"
 
-#: docthread.py:1844 postprocess_controls.py:605
+#: docthread.py:1881 postprocess_controls.py:605
 #, python-format
 msgid "Unknown Tesseract option: %(variable)s"
 msgstr "Άγνωστη επιλογή Tesseract: %(variable)s"
@@ -1867,7 +1868,7 @@ msgstr ""
 "μόνο την εικόνα που μεταβιβάζεται στη μηχανή OCR και όχι την αποθηκευμένη "
 "εικόνα."
 
-#: postprocess_controls.py:520 tools_menu_mixins.py:122
+#: postprocess_controls.py:520 tools_menu_mixins.py:123
 msgid ""
 "Pixels that differ from the paper colour by more than this percentage are "
 "rendered black. Higher values only keep stronger marks."
@@ -1995,28 +1996,28 @@ msgstr "Διαδικασία %(current)i από %(total)i (%(process)s)"
 msgid "Process %(current)i of %(total)i"
 msgstr "Διαδικασία %(current)i από %(total)i"
 
-#: savethread.py:210
+#: savethread.py:213
 msgid "Processing PDF"
 msgstr "Επεξεργασία PDF"
 
-#: savethread.py:283
+#: savethread.py:286
 msgid "Embedding text layer"
 msgstr "Ενσωμάτωση επιπέδου κειμένου"
 
-#: savethread.py:341
+#: savethread.py:344
 msgid "Setting up PDF"
 msgstr "Ρύθμιση του PDF"
 
-#: savethread.py:409 tests/test_savethread.py:1822
+#: savethread.py:412 tests/test_savethread.py:1836
 msgid "Converting to JBIG2"
 msgstr "Μετατροπή σε JBIG2"
 
-#: savethread.py:447 savethread.py:615
+#: savethread.py:450 savethread.py:627
 #, python-format
 msgid "Writing page %(current)i of %(total)i"
 msgstr "Εγγραφή σελίδας %(current)i από %(total)i"
 
-#: savethread.py:498
+#: savethread.py:510
 #, python-format
 msgid ""
 "The estimated PDF size (%.1f GiB) exceeds 2 GiB. Please save fewer pages."
@@ -2024,38 +2025,38 @@ msgstr ""
 "Το εκτιμώμενο μέγεθος PDF (%.1f GiB) υπερβαίνει τα 2 GiB.  Παρακαλώ "
 "αποθηκεύστε λιγότερες σελίδες."
 
-#: savethread.py:521 tests/test_savethread.py:1599
+#: savethread.py:533 tests/test_savethread.py:1613
 msgid "Writing PDF"
 msgstr "Εγγραφή PDF"
 
-#: savethread.py:571
+#: savethread.py:583
 msgid "Converting to PS"
 msgstr "Μετατροπή σε PS"
 
-#: savethread.py:584
+#: savethread.py:596
 #, python-format
 msgid "Error converting PDF to PS: %s"
 msgstr "Σφάλμα κατά τη μετατροπή PDF σε PS: %s"
 
-#: savethread.py:628
+#: savethread.py:640
 msgid "Merging DjVu"
 msgstr "Συγχώνευση DjVu"
 
-#: savethread.py:635
+#: savethread.py:647
 #, python-format
 msgid "Error merging DjVu: %s"
 msgstr "Σφάλμα συγχώνευσης DjVu: %s"
 
-#: savethread.py:729
+#: savethread.py:741
 #, python-format
 msgid "Error converting TIFF to PS: %s"
 msgstr "Σφάλμα κατά τη μετατροπή TIFF σε PS: %s"
 
-#: savethread.py:877
+#: savethread.py:889
 msgid "Error copying page"
 msgstr "Σφάλμα κατά την αντιγραφή σελίδας"
 
-#: savethread.py:948 tools_menu_mixins.py:840
+#: savethread.py:960 tools_menu_mixins.py:907
 #, python-format
 msgid ""
 "Batch mode cannot be used with '%(tool)s' because it uses %(variable)s. Run "
@@ -2064,7 +2065,7 @@ msgstr ""
 "Η λειτουργία παρτίδας δεν μπορεί να χρησιμοποιηθεί με το «%(tool)s» επειδή "
 "χρησιμοποιεί %(variable)s. Εκτελέστε το μία σελίδα τη φορά."
 
-#: savethread.py:1009
+#: savethread.py:1021
 msgid ""
 "No pages were modified. If the tool was already running (for example GIMP), "
 "it may have opened the images in the existing instance."
@@ -2072,31 +2073,31 @@ msgstr ""
 "Δεν τροποποιήθηκε καμία σελίδα. Αν το εργαλείο εκτελούνταν ήδη (για "
 "παράδειγμα το GIMP), μπορεί να άνοιξε τις εικόνες στο υπάρχον στιγμιότυπο."
 
-#: savethread.py:1018
+#: savethread.py:1030
 #, python-format
 msgid "'%(tool)s' failed with status %(status)s."
 msgstr "'%(tool)s' απέτυχε με κατάσταση %(status)s."
 
-#: savethread.py:1024
+#: savethread.py:1036
 #, python-format
 msgid "Error running '%(tool)s': %(error)s."
 msgstr "Σφάλμα κατά την εκτέλεση του '%(tool)s': %(error)s."
 
-#: savethread.py:1294
+#: savethread.py:1316
 #, python-format
 msgid "Error prepending PDF: %s"
 msgstr "Σφάλμα κατά την προσθήκη PDF στην αρχή: %s"
 
-#: savethread.py:1302
+#: savethread.py:1324
 #, python-format
 msgid "Error appending PDF: %s"
 msgstr "Σφάλμα κατά την προσάρτηση PDF: %s"
 
-#: savethread.py:1311
+#: savethread.py:1333
 msgid "Error creating backup of PDF"
 msgstr "Σφάλμα κατά τη δημιουργία αντιγράφου ασφαλείας του PDF"
 
-#: savethread.py:1385
+#: savethread.py:1407
 #, python-format
 msgid "Error encrypting PDF: %s"
 msgstr "Σφάλμα κρυπτογράφησης PDF: %s"
@@ -2334,38 +2335,38 @@ msgstr "Παλαιό"
 msgid "Combined"
 msgstr "Συνδυασμένο"
 
-#: tesseract.py:260
+#: tesseract.py:262
 #, python-format
 msgid "The tessdata directory does not exist: %(path)s"
 msgstr "Ο κατάλογος tessdata δεν υπάρχει: %(path)s"
 
-#: tesseract.py:262
+#: tesseract.py:264
 #, python-format
 msgid "The tessdata path is not a directory: %(path)s"
 msgstr "Η διαδρομή tessdata δεν είναι κατάλογος: %(path)s"
 
-#: tesseract.py:264
+#: tesseract.py:266
 #, python-format
 msgid "The tessdata directory cannot be read: %(path)s"
 msgstr "Ο κατάλογος tessdata δεν είναι δυνατόν να διαβαστεί: %(path)s"
 
-#: tesseract.py:268
+#: tesseract.py:270
 #, python-format
 msgid ""
 "No Tesseract language data was found in the tessdata directory: %(path)s"
 msgstr ""
 "Δεν βρέθηκαν γλωσσικά δεδομένα Tesseract στον κατάλογο tessdata: %(path)s"
 
-#: tesseract.py:272
+#: tesseract.py:274
 #, python-format
 msgid "Did you mean %(path)s?"
 msgstr "Μήπως εννοούσατε %(path)s;"
 
-#: tesseract.py:322
+#: tesseract.py:324
 msgid "tessdata directory not found"
 msgstr "Ο κατάλογος tessdata δεν βρέθηκε"
 
-#: tesseract.py:388
+#: tesseract.py:390
 #, python-format
 msgid ""
 "'%(flag)s' is a Tesseract command-line option; this field accepts engine "
@@ -2374,7 +2375,7 @@ msgstr ""
 "Το '%(flag)s' είναι επιλογή γραμμής εντολών του Tesseract· αυτό το πεδίο "
 "δέχεται παραμέτρους μηχανής μόνο στη μορφή όνομα=τιμή."
 
-#: tesseract.py:393
+#: tesseract.py:395
 #, python-format
 msgid ""
 "'%(flag)s' is a Tesseract command-line option; use '%(variable)s=%(value)s' "
@@ -2383,28 +2384,28 @@ msgstr ""
 "Το '%(flag)s' είναι επιλογή γραμμής εντολών του Tesseract· χρησιμοποιήστε το"
 " '%(variable)s=%(value)s' αντί γι' αυτό."
 
-#: tesseract.py:413 tesseract.py:420
+#: tesseract.py:415 tesseract.py:422
 #, python-format
 msgid "Invalid Tesseract option on line %(line)s: %(text)s"
 msgstr "Μη έγκυρη επιλογή Tesseract στη γραμμή %(line)s: %(text)s"
 
-#: tesseract.py:435
+#: tesseract.py:437
 #, python-format
 msgid "%(variable)s names a file that does not exist: %(path)s"
 msgstr "Το %(variable)s αναφέρεται σε αρχείο που δεν υπάρχει: %(path)s"
 
-#: tesseract.py:440
+#: tesseract.py:442
 #, python-format
 msgid "%(variable)s names a file that cannot be read: %(path)s"
 msgstr ""
 "Το %(variable)s ονομάζει ένα αρχείο που δεν μπορεί να διαβαστεί: %(path)s"
 
-#: tesseract.py:567 tesseract.py:581 tesseract.py:594
+#: tesseract.py:569 tesseract.py:583 tesseract.py:596
 #, python-format
 msgid "You are using locale '%s'."
 msgstr "Χρησιμοποιείτε την τοπική ρύθμιση '%s'."
 
-#: tesseract.py:570
+#: tesseract.py:572
 msgid ""
 "scantpaper does not currently know which tesseract language package would be"
 " necessary for that locale."
@@ -2412,13 +2413,13 @@ msgstr ""
 "Το scantpaper δεν γνωρίζει επί του παρόντος ποιο πακέτο γλώσσας tesseract θα"
 " ήταν απαραίτητο για αυτήν τη τοπική ρύθμιση."
 
-#: tesseract.py:574
+#: tesseract.py:576
 msgid "Please contact the developers to add support for that locale."
 msgstr ""
 "Παρακαλώ επικοινωνήστε με τους προγραμματιστές για να προστεθεί υποστήριξη "
 "για αυτήν την τοπική ρύθμιση."
 
-#: tesseract.py:585
+#: tesseract.py:587
 #, python-format
 msgid ""
 "Please install tesseract package 'tesseract-ocr-%(package)s' and restart "
@@ -2427,136 +2428,154 @@ msgstr ""
 "Παρακαλώ εγκαταστήστε το πακέτο tesseract 'tesseract-ocr-%(package)s' και "
 "επανεκκινήστε το scantpaper για OCR για %(language)s με το tesseract."
 
-#: tesseract.py:596
+#: tesseract.py:598
 #, python-format
 msgid "There is no tesseract package for %s"
 msgstr "Δεν υπάρχει πακέτο tesseract για %s"
 
-#: tesseract.py:598
+#: tesseract.py:600
 msgid "If this is in error, please contact the scantpaper developers."
 msgstr ""
 "Αν αυτό είναι εσφαλμένο, παρακαλώ επικοινωνήστε με τους προγραμματιστές του "
 "scantpaper."
 
-#: tests/test_savethread.py:1589
+#: tests/test_savethread.py:1603
 msgid "Writing page"
 msgstr "Σελίδα γραφής"
 
-#: tools_menu_mixins.py:105 tools_menu_mixins.py:298
+#: tools_menu_mixins.py:106 tools_menu_mixins.py:365
 msgid "Threshold"
 msgstr "Ανοχή"
 
-#: tools_menu_mixins.py:115
+#: tools_menu_mixins.py:116
 msgid "Ink strength"
 msgstr "Ένταση μελανιού"
 
-#: tools_menu_mixins.py:156 tools_menu_mixins.py:226 tools_menu_mixins.py:265
-#: tools_menu_mixins.py:368 tools_menu_mixins.py:410 tools_menu_mixins.py:533
+#: tools_menu_mixins.py:157 tools_menu_mixins.py:223 tools_menu_mixins.py:293
+#: tools_menu_mixins.py:332 tools_menu_mixins.py:435 tools_menu_mixins.py:477
+#: tools_menu_mixins.py:600
 msgid "_Apply"
 msgstr "_Εφαρμογή"
 
-#: tools_menu_mixins.py:168
+#: tools_menu_mixins.py:169
+msgid "Reduce Colours"
+msgstr "Μείωση χρωμάτων"
+
+#: tools_menu_mixins.py:177
+msgid "Colours"
+msgstr "Χρώματα"
+
+#: tools_menu_mixins.py:183
+msgid ""
+"Reduce each page to at most this many colours. Fewer colours make smaller "
+"PDFs; 2, 4 and 16 colours are the most efficient choices."
+msgstr ""
+"Περιορίστε κάθε σελίδα σε το πολύ τόσα χρώματα. Τα λιγότερα χρώματα "
+"δημιουργούν μικρότερα PDF· τα 2, 4 και 16 χρώματα είναι οι πιο αποδοτικές "
+"επιλογές."
+
+#: tools_menu_mixins.py:235
 msgid "Brightness / Contrast"
 msgstr "Φωτεινότητα / Αντίθεση"
 
-#: tools_menu_mixins.py:179
+#: tools_menu_mixins.py:246
 msgid "Brightness"
 msgstr "Φωτεινότητα"
 
-#: tools_menu_mixins.py:190
+#: tools_menu_mixins.py:257
 msgid "Contrast"
 msgstr "Αντίθεση"
 
-#: tools_menu_mixins.py:236
+#: tools_menu_mixins.py:303
 msgid "Negate"
 msgstr "Απόρριψη"
 
-#: tools_menu_mixins.py:273
+#: tools_menu_mixins.py:340
 msgid "Unsharp mask"
 msgstr "Μάσκα άμβλυνσης"
 
-#: tools_menu_mixins.py:284
+#: tools_menu_mixins.py:351
 msgid "Radius"
 msgstr "Η ακ"
 
-#: tools_menu_mixins.py:288
+#: tools_menu_mixins.py:355
 msgid "Blur Radius."
 msgstr "Ακτίνα θαμπώματος."
 
-#: tools_menu_mixins.py:291
+#: tools_menu_mixins.py:358
 msgid "Percentage"
 msgstr "Ποσοστό"
 
-#: tools_menu_mixins.py:295
+#: tools_menu_mixins.py:362
 msgid "Unsharp strength, in percent."
 msgstr "Ισχύς αποθόλωσης, σε ποσοστό."
 
-#: tools_menu_mixins.py:303
+#: tools_menu_mixins.py:370
 msgid ""
 "Threshold controls the minimum brightness change that will be sharpened."
 msgstr "Το κατώφλι ελέγχει την ελάχιστη μεταβολή φωτεινότητας που θα οξυνθεί."
 
-#: tools_menu_mixins.py:459
+#: tools_menu_mixins.py:526
 msgid "Split"
 msgstr "Διαίρεση"
 
-#: tools_menu_mixins.py:468
+#: tools_menu_mixins.py:535
 msgid "Direction"
 msgstr "Κατεύθυνση"
 
-#: tools_menu_mixins.py:473
+#: tools_menu_mixins.py:540
 msgid "Vertically"
 msgstr "Κατακόρυφα"
 
-#: tools_menu_mixins.py:474
+#: tools_menu_mixins.py:541
 msgid "Split the page vertically into left and right pages."
 msgstr "Διαχωρίστε τη σελίδα κατακόρυφα σε αριστερή και δεξιά σελίδα."
 
-#: tools_menu_mixins.py:478
+#: tools_menu_mixins.py:545
 msgid "Horizontally"
 msgstr "Οριζόντια"
 
-#: tools_menu_mixins.py:479
+#: tools_menu_mixins.py:546
 msgid "Split the page horizontally into top and bottom pages."
 msgstr "Διαχωρίστε τη σελίδα οριζόντια σε επάνω και κάτω σελίδες."
 
-#: tools_menu_mixins.py:502
+#: tools_menu_mixins.py:569
 msgid "Position"
 msgstr "Θέση"
 
-#: tools_menu_mixins.py:605
+#: tools_menu_mixins.py:672
 msgid "unpaper"
 msgstr "Αποσελιδοποιήση"
 
-#: tools_menu_mixins.py:664
+#: tools_menu_mixins.py:731
 msgid "OCR"
 msgstr "Οπτική Αναγνώριση Χαρακτήρων (OCR)"
 
-#: tools_menu_mixins.py:777
+#: tools_menu_mixins.py:844
 msgid "User-defined tools"
 msgstr "Εργαλεία καθοριζόμενα από τον χρήστη"
 
-#: tools_menu_mixins.py:786
+#: tools_menu_mixins.py:853
 msgid "Selected tool"
 msgstr "Επιλεγμένο εργαλείο"
 
-#: tools_menu_mixins.py:790
+#: tools_menu_mixins.py:857
 msgid "Process selected pages at once"
 msgstr "Επεξεργασία επιλεγμένων σελίδων ταυτόχρονα"
 
-#: tools_menu_mixins.py:891 app.ui:125
+#: tools_menu_mixins.py:958 app.ui:125
 msgid "Email as PDF"
 msgstr "Ηλεκτρονική ταχυδρόμιση ως PDF"
 
-#: tools_menu_mixins.py:970
+#: tools_menu_mixins.py:1037
 msgid "Error creating email"
 msgstr "Σφάλμα κατά τη δημιουργία e-mail"
 
-#: tools_menu_mixins.py:1026
+#: tools_menu_mixins.py:1093
 msgid "To aid the scan-to-PDF process"
 msgstr "Για βοήθεια στην εξέλιξη του scan-to-PDF"
 
-#: tools_menu_mixins.py:1027
+#: tools_menu_mixins.py:1094
 msgid "Copyright 2006--2026 Jeffrey Ratcliffe"
 msgstr "Πνευματικά δικαιώματα 2006--2026 Jeffrey Ratcliffe"
 
@@ -2797,15 +2816,15 @@ msgstr ""
 "(όχι γκρι). Αυτό χρησιμοποιείται από το φίλτρο γκρι. Η ποσότητα αυτή επίσης "
 "χρησιμοποιείται στη μετατροπή μίας εικόνας από τόνους γκρι σε μαυρόασπρη."
 
-#: unpaper.py:370
+#: unpaper.py:373
 msgid "Deskew"
 msgstr "Αντιστρέβλωση"
 
-#: unpaper.py:374
+#: unpaper.py:377
 msgid "Border"
 msgstr "Περίγραμμα"
 
-#: unpaper.py:385
+#: unpaper.py:388
 msgid "Filters"
 msgstr "Φίλτρα"
 
@@ -2825,27 +2844,27 @@ msgstr "Επιλογή & μετατόπιση"
 msgid "Zoom 100%"
 msgstr "Μεγέθυνση 100%"
 
-#: app.ui:40 app.ui:708
+#: app.ui:40 app.ui:712
 msgid "Zoom to fit"
 msgstr "Αλλαγή κλίμακας για ταίριασμα"
 
-#: app.ui:45 app.ui:718
+#: app.ui:45 app.ui:722
 msgid "Zoom in"
 msgstr "Μεγέθυνση"
 
-#: app.ui:50 app.ui:728
+#: app.ui:50 app.ui:732
 msgid "Zoom out"
 msgstr "Σμίκρυνση"
 
-#: app.ui:58 app.ui:161 app.ui:427 app.ui:761 menu.ui:143
+#: app.ui:58 app.ui:161 app.ui:427 app.ui:765 menu.ui:143
 msgid "Rotate 90° clockwise"
 msgstr "Περιστροφή 90 δεξιόστροφα"
 
-#: app.ui:63 app.ui:166 app.ui:431 app.ui:751 menu.ui:147
+#: app.ui:63 app.ui:166 app.ui:431 app.ui:755 menu.ui:147
 msgid "Rotate 180°"
 msgstr "Περιστροφή 180"
 
-#: app.ui:68 app.ui:171 app.ui:435 app.ui:741 menu.ui:151
+#: app.ui:68 app.ui:171 app.ui:435 app.ui:745 menu.ui:151
 msgid "Rotate 90° anticlockwise"
 msgstr "Περιστροφή 90 αριστερόστροφα"
 
@@ -2861,7 +2880,7 @@ msgstr "Αντιγραφή"
 msgid "Paste"
 msgstr "Επικόλληση"
 
-#: app.ui:130 app.ui:560
+#: app.ui:130 app.ui:564
 msgid "Print"
 msgstr "Εκτύπωση"
 
@@ -3049,115 +3068,119 @@ msgstr "_Εργαλεία"
 msgid "_Threshold"
 msgstr "_Ανοχή"
 
-#: app.ui:448 menu.ui:164
+#: app.ui:448
+msgid "_Reduce Colours"
+msgstr "_Μείωση χρωμάτων"
+
+#: app.ui:452 menu.ui:164
 msgid "_Brightness / Contrast"
 msgstr "_Φωτεινότητα / Αντίθεση"
 
-#: app.ui:452 menu.ui:168
+#: app.ui:456 menu.ui:168
 msgid "_Negate"
 msgstr "_Απόρριψη"
 
-#: app.ui:456 menu.ui:172
+#: app.ui:460 menu.ui:172
 msgid "_Unsharp Mask"
 msgstr "_Μάσκα Άμβλυνσης"
 
-#: app.ui:460 menu.ui:176
+#: app.ui:464 menu.ui:176
 msgid "_Crop"
 msgstr "Α_ποκοπή"
 
-#: app.ui:466 menu.ui:180
+#: app.ui:470 menu.ui:180
 msgid "_Clean up"
 msgstr "_Καθαρισμός"
 
-#: app.ui:470 menu.ui:184
+#: app.ui:474 menu.ui:184
 msgid "_Split"
 msgstr "_Διαίρεση"
 
-#: app.ui:474 menu.ui:188
+#: app.ui:478 menu.ui:188
 msgid "_OCR"
 msgstr "_OCR"
 
-#: app.ui:480 menu.ui:192
+#: app.ui:484 menu.ui:192
 msgid "U_ser-defined"
 msgstr "Ο_ρίζεται από τον χρήστη"
 
-#: app.ui:485 app.ui:488 menu.ui:198 menu.ui:201
+#: app.ui:489 app.ui:492 menu.ui:198 menu.ui:201
 msgid "_Help"
 msgstr "_Βοήθεια"
 
-#: app.ui:492 menu.ui:205
+#: app.ui:496 menu.ui:205
 msgid "_About"
 msgstr "_Σχετικά"
 
-#: app.ui:510
+#: app.ui:514
 msgid "Clears all pages"
 msgstr "Καθαρισμός όλων των σελίδων"
 
-#: app.ui:520
+#: app.ui:524
 msgid "Open images"
 msgstr "Άνοιγμα εικόνων"
 
-#: app.ui:530
+#: app.ui:534
 msgid "Scan document"
 msgstr "Σάρωση εγγράφου"
 
-#: app.ui:550
+#: app.ui:554
 msgid "Attach as PDF to a new email"
 msgstr "Επισύναψη σαν PDF σε νέο email"
 
-#: app.ui:573
+#: app.ui:577
 msgid "Undo"
 msgstr "Αναίρεση"
 
-#: app.ui:583
+#: app.ui:587
 msgid "Redo"
 msgstr "Ακύρωση Αναίρεσης"
 
-#: app.ui:596
+#: app.ui:600
 msgid "Cut selection"
 msgstr "Αποκοπή επιλογής"
 
-#: app.ui:606
+#: app.ui:610
 msgid "Copy selection"
 msgstr "Αντιγραφή επιλογής"
 
-#: app.ui:616
+#: app.ui:620
 msgid "Paste selection"
 msgstr "Επικόλληση επιλογής"
 
-#: app.ui:626
+#: app.ui:630
 msgid "Delete selected pages"
 msgstr "Διαγραφή επιλεγμένων σελίδων"
 
-#: app.ui:639
+#: app.ui:643
 msgid "Select all pages"
 msgstr "Επιλογή όλων των σελίδων"
 
-#: app.ui:652
+#: app.ui:656
 msgid "Use the pan tool"
 msgstr "Χρησιμοποιήστε το εργαλείο μετατόπισης"
 
-#: app.ui:663
+#: app.ui:667
 msgid "Use the rectangular selection tool"
 msgstr "Χρησιμοποιήστε το ορθογώνιο εργαλείο επιλογής"
 
-#: app.ui:674
+#: app.ui:678
 msgid "Use the combined select and pan tool"
 msgstr "Χρησιμοποιήστε το συνδυασμένο εργαλείο επιλογής και μετακίνησης"
 
-#: app.ui:685
+#: app.ui:689
 msgid "Clear image selection"
 msgstr "Εκκαθάριση επιλογής εικόνας"
 
-#: app.ui:698
+#: app.ui:702
 msgid "Zoom to 100%"
 msgstr "Κλίμακα στο 100%"
 
-#: app.ui:774
+#: app.ui:778
 msgid "Crop selection"
 msgstr "Περικοπή επιλογής"
 
-#: app.ui:787
+#: app.ui:791
 msgid "Quit"
 msgstr "'Εξοδος"
 
