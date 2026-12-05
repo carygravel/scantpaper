@@ -17,6 +17,12 @@ that carries it:
   read on every run, because a translation can change without the template
   changing.
 
+A pot or catalog import from this project rewrites every language file. The
+tool records the upload time with the pot fingerprint, treats a template whose
+message count matches the recorded pot as the maintainer's own upload, and
+reports language changes inside the settle window as expected import fallout.
+Only work outside that window counts as an upstream change.
+
 The tool never downloads a catalog: every Launchpad `+export` endpoint requires
 a logged-in session. It also never authenticates. It is advisory by default:
 finding a change is not an error, so the exit status is zero either way and CI
@@ -26,11 +32,15 @@ distinct from "unchanged".
 
 The baseline is a sampled snapshot of what Launchpad reported, not something
 derived from git, and is advanced only by an explicit `--update` run after the
-catalogs have been synced (see `release_procedure.md`).
+catalogs have been synced. `--update` refuses while the public import queue
+still has work; `--wait` polls the queue and the template until the recorded
+upload has landed before advancing (see `release_procedure.md`). The import
+queue is read only by those baseline-advancing modes; the daily report still
+makes exactly two requests.
 
 Usage:
     python3 dev/check_launchpad.py [--json] [--fail-on-change]
-    python3 dev/check_launchpad.py --update [--dry-run]
+    python3 dev/check_launchpad.py --update [--wait] [--dry-run]
     python3 dev/check_launchpad.py --record-pot [--pot PATH] [--dry-run]
 """
 
@@ -45,6 +55,7 @@ import json
 import re
 import subprocess
 import sys
+import time
 import urllib.parse
 from dataclasses import dataclass
 from html.parser import HTMLParser
@@ -60,10 +71,30 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 
 DEFAULT_API_URL = "https://api.launchpad.net/devel/scantpaper/trunk/+pots/scantpaper"
 DEFAULT_HTML_URL = "https://translations.launchpad.net/scantpaper/trunk/+translations"
+DEFAULT_IMPORTS_URL = "https://translations.launchpad.net/scantpaper/trunk/+imports"
 DEFAULT_BASELINE = REPO_ROOT / "po" / "launchpad-state.json"
 
 SERIES = "trunk"
 POT = "scantpaper"
+
+# The import queue's statuses, from the `translationimportstatus<STATUS>`
+# class on each entry. `Approved` is waiting to be processed. `Failed`,
+# `Blocked`, `Needs review` and `Needs information` need a human before the
+# upload can settle. `Imported` and `Deleted` are finished.
+_PENDING_IMPORT_STATUSES = frozenset({"APPROVED"})
+_SETTLED_IMPORT_STATUSES = frozenset({"IMPORTED", "DELETED"})
+_UNSUCCESSFUL_IMPORT_STATUSES = frozenset(
+    {"FAILED", "BLOCKED", "NEEDS_REVIEW", "NEEDS_INFORMATION"}
+)
+
+# How long after the template update a language import may still be part of
+# the same upload. The queue's tail was minutes in the 2026-11-27 release; a
+# day is deliberately generous because a false positive names dozens of
+# innocent languages.
+IMPORT_SETTLE_MARGIN = dt.timedelta(hours=24)
+
+DEFAULT_WAIT_TIMEOUT = 6 * 60 * 60.0
+DEFAULT_POLL_INTERVAL = 60.0
 
 USER_AGENT = (
     "scantpaper-translation-check/0.1 (+https://github.com/carygravel/scantpaper)"
@@ -89,6 +120,7 @@ class TemplateState:
 
     date_last_updated: str
     etag: str
+    message_count: int | None = None
 
 
 @dataclass(frozen=True)
@@ -118,6 +150,49 @@ class LocalPotResult:
     msgid_count: int
 
 
+@dataclass(frozen=True)
+class ImportQueueState:
+    """The public import queue's entries grouped by their effect."""
+
+    pending: int
+    settled: int
+    unsuccessful: dict[str, int]
+
+    @property
+    def clean(self) -> bool:
+        """Return True when nothing is pending and nothing needs a human."""
+        return self.pending == 0 and not self.unsuccessful
+
+
+@dataclass(frozen=True)
+class ImportFallout:
+    """A recorded upload's changes, which are not upstream work."""
+
+    window_start: str
+    window_end: str
+    languages: dict[str, LanguageState]
+    new_languages: dict[str, LanguageState]
+
+    @property
+    def any(self) -> bool:
+        """Return True when at least one language was suppressed."""
+        return bool(self.languages)
+
+
+@dataclass(frozen=True)
+class UpdateOptions:
+    """The inputs for a baseline-advancing run."""
+
+    api_url: str
+    html_url: str
+    imports_url: str
+    wait: bool
+    timeout: float
+    interval: float
+    dry_run: bool
+    now: dt.datetime
+
+
 @dataclass
 class CheckResult:
     """The outcome of comparing Launchpad against the baseline."""
@@ -130,6 +205,8 @@ class CheckResult:
     new_languages: dict[str, LanguageState]
     local: LocalPotResult | None
     local_undetermined_reason: str | None
+    template_fallout: bool
+    fallout: ImportFallout | None
 
     @property
     def determined(self) -> bool:
@@ -246,6 +323,101 @@ def parse_languages(html: str) -> dict[str, LanguageState]:
     parser.feed(html)
     parser.close()
     return parser.languages
+
+
+class _ImportPageParser(HTMLParser):
+    """Extract one status per import-queue entry from the public page.
+
+    The page renders each entry as a `tr.import_entry_row` carrying a
+    `td.import_status`; the status itself is the suffix of the
+    `translationimportstatus<STATUS>` class on that cell's span.
+    """
+
+    def __init__(self) -> None:
+        """Initialise the parser's row and status-cell state."""
+        super().__init__()
+        self.statuses: list[str] = []
+        self.rows = 0
+        self.text: list[str] = []
+        self._in_entry = False
+        self._in_status = False
+        self._status_class: str | None = None
+        self._status_text: list[str] = []
+
+    @override
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        """Begin an entry row, a status cell or its status span."""
+        attributes = dict(attrs)
+        classes = (attributes.get("class") or "").split()
+        if tag == "tr" and "import_entry_row" in classes:
+            self._in_entry = True
+            self.rows += 1
+            self._status_class = None
+            self._status_text = []
+        elif tag == "td" and self._in_entry and "import_status" in classes:
+            self._in_status = True
+            self._status_class = None
+            self._status_text = []
+        elif tag == "span" and self._in_status:
+            prefix = "translationimportstatus"
+            for name in classes:
+                if name.startswith(prefix):
+                    self._status_class = name[len(prefix) :]
+                    break
+
+    @override
+    def handle_data(self, data: str) -> None:
+        """Collect page text and the current status cell's text."""
+        self.text.append(data)
+        if self._in_status:
+            self._status_text.append(data)
+
+    @override
+    def handle_endtag(self, tag: str) -> None:
+        """Finish a status cell or an entry row."""
+        if tag == "td" and self._in_status:
+            status = self._status_class
+            if status is None:
+                text = " ".join("".join(self._status_text).split())
+                status = text.upper().replace(" ", "_") if text else None
+            if status is not None:
+                self.statuses.append(status)
+            self._in_status = False
+            self._status_class = None
+            self._status_text = []
+        elif tag == "tr" and self._in_entry:
+            self._in_entry = False
+            self._in_status = False
+
+
+def parse_import_queue(html: str) -> ImportQueueState:
+    """Classify the public import-queue page into pending and finished work."""
+    parser = _ImportPageParser()
+    parser.feed(html)
+    parser.close()
+    if not parser.statuses:
+        text = " ".join("".join(parser.text).split())
+        if "There are no entries that match this filtering." in text:
+            return ImportQueueState(pending=0, settled=0, unsuccessful={})
+        message = "the import queue page has no recognizable entries"
+        raise LaunchpadError(message)
+    if parser.rows != len(parser.statuses):
+        message = "an import-queue entry has no readable status"
+        raise LaunchpadError(message)
+    pending = 0
+    settled = 0
+    unsuccessful: dict[str, int] = {}
+    for status in parser.statuses:
+        if status in _PENDING_IMPORT_STATUSES:
+            pending += 1
+        elif status in _SETTLED_IMPORT_STATUSES:
+            settled += 1
+        elif status in _UNSUCCESSFUL_IMPORT_STATUSES:
+            unsuccessful[status] = unsuccessful.get(status, 0) + 1
+        else:
+            message = f"unrecognised import status {status!r}"
+            raise LaunchpadError(message)
+    return ImportQueueState(pending=pending, settled=settled, unsuccessful=unsuccessful)
 
 
 def _decode_po_quoted(text: str) -> str:
@@ -432,10 +604,15 @@ def _parse_template(body: bytes) -> TemplateState:
         raise LaunchpadError(message) from error
     date = data.get("date_last_updated") if isinstance(data, dict) else None
     etag = data.get("http_etag") if isinstance(data, dict) else None
+    count = data.get("message_count") if isinstance(data, dict) else None
     if not isinstance(date, str) or not isinstance(etag, str):
         message = "the template response is missing date_last_updated or http_etag"
         raise LaunchpadError(message)
-    return TemplateState(date_last_updated=date, etag=etag)
+    return TemplateState(
+        date_last_updated=date,
+        etag=etag,
+        message_count=count if isinstance(count, int) else None,
+    )
 
 
 def _read_template(
@@ -455,7 +632,15 @@ def _read_template(
             date = previous.get("date_last_updated")
             tag = previous.get("etag")
             if isinstance(date, str) and isinstance(tag, str):
-                return TemplateState(date_last_updated=date, etag=tag), None
+                count = previous.get("message_count")
+                return (
+                    TemplateState(
+                        date_last_updated=date,
+                        etag=tag,
+                        message_count=count if isinstance(count, int) else None,
+                    ),
+                    None,
+                )
         return None, f"the template ({api_url}): 304 with no usable baseline entry"
     try:
         return _parse_template(body), None
@@ -475,6 +660,51 @@ def _read_languages(
     if not languages:
         return None, f"the languages ({html_url}): no language rows were parsed"
     return languages, None
+
+
+def _read_import_queue(
+    imports_url: str,
+) -> tuple[ImportQueueState | None, str | None]:
+    """Fetch and parse the public import queue; return (state, problem)."""
+    try:
+        _, body = _get(imports_url)
+    except LaunchpadError as error:
+        return None, f"the import queue ({imports_url}): {error}"
+    try:
+        return parse_import_queue(body.decode("utf-8", "replace")), None
+    except LaunchpadError as error:
+        return None, f"the import queue ({imports_url}): {error}"
+
+
+def _wait_for_settle(
+    *,
+    read_queue: Callable[[], tuple[ImportQueueState | None, str | None]],
+    read_template: Callable[[], tuple[TemplateState | None, str | None]],
+    expected_count: int,
+    timeout: float,
+    interval: float,
+) -> tuple[TemplateState | None, str | None]:
+    """Poll the queue and template until the recorded upload has landed."""
+    deadline = time.monotonic() + timeout
+    while True:
+        queue, queue_problem = read_queue()
+        if queue_problem is not None or queue is None:
+            return None, queue_problem or "the import queue was not determined"
+        if queue.unsuccessful:
+            names = ", ".join(
+                f"{status} x{count}"
+                for status, count in sorted(queue.unsuccessful.items())
+            )
+            return None, f"the import queue reports unsuccessful entries: {names}"
+        if queue.pending == 0:
+            template, template_problem = read_template()
+            if template_problem is not None or template is None:
+                return None, template_problem or "the template was not determined"
+            if template.message_count == expected_count:
+                return template, None
+        if time.monotonic() >= deadline:
+            return None, (f"the import queue did not settle within {timeout:g} seconds")
+        time.sleep(interval)
 
 
 def load_baseline(path: Path) -> dict[str, object]:
@@ -520,6 +750,114 @@ def _changed_languages(
     return changed, new
 
 
+def _parse_moment(value: object) -> dt.datetime | None:
+    """Parse an ISO-8601 or series-page timestamp into an aware UTC datetime."""
+    if not isinstance(value, str):
+        return None
+    text = value.strip()
+    if not text:
+        return None
+    try:
+        parsed = dt.datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        try:
+            parsed = dt.datetime.strptime(text, "%Y-%m-%d %H:%M:%S").replace(
+                tzinfo=dt.timezone.utc
+            )
+        except ValueError:
+            return None
+    if parsed.tzinfo is None:
+        parsed = parsed.replace(tzinfo=dt.timezone.utc)
+    return parsed.astimezone(dt.timezone.utc)
+
+
+def _template_is_self_upload(
+    baseline: dict[str, object], template: TemplateState | None
+) -> bool:
+    """Return True when the live template is the pot the maintainer uploaded."""
+    if template is None:
+        return False
+    uploaded = baseline.get("uploaded_pot")
+    if not isinstance(uploaded, dict):
+        return False
+    count = uploaded.get("msgid_count")
+    return isinstance(count, int) and template.message_count == count
+
+
+def _upload_lower_bound(
+    baseline: dict[str, object], template: TemplateState | None
+) -> dt.datetime | None:
+    """Return when the upload that is now live was recorded.
+
+    A baseline written before ``recorded_at`` existed falls back to its
+    ``captured`` time, but only when the live template is the recorded pot;
+    otherwise the bound would be unrelated to an upload.
+    """
+    uploaded = baseline.get("uploaded_pot")
+    if not isinstance(uploaded, dict):
+        return None
+    recorded = _parse_moment(uploaded.get("recorded_at"))
+    if recorded is not None:
+        return recorded
+    if not _template_is_self_upload(baseline, template):
+        return None
+    return _parse_moment(baseline.get("captured"))
+
+
+def _fallout_window(
+    baseline: dict[str, object], template: TemplateState | None
+) -> tuple[dt.datetime, dt.datetime] | None:
+    """Return the settle window for the recorded upload, if it is live."""
+    if not _template_is_self_upload(baseline, template):
+        return None
+    if template is None:
+        return None
+    lower = _upload_lower_bound(baseline, template)
+    updated = _parse_moment(template.date_last_updated)
+    if lower is None or updated is None:
+        return None
+    return lower, updated + IMPORT_SETTLE_MARGIN
+
+
+def _classify_import_fallout(
+    baseline: dict[str, object],
+    template: TemplateState | None,
+    languages: dict[str, LanguageState],
+) -> tuple[
+    bool,
+    dict[str, LanguageState],
+    dict[str, LanguageState],
+    ImportFallout | None,
+]:
+    """Split changes into upstream work and the recorded upload's fallout."""
+    template_changed = template is not None and _template_changed(baseline, template)
+    template_fallout = bool(
+        template_changed and _template_is_self_upload(baseline, template)
+    )
+    changed, new = _changed_languages(baseline, languages)
+    window = _fallout_window(baseline, template)
+    if window is None:
+        return template_fallout, changed, new, None
+    start, end = window
+    fallout: dict[str, LanguageState] = {}
+    fallout_new: dict[str, LanguageState] = {}
+    for code, state in {**changed, **new}.items():
+        moment = _parse_moment(state.last_changed)
+        if moment is not None and start <= moment <= end:
+            fallout[code] = state
+            if code in new:
+                fallout_new[code] = state
+    changed = {code: state for code, state in changed.items() if code not in fallout}
+    new = {code: state for code, state in new.items() if code not in fallout}
+    result = ImportFallout(
+        window_start=start.isoformat(),
+        window_end=end.isoformat(),
+        languages=fallout,
+        new_languages=fallout_new,
+    )
+    return template_fallout, changed, new, result
+
+
 def run_check(
     baseline: dict[str, object],
     *,
@@ -543,8 +881,16 @@ def run_check(
     if languages is None:
         changed: dict[str, LanguageState] = {}
         new: dict[str, LanguageState] = {}
+        template_fallout = bool(
+            template_changed and _template_is_self_upload(baseline, template)
+        )
+        fallout: ImportFallout | None = None
     else:
-        changed, new = _changed_languages(baseline, languages)
+        template_fallout, changed, new, fallout = _classify_import_fallout(
+            baseline, template, languages
+        )
+    if template_fallout:
+        template_changed = False
 
     local, local_undetermined_reason = _local_result(pot_text, baseline)
 
@@ -557,6 +903,8 @@ def run_check(
         new_languages=new,
         local=local,
         local_undetermined_reason=local_undetermined_reason,
+        template_fallout=template_fallout,
+        fallout=fallout,
     )
 
 
@@ -605,6 +953,23 @@ def _report(result: CheckResult, baseline: dict[str, object]) -> None:
         suffix = f" (captured {captured})" if captured else ""
         print(f"No Launchpad translation changes since the baseline{suffix}.")
 
+    if result.template_fallout or (result.fallout is not None and result.fallout.any):
+        print("Expected upload import (no action):")
+        if result.template_fallout and result.template is not None:
+            print(f"  template: {result.template.date_last_updated}")
+        if result.fallout is not None:
+            print(
+                f"  window: {result.fallout.window_start} to "
+                f"{result.fallout.window_end}"
+            )
+            for code, state in sorted(result.fallout.languages.items()):
+                status = (
+                    "expected new"
+                    if code in result.fallout.new_languages
+                    else "expected"
+                )
+                print(_language_line(code, state, status))
+
     _report_local(result)
 
     for problem in result.problems:
@@ -629,6 +994,26 @@ def _payload(result: CheckResult, baseline: dict[str, object]) -> dict[str, obje
             "changed": result.template_changed,
             "date_last_updated": result.template.date_last_updated,
             "etag": result.template.etag,
+            "message_count": result.template.message_count,
+        }
+    fallout: dict[str, object] = {
+        "template": result.template_fallout,
+        "window": None,
+        "languages": {},
+    }
+    if result.fallout is not None:
+        fallout["window"] = {
+            "start": result.fallout.window_start,
+            "end": result.fallout.window_end,
+        }
+        fallout["languages"] = {
+            code: {
+                "new": code in result.fallout.new_languages,
+                "last_changed": state.last_changed,
+                "untranslated": state.untranslated,
+                "suggestions": state.suggestions,
+            }
+            for code, state in sorted(result.fallout.languages.items())
         }
     local: dict[str, object] = {
         "determined": result.local is not None,
@@ -645,6 +1030,7 @@ def _payload(result: CheckResult, baseline: dict[str, object]) -> dict[str, obje
         "local_pot_changed": result.local_pot_changed,
         "baseline_captured": baseline.get("captured"),
         "template": template,
+        "import_fallout": fallout,
         "languages": languages,
         "local_pot": local,
     }
@@ -671,6 +1057,7 @@ def _build_baseline(
         "template": {
             "date_last_updated": template.date_last_updated,
             "etag": template.etag,
+            "message_count": template.message_count,
         },
         "languages": {
             code: {
@@ -683,37 +1070,119 @@ def _build_baseline(
     }
 
 
+def _expected_upload_count(previous: dict[str, object]) -> int | None:
+    """Return the recorded pot's message count, if there is one."""
+    uploaded = previous.get("uploaded_pot")
+    if not isinstance(uploaded, dict):
+        return None
+    count = uploaded.get("msgid_count")
+    return count if isinstance(count, int) else None
+
+
+def _queued_state(
+    result: CheckResult, options: UpdateOptions
+) -> tuple[TemplateState, dict[str, LanguageState]] | None:
+    """Return the current state when the import queue is settled."""
+    queue, problem = _read_import_queue(options.imports_url)
+    if queue is None or problem is not None:
+        print(
+            "[FAIL] refusing to update the baseline: "
+            f"{problem or 'the import queue was not determined'}"
+        )
+        return None
+    if queue.pending:
+        print(
+            "[FAIL] refusing to update the baseline: the import queue still "
+            f"has {queue.pending} pending entries; use --wait"
+        )
+        return None
+    if queue.unsuccessful:
+        names = ", ".join(
+            f"{status} x{count}" for status, count in sorted(queue.unsuccessful.items())
+        )
+        print(
+            "[FAIL] refusing to update the baseline: the import queue "
+            f"reports unsuccessful entries: {names}"
+        )
+        return None
+    if result.template is None or result.languages is None:
+        return None
+    return result.template, result.languages
+
+
+def _waited_state(
+    previous: dict[str, object], options: UpdateOptions
+) -> tuple[TemplateState, dict[str, LanguageState]] | None:
+    """Wait for the recorded upload to settle, then read its languages."""
+    expected = _expected_upload_count(previous)
+    if expected is None:
+        print("[FAIL] refusing to wait: no uploaded pot is recorded")
+        return None
+    settled, problem = _wait_for_settle(
+        read_queue=lambda: _read_import_queue(options.imports_url),
+        read_template=lambda: _read_template(options.api_url, {}),
+        expected_count=expected,
+        timeout=options.timeout,
+        interval=options.interval,
+    )
+    if problem is not None or settled is None:
+        print(
+            "[FAIL] refusing to update the baseline: "
+            f"{problem or 'the import queue did not settle'}"
+        )
+        return None
+    languages, languages_problem = _read_languages(options.html_url)
+    if languages is None or languages_problem is not None:
+        print("[FAIL] refusing to update the baseline: the languages could not be read")
+        if languages_problem is not None:
+            print(f"[FAIL] could not determine {languages_problem}")
+        return None
+    return settled, languages
+
+
+def _settled_state(
+    result: CheckResult, previous: dict[str, object], options: UpdateOptions
+) -> tuple[TemplateState, dict[str, LanguageState]] | None:
+    """Return the state to record, or None when it is not safe to advance."""
+    if options.wait:
+        return _waited_state(previous, options)
+    return _queued_state(result, options)
+
+
 def _apply_update(
     result: CheckResult,
     previous: dict[str, object],
     path: Path,
-    *,
-    dry_run: bool,
-    now: dt.datetime,
+    options: UpdateOptions,
 ) -> int:
-    """Advance the committed baseline, refusing an incomplete read."""
+    """Advance the committed baseline, refusing an incomplete or busy read."""
     if result.template is None or result.languages is None:
         print("[FAIL] refusing to update the baseline: the state could not be read")
         for problem in result.problems:
             print(f"[FAIL] could not determine {problem}")
         return 1
-    baseline = _build_baseline(result.template, result.languages, now)
+    state = _settled_state(result, previous, options)
+    if state is None:
+        return 1
+    template, languages = state
+    baseline = _build_baseline(template, languages, options.now)
     uploaded = previous.get("uploaded_pot")
     if isinstance(uploaded, dict):
         baseline["uploaded_pot"] = uploaded
-    if dry_run:
+    if options.dry_run:
         print(f"Dry run: would write {path} from the current Launchpad state.")
         return 0
     return _write_baseline(path, baseline)
 
 
-def _uploaded_pot_section(pot_text: str) -> dict[str, object]:
+def _uploaded_pot_section(pot_text: str, now: dt.datetime) -> dict[str, object]:
     """Return the uploaded-pot record for the current template's message set."""
     state = _pot_state(pot_text)
     return {
         "msgid_count": len(state.msgids),
         "digest": state.digest,
         "msgids": list(state.msgids),
+        "recorded_at": now.isoformat(),
     }
 
 
@@ -732,7 +1201,9 @@ def _apply_record_pot(
             print(f"[FAIL] could not determine {pot_problem}")
         return 1
     baseline = dict(previous)
-    baseline["uploaded_pot"] = _uploaded_pot_section(pot_text)
+    baseline["uploaded_pot"] = _uploaded_pot_section(
+        pot_text, dt.datetime.now(tz=dt.timezone.utc)
+    )
     if dry_run:
         print(f"Dry run: would record the current pot in {path}.")
         return 0
@@ -770,6 +1241,11 @@ def main() -> int:
         help="Series translation page (default: the live trunk page)",
     )
     parser.add_argument(
+        "--imports-url",
+        default=DEFAULT_IMPORTS_URL,
+        help="Public import queue page (default: the live trunk queue)",
+    )
+    parser.add_argument(
         "--baseline",
         type=Path,
         default=DEFAULT_BASELINE,
@@ -797,6 +1273,23 @@ def main() -> int:
         help="Record the current pot's fingerprint as the last uploaded pot",
     )
     parser.add_argument(
+        "--wait",
+        action="store_true",
+        help="With --update, wait for the import queue to settle before advancing",
+    )
+    parser.add_argument(
+        "--poll-interval",
+        type=float,
+        default=DEFAULT_POLL_INTERVAL,
+        help="Seconds between --wait polls (default: 60)",
+    )
+    parser.add_argument(
+        "--timeout",
+        type=float,
+        default=DEFAULT_WAIT_TIMEOUT,
+        help="Seconds before --wait gives up (default: 21600)",
+    )
+    parser.add_argument(
         "--dry-run",
         action="store_true",
         help="With --update or --record-pot, report without writing anything",
@@ -807,6 +1300,13 @@ def main() -> int:
         help="Exit non-zero when a change is detected (default: advisory)",
     )
     args = parser.parse_args()
+
+    if args.wait and not args.update:
+        parser.error("--wait requires --update")
+    if args.poll_interval < 0:
+        parser.error("--poll-interval must not be negative")
+    if args.timeout < 0:
+        parser.error("--timeout must not be negative")
 
     try:
         baseline = load_baseline(args.baseline)
@@ -826,13 +1326,25 @@ def main() -> int:
 
     if args.record_pot:
         return _apply_record_pot(
-            pot_text, pot_problem, baseline, args.baseline, dry_run=args.dry_run
+            pot_text,
+            pot_problem,
+            baseline,
+            args.baseline,
+            dry_run=args.dry_run,
         )
 
     if args.update:
-        return _apply_update(
-            result, baseline, args.baseline, dry_run=args.dry_run, now=now
+        options = UpdateOptions(
+            api_url=args.api_url,
+            html_url=args.html_url,
+            imports_url=args.imports_url,
+            wait=args.wait,
+            timeout=args.timeout,
+            interval=args.poll_interval,
+            dry_run=args.dry_run,
+            now=now,
         )
+        return _apply_update(result, baseline, args.baseline, options)
 
     _emit(result, baseline, as_json=args.json)
 

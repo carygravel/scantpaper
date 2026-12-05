@@ -1235,6 +1235,13 @@ AppStream metainfo and desktop entry, so the application menu and software
 centre show the translated summary, description and comment. The English
 source files carry no inline translations.
 
+Maintainers can check Launchpad for activity with
+`python3 dev/check_launchpad.py`. It separates the import caused by the
+maintainer's own recorded pot and catalog upload, reported as "Expected upload
+import (no action)", from real upstream work; only the latter sets `changed`
+and files the scheduled issue. Advance the baseline only after an upload has
+settled with `python3 dev/check_launchpad.py --update --wait`.
+
 The maintainer workflow — catalog refresh, coverage, validation, the approval
 ledger, translation memory, Rosetta import and the machine gate — is
 documented in [po/README.md](po/README.md).

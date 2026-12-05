@@ -1,0 +1,4 @@
+schema: spec-driven
+created: 2026-12-05
+goal: Classify self-upload import fallout separately from upstream translation
+  changes and settle the baseline after an upload.

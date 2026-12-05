@@ -39,6 +39,7 @@ po/scantpaper/scantpaper.pot    generated template (git-ignored)
 po/approvals/manifest.json      approval ledger manifest
 po/approvals/global.json        global conformances and revocations
 po/approvals/<language>.json    per-language approvals and summaries
+po/launchpad-state.json         upstream-change and uploaded-pot baseline
 po/translation-audit.json       human-core audit report
 po/translation-gate.json        model releases and deployments
 po/translation-gate.roles.json  proposer and judge roles
@@ -878,13 +879,33 @@ python3 dev/check_launchpad.py
 This reports whether the template or any language has moved on Launchpad
 since the committed baseline `po/launchpad-state.json`, and whether the local
 template is stale relative to the last pot uploaded. It is advisory and never
-downloads a catalog. Use `--fail-on-change` to make a detected change
-non-zero, and:
+downloads a catalog.
+
+A pot or catalog upload from this project rewrites every language file, so
+the check separates that self-inflicted import from real upstream work. It
+records the upload time as `uploaded_pot.recorded_at` when
+`--record-pot` runs, and reports language and template changes inside the
+settle window as "Expected upload import (no action)". Only changes outside
+that window set `changed` and file the scheduled issue. Use
+`--fail-on-change` to make a detected upstream change non-zero.
+
+Advance the baseline with:
 
 ```sh
 python3 dev/check_launchpad.py --update
 python3 dev/check_launchpad.py --record-pot
 ```
+
+`--update` refuses while the public import queue has pending or failed
+entries. After an upload, wait for the queue to settle and advance the
+baseline in one step:
+
+```sh
+python3 dev/check_launchpad.py --update --wait
+```
+
+`--wait` polls the queue and the template until the recorded upload has
+landed; `--timeout` and `--poll-interval` control the wait.
 
 The scheduled `translations-check` workflow runs the same check daily.
 

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ast
 import copy
+import datetime as dt
 import importlib.util
 import json
 import re
@@ -11,6 +12,8 @@ import subprocess
 import sys
 from pathlib import Path
 from typing import TYPE_CHECKING, TypedDict, cast
+
+import pytest
 
 if TYPE_CHECKING:
     from types import ModuleType
@@ -32,6 +35,31 @@ class TemplateJson(TypedDict):
     changed: bool
     date_last_updated: str
     etag: str
+    message_count: int | None
+
+
+class ImportFalloutLanguageJson(TypedDict):
+    """One language's entry in the import-fallout section."""
+
+    new: bool
+    last_changed: str
+    untranslated: int
+    suggestions: int
+
+
+class ImportFalloutWindowJson(TypedDict):
+    """The settle window bounding the recorded upload's fallout."""
+
+    start: str
+    end: str
+
+
+class ImportFalloutJson(TypedDict):
+    """The import-fallout section of the JSON report."""
+
+    template: bool
+    window: ImportFalloutWindowJson | None
+    languages: dict[str, ImportFalloutLanguageJson]
 
 
 class LocalPotJson(TypedDict):
@@ -54,6 +82,7 @@ class PayloadJson(TypedDict):
     local_pot_changed: bool | None
     baseline_captured: str | None
     template: TemplateJson | None
+    import_fallout: ImportFalloutJson
     languages: dict[str, LanguageJson]
     local_pot: LocalPotJson
 
@@ -143,15 +172,70 @@ _LANGUAGES = {
 }
 
 
-def _api_text() -> str:
+def _api_text(
+    *,
+    message_count: int = 549,
+    date_last_updated: str = _DATE,
+    etag: str = _ETAG,
+) -> str:
     """Return the template-resource JSON the tool consumes."""
     return json.dumps(
         {
-            "message_count": 549,
+            "message_count": message_count,
             "language_count": 36,
-            "date_last_updated": _DATE,
-            "http_etag": _ETAG,
+            "date_last_updated": date_last_updated,
+            "http_etag": etag,
         }
+    )
+
+
+_EMPTY_IMPORTS = (
+    "<html><body>There are no entries that match this filtering.</body></html>"
+)
+_IMPORT_CAPTURED = "2026-11-27T18:28:42.472960+00:00"
+_IMPORT_API_DATE = "2026-11-27T21:03:41.455888+00:00"
+
+
+def _language_row(
+    code: str,
+    name: str,
+    last_changed: str,
+    *,
+    untranslated: int = 0,
+    suggestions: int = 0,
+) -> str:
+    """Build one series-page language row for a fixture."""
+    moment = last_changed.replace(" ", "T")
+    return f"""<tr class="stats language-{code}">
+  <td><a href="/scantpaper/trunk/+pots/scantpaper/{code}/+translate">{name}</a></td>
+  <td><span class="sortkey">0.0</span></td>
+  <td>
+    <span class="sortkey">{untranslated}</span>
+    <a href="/scantpaper/trunk/+pots/scantpaper/{code}/+translate?show=untranslated">{untranslated}</a>
+  </td>
+  <td>
+    <span class="sortkey">{suggestions}</span>
+    <a href="/scantpaper/trunk/+pots/scantpaper/{code}/+translate?show=new_suggestions">{suggestions}</a>
+  </td>
+  <td>
+    <span class="sortkey">{last_changed} UTC</span>
+    <time title="{last_changed} UTC" datetime="{moment}+00:00">{last_changed[:10]}</time>
+  </td>
+</tr>"""
+
+
+def _page(*rows: str) -> str:
+    """Build a series-page fixture from language rows."""
+    return "<html><body><table>" + "".join(rows) + "</table></body></html>"
+
+
+def _import_row(status: str) -> str:
+    """Build one import-queue entry with the given status class suffix."""
+    label = status.replace("_", " ").title()
+    return (
+        '<tr class="import_entry_row"><td class="import_source">po/x.po</td>'
+        f'<td class="import_status"><span class="translationimportstatus{status}">'
+        f"{label}</span></td></tr>"
     )
 
 
@@ -196,9 +280,49 @@ def _baseline(languages: dict[str, object] | None = None) -> dict[str, object]:
         "series": "trunk",
         "pot": "scantpaper",
         "captured": "2026-09-27T16:10:00+00:00",
-        "template": {"date_last_updated": _DATE, "etag": _ETAG},
+        "template": {
+            "date_last_updated": _DATE,
+            "etag": _ETAG,
+            "message_count": 549,
+        },
         "languages": copy.deepcopy(_LANGUAGES) if languages is None else languages,
     }
+
+
+def _import_baseline(*, recorded_at: str | None = None) -> dict[str, object]:
+    """Return the 2026-11-27 stale-baseline fixture."""
+    baseline = _baseline()
+    languages = baseline["languages"]
+    assert isinstance(languages, dict)
+    languages["ru"] = {
+        "last_changed": "2026-09-27 14:19:37",
+        "untranslated": 26,
+        "suggestions": 0,
+    }
+    baseline["captured"] = _IMPORT_CAPTURED
+    baseline["template"] = {
+        "date_last_updated": "2026-10-11T09:45:21.437164+00:00",
+        "etag": '"old-etag"',
+        "message_count": 550,
+    }
+    uploaded: dict[str, object] = {
+        "msgid_count": 3,
+        "digest": "x",
+        "msgids": ["%dMb free in %s.", "Save and rescan", "Save image"],
+    }
+    if recorded_at is not None:
+        uploaded["recorded_at"] = recorded_at
+    baseline["uploaded_pot"] = uploaded
+    return baseline
+
+
+def _import_api(*, message_count: int = 3) -> str:
+    """Return the template resource for the 2026-11-27 import fixture."""
+    return _api_text(
+        message_count=message_count,
+        date_last_updated=_IMPORT_API_DATE,
+        etag='"new-etag"',
+    )
 
 
 def _run(
@@ -208,6 +332,7 @@ def _run(
     page: str | None = None,
     api: str | None = None,
     pot: str | Path | None = _POT,
+    imports: str | Path | None = None,
 ) -> subprocess.CompletedProcess[str]:
     """Run dev/check_launchpad.py over file:// fixtures in ``tmp_path``.
 
@@ -217,7 +342,9 @@ def _run(
     ``"keep"`` leaves whatever is already there untouched. ``pot`` is written
     to a template file and passed via ``--pot``; a ``Path`` is passed directly
     without writing it, and ``None`` omits the option so the tool falls back to
-    generating the template on demand.
+    generating the template on demand. ``imports`` is written to an import-queue
+    fixture and passed via ``--imports-url``; a ``Path`` is passed directly
+    without writing it.
     """
     baseline_path = tmp_path / "launchpad-state.json"
     if baseline != "keep":
@@ -233,6 +360,14 @@ def _run(
     (tmp_path / "page.html").write_text(
         page if page is not None else _PAGE, encoding="utf-8"
     )
+    if isinstance(imports, Path):
+        imports_url = imports.as_uri()
+    else:
+        (tmp_path / "imports.html").write_text(
+            imports if imports is not None else _EMPTY_IMPORTS,
+            encoding="utf-8",
+        )
+        imports_url = (tmp_path / "imports.html").as_uri()
 
     args = [
         sys.executable,
@@ -243,6 +378,8 @@ def _run(
         (tmp_path / "api.json").as_uri(),
         "--html-url",
         (tmp_path / "page.html").as_uri(),
+        "--imports-url",
+        imports_url,
     ]
     if isinstance(pot, str):
         pot_path = tmp_path / "pot.pot"
@@ -342,6 +479,27 @@ def test_api_failure_still_reports_languages(tmp_path: Path) -> None:
     assert payload["determined"] is False
     assert payload["problems"]
     assert set(payload["languages"]) == {"af", "de", "it"}
+
+
+def test_template_change_is_reported_when_languages_fail(tmp_path: Path) -> None:
+    """A readable template change survives an unreadable series page."""
+    baseline = _baseline()
+    baseline["template"] = {
+        "date_last_updated": _DATE,
+        "etag": '"stale-etag"',
+        "message_count": 549,
+    }
+    result = _run(
+        tmp_path,
+        "--json",
+        baseline=baseline,
+        page="<html><body>broken</body></html>",
+    )
+    assert result.returncode != 0
+    payload = _payload(result)
+    assert payload["template"] is not None
+    assert payload["template"]["changed"] is True
+    assert payload["languages"] == {}
 
 
 def test_fail_on_change_exit_codes(tmp_path: Path) -> None:
@@ -483,6 +641,9 @@ def test_record_pot_stamps_then_reports_unchanged(tmp_path: Path) -> None:
         "Save image",
     }
     assert updated["uploaded_pot"]["msgid_count"] == 3
+    recorded = dt.datetime.fromisoformat(updated["uploaded_pot"]["recorded_at"])
+    assert recorded.tzinfo is not None
+    assert recorded.utcoffset() == dt.timedelta(0)
     assert updated["template"]["etag"] == _ETAG
 
     quiet = _run(tmp_path, "--json", baseline="keep")
@@ -544,6 +705,495 @@ def test_saved_page_snippet_parses_italian(tmp_path: Path) -> None:
     assert de["last_changed"] == "2026-09-27 14:13:16"
     assert de["untranslated"] == 0
     assert de["suggestions"] == 0
+
+
+def test_upload_lower_bound_prefers_recorded_at() -> None:
+    """A recorded upload time is the start of the settle window."""
+    check = _load_check()
+    template = check.TemplateState(
+        date_last_updated=_IMPORT_API_DATE, etag='"new"', message_count=3
+    )
+    baseline = {
+        "captured": _IMPORT_CAPTURED,
+        "uploaded_pot": {
+            "msgid_count": 3,
+            "recorded_at": "2026-11-27T19:00:00+00:00",
+        },
+    }
+    assert check._upload_lower_bound(baseline, template) == dt.datetime(
+        2026, 11, 27, 19, 0, tzinfo=dt.timezone.utc
+    )
+
+
+def test_upload_lower_bound_falls_back_to_captured() -> None:
+    """An older baseline uses captured when the live template is its pot."""
+    check = _load_check()
+    template = check.TemplateState(
+        date_last_updated=_IMPORT_API_DATE, etag='"new"', message_count=3
+    )
+    baseline = {"captured": _IMPORT_CAPTURED, "uploaded_pot": {"msgid_count": 3}}
+    assert check._upload_lower_bound(baseline, template) == dt.datetime.fromisoformat(
+        _IMPORT_CAPTURED
+    )
+
+
+def test_upload_lower_bound_requires_a_matching_template() -> None:
+    """No fallback is invented when the live template is a different pot."""
+    check = _load_check()
+    template = check.TemplateState(
+        date_last_updated=_IMPORT_API_DATE, etag='"new"', message_count=4
+    )
+    baseline = {"captured": _IMPORT_CAPTURED, "uploaded_pot": {"msgid_count": 3}}
+    assert check._upload_lower_bound(baseline, template) is None
+
+
+def test_slow_import_is_expected_fallout(tmp_path: Path) -> None:
+    """An import inside the window is fallout; later work stays upstream."""
+    baseline = _import_baseline(recorded_at=_IMPORT_CAPTURED)
+    page = _page(
+        _language_row("af", "Afrikaans", "2026-11-27 20:51:55", untranslated=676),
+        _language_row("ru", "Russian", "2026-11-30 09:47:19", suggestions=27),
+        _language_row("ie", "Interlingue", "2026-11-30 09:38:47", untranslated=422),
+    )
+    result = _run(tmp_path, "--json", baseline=baseline, page=page, api=_import_api())
+    assert result.returncode == 0, result.stdout + result.stderr
+    payload = _payload(result)
+    assert payload["changed"] is True
+    assert payload["template"] is not None
+    assert payload["template"]["changed"] is False
+    assert payload["import_fallout"]["template"] is True
+    window = payload["import_fallout"]["window"]
+    assert window is not None
+    assert window["start"] == _IMPORT_CAPTURED
+    assert set(payload["import_fallout"]["languages"]) == {"af"}
+    assert payload["languages"]["af"]["changed"] is False
+    assert payload["languages"]["ru"]["changed"] is True
+    assert payload["languages"]["ie"]["new"] is True
+
+    text = _run(tmp_path, baseline=baseline, page=page, api=_import_api())
+    assert "af (expected): 2026-11-27 20:51:55" in text.stdout
+    assert "ru (changed): 2026-11-30 09:47:19" in text.stdout
+
+
+def test_expected_fallout_alone_reports_no_upstream_change(tmp_path: Path) -> None:
+    """Fallout without later work is not an upstream change."""
+    baseline = _import_baseline()
+    page = _page(
+        _language_row("af", "Afrikaans", "2026-11-27 20:51:55", untranslated=676)
+    )
+    result = _run(tmp_path, "--json", baseline=baseline, page=page, api=_import_api())
+    assert result.returncode == 0, result.stdout + result.stderr
+    payload = _payload(result)
+    assert payload["changed"] is False
+    assert payload["template"] is not None
+    assert payload["template"]["changed"] is False
+    assert payload["import_fallout"]["template"] is True
+    assert set(payload["import_fallout"]["languages"]) == {"af"}
+    assert payload["languages"]["af"]["changed"] is False
+
+    text = _run(tmp_path, baseline=baseline, page=page, api=_import_api())
+    assert "No Launchpad translation changes since" in text.stdout
+    assert "Expected upload import (no action):" in text.stdout
+    failed = _run(
+        tmp_path,
+        "--fail-on-change",
+        baseline=baseline,
+        page=page,
+        api=_import_api(),
+    )
+    assert failed.returncode == 0
+
+
+def test_template_with_a_different_message_count_is_upstream(
+    tmp_path: Path,
+) -> None:
+    """A different message set is not our uploaded pot."""
+    baseline = _import_baseline()
+    page = _page(
+        _language_row("af", "Afrikaans", "2026-11-27 20:51:55", untranslated=676)
+    )
+    result = _run(
+        tmp_path,
+        "--json",
+        baseline=baseline,
+        page=page,
+        api=_import_api(message_count=4),
+    )
+    payload = _payload(result)
+    assert payload["changed"] is True
+    assert payload["template"] is not None
+    assert payload["template"]["changed"] is True
+    assert payload["import_fallout"]["template"] is False
+    assert payload["import_fallout"]["window"] is None
+    assert payload["import_fallout"]["languages"] == {}
+    assert payload["languages"]["af"]["changed"] is True
+
+
+def test_new_language_inside_the_window_is_expected_fallout(
+    tmp_path: Path,
+) -> None:
+    """A language the upload adds is fallout, not a new upstream language."""
+    baseline = _import_baseline()
+    page = _page(
+        _language_row("af", "Afrikaans", "2026-11-27 20:51:55", untranslated=676),
+        _language_row("fr", "French", "2026-11-27 20:55:00"),
+    )
+    result = _run(tmp_path, "--json", baseline=baseline, page=page, api=_import_api())
+    payload = _payload(result)
+    assert payload["changed"] is False
+    assert payload["import_fallout"]["languages"]["fr"]["new"] is True
+    assert payload["languages"]["fr"]["new"] is False
+
+
+def test_real_change_after_the_window_is_reported(tmp_path: Path) -> None:
+    """A language moved after the settle window remains upstream work."""
+    baseline = _import_baseline()
+    page = _page(_language_row("de", "German", "2026-11-30 10:00:00"))
+    result = _run(tmp_path, "--json", baseline=baseline, page=page, api=_import_api())
+    payload = _payload(result)
+    assert payload["changed"] is True
+    assert payload["languages"]["de"]["changed"] is True
+    assert payload["import_fallout"]["languages"] == {}
+
+
+def test_parse_import_queue_empty() -> None:
+    """The empty queue is a clean, settled state."""
+    check = _load_check()
+    state = check.parse_import_queue(_EMPTY_IMPORTS)
+    assert state.pending == 0
+    assert state.settled == 0
+    assert state.unsuccessful == {}
+    assert state.clean is True
+
+
+def test_parse_import_queue_classifies_every_status() -> None:
+    """Approved waits, Imported/Deleted are done, the rest need a human."""
+    check = _load_check()
+    statuses = [
+        "APPROVED",
+        "IMPORTED",
+        "DELETED",
+        "FAILED",
+        "BLOCKED",
+        "NEEDS_REVIEW",
+        "NEEDS_INFORMATION",
+    ]
+    html = (
+        "<html><body><table>"
+        + "".join(_import_row(status) for status in statuses)
+        + "</table></body></html>"
+    )
+    state = check.parse_import_queue(html)
+    assert state.pending == 1
+    assert state.settled == 2
+    assert state.unsuccessful == {
+        "FAILED": 1,
+        "BLOCKED": 1,
+        "NEEDS_REVIEW": 1,
+        "NEEDS_INFORMATION": 1,
+    }
+    assert state.clean is False
+
+
+def test_parse_import_queue_unknown_status_is_not_determined() -> None:
+    """An unrecognised status class is a hard parse failure."""
+    check = _load_check()
+    with pytest.raises(check.LaunchpadError):
+        check.parse_import_queue(_import_row("SOMETHING_ELSE"))
+
+
+def test_parse_import_queue_unrecognised_page_is_not_determined() -> None:
+    """A page with neither entries nor the empty marker cannot be read."""
+    check = _load_check()
+    with pytest.raises(check.LaunchpadError):
+        check.parse_import_queue("<html><body>broken</body></html>")
+
+
+def test_parse_import_queue_row_without_status_is_not_determined() -> None:
+    """Every entry row must carry a readable status."""
+    check = _load_check()
+    html = (
+        '<html><body><table><tr class="import_entry_row">'
+        "<td>no status</td></tr></table></body></html>"
+    )
+    with pytest.raises(check.LaunchpadError):
+        check.parse_import_queue(html)
+
+
+def test_parse_import_queue_text_status_fallback() -> None:
+    """The visible status text is used when the class is absent."""
+    check = _load_check()
+    html = (
+        '<html><body><table><tr class="import_entry_row">'
+        '<td class="import_status">Approved</td></tr></table></body></html>'
+    )
+    assert check.parse_import_queue(html).pending == 1
+
+
+def test_update_refuses_while_an_import_is_pending(tmp_path: Path) -> None:
+    """A pending import blocks an explicit baseline advance."""
+    baseline_path = tmp_path / "launchpad-state.json"
+    baseline_path.write_text(json.dumps(_baseline(), indent=2), encoding="utf-8")
+    before = baseline_path.read_text(encoding="utf-8")
+    result = _run(
+        tmp_path,
+        "--update",
+        baseline="keep",
+        imports=_import_row("APPROVED"),
+    )
+    assert result.returncode == 1
+    assert "pending entries" in result.stdout
+    assert baseline_path.read_text(encoding="utf-8") == before
+
+
+def test_update_refuses_an_unsuccessful_import(tmp_path: Path) -> None:
+    """A failed import must not be advanced over."""
+    result = _run(
+        tmp_path,
+        "--update",
+        baseline="keep",
+        imports=_import_row("FAILED"),
+    )
+    assert result.returncode == 1
+    assert "FAILED x1" in result.stdout
+
+
+def test_update_wait_advances_when_the_queue_is_settled(tmp_path: Path) -> None:
+    """A settled queue lets the wait mode write the baseline."""
+    result = _run(
+        tmp_path,
+        "--update",
+        "--wait",
+        "--timeout",
+        "0",
+        baseline=_import_baseline(),
+        api=_import_api(),
+    )
+    assert result.returncode == 0, result.stdout + result.stderr
+    updated = json.loads(
+        (tmp_path / "launchpad-state.json").read_text(encoding="utf-8")
+    )
+    assert updated["template"]["message_count"] == 3
+    assert set(updated["languages"]) == {"af", "de", "it"}
+
+
+def test_update_preserves_the_recorded_upload_time(tmp_path: Path) -> None:
+    """Advancing the baseline keeps the last upload's recorded time."""
+    baseline = _import_baseline(recorded_at=_IMPORT_CAPTURED)
+    result = _run(tmp_path, "--update", baseline=baseline, api=_import_api())
+    assert result.returncode == 0, result.stdout + result.stderr
+    updated = json.loads(
+        (tmp_path / "launchpad-state.json").read_text(encoding="utf-8")
+    )
+    assert updated["uploaded_pot"]["recorded_at"] == _IMPORT_CAPTURED
+
+
+def test_update_wait_times_out_without_writing(tmp_path: Path) -> None:
+    """A pending queue that never drains leaves the baseline alone."""
+    baseline_path = tmp_path / "launchpad-state.json"
+    baseline_path.write_text(json.dumps(_import_baseline(), indent=2), encoding="utf-8")
+    before = baseline_path.read_text(encoding="utf-8")
+    result = _run(
+        tmp_path,
+        "--update",
+        "--wait",
+        "--timeout",
+        "0",
+        "--poll-interval",
+        "0",
+        baseline="keep",
+        api=_import_api(),
+        imports=_import_row("APPROVED"),
+    )
+    assert result.returncode == 1
+    assert "did not settle" in result.stdout
+    assert baseline_path.read_text(encoding="utf-8") == before
+
+
+def test_update_wait_refuses_an_unsuccessful_import(tmp_path: Path) -> None:
+    """A failed import is named and not advanced over."""
+    result = _run(
+        tmp_path,
+        "--update",
+        "--wait",
+        "--timeout",
+        "0",
+        baseline=_import_baseline(),
+        api=_import_api(),
+        imports=_import_row("BLOCKED"),
+    )
+    assert result.returncode == 1
+    assert "BLOCKED x1" in result.stdout
+
+
+def test_update_wait_refuses_an_unreadable_queue(tmp_path: Path) -> None:
+    """An unparseable queue leaves the baseline unchanged."""
+    result = _run(
+        tmp_path,
+        "--update",
+        "--wait",
+        "--timeout",
+        "0",
+        baseline=_import_baseline(),
+        api=_import_api(),
+        imports="<html><body>broken</body></html>",
+    )
+    assert result.returncode == 1
+    assert "import queue" in result.stdout
+
+
+def test_update_wait_requires_a_recorded_pot(tmp_path: Path) -> None:
+    """Without a recorded pot there is no expected message count."""
+    result = _run(
+        tmp_path,
+        "--update",
+        "--wait",
+        baseline=_baseline(),
+        api=_import_api(),
+    )
+    assert result.returncode == 1
+    assert "no uploaded pot" in result.stdout
+
+
+def test_wait_requires_update(tmp_path: Path) -> None:
+    """--wait is a modifier of --update."""
+    result = _run(tmp_path, "--wait")
+    assert result.returncode == 2
+    assert "--wait requires --update" in result.stderr
+
+
+def test_reporting_mode_does_not_read_the_import_queue(tmp_path: Path) -> None:
+    """The daily report stays at two requests and never reads the queue."""
+    missing = tmp_path / "missing-imports.html"
+    result = _run(tmp_path, "--json", imports=missing)
+    assert result.returncode == 0, result.stdout + result.stderr
+    payload = _payload(result)
+    assert payload["determined"] is True
+    assert payload["problems"] == []
+
+    read = _run(tmp_path, "--update", baseline={}, imports=missing)
+    assert read.returncode == 1
+    assert "import queue" in read.stdout
+
+
+def test_wait_for_settle_polls_until_the_template_matches() -> None:
+    """The wait loop tolerates a pending queue and a short template."""
+    check = _load_check()
+    pending = check.ImportQueueState(pending=1, settled=0, unsuccessful={})
+    settled = check.ImportQueueState(pending=0, settled=1, unsuccessful={})
+    queues = iter([(pending, None)])
+    templates = iter(
+        [
+            (
+                check.TemplateState(
+                    date_last_updated=_IMPORT_API_DATE,
+                    etag='"new"',
+                    message_count=2,
+                ),
+                None,
+            ),
+            (
+                check.TemplateState(
+                    date_last_updated=_IMPORT_API_DATE,
+                    etag='"new"',
+                    message_count=3,
+                ),
+                None,
+            ),
+        ]
+    )
+    template, problem = check._wait_for_settle(
+        read_queue=lambda: next(queues, (settled, None)),
+        read_template=lambda: next(templates),
+        expected_count=3,
+        timeout=10,
+        interval=0,
+    )
+    assert problem is None
+    assert template is not None
+    assert template.message_count == 3
+
+
+def test_wait_for_settle_reports_a_queue_problem() -> None:
+    """A queue read problem stops the wait without a template guess."""
+    check = _load_check()
+    template, problem = check._wait_for_settle(
+        read_queue=lambda: (None, "queue broke"),
+        read_template=lambda: (None, "unused"),
+        expected_count=3,
+        timeout=0,
+        interval=0,
+    )
+    assert template is None
+    assert problem == "queue broke"
+
+
+def test_wait_for_settle_reports_a_missing_queue_state() -> None:
+    """A None queue with no problem is still not determined."""
+    check = _load_check()
+    template, problem = check._wait_for_settle(
+        read_queue=lambda: (None, None),
+        read_template=lambda: (None, "unused"),
+        expected_count=3,
+        timeout=0,
+        interval=0,
+    )
+    assert template is None
+    assert problem is not None
+    assert "not determined" in problem
+
+
+def test_wait_for_settle_reports_a_template_problem() -> None:
+    """A template read problem stops the wait."""
+    check = _load_check()
+    settled = check.ImportQueueState(pending=0, settled=1, unsuccessful={})
+    template, problem = check._wait_for_settle(
+        read_queue=lambda: (settled, None),
+        read_template=lambda: (None, "template broke"),
+        expected_count=3,
+        timeout=0,
+        interval=0,
+    )
+    assert template is None
+    assert problem == "template broke"
+
+
+def test_wait_for_settle_reports_a_missing_template_state() -> None:
+    """A None template with no problem is still not determined."""
+    check = _load_check()
+    settled = check.ImportQueueState(pending=0, settled=1, unsuccessful={})
+    template, problem = check._wait_for_settle(
+        read_queue=lambda: (settled, None),
+        read_template=lambda: (None, None),
+        expected_count=3,
+        timeout=0,
+        interval=0,
+    )
+    assert template is None
+    assert problem is not None
+    assert "not determined" in problem
+
+
+def test_wait_for_settle_times_out() -> None:
+    """A queue that never settles reports the timeout."""
+    check = _load_check()
+    pending = check.ImportQueueState(pending=1, settled=0, unsuccessful={})
+    template, problem = check._wait_for_settle(
+        read_queue=lambda: (pending, None),
+        read_template=lambda: (None, "unused"),
+        expected_count=3,
+        timeout=0,
+        interval=0,
+    )
+    assert template is None
+    assert problem is not None
+    assert "did not settle" in problem
+
+
+def test_workflow_files_the_upstream_issue_from_changed() -> None:
+    """The workflow's issue condition stays the truthful top-level flag."""
+    workflow = WORKFLOW.read_text(encoding="utf-8")
+    assert "json.load(open('report.json'))['changed']" in workflow
 
 
 def _third_party_imports(path: Path) -> set[str]:

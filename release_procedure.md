@@ -15,10 +15,13 @@
    (a `Local pot is stale:` line listing the added and removed strings). The
    scheduled [translations-check workflow](.github/workflows/translations-check.yml)
    runs the same check daily and files one issue when it detects upstream
-   changes and a separate one when new strings are ready to upload. A
-   "could not determine" result (non-zero exit) means the check could not
-   read Launchpad or regenerate the local template, not that nothing changed,
-   so the download below is still needed.
+   changes and a separate one when new strings are ready to upload. A pot or
+   catalog upload from this project is reported separately as
+   `Expected upload import (no action)` and does not count as an upstream
+   change, so only real translator activity files the issue. A "could not
+   determine" result (non-zero exit) means the check could not read Launchpad
+   or regenerate the local template, not that nothing changed, so the download
+   below is still needed.
 1. Download new translations (https://translations.launchpad.net/scantpaper)
 1. Import the downloaded `.po` files and refresh the catalogs
    ```sh
@@ -35,8 +38,9 @@
    metainfo and desktop entry with `dev/join_metadata.py`, so the metadata
    follows the same ledger as the application.
    See [po/README.md](po/README.md) for the full translation workflow.
-1. Advance the translation baseline, so the next check compares against the
-   state the catalogs were just synced from
+1. Advance the translation baseline to the state the catalogs were just
+   synced from, so the next check compares against the downloaded state. The
+   post-upload settle step below advances it again once the upload has landed.
    ```sh
    python3 dev/check_launchpad.py --update
    ```
@@ -63,9 +67,12 @@
    translations merged or corrected locally reach Rosetta along with the new
    strings. `dist/` is ignored by git.
    After the upload, record the template's message set as the baseline for the
-   local staleness check, so the next run no longer reports the pot as stale
+   local staleness check, then wait for Launchpad's import queue to settle and
+   advance the upstream baseline, so the next run reports neither a stale pot
+   nor our own import as upstream work
    ```sh
    python3 dev/check_launchpad.py --record-pot
+   python3 dev/check_launchpad.py --update --wait
    ```
 1. Tag the release and push the tag. The tag is what identifies a release:
    the RPM workflows render the spec and source archive from the pushed tag,

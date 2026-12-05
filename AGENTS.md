@@ -138,9 +138,12 @@ This document provides essential context for anyone working on this project. Adh
         `python3 dev/check_launchpad.py`. It compares the template and every
         language's last-changed time against the committed baseline
         `po/launchpad-state.json`, and the scheduled translations-check
-        workflow files one labelled issue when anything moved. It also reports
-        the reverse direction — whether the local template is stale relative
-        to the last pot uploaded to Launchpad — by comparing the generated
+        workflow files one labelled issue when anything moved. A change
+        caused by the maintainer's own recorded upload is reported separately
+        as "Expected upload import (no action)" and does not set `changed`, so
+        a slow import queue cannot file a false issue. It also reports the
+        reverse direction — whether the local template is stale relative to
+        the last pot uploaded to Launchpad — by comparing the generated
         message set against the `uploaded_pot` fingerprint in the baseline,
         and the workflow files a separate issue when new strings are ready to
         upload. It never
@@ -150,8 +153,11 @@ This document provides essential context for anyone working on this project. Adh
         After the download below, advance the baseline with
         `python3 dev/check_launchpad.py --update`. After a new template has
         been uploaded to Rosetta, record its message set with
-        `python3 dev/check_launchpad.py --record-pot`, so the next check no
-        longer reports the pot as stale.
+        `python3 dev/check_launchpad.py --record-pot`, then wait for the
+        import queue to settle and advance again with
+        `python3 dev/check_launchpad.py --update --wait`, so the baseline
+        records the post-upload state and the next check reports neither a
+        stale pot nor our own import as upstream work.
     6. Download the translated `.po` files from Rosetta before a release.
     7. Ensure every `po/scantpaper/*.po` passes the deterministic catalog
        checks: run
