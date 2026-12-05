@@ -35,7 +35,9 @@ from scantpaper.page import (
     PDF_CODEC_PALETTE,
     Page,
     _is_low_colour_depth,
+    _percentile,
     _prepare_scale,
+    _used_palette_entries,
     auto_palette_size,
     quantize_image,
     resolve_pdf_codec,
@@ -680,6 +682,23 @@ def test_quantize_image_accepts_palette_input() -> None:
     assert len(colours) <= 4
 
 
+def test_used_palette_entries_reports_over_cap() -> None:
+    """A palette with more entries than the cap reports one past the cap."""
+    image = Image.new("P", (PALETTE_MAX_COLOURS + 2, 1))
+    image.putdata(list(range(PALETTE_MAX_COLOURS + 2)))
+    assert _used_palette_entries(image) == PALETTE_MAX_COLOURS + 1
+
+
+def test_percentile_empty_histogram_is_zero() -> None:
+    """An empty histogram has no value to report."""
+    assert _percentile([0] * 256, 0.99) == 0
+
+
+def test_percentile_fraction_above_one_returns_last_bin() -> None:
+    """A fraction beyond the histogram falls back to the final bin."""
+    assert _percentile([0, 4], 1.1) == 1
+
+
 @pytest.mark.parametrize("colours", PALETTE_SIZES)
 def test_auto_palette_size_exact(colours: int) -> None:
     """An exact palette is detected with its own colour count."""
@@ -707,6 +726,18 @@ def test_auto_palette_size_rejects_photo_inset() -> None:
 def test_auto_palette_size_ignores_non_rgb() -> None:
     """Only RGB pages are palette candidates."""
     assert auto_palette_size(Image.new("L", (16, 16))) is None
+
+
+def test_auto_palette_size_rejects_palette_larger_than_jpeg(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """A palette that does not encode smaller than JPEG is not chosen."""
+
+    def not_smaller(*_args: object) -> bool:
+        return False
+
+    monkeypatch.setattr("scantpaper.page._palette_is_smaller", not_smaller)
+    assert auto_palette_size(_noisy_form()) is None
 
 
 def test_to_stored_bytes_grayscale_tiff_is_jpeg(temp_tif: object) -> None:
@@ -1073,6 +1104,21 @@ def test_write_image_for_pdf_palette_page_preserves_palette() -> None:
         page.write_image_for_pdf(filename.name, {"options": {"compression": "auto"}})
         with Image.open(filename.name) as saved:
             assert saved.mode == "P"
+            assert saved.convert("RGB").tobytes() == palette.convert("RGB").tobytes()
+
+
+def test_write_image_for_pdf_palette_codec_resolves_size() -> None:
+    """A caller-supplied palette codec resolves the palette size itself."""
+    palette = quantize_image(_colour_bands(4, (300, 300)), 4)
+    page = Page(image_object=palette)
+    page.resolution = (POINTS_PER_INCH, POINTS_PER_INCH, "PixelsPerInch")
+    with tempfile.NamedTemporaryFile(suffix=".png") as filename:
+        page.write_image_for_pdf(filename.name, None, codec=PDF_CODEC_PALETTE)
+        with Image.open(filename.name) as saved:
+            assert saved.mode == "P"
+            colours = saved.getcolors(5)
+            assert colours is not None
+            assert len(colours) <= 4
             assert saved.convert("RGB").tobytes() == palette.convert("RGB").tobytes()
 
 
