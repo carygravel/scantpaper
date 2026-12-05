@@ -541,19 +541,40 @@ def _report_notes(
     languages: Mapping[str, Mapping[str, int]],
 ) -> list[str]:
     """Return the report notes for the given totals."""
-    en_us = languages.get("en_US", {}).get("shipped", 0)
-    snapshot_total = totals["shipped"] - en_us
+    missing_snapshot = [
+        (code, bucket.get("shipped", 0), bucket.get("model-added", 0))
+        for code, bucket in sorted(languages.items())
+        if bucket.get("has_snapshot", 0) == 0
+    ]
+    missing_total = sum(shipped for _, shipped, _ in missing_snapshot)
+    missing_added = sum(added for _, _, added in missing_snapshot)
+    snapshot_total = totals["shipped"] - missing_total
+    snapshot_added = totals["model-added"] - missing_added
+    if not missing_snapshot:
+        ending = f"The grand total is {totals['shipped']}."
+    elif len(missing_snapshot) == 1:
+        code, shipped, _ = missing_snapshot[0]
+        ending = (
+            f"The report also measures {shipped} entries in {code}, which has "
+            f"no snapshot, so the grand total is {totals['shipped']}."
+        )
+    else:
+        measured = " and ".join(
+            f"{shipped} entries in {code}" for code, shipped, _ in missing_snapshot
+        )
+        ending = (
+            f"The report also measures {measured}, which have no snapshot, so "
+            f"the grand total is {totals['shipped']}."
+        )
     return [
         (
             "The planning estimate of 13,615 shipped, 2,240 model-added and "
             "1,467 model-changed covered the catalogs with a pre-2026 "
             "snapshot. The measured snapshot-covered total is "
-            f"{snapshot_total} with {totals['model-added']} model-added and "
+            f"{snapshot_total} with {snapshot_added} model-added and "
             f"{totals['model-changed']} model-changed; the remaining "
             "difference is a boundary in the estimate, not an unaccounted "
-            f"entry. The report also measures {en_us} entries in en_US, "
-            "which has no snapshot, so the grand total is "
-            f"{totals['shipped']}."
+            f"entry. {ending}"
         )
     ]
 

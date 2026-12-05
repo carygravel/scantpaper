@@ -453,9 +453,9 @@ python3 dev/translation_gate.py drift \
 probe appends a `drift_excursions` record and pauses new approvals; it does
 not demote existing approvals.
 
-Use `--dry-run` to screen a new model without pausing anything. Nine
+Use `--dry-run` to screen a new model without pausing anything. Ten
 languages currently have no probe items (`ab`, `af`, `ar`, `en_US`, `hi`,
-`id`, `ro`, `sr`, `vi`); the command rejects an empty probe instead of
+`id`, `ie`, `ro`, `sr`, `vi`); the command rejects an empty probe instead of
 recording a false pause. There is no resume command yet: resolving a pause
 requires re-qualification and audit.
 
@@ -921,8 +921,9 @@ repository.
 The committed ledger has 9,922 approvals: 9,908 `human-historical` and 14
 `in-project-rebase`. Another 4,241 entries are pending, mostly model-added or
 model-changed text with no approval, so they fall back to English in a release
-build.
+build. Interlingue (`ie`) was added in December 2026 with 254 `human-review`
+approvals.
 
 No model release is currently qualified for future work; the capability
-report names all 44 languages as having no machine path until a release is
+report names all 45 languages as having no machine path until a release is
 qualified and a deployment conformed.

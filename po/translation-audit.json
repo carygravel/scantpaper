@@ -3,12 +3,12 @@
   "snapshot": "1a3037183eadc10004f7f4d6228bd7f9192aa2ec",
   "snapshot_date": "2026-02-28",
   "totals": {
-    "shipped": 22615,
+    "shipped": 22869,
     "unchanged": 9646,
     "model-changed": 3274,
-    "model-added": 9695,
+    "model-added": 9949,
     "approved": 9664,
-    "pending": 12951,
+    "pending": 13205,
     "restored": 4
   },
   "languages": {
@@ -201,6 +201,16 @@
       "pending": 208,
       "restored": 0,
       "has_snapshot": 1
+    },
+    "ie": {
+      "shipped": 254,
+      "unchanged": 0,
+      "model-changed": 0,
+      "model-added": 254,
+      "approved": 0,
+      "pending": 254,
+      "restored": 0,
+      "has_snapshot": 0
     },
     "it": {
       "shipped": 676,
@@ -15372,6 +15382,2038 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Clear image selection",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "GUI to produce PDFs or DjVus from scanned documents",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "OCR can be used to recognise text in the scans, and the output embedded in the PDF or DjVu.",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "A GUI to aid the scan-to-PDF process",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Warning: missing packages",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Image",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Text layer",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Annotations",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(mb)dMb free in %(name)s.",
+      "msgid_plural": "%(mb)dMb free in %(name)s."
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Messages",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Rescan for devices",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Don't show this message again",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Thumbnails",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No pages selected",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "A3",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "A4",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "US Letter",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "US Legal",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Save image and Save as PDF both require imagemagick",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Save image requires libtiff",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Save as DjVu requires djvulibre-bin",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Email as PDF requires xdg-email",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "unpaper missing",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "OCR requires tesseract",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "PDF encryption requires qpdf",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "JBIG2 PDF compression requires jbig2",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Page Range",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Error",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Warning",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Info",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Page",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Message",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Hide",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Close",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Don't show these messages again",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "x",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "y",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Width",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Height",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Crop",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "pixels",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "hOCR file",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Browse",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_OK",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Cancel",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Open hOCR file",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Cancel",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Open",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "hOCR files",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "All",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Scan all pages",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Page number",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Name",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Left",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Top",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Units",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Preferences",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Scan options",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Default PDF & DjVu filename",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Use timezone from locale",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "OK",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Replace",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Prepend",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Append",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Group 4",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "JBIG2",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Delete",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No devices found",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "PDF",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "GIF",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "JPEG",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "PNG",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "PNM",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "PS",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Postscript",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "TIFF",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Text",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Plain text",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "hOCR",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Session",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Prepend to PDF",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Append to PDF",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "DjVu",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Deja Vu",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Automatic",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "G4",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Flate",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "JPEG 2000",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "LibTIFF",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Ghostscript",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Poppler",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "LZW",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Zip",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Packbits",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "G3",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "None",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Date/Time",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Now",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Specify",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Year-Month-Day",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Select Date",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Today",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Title",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Author",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Subject",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Keywords",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Use today's date",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Document type",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Compression",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Quality",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Encrypt PDF",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Manual",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Save",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Edit",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Delete",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Scan",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Device",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "mm",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "μs",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Paper size",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Apply",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Tesseract parameters",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Filter parameters",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Default",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Description",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Insert",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "The file contains no hOCR pages.",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No tesseract language specified",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Unknown Tesseract option: %(variable)s",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Properties",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Open image",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Image files",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Pages to extract",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Import hOCR",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Save",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "PDF filename",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "PDF files",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "DjVu filename",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "DjVu files",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "TIFF filename",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Text filename",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Text files",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "hOCR filename",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Postscript files",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Please install libtiff-tools in order to open TIFF files: %s",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Sort by confidence",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Sort by position",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "my-new-word",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "my-new-annotation",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Go to least confident text",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Go to previous text",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Go to next text",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Go to most confident text",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Add text",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Rotate text clockwise",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Rotate text anticlockwise",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Accept corrections",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Copy",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Duplicate text",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Delete text",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Reset",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Selected",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "90°",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "180°",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "270°",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Rotate",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Anticlockwise",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Language to recognise",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Additional languages",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Tessdata directory",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Default (system tessdata)",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Choose the tessdata directory",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Available parameters",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(language)s (not installed)",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Writing PDF",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Don't ask again",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Scan Document",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Postprocessing",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Options",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "unpaper options",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Restore",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Restore file",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "GraphicsMagick is being used in ImageMagick compatibility mode.",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Tesseract",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Single column",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Single block",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Single line",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Single word",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Single character",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "LSTM only",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Threshold",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Apply",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Brightness",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Contrast",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Direction",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Vertically",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Horizontally",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Position",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "unpaper",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "OCR",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Email as PDF",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Layout",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Writing system",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Left-to-right",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Most writings systems, e.g. Latin, Greek, Cyrillic.",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Right-to-left",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Scripts like Arabic or Hebrew.",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Border",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Filters",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Zoom in",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Zoom out",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Cut",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Copy",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Paste",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Print",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Select All",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Select Odd",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Select Even",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Invert selection",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_File",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_New",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Open",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Import _hOCR…",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "S_can",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Print",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Quit",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Edit",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Undo",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Redo",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Cu_t",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Paste",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Select",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_All",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Odd",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Even",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Invert",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Modified",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Propert_ies",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Prefere_nces",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_View",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Zoom _in",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Zoom _out",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Tools",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Threshold",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Negate",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Crop",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_OCR",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Help",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_About",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Scan document",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Undo",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Redo",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Select all pages",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Crop selection",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Quit",
       "msgid_plural": null
     },
     {
@@ -104026,6 +106068,6 @@
     }
   ],
   "notes": [
-    "The planning estimate of 13,615 shipped, 2,240 model-added and 1,467 model-changed covered the catalogs with a pre-2026 snapshot. The measured snapshot-covered total is 21935 with 9695 model-added and 3274 model-changed; the remaining difference is a boundary in the estimate, not an unaccounted entry. The report also measures 680 entries in en_US, which has no snapshot, so the grand total is 22615."
+    "The planning estimate of 13,615 shipped, 2,240 model-added and 1,467 model-changed covered the catalogs with a pre-2026 snapshot. The measured snapshot-covered total is 21935 with 9015 model-added and 3274 model-changed; the remaining difference is a boundary in the estimate, not an unaccounted entry. The report also measures 680 entries in en_US and 254 entries in ie, which have no snapshot, so the grand total is 22869."
   ]
 }
