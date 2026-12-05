@@ -23,8 +23,13 @@
   transparent, CMYK and bilevel pages. The reduced page is stored as a palette
   PNG, so the result survives a session reload and is embedded without further
   loss. Fewer colours make smaller PDFs; 2, 4 and 16 are the efficient
-  choices. **Brightness / Contrast** and **Unsharp Mask** now accept palette
-  and bilevel pages by converting them to RGB first.
+  choices. Significant spot colours, such as a small logo or stamp, are
+  reserved in the palette instead of being mapped to grey; paper and dark ink
+  take priority at the lowest colour counts. Automatic palette compression
+  applies the same reservation and falls back to JPEG when no palette size up
+  to 16 can hold every spot colour. **Brightness / Contrast** and
+  **Unsharp Mask** now accept palette and bilevel pages by converting them to
+  RGB first.
 * The optional `--log` file is now compressed to gzip (`log.gz`) instead of
   xz on exit, so it can be attached directly to a GitHub issue. The logging
   handlers are now closed before compression, so the archive always contains

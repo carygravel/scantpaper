@@ -21,6 +21,7 @@ from scantpaper import config
 from scantpaper.bboxtree import Bboxtree
 from scantpaper.const import (
     CM_PER_INCH,
+    INK_LUMA_MAX,
     LOW_COLOUR_DEPTH_LEVELS,
     MM_PER_INCH,
     PALETTE_ERROR_P99_MAX,
@@ -29,7 +30,13 @@ from scantpaper.const import (
     PALETTE_SIZES,
     PALETTE_TILE_GRID,
     PALETTE_TILE_MEDIAN_MAX,
+    PAPER_LUMA_MIN,
     POINTS_PER_INCH,
+    SPOT_ANALYSIS_COLOURS,
+    SPOT_CHROMA_MIN,
+    SPOT_MAX_CLUSTERS,
+    SPOT_MERGE_TOLERANCE,
+    SPOT_MIN_SHARE,
 )
 from scantpaper.helpers import exec_command
 
@@ -274,6 +281,128 @@ def _is_effectively_grayscale(image: Image.Image) -> bool:
     return max(band[1] for band in extrema) <= _PALETTE_GRAYSCALE_TOLERANCE
 
 
+def _sample_image(image: Image.Image) -> Image.Image:
+    """Return a decimated RGB sample that keeps the original pixel values."""
+    if image.mode != "RGB":
+        image = image.convert("RGB")
+    step = max(1, max(image.size) // PALETTE_SAMPLE_MAX)
+    if step == 1:
+        return image
+    return image.resize(
+        (max(1, image.width // step), max(1, image.height // step)),
+        resample=Image.Resampling.NEAREST,
+    )
+
+
+def _analysis_entries(
+    image: Image.Image,
+) -> list[tuple[int, tuple[int, int, int]]]:
+    """Return the (count, RGB) entries of the coarse analysis palette."""
+    sample = _sample_image(image)
+    quantized = sample.quantize(
+        colors=SPOT_ANALYSIS_COLOURS,
+        method=Image.Quantize.FASTOCTREE,
+        dither=Image.Dither.NONE,
+    )
+    palette = quantized.getpalette() or []
+    entries: list[tuple[int, tuple[int, int, int]]] = []
+    for count, index in quantized.getcolors(SPOT_ANALYSIS_COLOURS) or []:
+        palette_index = cast("int", index)
+        entries.append(
+            (
+                count,
+                (
+                    palette[palette_index * 3],
+                    palette[palette_index * 3 + 1],
+                    palette[palette_index * 3 + 2],
+                ),
+            )
+        )
+    return entries
+
+
+def _chroma(rgb: tuple[int, int, int]) -> int:
+    """Return the channel spread of a colour."""
+    return max(rgb) - min(rgb)
+
+
+def _spots_from_entries(
+    entries: list[tuple[int, tuple[int, int, int]]],
+) -> list[tuple[int, tuple[int, int, int]]]:
+    """Return significant chromatic clusters, largest first."""
+    total = sum(count for count, _ in entries)
+    if total == 0:
+        return []
+    candidates = [
+        (count, rgb)
+        for count, rgb in entries
+        if _chroma(rgb) >= SPOT_CHROMA_MIN and count / total >= SPOT_MIN_SHARE
+    ]
+    merged: list[tuple[int, tuple[int, int, int]]] = []
+    for count, rgb in sorted(candidates, reverse=True):
+        for index, (merged_count, merged_rgb) in enumerate(merged):
+            distance = max(
+                abs(channel - other)
+                for channel, other in zip(rgb, merged_rgb, strict=True)
+            )
+            if distance > SPOT_MERGE_TOLERANCE:
+                continue
+            combined = merged_count + count
+            merged[index] = (
+                combined,
+                (
+                    round((merged_count * merged_rgb[0] + count * rgb[0]) / combined),
+                    round((merged_count * merged_rgb[1] + count * rgb[1]) / combined),
+                    round((merged_count * merged_rgb[2] + count * rgb[2]) / combined),
+                ),
+            )
+            break
+        else:
+            merged.append((count, rgb))
+    merged.sort(reverse=True)
+    return merged[:SPOT_MAX_CLUSTERS]
+
+
+def _neutral_min_from_entries(
+    entries: list[tuple[int, tuple[int, int, int]]],
+) -> int:
+    """Return 2 when the page has both paper and dark ink, otherwise 1."""
+    total = sum(count for count, _ in entries)
+    if total == 0:
+        return 1
+    light = False
+    dark = False
+    for count, rgb in entries:
+        if _chroma(rgb) >= SPOT_CHROMA_MIN or count / total < SPOT_MIN_SHARE:
+            continue
+        luma = 0.299 * rgb[0] + 0.587 * rgb[1] + 0.114 * rgb[2]
+        if luma >= PAPER_LUMA_MIN:
+            light = True
+        if luma <= INK_LUMA_MAX:
+            dark = True
+    return 2 if light and dark else 1
+
+
+def _analyse(
+    image: Image.Image,
+) -> tuple[list[tuple[int, tuple[int, int, int]]], int]:
+    """Return the significant spot clusters and the neutral entry minimum."""
+    entries = _analysis_entries(image)
+    return _spots_from_entries(entries), _neutral_min_from_entries(entries)
+
+
+def _spot_clusters(
+    image: Image.Image,
+) -> list[tuple[int, tuple[int, int, int]]]:
+    """Return the significant chromatic clusters, largest first."""
+    return _spots_from_entries(_analysis_entries(image))
+
+
+def _neutral_minimum(image: Image.Image) -> int:
+    """Return 2 when the page has both paper and dark ink, otherwise 1."""
+    return _neutral_min_from_entries(_analysis_entries(image))
+
+
 def _encoded_size(image: Image.Image, fmt: str) -> int:
     """Return the byte length of an encoded image."""
     buffer = io.BytesIO()
@@ -288,24 +417,73 @@ def _palette_is_smaller(
     return _encoded_size(palette, "PNG") < len(_encode_jpeg(sample, quality))
 
 
+def _octree_palette(image: Image.Image, colours: int) -> Image.Image:
+    """Return Pillow's octree quantization of ``image`` to ``colours``."""
+    return image.quantize(
+        colors=colours,
+        method=Image.Quantize.FASTOCTREE,
+        dither=Image.Dither.NONE,
+    )
+
+
+def _reserved_quantize(
+    image: Image.Image,
+    colours: int,
+    spots: list[tuple[int, tuple[int, int, int]]],
+    neutral_min: int,
+) -> Image.Image:
+    """Quantize to ``colours``, reserving entries for spot colours.
+
+    Paper and dark ink take priority, then the largest spot clusters, and the
+    remaining entries come from the octree quantizer. The image is mapped to
+    the combined palette without dithering. With no spot clusters this is the
+    plain octree result.
+    """
+    n_spots = min(len(spots), max(0, colours - neutral_min))
+    if n_spots == 0:
+        return _octree_palette(image, colours)
+    n_neutral = colours - n_spots
+    neutral = _octree_palette(image, n_neutral)
+    palette = neutral.getpalette() or []
+    entries: list[tuple[int, int, int]] = []
+    for _count, index in neutral.getcolors(n_neutral) or []:
+        palette_index = cast("int", index)
+        entries.append(
+            (
+                palette[palette_index * 3],
+                palette[palette_index * 3 + 1],
+                palette[palette_index * 3 + 2],
+            )
+        )
+    entries.extend(rgb for _count, rgb in spots[:n_spots])
+    entries = list(dict.fromkeys(entries))
+    palette_image = Image.new("P", (1, 1))
+    flat = [channel for rgb in entries for channel in rgb]
+    # Pillow always treats a palette image as 256 entries. Repeat the last
+    # colour so the unused entries cannot attract pixels to a new colour.
+    flat.extend(entries[-1] * ((768 - len(flat)) // 3))
+    palette_image.putpalette(flat)
+    source = image if image.mode == "RGB" else image.convert("RGB")
+    return source.quantize(palette=palette_image, dither=Image.Dither.NONE)
+
+
 def quantize_image(image: Image.Image, colours: int) -> Image.Image:
     """Return an indexed-palette copy of ``image`` with at most ``colours``.
 
     The image is mapped to the nearest palette entry without dithering. When
     the image already carries no more colours than requested, its pixels are
-    preserved exactly; otherwise Pillow's octree quantizer chooses the palette.
+    preserved exactly; otherwise the palette reserves entries for significant
+    spot colours before spending the rest on the neutral content.
     """
     if image.mode in ALPHA_MODES or image.mode in ("1", "CMYK"):
         msg = f"Cannot reduce a {image.mode} image to a palette"
         raise ValueError(msg)
     colours = max(2, min(colours, PALETTE_MAX_COLOURS))
     exact = image.getcolors(colours + 1)
-    target = colours if exact is None else max(2, len(exact))
-    return image.quantize(
-        colors=target,
-        method=Image.Quantize.FASTOCTREE,
-        dither=Image.Dither.NONE,
-    )
+    if exact is not None:
+        return _octree_palette(image, max(2, len(exact)))
+    spots, neutral_min = _analyse(image)
+    return _reserved_quantize(image, colours, spots, neutral_min)
 
 
 def auto_palette_size(image: Image.Image, quality: float | None = None) -> int | None:
@@ -314,8 +492,9 @@ def auto_palette_size(image: Image.Image, quality: float | None = None) -> int |
     A page that already has no more than the cap of distinct colours is
     accepted without trial. Otherwise a decimated sample (nearest-neighbour,
     so no new colours are invented) is quantized to 2, 4 and 16 colours and
-    accepted only when every tile keeps a low median error, the 99th-percentile
-    error is low, and the palette encodes smaller than the JPEG sample.
+    accepted only when the palette can hold every significant spot colour,
+    every tile keeps a low median error, the 99th-percentile error is low, and
+    the palette encodes smaller than the JPEG sample.
     """
     if image.mode != "RGB":
         return None
@@ -324,23 +503,14 @@ def auto_palette_size(image: Image.Image, quality: float | None = None) -> int |
         return max(2, len(exact))
     if _is_effectively_grayscale(image):
         return None
-    step = max(1, max(image.size) // PALETTE_SAMPLE_MAX)
-    sample = (
-        image
-        if step == 1
-        else image.resize(
-            (max(1, image.width // step), max(1, image.height // step)),
-            resample=Image.Resampling.NEAREST,
-        )
-    )
+    sample = _sample_image(image)
     if quality is None:
         quality = cast("float", config.DEFAULTS["quality"])
+    spots, neutral_min = _analyse(sample)
     for colours in PALETTE_SIZES:
-        palette = sample.quantize(
-            colors=colours,
-            method=Image.Quantize.FASTOCTREE,
-            dither=Image.Dither.NONE,
-        )
+        if len(spots) > max(0, colours - neutral_min):
+            continue
+        palette = _reserved_quantize(sample, colours, spots, neutral_min)
         error = _max_channel_difference(sample, palette.convert("RGB"))
         if _percentile(error.histogram(), 0.99) > PALETTE_ERROR_P99_MAX:
             continue

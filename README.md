@@ -230,8 +230,10 @@ next time scantpaper starts.
   or posterised (few-level) grayscale, an indexed palette with Flate for a
   low-colour colour page (at most 16 colours, using 2 or 4 when the page needs
   no more), and JPEG for other continuous-tone colour or grayscale pages at
-  the configured **Quality**. A page already reduced to a palette keeps that
-  palette when saved.
+  the configured **Quality**. The palette reserves entries for significant spot
+  colours, such as a small logo or stamp, before spending the rest on the paper,
+  black text and greys; a page whose spot colours cannot fit is saved as JPEG
+  instead. A page already reduced to a palette keeps that palette when saved.
   The **Compression** menu also offers an explicit codec for every page:
   **G4**, **Flate**, **JPEG** and **JPEG 2000**,
   plus **JBIG2** when the optional `jbig2` encoder is installed. JPEG 2000
@@ -477,6 +479,8 @@ image view.
 - **Reduce Colours:** Reduce the selected pages to at most a chosen number of
   colours (2 to 16, default 16). It is destructive but undoable as one step,
   preserves the text layer, and skips transparent, CMYK and bilevel pages.
+  Significant spot colours, such as a small logo, are kept at every size that
+  can hold them, while paper and dark ink take priority at very low counts.
   Fewer colours make smaller PDFs; 2, 4 and 16 are the efficient choices. Use
   **Threshold** instead for a pure black-and-white page.
 - **Brightness / Contrast:** Adjust brightness and contrast.

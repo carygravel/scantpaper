@@ -111,6 +111,23 @@ PALETTE_TILE_GRID = 16
 PALETTE_TILE_MEDIAN_MAX = 12
 PALETTE_ERROR_P99_MAX = 48
 
+# Spot-colour detection for palette reduction. A spot is a chromatic cluster
+# covering at least a minimum share of the decimated sample, so JPEG chroma
+# noise around neutral text does not qualify. Detection quantizes the sample
+# to SPOT_ANALYSIS_COLOURS entries, keeps the chromatic ones, and merges the
+# near-duplicates.
+SPOT_ANALYSIS_COLOURS = 32
+SPOT_CHROMA_MIN = 24
+SPOT_MIN_SHARE = 0.0005
+SPOT_MERGE_TOLERANCE = 24
+SPOT_MAX_CLUSTERS = 3
+
+# Neutral clusters at or above PAPER_LUMA_MIN are paper, and at or below
+# INK_LUMA_MAX are ink. When both are present the palette reserves an entry
+# for each before spending slots on spot colours.
+PAPER_LUMA_MIN = 180
+INK_LUMA_MAX = 80
+
 # Number of colours the Reduce Colours tool offers initially.
 DEFAULT_PALETTE_COLOURS = 16
 

@@ -9,6 +9,8 @@ import tempfile
 from typing import IO, TYPE_CHECKING, cast
 from unittest.mock import patch
 
+import img2pdf
+import pikepdf
 import pytest
 from gi.repository import GdkPixbuf
 from PIL import Image, ImageDraw, ImageFile
@@ -23,6 +25,8 @@ from scantpaper.const import (
     PALETTE_MAX_COLOURS,
     PALETTE_SIZES,
     POINTS_PER_INCH,
+    SPOT_CHROMA_MIN,
+    SPOT_MAX_CLUSTERS,
     VERSION,
 )
 from scantpaper.helpers import Proc
@@ -35,8 +39,12 @@ from scantpaper.page import (
     PDF_CODEC_PALETTE,
     Page,
     _is_low_colour_depth,
+    _neutral_min_from_entries,
+    _neutral_minimum,
     _percentile,
     _prepare_scale,
+    _spot_clusters,
+    _spots_from_entries,
     _used_palette_entries,
     auto_palette_size,
     quantize_image,
@@ -590,6 +598,12 @@ def test_is_low_colour_depth_ignores_colour() -> None:
     assert _is_low_colour_depth(image) is False
 
 
+def _rgb_colours(image: Image.Image, limit: int) -> list[tuple[int, int, int]]:
+    """Return the distinct RGB colours in an image."""
+    colours = image.convert("RGB").getcolors(limit) or []
+    return [cast("tuple[int, int, int]", rgb) for _count, rgb in colours]
+
+
 def _colour_bands(colours: int, size: tuple[int, int] = (96, 96)) -> Image.Image:
     """Return an RGB image carrying exactly ``colours`` distinct colours."""
     row = Image.new("RGB", (size[0], 1))
@@ -629,6 +643,149 @@ def _noisy_form() -> Image.Image:
     return Image.open(buffer).convert("RGB")
 
 
+def _spot_logo_form(size: tuple[int, int] = (600, 800)) -> Image.Image:
+    """Return a synthetic form with black text and a small two-tone blue logo.
+
+    The logo covers about 0.2% of the page, matching the real page that
+    motivated the spot-colour work without embedding any personal data.
+    """
+    width, height = size
+    image = Image.new("RGB", size, (248, 249, 251))
+    draw = ImageDraw.Draw(image)
+    for y in range(220, height - 80, 34):
+        draw.rectangle([60, y, width - 60, y + 8], fill=(35, 35, 38))
+        draw.rectangle([60, y + 14, width - 200, y + 20], fill=(60, 60, 64))
+    logo_left = width - 90
+    logo_top = 50
+    draw.rectangle(
+        [logo_left, logo_top, logo_left + 25, logo_top + 20],
+        fill=(100, 120, 195),
+    )
+    draw.rectangle(
+        [logo_left + 25, logo_top, logo_left + 50, logo_top + 20],
+        fill=(170, 185, 240),
+    )
+    buffer = io.BytesIO()
+    image.save(buffer, format="JPEG", quality=70)
+    buffer.seek(0)
+    return Image.open(buffer).convert("RGB")
+
+
+def _neutral_form() -> Image.Image:
+    """Return a neutral form with black text and JPEG noise."""
+    image = Image.new("RGB", (600, 800), (248, 249, 251))
+    draw = ImageDraw.Draw(image)
+    for y in range(220, 720, 34):
+        draw.rectangle([60, y, 540, y + 8], fill=(35, 35, 38))
+        draw.rectangle([60, y + 14, 400, y + 20], fill=(60, 60, 64))
+    buffer = io.BytesIO()
+    image.save(buffer, format="JPEG", quality=70)
+    buffer.seek(0)
+    return Image.open(buffer).convert("RGB")
+
+
+def _blue_form() -> Image.Image:
+    """Return a blue-on-white form with JPEG noise and no dark ink."""
+    image = Image.new("RGB", (600, 800), (248, 249, 251))
+    draw = ImageDraw.Draw(image)
+    draw.rectangle([60, 60, 540, 120], fill=(30, 90, 160))
+    buffer = io.BytesIO()
+    image.save(buffer, format="JPEG", quality=70)
+    buffer.seek(0)
+    return Image.open(buffer).convert("RGB")
+
+
+def _tinted_form() -> Image.Image:
+    """Return a form with sub-threshold colour noise and no spot colour."""
+    image = Image.new("RGB", (600, 800), (240, 248, 252))
+    draw = ImageDraw.Draw(image)
+    for y in range(220, 720, 34):
+        draw.rectangle([60, y, 540, y + 8], fill=(35, 40, 50))
+        draw.rectangle([60, y + 14, 400, y + 20], fill=(60, 64, 70))
+    buffer = io.BytesIO()
+    image.save(buffer, format="JPEG", quality=70)
+    buffer.seek(0)
+    return Image.open(buffer).convert("RGB")
+
+
+def _three_spot_form() -> Image.Image:
+    """Return a form carrying three well-separated spot colours."""
+    image = Image.new("RGB", (600, 800), (248, 249, 251))
+    draw = ImageDraw.Draw(image)
+    for y in range(220, 720, 34):
+        draw.rectangle([60, y, 540, y + 8], fill=(35, 35, 38))
+    for index, colour in enumerate([(200, 30, 30), (30, 200, 30), (30, 30, 200)]):
+        left = 60 + index * 160
+        draw.rectangle([left, 60, left + 80, 140], fill=colour)
+    buffer = io.BytesIO()
+    image.save(buffer, format="JPEG", quality=70)
+    buffer.seek(0)
+    return Image.open(buffer).convert("RGB")
+
+
+def test_spot_clusters_finds_two_tone_logo() -> None:
+    """The small blue logo is detected as two distinct spot clusters."""
+    spots = _spot_clusters(_spot_logo_form())
+    assert len(spots) == 2
+    for _count, (red, green, blue) in spots:
+        assert blue > red
+        assert blue > green
+
+
+def test_spot_clusters_ignores_chroma_noise() -> None:
+    """JPEG chroma noise around neutral text is not a spot colour."""
+    assert _spot_clusters(_neutral_form()) == []
+
+
+def test_spot_clusters_merges_near_duplicates() -> None:
+    """Two nearly identical blues become one cluster."""
+    image = Image.new("RGB", (100, 100), (248, 249, 251))
+    draw = ImageDraw.Draw(image)
+    draw.rectangle([0, 0, 49, 99], fill=(100, 120, 195))
+    draw.rectangle([50, 0, 99, 99], fill=(105, 125, 200))
+    assert len(_spot_clusters(image)) == 1
+
+
+def test_spot_clusters_caps_at_the_limit() -> None:
+    """No more than the configured number of spot clusters are returned."""
+    image = Image.new("RGB", (400, 100), (248, 249, 251))
+    draw = ImageDraw.Draw(image)
+    colours = [(200, 30, 30), (30, 200, 30), (30, 30, 200), (200, 30, 200)]
+    for index, colour in enumerate(colours):
+        draw.rectangle([index * 100, 0, (index + 1) * 100 - 1, 99], fill=colour)
+    assert len(_spot_clusters(image)) == SPOT_MAX_CLUSTERS
+
+
+def test_neutral_minimum_counts_paper_and_ink() -> None:
+    """A page with paper and dark text reserves two neutral entries."""
+    assert _neutral_minimum(_spot_logo_form()) == 2
+
+
+def test_neutral_minimum_without_dark_ink() -> None:
+    """A blue-on-white form reserves one neutral entry."""
+    image = Image.new("RGB", (600, 800), (248, 249, 251))
+    draw = ImageDraw.Draw(image)
+    draw.rectangle([60, 60, 540, 120], fill=(30, 90, 160))
+    assert _neutral_minimum(image) == 1
+
+
+def test_spots_from_entries_empty() -> None:
+    """An empty analysis palette has no spot clusters."""
+    assert _spots_from_entries([]) == []
+
+
+def test_neutral_min_from_entries_empty() -> None:
+    """An empty analysis palette reserves one neutral entry."""
+    assert _neutral_min_from_entries([]) == 1
+
+
+def test_quantize_image_large_page_decimates_analysis() -> None:
+    """A large page is analysed from a decimated sample."""
+    image = _spot_logo_form((1200, 2000))
+    result = quantize_image(image, 4)
+    assert result.size == image.size
+
+
 def test_quantize_image_preserves_exact_colours() -> None:
     """A page already within the limit keeps its exact pixels."""
     image = _colour_bands(3)
@@ -654,6 +811,44 @@ def test_quantize_image_preserves_spot_colours() -> None:
     result = quantize_image(image, 3)
     actual = {colour for _count, colour in result.convert("RGB").getcolors(4) or []}
     assert actual == expected
+
+
+def test_quantize_image_keeps_two_tone_spot_at_four_colours() -> None:
+    """A small two-tone logo keeps both blues at four colours."""
+    result = quantize_image(_spot_logo_form(), 4)
+    colours = _rgb_colours(result, 5)
+    blues = [rgb for rgb in colours if rgb[2] > rgb[0] + 20 and rgb[2] > rgb[1] + 20]
+    assert len(blues) == 2
+
+
+def test_quantize_image_two_colour_blue_form_keeps_blue() -> None:
+    """A blue-on-white form reduced to two colours keeps paper and blue."""
+    result = quantize_image(_blue_form(), 2)
+    colours = _rgb_colours(result, 3)
+    assert len(colours) == 2
+    assert any(rgb[2] > rgb[0] + 20 and rgb[2] > rgb[1] + 20 for rgb in colours)
+    assert any(min(rgb) > 200 for rgb in colours)
+
+
+def test_quantize_image_neutral_page_uses_octree() -> None:
+    """A page without a spot colour keeps the plain octree result."""
+    image = _neutral_form()
+    expected = image.quantize(
+        colors=4,
+        method=Image.Quantize.FASTOCTREE,
+        dither=Image.Dither.NONE,
+    )
+    result = quantize_image(image, 4)
+    assert result.tobytes() == expected.tobytes()
+
+
+@pytest.mark.parametrize("colours", [2, 4, 16])
+def test_quantize_image_spot_form_caps_colours(colours: int) -> None:
+    """The spot-preserving palette never exceeds the requested size."""
+    result = quantize_image(_spot_logo_form(), colours)
+    used = result.getcolors(colours + 1)
+    assert used is not None
+    assert len(used) <= colours
 
 
 def test_quantize_image_does_not_dither() -> None:
@@ -708,6 +903,37 @@ def test_auto_palette_size_exact(colours: int) -> None:
 def test_auto_palette_size_noisy_form() -> None:
     """A noisy low-colour form is detected."""
     assert auto_palette_size(_noisy_form()) in PALETTE_SIZES
+
+
+def test_auto_palette_size_keeps_spot_colours() -> None:
+    """The chosen size preserves both blues of a small two-tone logo."""
+    form = _spot_logo_form()
+    size = auto_palette_size(form)
+    assert size is not None
+    assert size >= 4
+    result = quantize_image(form, size)
+    colours = _rgb_colours(result, 17)
+    blues = [rgb for rgb in colours if rgb[2] > rgb[0] + 20 and rgb[2] > rgb[1] + 20]
+    assert len(blues) == 2
+
+
+def test_auto_palette_size_rejects_sizes_that_cannot_hold_spots(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """No palette size is chosen when none can hold every spot colour."""
+    monkeypatch.setattr("scantpaper.page.PALETTE_SIZES", (2, 4))
+    assert auto_palette_size(_three_spot_form()) is None
+
+
+def test_auto_palette_size_ignores_chroma_noise() -> None:
+    """Sub-threshold colour noise does not reserve a spot entry."""
+    form = _tinted_form()
+    assert _spot_clusters(form) == []
+    size = auto_palette_size(form)
+    assert size is not None
+    result = quantize_image(form, size)
+    colours = _rgb_colours(result, 17)
+    assert all(max(rgb) - min(rgb) < SPOT_CHROMA_MIN for rgb in colours)
 
 
 def test_auto_palette_size_rejects_photograph() -> None:
@@ -1093,6 +1319,35 @@ def test_write_image_for_pdf_low_colour_jpeg_reencodes_as_palette() -> None:
         colours = saved.getcolors(PALETTE_MAX_COLOURS + 1)
         assert colours is not None
         assert len(colours) <= PALETTE_MAX_COLOURS
+
+
+@pytest.mark.slow
+def test_spot_palette_page_is_indexed_flate(tmp_path: pathlib.Path) -> None:
+    """A spot-colour form saves as indexed Flate with the spot in the palette."""
+    page = Page(image_object=_spot_logo_form())
+    page.resolution = (POINTS_PER_INCH, POINTS_PER_INCH, "PixelsPerInch")
+    png = tmp_path / "spot.png"
+    page.write_image_for_pdf(str(png), {"options": {"compression": "auto"}})
+    pdf = tmp_path / "spot.pdf"
+    pdf.write_bytes(img2pdf.convert(str(png)))
+
+    with pikepdf.open(pdf) as document:
+        xobjects = document.pages[0].obj.get("/Resources").get("/XObject")
+        images = [
+            obj
+            for obj in xobjects.values()
+            if isinstance(obj, pikepdf.Stream)
+            and obj.get("/Subtype") == pikepdf.Name("/Image")
+        ]
+        assert images, "page has an image XObject"
+        stream = images[0]
+        assert stream.get("/Filter") == pikepdf.Name("/FlateDecode")
+        colour_space = stream.get("/ColorSpace")
+        assert isinstance(colour_space, pikepdf.Array)
+        assert colour_space[0] == pikepdf.Name("/Indexed")
+        lookup = bytes(colour_space[3])
+        for rgb in ((169, 185, 244), (101, 119, 199)):
+            assert bytes(rgb) in lookup
 
 
 def test_write_image_for_pdf_palette_page_preserves_palette() -> None:
