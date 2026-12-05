@@ -11,7 +11,7 @@ import pytest
 
 from scantpaper.const import _90_DEGREES, _180_DEGREES, DIALOG_ROW_SPACING
 from scantpaper.helpers import Proc
-from scantpaper.tools_menu_mixins import ToolsMenuMixins
+from scantpaper.tools_menu_mixins import ToolsMenuMixins, _translator_sort_key
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Generator
@@ -1493,6 +1493,24 @@ def test_about_dialog_runs(
     instance.set_version.assert_called()
     instance.set_website.assert_called()
     instance.set_logo_icon_name.assert_called()
+
+
+def test_about_dialog_translators_include_silvara_and_are_sorted(
+    mocker: pytest.MockerFixture, mock_tool_window: object
+) -> None:
+    """The about dialog credits Silvara in alphabetical order."""
+    mock_about_dialog = mocker.patch("gi.repository.Gtk.AboutDialog")
+
+    mock_tool_window.get_application().iconpath = "."
+
+    mock_tool_window.about(None, None)
+
+    translator_credits = (
+        mock_about_dialog.return_value.set_translator_credits.call_args[0][0]
+    )
+    names = translator_credits.splitlines()
+    assert "Silvara" in names
+    assert names == sorted(names, key=_translator_sort_key)
 
 
 def test_rotate_multi_page_wraps_in_undo_batch(

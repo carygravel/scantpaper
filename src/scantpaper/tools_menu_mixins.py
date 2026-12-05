@@ -5,6 +5,7 @@ from __future__ import annotations
 import datetime as dt
 import logging
 import re
+import unicodedata
 from functools import partial
 from typing import TYPE_CHECKING, cast
 
@@ -51,6 +52,14 @@ from gi.repository import (  # noqa: E402
 )
 
 logger = logging.getLogger(__name__)
+
+
+def _translator_sort_key(name: str) -> str:
+    """Return a case- and accent-insensitive alphabetical key."""
+    ascii_name = (
+        unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode("ascii")
+    )
+    return ascii_name.casefold()
 
 
 class ToolsMenuMixins:
@@ -1109,54 +1118,61 @@ class ToolsMenuMixins:
     """
         about.set_license(licence)
         about.set_website("https://github.com/carygravel/scantpaper")
-        translators = """Yuri Chornoivan
-    Davidmp
-    Whistle
-    Dušan Kazik
-    Cédric VALMARY (Tot en òc)
-    Eric Spierings
-    Milo Casagrande
-    Raúl González Duque
-    R120X
-    NSV
-    Alexandre Prokoudine
-    Aputsiaĸ Niels Janussen
-    Paul Wohlhart
-    Pierre Slamich
-    Tiago Silva
-    Igor Zubarev
-    Jarosław Ogrodnik
-    liorda
-    Clopy
-    Daniel Nylander
-    csola
-    dopais
-    Po-Hsu Lin
-    Tobias Bannert
-    Ettore Atalan
-    Eric Brandwein
-    Mikhail Novosyolov
-    rodroes
-    morodan
-    Hugues Drolet
-    Martin Butter
-    Albano Battistella
-    Olesya Gerasimenko
-    Pavel Borecki
-    Stephan Woidowski
-    Jonatan Nyberg
-    Berov
-    Utku BERBEROĞLU
-    Arthur Rodrigues
-    Matthias Sprau
-    Buckethead
-    Eugen Artus
-    Quentin PAGÈS
-    Alexandre NICOLADIE
-    Aleksandr Proklov
-    Silvio Brera
-    papoteur
-    """
+        translators = "\n".join(
+            sorted(
+                (
+                    "Yuri Chornoivan",
+                    "Davidmp",
+                    "Whistle",
+                    "Dušan Kazik",
+                    "Cédric VALMARY (Tot en òc)",
+                    "Eric Spierings",
+                    "Milo Casagrande",
+                    "Raúl González Duque",
+                    "R120X",
+                    "NSV",
+                    "Alexandre Prokoudine",
+                    "Aputsiaĸ Niels Janussen",
+                    "Paul Wohlhart",
+                    "Pierre Slamich",
+                    "Tiago Silva",
+                    "Igor Zubarev",
+                    "Jarosław Ogrodnik",
+                    "liorda",
+                    "Clopy",
+                    "Daniel Nylander",
+                    "csola",
+                    "dopais",
+                    "Po-Hsu Lin",
+                    "Tobias Bannert",
+                    "Ettore Atalan",
+                    "Eric Brandwein",
+                    "Mikhail Novosyolov",
+                    "rodroes",
+                    "morodan",
+                    "Hugues Drolet",
+                    "Martin Butter",
+                    "Albano Battistella",
+                    "Olesya Gerasimenko",
+                    "Pavel Borecki",
+                    "Stephan Woidowski",
+                    "Jonatan Nyberg",
+                    "Berov",
+                    "Utku BERBEROĞLU",
+                    "Arthur Rodrigues",
+                    "Matthias Sprau",
+                    "Buckethead",
+                    "Eugen Artus",
+                    "Quentin PAGÈS",
+                    "Alexandre NICOLADIE",
+                    "Aleksandr Proklov",
+                    "Silvio Brera",
+                    "papoteur",
+                    "Silvara",
+                ),
+                key=_translator_sort_key,
+            )
+        )
         about.set_translator_credits(translators)
         about.set_artists(["lodp, Andreas E."])
         about.set_logo_icon_name("scantpaper")
