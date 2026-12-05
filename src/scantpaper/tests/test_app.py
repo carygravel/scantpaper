@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import contextlib
+import gzip
 import importlib
 import logging
 import pathlib
@@ -45,10 +46,6 @@ def mock_deps(mocker: pytest.MockerFixture) -> None:
     mock_logging.WARNING = logging.WARNING
     mock_logging.ERROR = logging.ERROR
     mock_logging.CRITICAL = logging.CRITICAL
-
-    # Mock lzma with real Exception for LZMAError
-    mock_lzma = mocker.patch("scantpaper.app.lzma")
-    mock_lzma.LZMAError = type("LZMAError", (Exception,), {})
 
     mocker.patch("scantpaper.app.shutil")
     mocker.patch("scantpaper.app.atexit")
@@ -210,6 +207,90 @@ def test_parse_arguments_debug() -> None:
         assert args.log_level == logging.DEBUG
 
 
+def test_compress_log(tmp_path: pathlib.Path, mocker: pytest.MockerFixture) -> None:
+    """Compress the log to gzip after shutting down logging."""
+    log_path = tmp_path / "log"
+    log_path.write_text("first line\nlast line\n")
+    events: list[str] = []
+    real_open = pathlib.Path.open
+
+    def record_open(path: pathlib.Path, mode: str = "r") -> object:
+        events.append("open")
+        return real_open(path, mode)
+
+    mocker.patch.object(
+        app_module.logging,
+        "shutdown",
+        side_effect=lambda: events.append("shutdown"),
+    )
+    mocker.patch.object(pathlib.Path, "open", autospec=True, side_effect=record_open)
+
+    app_module._compress_log(log_path)
+
+    assert events[0] == "shutdown"
+    assert events[1] == "open"
+    assert not log_path.exists()
+    archive_path = tmp_path / "log.gz"
+    with gzip.open(archive_path, "rb") as archive:
+        assert archive.read() == b"first line\nlast line\n"
+
+
+def test_compress_log_write_failure(
+    tmp_path: pathlib.Path,
+    mocker: pytest.MockerFixture,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """Keep the plain log and remove the partial archive on a write failure."""
+    log_path = tmp_path / "log"
+    log_path.write_text("log text\n")
+    mocker.patch.object(app_module.logging, "shutdown")
+    mocker.patch.object(
+        app_module.shutil, "copyfileobj", side_effect=OSError("disk full")
+    )
+
+    app_module._compress_log(log_path)
+
+    assert log_path.exists()
+    assert not (tmp_path / "log.gz").exists()
+    assert f"Failed to compress log {log_path}" in capsys.readouterr().err
+
+
+def test_compress_log_read_failure(
+    tmp_path: pathlib.Path,
+    mocker: pytest.MockerFixture,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """Keep the plain log when it cannot be read."""
+    log_path = tmp_path / "log"
+    log_path.write_text("log text\n")
+    mocker.patch.object(app_module.logging, "shutdown")
+    mocker.patch.object(pathlib.Path, "open", side_effect=OSError("unreadable"))
+
+    app_module._compress_log(log_path)
+
+    assert log_path.exists()
+    assert not (tmp_path / "log.gz").exists()
+    assert f"Failed to compress log {log_path}" in capsys.readouterr().err
+
+
+def test_compress_log_unlink_failure(
+    tmp_path: pathlib.Path,
+    mocker: pytest.MockerFixture,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """Keep both files when the plain log cannot be removed."""
+    log_path = tmp_path / "log"
+    log_path.write_text("log text\n")
+    mocker.patch.object(app_module.logging, "shutdown")
+    mocker.patch.object(pathlib.Path, "unlink", side_effect=OSError("denied"))
+
+    app_module._compress_log(log_path)
+
+    assert log_path.exists()
+    assert (tmp_path / "log.gz").exists()
+    assert f"Failed to remove log {log_path}" in capsys.readouterr().err
+
+
 @pytest.mark.usefixtures("mock_deps")
 def test_parse_arguments_log_file(mocker: pytest.MockerFixture) -> None:
     """Test _parse_arguments with --log."""
@@ -225,41 +306,9 @@ def test_parse_arguments_log_file(mocker: pytest.MockerFixture) -> None:
         assert call_args["level"] == logging.DEBUG  # Default when log file is set
 
         # Check atexit registration
-        app_module.atexit.register.assert_called()
-
-        # Verify the cleanup function
-        cleanup_func = app_module.atexit.register.call_args[0][0]
-
-        # Test the cleanup function
-        mock_open = mocker.patch.object(
-            pathlib.Path, "open", mocker.mock_open(read_data=b"data")
+        app_module.atexit.register.assert_called_once_with(
+            app_module._compress_log, pathlib.Path("test.log").resolve()
         )
-        mock_lzma_open = mocker.patch.object(app_module.lzma, "open")
-        mock_shutil_copy = mocker.patch.object(app_module.shutil, "copyfileobj")
-        mock_remove = mocker.patch.object(pathlib.Path, "unlink")
-
-        cleanup_func()
-
-        mock_open.assert_called()
-        mock_lzma_open.assert_called()
-        mock_shutil_copy.assert_called()
-        mock_remove.assert_called()
-
-
-@pytest.mark.usefixtures("mock_deps")
-def test_parse_arguments_log_compression_error(mocker: pytest.MockerFixture) -> None:
-    """Test log compression error handling."""
-    with patch("sys.argv", ["prog", "--log", "test.log"]):
-        _parse_arguments()
-        cleanup_func = app_module.atexit.register.call_args[0][0]
-
-        mocker.patch.object(pathlib.Path, "open", side_effect=OSError("Error"))
-        logger = MagicMock()
-        mocker.patch("scantpaper.app.logging.getLogger", return_value=logger)
-
-        cleanup_func()
-
-        logger.exception.assert_called()
 
 
 @pytest.mark.usefixtures("mock_deps")

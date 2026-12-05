@@ -665,7 +665,7 @@ scantpaper supports the following options:
     Displays help and exits.
 
 - `--log=<log-file>`  
-    Specifies a file to store logging messages. On exit, the log is compressed to `<log-file>.xz`.
+    Specifies a file to store logging messages. On exit, the log is compressed to `<log-file>.gz`.
 
 - `--debug`, `--info`, `--warn`, `--error`, `--fatal`  
     Defines the log level. Defaults to `--debug` if a log file is specified, otherwise `--warn`.
@@ -1204,7 +1204,7 @@ In either of the above two cases, just delete the source directory to remove it.
 - Alternatively, use the
 [Github issue tracker](https://github.com/carygravel/scantpaper/issues).
 - Include the log file created by `scantpaper --log=log` with your report.
-  On exit the log is compressed to `log.xz`, so submit that file.
+  On exit the log is compressed to `log.gz`, so submit that file.
 
 ---
 

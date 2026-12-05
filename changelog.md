@@ -25,6 +25,10 @@
   loss. Fewer colours make smaller PDFs; 2, 4 and 16 are the efficient
   choices. **Brightness / Contrast** and **Unsharp Mask** now accept palette
   and bilevel pages by converting them to RGB first.
+* The optional `--log` file is now compressed to gzip (`log.gz`) instead of
+  xz on exit, so it can be attached directly to a GitHub issue. The logging
+  handlers are now closed before compression, so the archive always contains
+  the last records and the plain file is removed reliably.
 
 
 ## 4.0.5 (2026-11-28)

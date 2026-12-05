@@ -6,10 +6,11 @@
 
 import argparse
 import atexit
+import contextlib
 import gettext
+import gzip
 import locale
 import logging
-import lzma
 import pathlib
 import re
 import shutil
@@ -148,6 +149,31 @@ def _resolve_config_file(
     return str(config_file)
 
 
+def _compress_log(log_path: pathlib.Path) -> None:
+    """Compress the log to gzip and remove the plain file.
+
+    Close the logging handlers first so that pending records reach the file
+    and the file is not open when it is removed.
+    """
+    logging.shutdown()
+    archive_path = log_path.with_name(f"{log_path.name}.gz")
+    try:
+        with (
+            log_path.open("rb") as f_in,
+            gzip.open(archive_path, "wb") as f_out,
+        ):
+            shutil.copyfileobj(f_in, f_out)
+    except OSError as exc:
+        with contextlib.suppress(OSError):
+            archive_path.unlink(missing_ok=True)
+        sys.stderr.write(f"Failed to compress log {log_path}: {exc}\n")
+        return
+    try:
+        log_path.unlink()
+    except OSError as exc:
+        sys.stderr.write(f"Failed to remove log {log_path}: {exc}\n")
+
+
 def _parse_arguments() -> argparse.Namespace:
     """Parse command line arguments."""
     parser = argparse.ArgumentParser(
@@ -189,19 +215,7 @@ def _parse_arguments() -> argparse.Namespace:
         if args.log_level is None:
             args.log_level = logging.DEBUG
         logging.basicConfig(filename=args.log, filemode="w", level=args.log_level)
-
-        def compress_log() -> None:
-            try:
-                with (
-                    pathlib.Path(args.log).open("rb") as f_in,
-                    lzma.open(str(args.log) + ".xz", "wb") as f_out,
-                ):
-                    shutil.copyfileobj(f_in, f_out)
-                pathlib.Path(args.log).unlink()
-            except (OSError, lzma.LZMAError):
-                logging.getLogger(__name__).exception("Failed to compress log")
-
-        atexit.register(compress_log)
+        atexit.register(_compress_log, pathlib.Path(args.log))
     else:
         if args.log_level is None:
             args.log_level = logging.WARNING
