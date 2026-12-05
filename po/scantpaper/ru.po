@@ -47,13 +47,12 @@ msgstr ""
 "также может сканировать несколько страниц одновременно."
 
 #: org.scantpaper.desktop.metainfo.xml:21
-#, fuzzy
 msgid ""
 "It presents a thumbnail view of scanned pages, and permits simple operations"
 " such as cropping, rotating and deleting pages."
 msgstr ""
-"Он показывает миниатюры отсканированных страниц и позволяет выполнять "
-"простые операции, такие как обрезка, поворот и удаление страниц."
+"Показывает миниатюры сканированных страниц, и выполняет простые операции "
+"вроде обрезки, вращения и удаления страниц."
 
 #: org.scantpaper.desktop.metainfo.xml:25
 msgid ""
@@ -89,7 +88,7 @@ msgstr "Текстовый слой"
 
 #: app_window.py:837
 msgid "Annotations"
-msgstr "Примечание"
+msgstr "Примечания"
 
 #: app_window.py:1302
 #, python-format
@@ -113,7 +112,7 @@ msgstr "При открытии последнего использованно�
 
 #: app_window.py:1418
 msgid "Whoops! I forgot to turn it on. Try again now."
-msgstr "Устройство забыли включить. Повторить попытку."
+msgstr "Устройство было выключено. Попробовать теперь."
 
 #: app_window.py:1424 dialog/scan.py:534
 msgid "Rescan for devices"
@@ -196,12 +195,11 @@ msgstr ""
 
 #: dependencies.py:166 tests/test_app_window.py:936
 msgid "Save image and Save as PDF both require imagemagick"
-msgstr "Сохранение изображения и сохранение в PDF требуют ImageMagick"
+msgstr "Для сохранения изображений и файлов PDF требуется ImageMagick"
 
 #: dependencies.py:172
-#, fuzzy
 msgid "Save image requires libtiff"
-msgstr "Для сохранения изображения требуется libtiff"
+msgstr "Для сохранения изображений требуется libtiff"
 
 #: dependencies.py:178 tests/test_app_window.py:937
 msgid "Save as DjVu requires djvulibre-bin"
@@ -217,7 +215,7 @@ msgstr "unpaper отсутствует"
 
 #: dependencies.py:191 tests/test_app_window.py:939
 msgid "OCR requires tesseract"
-msgstr "Для OCR требуется tesseract"
+msgstr "Для распознавания текста требуется tesseract"
 
 #: dependencies.py:196 tests/test_app_window.py:940
 #, fuzzy
@@ -392,7 +390,7 @@ msgstr "Параметры страницы"
 
 #: dialog/pagecontrols.py:245
 msgid "# Pages"
-msgstr "# страниц"
+msgstr "Несколько страниц"
 
 #: dialog/pagecontrols.py:256 pagerange.py:48
 msgid "All"

@@ -34,6 +34,7 @@
   xz on exit, so it can be attached directly to a GitHub issue. The logging
   handlers are now closed before compression, so the archive always contains
   the last records and the plain file is removed reliably.
+* Updated Russian translation thanks to Silvara
 
 
 ## 4.0.5 (2026-11-28)

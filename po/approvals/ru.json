@@ -22,14 +22,14 @@
       "msgctxt": null,
       "msgid": "# Pages",
       "msgid_plural": null,
-      "translation_sha256": "75ebb381bcc42211e88d6c7ffb8a1e64cdd497824edf631a366c6bb824a286b8",
-      "provenance_class": "human-historical",
+      "translation_sha256": "a08404b511bbee2524a103a141e1c489f0fabc6648d59839a9f7921bc9fea781",
+      "provenance_class": "human-review",
       "evidence": {},
+      "evidence_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
       "model_release": null,
       "deployment": null,
-      "approval_date": "2026-02-28",
-      "msgstr": "# страниц",
-      "evidence_sha256": "aeef0c4cb6f9e0a449db980dbef2fe51213c1504b26948e3b2c41984be6ccc34"
+      "approval_date": "2026-12-05",
+      "msgstr": "Несколько страниц"
     },
     {
       "language": "ru",
@@ -134,14 +134,14 @@
       "msgctxt": null,
       "msgid": "Annotations",
       "msgid_plural": null,
-      "translation_sha256": "75517613bb1d4e0a12c4b0f3e1b1d5a8fdb54fd166204fd6c9d3b671f1aee23d",
-      "provenance_class": "human-historical",
+      "translation_sha256": "7039a898239bfd19f85e4c85ec42597f0ec271a6b5d3d15c2fd47bc830ba7400",
+      "provenance_class": "human-review",
       "evidence": {},
+      "evidence_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
       "model_release": null,
       "deployment": null,
-      "approval_date": "2026-02-28",
-      "msgstr": "Примечание",
-      "evidence_sha256": "aeef0c4cb6f9e0a449db980dbef2fe51213c1504b26948e3b2c41984be6ccc34"
+      "approval_date": "2026-12-05",
+      "msgstr": "Примечания"
     },
     {
       "language": "ru",
@@ -5468,14 +5468,14 @@
       "msgctxt": null,
       "msgid": "Whoops! I forgot to turn it on. Try again now.",
       "msgid_plural": null,
-      "translation_sha256": "c23ae9e76840b20a2c2dd33903ca0f5a35e2edbeac9595ac4f665a4d93310a6f",
-      "provenance_class": "human-historical",
+      "translation_sha256": "b19c2a0b89ed698a6c36ed628e2ec5d7ca6a5951c3621525c173ff250431e8fc",
+      "provenance_class": "human-review",
       "evidence": {},
+      "evidence_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
       "model_release": null,
       "deployment": null,
-      "approval_date": "2026-02-28",
-      "msgstr": "Устройство забыли включить. Повторить попытку.",
-      "evidence_sha256": "aeef0c4cb6f9e0a449db980dbef2fe51213c1504b26948e3b2c41984be6ccc34"
+      "approval_date": "2026-12-05",
+      "msgstr": "Устройство было выключено. Попробовать теперь."
     },
     {
       "language": "ru",
@@ -13197,40 +13197,14 @@
       "msgctxt": null,
       "msgid": "OCR requires tesseract",
       "msgid_plural": null,
-      "translation_sha256": "6a8a9c9a2856cc143b0005ef11fcd61e5df8e38144b551ef02d7a4ff08f032a6",
-      "provenance_class": "machine-strong",
-      "evidence": {
-        "proposals": [
-          {
-            "deployment": "opencode/deepseek-v4.1-flash",
-            "family": "deepseek-flash"
-          },
-          {
-            "deployment": "opencode/minimax-m3",
-            "family": "minimax"
-          }
-        ],
-        "judge": {
-          "tie": true,
-          "verdict": "identical",
-          "families": [
-            "deepseek-flash",
-            "minimax"
-          ]
-        },
-        "checks": {
-          "opencode/deepseek-v4.1-flash": [],
-          "opencode/minimax-m3": []
-        },
-        "high_impact": false,
-        "prompt_version": "2026-11-01",
-        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
-      },
-      "evidence_sha256": "964e87d59e8aa80ce987e58099ab80eea48688ecabf4647058206e23498f4df4",
-      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-09-10",
-      "deployment": "opencode/deepseek-v4.1-flash",
-      "approval_date": "2026-11-15",
-      "msgstr": "Для OCR требуется tesseract"
+      "translation_sha256": "e7ea0edef8f3456e768185dda8ab4a811d35871776bbff825b129dee8a4afc4d",
+      "provenance_class": "human-review",
+      "evidence": {},
+      "evidence_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "model_release": null,
+      "deployment": null,
+      "approval_date": "2026-12-05",
+      "msgstr": "Для распознавания текста требуется tesseract"
     },
     {
       "language": "ru",
@@ -13790,37 +13764,14 @@
       "msgctxt": null,
       "msgid": "Save image and Save as PDF both require imagemagick",
       "msgid_plural": null,
-      "translation_sha256": "0aa6446d78891f0fa295eba24d926816f102609e823974f25f8302bc8f5ad552",
-      "provenance_class": "machine-strong",
-      "evidence": {
-        "proposals": [
-          {
-            "deployment": "opencode/deepseek-v4.1-flash",
-            "family": "deepseek-flash"
-          },
-          {
-            "deployment": "opencode/minimax-m3",
-            "family": "minimax"
-          }
-        ],
-        "judge": {
-          "deployment": "opencode/glm-5.3",
-          "verdict": "B"
-        },
-        "checks": {
-          "opencode/deepseek-v4.1-flash": [],
-          "opencode/minimax-m3": []
-        },
-        "backtranslation": true,
-        "high_impact": false,
-        "prompt_version": "2026-11-01",
-        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
-      },
-      "evidence_sha256": "76f1a3d3ff9b7728548fb28e73f1325e05c70119bd3cd59c781dbd62eebfc885",
-      "model_release": "minimax/minimax-m3@2026-06-01",
-      "deployment": "opencode/minimax-m3",
-      "approval_date": "2026-11-15",
-      "msgstr": "Сохранение изображения и сохранение в PDF требуют ImageMagick"
+      "translation_sha256": "bd36fb15dd794488b49759785f0e40abc4b2f42c0d59ed274a3ba607d5b9b453",
+      "provenance_class": "human-review",
+      "evidence": {},
+      "evidence_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "model_release": null,
+      "deployment": null,
+      "approval_date": "2026-12-05",
+      "msgstr": "Для сохранения изображений и файлов PDF требуется ImageMagick"
     },
     {
       "language": "ru",
@@ -14679,6 +14630,34 @@
       "deployment": "opencode/deepseek-v4.1-flash",
       "approval_date": "2026-12-05",
       "msgstr": "_Уменьшить цвета"
+    },
+    {
+      "language": "ru",
+      "msgctxt": null,
+      "msgid": "It presents a thumbnail view of scanned pages, and permits simple operations such as cropping, rotating and deleting pages.",
+      "msgid_plural": null,
+      "translation_sha256": "600c1ca8109204227d564a8911a4391d3fbcd7e6f8470ad7c4887d2da2bf8f5d",
+      "provenance_class": "human-review",
+      "evidence": {},
+      "evidence_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "model_release": null,
+      "deployment": null,
+      "approval_date": "2026-12-05",
+      "msgstr": "Показывает миниатюры сканированных страниц, и выполняет простые операции вроде обрезки, вращения и удаления страниц."
+    },
+    {
+      "language": "ru",
+      "msgctxt": null,
+      "msgid": "Save image requires libtiff",
+      "msgid_plural": null,
+      "translation_sha256": "0d2864e67c6b548d0ceeeada2de7ed52360e8e6bdc4950509068689c205d24a6",
+      "provenance_class": "human-review",
+      "evidence": {},
+      "evidence_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+      "model_release": null,
+      "deployment": null,
+      "approval_date": "2026-12-05",
+      "msgstr": "Для сохранения изображений требуется libtiff"
     }
   ],
   "qualifications": [

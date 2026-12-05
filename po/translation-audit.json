@@ -3,12 +3,12 @@
   "snapshot": "1a3037183eadc10004f7f4d6228bd7f9192aa2ec",
   "snapshot_date": "2026-02-28",
   "totals": {
-    "shipped": 22613,
-    "unchanged": 9649,
-    "model-changed": 3271,
-    "model-added": 9693,
+    "shipped": 22615,
+    "unchanged": 9646,
+    "model-changed": 3274,
+    "model-added": 9695,
     "approved": 9664,
-    "pending": 12949,
+    "pending": 12951,
     "restored": 4
   },
   "languages": {
@@ -293,12 +293,12 @@
       "has_snapshot": 1
     },
     "ru": {
-      "shipped": 675,
-      "unchanged": 464,
-      "model-changed": 1,
-      "model-added": 210,
+      "shipped": 677,
+      "unchanged": 461,
+      "model-changed": 4,
+      "model-added": 212,
       "approved": 465,
-      "pending": 210,
+      "pending": 212,
       "restored": 1,
       "has_snapshot": 1
     },
@@ -40620,6 +40620,22 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Clear image selection",
+      "msgid_plural": null
+    },
+    {
+      "language": "ru",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "It presents a thumbnail view of scanned pages, and permits simple operations such as cropping, rotating and deleting pages.",
+      "msgid_plural": null
+    },
+    {
+      "language": "ru",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Save image requires libtiff",
       "msgid_plural": null
     },
     {
@@ -104010,6 +104026,6 @@
     }
   ],
   "notes": [
-    "The planning estimate of 13,615 shipped, 2,240 model-added and 1,467 model-changed covered the catalogs with a pre-2026 snapshot. The measured snapshot-covered total is 21933 with 9693 model-added and 3271 model-changed; the remaining difference is a boundary in the estimate, not an unaccounted entry. The report also measures 680 entries in en_US, which has no snapshot, so the grand total is 22613."
+    "The planning estimate of 13,615 shipped, 2,240 model-added and 1,467 model-changed covered the catalogs with a pre-2026 snapshot. The measured snapshot-covered total is 21935 with 9695 model-added and 3274 model-changed; the remaining difference is a boundary in the estimate, not an unaccounted entry. The report also measures 680 entries in en_US, which has no snapshot, so the grand total is 22615."
   ]
 }
