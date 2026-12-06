@@ -401,10 +401,7 @@ def test_author_suggestions_ranked() -> None:
     dialog.meta_author_suggestions = ["Dejo", "John Smith"]
     dialog._meta_author_widget.set_text("jo")
 
-    model = dialog._meta_author_widget.get_completion().get_model()
-    rows = []
-    model.foreach(lambda m, _p, itr: rows.append(m.get(itr, 0)[0]))
-    assert rows == ["John Smith", "Dejo"]
+    assert dialog._meta_author_widget.get_matches() == ["John Smith", "Dejo"]
 
 
 def test_keyword_suggestions_ranked() -> None:
@@ -413,10 +410,10 @@ def test_keyword_suggestions_ranked() -> None:
     dialog.meta_keywords_suggestions = ["rescan", "scanned document"]
     dialog._meta_keywords_widget.set_text("scan")
 
-    model = dialog._meta_keywords_widget.get_completion().get_model()
-    rows = []
-    model.foreach(lambda m, _p, itr: rows.append(m.get(itr, 0)[0]))
-    assert rows == ["scanned document", "rescan"]
+    assert dialog._meta_keywords_widget.get_matches() == [
+        "scanned document",
+        "rescan",
+    ]
 
 
 def test_update_config_dict_preserves_suggestion_order() -> None:
@@ -425,10 +422,7 @@ def test_update_config_dict_preserves_suggestion_order() -> None:
     dialog.meta_author_suggestions = ["Dejo", "John Smith", "Jane Doe"]
     dialog._meta_author_widget.set_text("John Smith")
 
-    model = dialog._meta_author_widget.get_completion().get_model()
-    rows = []
-    model.foreach(lambda m, _p, itr: rows.append(m.get(itr, 0)[0]))
-    assert rows == ["John Smith", "Dejo", "Jane Doe"]
+    assert dialog._meta_author_widget.get_matches() == ["John Smith"]
 
     config = {}
     dialog.update_config_dict(config)

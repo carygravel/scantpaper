@@ -97,8 +97,7 @@ _TREE_SYMBOLS = [
     "Gtk.TreeViewColumn.set_sort_column_id",
 ]
 
-# A ListStore is used by both the tree/list wrappers and the entry
-# completion, so these entries stay until both follow-ups land.
+# A ListStore and TreeModel iteration remain in the tree/list wrapper.
 _LIST_STORE_SYMBOLS = [
     "Gtk.ListStore.clear",
     "Gtk.ListStore.insert_with_values",
@@ -107,7 +106,6 @@ _LIST_STORE_SYMBOLS = [
     "Gtk.ListStore.set_value",
 ]
 
-# Iterating a TreeModel appears in the tree/list and completion families.
 _FOREACH_SYMBOLS = [
     "Gtk.TreeModel.foreach",
     "Gtk.TreeModelForeachFunc",
@@ -119,17 +117,6 @@ _DIALOG_SYMBOLS = [
     "Gtk.Dialog.get_widget_for_response",
     "Gtk.Dialog.response",
     "Gtk.Dialog.set_default_response",
-]
-
-_COMPLETION_SYMBOLS = [
-    "Gtk.Entry.get_completion",
-    "Gtk.Entry.set_completion",
-    "Gtk.EntryCompletion.get_model",
-    "Gtk.EntryCompletion.set_inline_completion",
-    "Gtk.EntryCompletion.set_match_func",
-    "Gtk.EntryCompletion.set_model",
-    "Gtk.EntryCompletion.set_text_column",
-    "Gtk.EntryCompletionMatchFunc",
 ]
 
 _RENDER_SYMBOLS = [
@@ -145,15 +132,14 @@ ALLOWED_DEPRECATIONS: dict[str, DeprecationEntry] = {
         *_FLOOR_ENTRIES,
         *(_deferred(api, "tree-view-to-list-view") for api in _TREE_SYMBOLS),
         *(
-            _deferred(api, "tree-view-to-list-view", "entry-completion-popover")
+            _deferred(api, "tree-view-to-list-view")
             for api in _LIST_STORE_SYMBOLS
         ),
         *(
-            _deferred(api, "tree-view-to-list-view", "entry-completion-popover")
+            _deferred(api, "tree-view-to-list-view")
             for api in _FOREACH_SYMBOLS
         ),
         *(_deferred(api, "dialog-to-window") for api in _DIALOG_SYMBOLS),
-        *(_deferred(api, "entry-completion-popover") for api in _COMPLETION_SYMBOLS),
         *(_deferred(api, "cairo-render-to-snapshot") for api in _RENDER_SYMBOLS),
     ]
 }
