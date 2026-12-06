@@ -15,7 +15,7 @@ if TYPE_CHECKING:
 gi.require_version("Gdk", "4.0")
 gi.require_version("Gtk", "4.0")
 gi.require_version("Pango", "1.0")
-from gi.repository import Gdk, Gtk, Pango  # noqa: E402
+from gi.repository import Gdk, Gtk  # noqa: E402
 
 PARAMETERS = (
     TesseractParameter("user_defined_dpi", "70", "User defined image DPI"),
