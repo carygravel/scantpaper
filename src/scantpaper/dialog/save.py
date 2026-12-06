@@ -638,7 +638,7 @@ class Save(Dialog):
         hboxps.append(label)
         combops = ComboBoxText(data=filter_table(PS_BACKENDS, self.ps_backends))
 
-        def ps_backend_changed_callback(_widget: Gtk.ComboBox) -> None:
+        def ps_backend_changed_callback(_widget: ComboBoxText) -> None:
             self.ps_backend = combops.get_active_index()
 
         combops.connect("changed", ps_backend_changed_callback)
@@ -661,7 +661,7 @@ class Save(Dialog):
         # Fill compression ComboBox
         combobtc = ComboBoxText(data=TIFF_COMPRESSION_ALGS)
 
-        def tiff_compression_changed_callback(_widget: Gtk.ComboBox) -> None:
+        def tiff_compression_changed_callback(_widget: ComboBoxText) -> None:
             self.tiff_compression = combobtc.get_active_index()
             if self.tiff_compression == "jpeg":
                 hboxtq.set_visible(True)
@@ -692,7 +692,7 @@ class Save(Dialog):
         combobi.set_active_index(self.image_type)
 
     def _image_type_changed_callback(
-        self, widget: Gtk.ComboBox, data: list[Gtk.Widget]
+        self, widget: ComboBoxText, data: list[Gtk.Widget]
     ) -> None:
         (
             vboxp,
@@ -701,7 +701,7 @@ class Save(Dialog):
             hboxtq,
             hboxps,
         ) = data
-        self.image_type = widget.get_active_index()
+        self.image_type = cast("str", widget.get_active_index())
         if re.search(r"pdf", self.image_type):
             self._pdf_selected_callback(data)
         elif self.image_type == "djvu":
@@ -846,7 +846,7 @@ class Save(Dialog):
         button.set_active(self.downsample)
 
     def _pdf_compression_changed_callback(
-        self, widget: Gtk.ComboBox, hboxq: Gtk.Box
+        self, widget: ComboBoxText, hboxq: Gtk.Box
     ) -> None:
         self.pdf_compression = widget.get_active_index()
         if self.pdf_compression in ("jpg", "jp2"):

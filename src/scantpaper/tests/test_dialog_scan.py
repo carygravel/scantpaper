@@ -108,6 +108,20 @@ def test_ignore_duplex_capabilities_property() -> None:
     assert dialog.ignore_duplex_capabilities, "Value should be True after setting"
 
 
+def test_do_paper_size_changed_without_an_active_paper(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """No active paper returns before editing or manual handling."""
+    dialog = Scan(title="title", transient_for=Gtk.Window())
+    dialog.combobp = mocker.Mock()
+    dialog.combobp.get_active_text.return_value = None
+    dialog._edit_paper = mocker.Mock()
+
+    dialog._do_paper_size_changed(None)
+
+    dialog._edit_paper.assert_not_called()
+
+
 def test_show(mocker: pytest.MockerFixture) -> None:
     """Test show method."""
     dialog = Scan(title="title", transient_for=Gtk.Window())
@@ -991,13 +1005,7 @@ def test_init_with_profiles() -> None:
     assert "TestProfile" in dialog.profiles
     assert isinstance(dialog.profiles["TestProfile"], Profile)
     # Check if it was added to the combobox
-    found = False
-    model = dialog.combobsp.get_model()
-    for row in model:
-        if row[0] == "TestProfile":
-            found = True
-            break
-    assert found
+    assert dialog.combobsp.get_row_by_text("TestProfile") != -1
 
 
 def test_init_with_legacy_profile() -> None:

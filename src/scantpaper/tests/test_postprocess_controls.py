@@ -113,8 +113,8 @@ def test_rotate_control_row_init() -> None:
     """Test RotateControlRow initialization."""
     row = RotateControlRow()
     assert isinstance(row.cbutton, Gtk.CheckButton)
-    assert isinstance(row.side_cmbx, Gtk.ComboBox)
-    assert isinstance(row.angle_cmbx, Gtk.ComboBox)
+    assert isinstance(row.side_cmbx, Gtk.DropDown)
+    assert isinstance(row.angle_cmbx, Gtk.DropDown)
     assert row.get_spacing() == DIALOG_ROW_SPACING, "row widgets are spaced"
 
 

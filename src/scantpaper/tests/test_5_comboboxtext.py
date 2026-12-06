@@ -43,3 +43,24 @@ def test_1() -> None:
     assert cbt.get_num_rows() == 0, "get_num_rows, to empty model"
 
     assert cbt.get_active_index() is None, "get_active_index, no active item"
+
+
+def test_direct_selection_updates_the_active_item() -> None:
+    """A selection made through the widget behaves like set_active."""
+    cbt = ComboBoxText(data=[[1, "one"], [2, "two"]])
+    changes = []
+    cbt.connect("changed", lambda _widget: changes.append(True))
+
+    cbt.set_selected(1)
+
+    assert cbt.get_active() == 1
+    assert cbt.get_active_index() == 2
+    assert changes
+
+
+def test_get_active_returns_minus_one_for_a_stale_index() -> None:
+    """A stale index is reported as no active item."""
+    cbt = ComboBoxText(data=[[1, "one"]])
+    cbt._active = 5
+
+    assert cbt.get_active() == -1

@@ -12,6 +12,7 @@ import pytest
 from gi.repository import Gtk
 from PIL import Image
 
+from scantpaper.comboboxtext import ComboBoxText
 from scantpaper.dialog.sane import SaneScanDialog
 from scantpaper.frontend import enums
 from scantpaper.frontend.enums import TYPE_INT
@@ -1360,9 +1361,9 @@ def _spin_dialog(
 def _combo_items(dialog: SaneScanDialog) -> list[str]:
     """Return the displayed item texts of the test-combo combobox."""
     widget = dialog.option_widgets["test-combo"]
-    assert isinstance(widget, Gtk.ComboBoxText)
+    assert isinstance(widget, ComboBoxText)
     model = widget.get_model()
-    return [model[i][0] for i in range(len(model))]
+    return [model.get_string(i) for i in range(model.get_n_items())]
 
 
 def test_combobox_items_comma_locale(

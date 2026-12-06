@@ -750,10 +750,7 @@ def test_combobox_on_reload(
         dialog.disconnect(dialog.signal)
         widget = self.option_widgets["resolution"]
         model = widget.get_model()
-        resolutions = []
-        for row in model:
-            path, _itr = row
-            resolutions.append(path)
+        resolutions = [model.get_string(i) for i in range(model.get_n_items())]
         assert resolutions == [
             "75",
             "100",

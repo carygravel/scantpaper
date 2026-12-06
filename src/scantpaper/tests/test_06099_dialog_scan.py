@@ -951,12 +951,7 @@ def test_reproduce_bug(
     dialog.paper_sizes = {"TestPaper": {"x": 100, "y": 100, "l": 0, "t": 0}}
 
     # Find "Edit" index
-    model = dialog.combobp.get_model()
-    edit_index = -1
-    for row in model:
-        if row[0] == "Edit":
-            edit_index = row.path[0]
-            break
+    edit_index = dialog.combobp.get_row_by_text("Edit")
 
     assert edit_index != -1
 

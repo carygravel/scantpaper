@@ -812,7 +812,7 @@ class Scan(PageControls):
                 widget = self.option_widgets[option]
                 widget.connect("changed", self._do_paper_dimension_changed)
 
-    def _do_paper_size_changed(self, _arg: Gtk.ComboBox) -> None:
+    def _do_paper_size_changed(self, _arg: Gtk.Widget | None) -> None:
         combobp_active_text = self.combobp.get_active_text()
         if not combobp_active_text:
             return
@@ -963,9 +963,9 @@ class Scan(PageControls):
             widget.set_value(value)
 
     def _set_combobox_widget(
-        self, widget: Gtk.ComboBoxText, value: object, opt: Option
+        self, widget: ComboBoxText, value: object, opt: Option
     ) -> None:
-        widget.get_model().clear()
+        widget.remove_all()
         index = 0
         for i, entry in enumerate(cast("list[Any]", opt.constraint)):
             if isinstance(entry, (int, float)):
@@ -1558,7 +1558,7 @@ class Scan(PageControls):
             self._set_checkbutton_active(widget, val)
         elif isinstance(widget, Gtk.SpinButton):
             self._set_spinbutton_value(widget, val)
-        elif isinstance(widget, Gtk.ComboBox):
+        elif isinstance(widget, (Gtk.ComboBox, Gtk.DropDown)):
             self._set_combobox_value(widget, opt, val)
         elif isinstance(widget, Gtk.Entry):
             self._set_entry_value(widget, val)
@@ -1577,7 +1577,7 @@ class Scan(PageControls):
             widget.set_value(val)
 
     def _set_combobox_value(
-        self, widget: Gtk.ComboBoxText, opt: Option, val: object
+        self, widget: Gtk.ComboBoxText | ComboBoxText, opt: Option, val: object
     ) -> None:
         constraint = cast("list[Any]", opt.constraint)
         if constraint[widget.get_active()] != val:

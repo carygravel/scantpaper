@@ -148,7 +148,7 @@ def test_image_type_selection(mocker: pytest.MockerFixture) -> None:
 
     dialog.add_image_type()
 
-    def find_combobox(container: Gtk.Widget) -> Gtk.ComboBox | None:
+    def find_combobox(container: Gtk.Widget) -> Gtk.DropDown | None:
         """Find the image type combobox by searching children."""
         cb = None
         for child in list(container.observe_children()):
@@ -161,7 +161,7 @@ def test_image_type_selection(mocker: pytest.MockerFixture) -> None:
             )
             if has_label:
                 for gc in grand_children:
-                    if isinstance(gc, Gtk.ComboBox):
+                    if isinstance(gc, Gtk.DropDown):
                         cb = gc
                         break
         return cb
@@ -458,7 +458,7 @@ def test_tiff_compression_selection(mocker: pytest.MockerFixture) -> None:
     dialog.add_image_type()
 
     content_area = dialog.get_content_area()
-    combobtc = find_widget_by_label(content_area, "Compression", Gtk.ComboBox)
+    combobtc = find_widget_by_label(content_area, "Compression", Gtk.DropDown)
     assert combobtc is not None, "Could not find Compression ComboBox"
 
     def find_box_containing_label(
@@ -550,7 +550,7 @@ def test_other_save_dialog_callbacks() -> None:
     content_area = dialog.get_content_area()
 
     # Test ps_backend_changed_callback
-    combops = find_widget_by_label(content_area, "Postscript backend", Gtk.ComboBox)
+    combops = find_widget_by_label(content_area, "Postscript backend", Gtk.DropDown)
     assert combops is not None
     combops.set_active_index("pdf2ps")
     assert dialog.ps_backend == "pdf2ps"

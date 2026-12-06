@@ -107,22 +107,10 @@ _LIST_STORE_SYMBOLS = [
     "Gtk.ListStore.set_value",
 ]
 
-# Iterating a TreeModel appears in all three list-backed families.
+# Iterating a TreeModel appears in the tree/list and completion families.
 _FOREACH_SYMBOLS = [
     "Gtk.TreeModel.foreach",
     "Gtk.TreeModelForeachFunc",
-]
-
-_COMBO_SYMBOLS = [
-    "Gtk.ComboBox.get_active",
-    "Gtk.ComboBox.get_model",
-    "Gtk.ComboBox.set_active",
-    "Gtk.ComboBoxText.append_text",
-    "Gtk.ComboBoxText.get_active_text",
-    "Gtk.ComboBoxText.insert_text",
-    "Gtk.ComboBoxText.prepend_text",
-    "Gtk.ComboBoxText.remove",
-    "Gtk.ComboBoxText.remove_all",
 ]
 
 _DIALOG_SYMBOLS = [
@@ -161,15 +149,9 @@ ALLOWED_DEPRECATIONS: dict[str, DeprecationEntry] = {
             for api in _LIST_STORE_SYMBOLS
         ),
         *(
-            _deferred(
-                api,
-                "tree-view-to-list-view",
-                "entry-completion-popover",
-                "combo-box-to-drop-down",
-            )
+            _deferred(api, "tree-view-to-list-view", "entry-completion-popover")
             for api in _FOREACH_SYMBOLS
         ),
-        *(_deferred(api, "combo-box-to-drop-down") for api in _COMBO_SYMBOLS),
         *(_deferred(api, "dialog-to-window") for api in _DIALOG_SYMBOLS),
         *(_deferred(api, "entry-completion-popover") for api in _COMPLETION_SYMBOLS),
         *(_deferred(api, "cairo-render-to-snapshot") for api in _RENDER_SYMBOLS),

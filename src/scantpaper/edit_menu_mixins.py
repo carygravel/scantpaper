@@ -19,6 +19,7 @@ if TYPE_CHECKING:
     from gi.repository import Gio, GLib
 
     from scantpaper.basethread import Response
+    from scantpaper.comboboxtext import ComboBoxText
 
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk  # noqa: E402
@@ -413,13 +414,13 @@ class EditMenuMixins:
             if response == Gtk.ResponseType.OK:
                 self._restart()
 
-    def _clear_combobox(self, combobox: Gtk.ComboBoxText | None) -> None:
+    def _clear_combobox(self, combobox: ComboBoxText | None) -> None:
         if combobox is not None:
             while combobox.get_num_rows() > 0:
                 combobox.remove(0)
 
     def _update_list_user_defined_tools(
-        self, combobox_array: list[Gtk.ComboBoxText | None]
+        self, combobox_array: list[ComboBoxText | None]
     ) -> None:
         for combobox in combobox_array:
             self._clear_combobox(combobox)

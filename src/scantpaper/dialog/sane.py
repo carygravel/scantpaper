@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING, Any, cast
 from gi.repository import GLib, GObject, Gtk
 from typing_extensions import override
 
+from scantpaper.comboboxtext import ComboBoxText
 from scantpaper.const import DIALOG_ROW_SPACING, EMPTY
 from scantpaper.dialog.scan import Scan, _geometry_option, make_progress_string
 from scantpaper.frontend import enums
@@ -364,8 +365,8 @@ class SaneScanDialog(Scan):
         widget.signal = widget.connect("value-changed", value_changed_spinbutton_cb)
         return widget
 
-    def _create_widget_combobox(self, opt: Option, val: object) -> Gtk.ComboBoxText:
-        widget = Gtk.ComboBoxText()
+    def _create_widget_combobox(self, opt: Option, val: object) -> ComboBoxText:
+        widget = ComboBoxText()
         index = 0
         for i, constraint in enumerate(cast("list[Any]", opt.constraint)):
             if isinstance(constraint, (int, float)):
@@ -378,7 +379,7 @@ class SaneScanDialog(Scan):
         # Set the default
         widget.set_active(index)
 
-        def changed_combobox_cb(_arg: Gtk.ComboBoxText) -> None:
+        def changed_combobox_cb(_arg: ComboBoxText) -> None:
             self.num_reloads = 0  # num-reloads is read-only
             self._reverted_option_counts.pop(opt.name, None)
             i = widget.get_active()

@@ -1,8 +1,8 @@
-"""a ComboBoxText widget with an index."""
+"""A Gtk.DropDown widget with an index column."""
 
 from __future__ import annotations
 
-from typing import cast
+from typing import ClassVar, cast
 
 import gi
 
@@ -13,8 +13,17 @@ from gi.repository import (  # noqa: E402
 )
 
 
-class ComboBoxText(Gtk.ComboBoxText):
-    """a ComboBoxText widget with an index."""
+class ComboBoxText(Gtk.DropDown):
+    """A Gtk.DropDown with an index column and a ``changed`` signal.
+
+    ``Gtk.DropDown`` always keeps a selection when its model is non-empty,
+    so this wrapper tracks ``-1`` (no active item) itself and reports it
+    through the same methods ``Gtk.ComboBoxText`` provided.
+    """
+
+    __gsignals__: ClassVar[dict[str, tuple[object, ...]]] = {
+        "changed": (GObject.SignalFlags.RUN_FIRST, None, ()),
+    }
 
     data: list[list[object]]
 
@@ -36,17 +45,100 @@ class ComboBoxText(Gtk.ComboBoxText):
     )
 
     def __init__(self, *args: object, **kwargs: object) -> None:
-        """Initialise ComboBoxText."""
-        data = None
-        if "data" in kwargs:
-            data = kwargs.pop("data")
-        super().__init__(*args, **kwargs)
+        """Create a ComboBoxText from keyword arguments."""
+        data = kwargs.pop("data", None)
+        self._strings: Gtk.StringList = Gtk.StringList()
+        self._active: int = -1
+        self._updating: bool = False
+        self.data = []
+        super().__init__(*args, model=self._strings, **kwargs)
+        self.set_enable_search(False)
         if data is not None:
             col = self.text_column
             rows = cast("list[list[object]]", data)
             for row in rows:
-                self.append_text(row[col])
+                self.append_text(cast("str", row[col]))
             self.data = rows
+        self.connect("notify::selected", self._on_selected)
+
+    def _on_selected(self, *_args: object) -> None:
+        """Mirror a user selection into the active index."""
+        if self._updating:
+            return
+        selected = cast("int", self.get_selected())
+        self._active = -1 if selected == Gtk.INVALID_LIST_POSITION else selected
+        self.emit("changed")
+
+    def append_text(self, text: str) -> None:
+        """Append an item."""
+        self._updating = True
+        try:
+            self._strings.append(text)
+        finally:
+            self._updating = False
+
+    def prepend_text(self, text: str) -> None:
+        """Prepend an item."""
+        self.insert_text(0, text)
+
+    def insert_text(self, position: int, text: str) -> None:
+        """Insert an item at *position*."""
+        self._updating = True
+        try:
+            self._strings.splice(position, 0, [text])
+        finally:
+            self._updating = False
+        if self._active >= position:
+            self._active += 1
+
+    def remove(self, position: int) -> None:
+        """Remove the item at *position*."""
+        self._updating = True
+        try:
+            self._strings.remove(position)
+        finally:
+            self._updating = False
+        if position < self._active:
+            self._active -= 1
+        elif position == self._active:
+            self._active = -1
+
+    def remove_all(self) -> None:
+        """Remove every item."""
+        self._updating = True
+        try:
+            self._strings.splice(0, self._strings.get_n_items(), [])
+        finally:
+            self._updating = False
+        self._active = -1
+
+    def get_active(self) -> int:
+        """Return the active index, or -1 when nothing is active."""
+        if self._active >= cast("int", self._strings.get_n_items()):
+            return -1
+        return cast("int", self._active)
+
+    def set_active(self, index_: int) -> None:
+        """Set the active item by index."""
+        previous = self._active
+        if 0 <= index_ < self._strings.get_n_items():
+            self._active = index_
+            self._updating = True
+            try:
+                self.set_selected(index_)
+            finally:
+                self._updating = False
+        else:
+            self._active = -1
+        if self._active != previous:
+            self.emit("changed")
+
+    def get_active_text(self) -> str | None:
+        """Return the active item's text, or None when nothing is active."""
+        index = self.get_active()
+        if index == -1:
+            return None
+        return cast("str", self._strings.get_string(index))
 
     def set_active_index(self, index: object) -> None:
         """Set the active item by index column."""
@@ -65,29 +157,26 @@ class ComboBoxText(Gtk.ComboBoxText):
         return self.data[i][self.index_column]
 
     def get_row_by_text(self, text: object) -> int:
-        """Get row number with $text."""
-        model = self.get_model()
-        if model is not None and text is not None:
-            col = self.index_column
-            for i, row in enumerate(model):
-                if row[col] == text:
-                    return i
+        """Get the row number with *text*."""
+        if text is None:
+            return -1
+        for i in range(self._strings.get_n_items()):
+            if self._strings.get_string(i) == text:
+                return i
         return -1
 
     def set_active_by_text(self, text: object) -> None:
-        """Set row by the item text."""
+        """Set the active row by the item text."""
         index = self.get_row_by_text(text)
         if index > -1 and text is not None:
             self.set_active(index)
 
     def get_num_rows(self) -> int:
-        """Return number of rows."""
-        # A Gtk.ComboBoxText always has an internal model.
-        model = cast("Gtk.TreeModel", self.get_model())
-        return len(model)
+        """Return the number of rows."""
+        return cast("int", self._strings.get_n_items())
 
     def remove_item_by_text(self, text: object) -> None:
-        """Remove row by the item text."""
+        """Remove the row with *text*."""
         if text is not None:
             i = self.get_row_by_text(text)
             if i > -1:
