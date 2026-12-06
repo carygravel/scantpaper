@@ -313,13 +313,10 @@ def test_reload_skips_inactive_option_value(
         return raw_options
 
     def mocked_do_set_option(self: SaneThread, _request: Request) -> int:
-        """Reload the options after changing the source."""
+        """Set the option and request a reload of the scan options."""
         key, value = _request.args
-        info = 0
-        if key == "source" and value == "ADF Duplex":
-            info = enums.INFO_RELOAD_OPTIONS
         setattr(self.device_handle, key.replace("-", "_"), value)
-        return cast("int", info)
+        return cast("int", enums.INFO_RELOAD_OPTIONS)
 
     mocker.patch(
         "scantpaper.dialog.sane.SaneThread.do_open_device", mocked_do_open_device
@@ -336,21 +333,20 @@ def test_reload_skips_inactive_option_value(
 
     loop = mainloop_with_timeout()
     outcome: list[str] = []
+    process_error = mocker.Mock()
 
     def reloaded_scan_options_cb(_widget: Gtk.Widget) -> None:
         outcome.append("reloaded")
         loop.quit()
 
-    def process_error_cb(_widget: Gtk.Widget, _process: str, message: str) -> None:
-        outcome.append(message)
-        loop.quit()
-
     dialog.connect("reloaded-scan-options", reloaded_scan_options_cb)
-    dialog.connect("process-error", process_error_cb)
+    dialog.connect("process-error", process_error)
+    dialog.connect("process-error", loop.quit)
     dialog.set_option(dialog.available_scan_options.by_name("source"), "ADF Duplex")
     loop.run()
 
     assert outcome == ["reloaded"], outcome
+    assert not process_error.called, process_error.call_args
     assert dialog.available_scan_options.by_name("adf-justification-x").cap & (
         enums.CAP_INACTIVE
     ), "the reloaded option is still inactive"
