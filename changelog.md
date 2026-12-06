@@ -1,3 +1,13 @@
+## 4.1.1 (unreleased)
+
+* Changing the scan source no longer aborts the scan-option reload when the
+  scanner marks a source-specific option inactive. Python-SANE raises an
+  error if the value of an inactive option is read, and some scanners, such
+  as the Ricoh SP C261SFNw, mark `adf-justification-x` as inactive once the
+  ADF is selected. The inactive option is now left unread and its widget
+  stays disabled, so the remaining scan options still refresh normally.
+
+
 ## 4.1.0 (2026-12-05)
 
 * The configuration file can now be chosen with `--config-file <path>`, so a

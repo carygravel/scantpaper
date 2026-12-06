@@ -139,11 +139,24 @@ OPTIONS: dict[str, Option] = {
     # ---- source ----
     "source-flatbed-adf": _src(["Flatbed", "ADF"]),
     "source-flatbed-adf-duplex": _src(["Flatbed", "ADF", "Duplex"]),
+    "source-flatbed-adf-adf-duplex": _src(["Flatbed", "ADF", "ADF Duplex"]),
     "source-flatbed-automatic-document-feeder": _src(
         ["Flatbed", "Automatic Document Feeder"]
     ),
     "source-adf-document-table": _src(
         ["ADF", "Document Table"], title="Document Source", desc="Document Source"
+    ),
+    # ---- inactive option ----
+    "adf-justification-x-inactive": Option(
+        index=0,
+        name="adf-justification-x",
+        title="ADF Width Justification",
+        desc="ADF width justification (left/right/center)",
+        type=enums.TYPE_STRING,
+        unit=cast("str", cast("object", 0)),
+        size=1,
+        cap=enums.CAP_SOFT_DETECT + enums.CAP_INACTIVE,
+        constraint=None,
     ),
     # ---- geometry ----
     "tl-x-215899": _geo(

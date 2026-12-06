@@ -281,6 +281,84 @@ def test_option_dependency(
     assert asserts == 1, "all callbacks ran"
 
 
+def test_reload_skips_inactive_option_value(
+    mocker: pytest.MockerFixture,
+    sane_scan_dialog: SaneScanDialog,
+    set_device_wait_reload: Callable[[SaneScanDialog, str], None],
+    mainloop_with_timeout: Callable[[], _MainLoopWrapper],
+) -> None:
+    """A reload must not read the value of an option it marks inactive.
+
+    Reproduces the reporter's Ricoh SP C261SFNw log: changing the source to
+    ADF Duplex makes adf-justification-x SANE_CAP_INACTIVE, and python-sane
+    raises AttributeError("Inactive option: adf_justification_x") when its
+    value is read. The option reload must finish and leave the widget
+    inactive instead of aborting option retrieval.
+    """
+    raw_options = build_scan_options(
+        [
+            "source-flatbed-adf-adf-duplex",
+            "adf-justification-x-inactive",
+        ]
+    )
+
+    def mocked_do_open_device(self: SaneThread, request: Request) -> None:
+        """Open a device with an unreadable inactive ADF option."""
+        self.device_handle = SimpleNamespace(source="Flatbed")
+        self.device = request.args[0]
+        request.data(f"opened device '{self.device_name}'")
+
+    def mocked_do_get_options(_self: SaneThread, _request: Request) -> list[Option]:
+        """Return the same options before and after the source change."""
+        return raw_options
+
+    def mocked_do_set_option(self: SaneThread, _request: Request) -> int:
+        """Reload the options after changing the source."""
+        key, value = _request.args
+        info = 0
+        if key == "source" and value == "ADF Duplex":
+            info = enums.INFO_RELOAD_OPTIONS
+        setattr(self.device_handle, key.replace("-", "_"), value)
+        return cast("int", info)
+
+    mocker.patch(
+        "scantpaper.dialog.sane.SaneThread.do_open_device", mocked_do_open_device
+    )
+    mocker.patch(
+        "scantpaper.dialog.sane.SaneThread.do_get_options", mocked_do_get_options
+    )
+    mocker.patch(
+        "scantpaper.dialog.sane.SaneThread.do_set_option", mocked_do_set_option
+    )
+
+    dialog = sane_scan_dialog
+    set_device_wait_reload(dialog, "mock_name")
+
+    loop = mainloop_with_timeout()
+    outcome: list[str] = []
+
+    def reloaded_scan_options_cb(_widget: Gtk.Widget) -> None:
+        outcome.append("reloaded")
+        loop.quit()
+
+    def process_error_cb(_widget: Gtk.Widget, _process: str, message: str) -> None:
+        outcome.append(message)
+        loop.quit()
+
+    dialog.connect("reloaded-scan-options", reloaded_scan_options_cb)
+    dialog.connect("process-error", process_error_cb)
+    dialog.set_option(dialog.available_scan_options.by_name("source"), "ADF Duplex")
+    loop.run()
+
+    assert outcome == ["reloaded"], outcome
+    assert dialog.available_scan_options.by_name("adf-justification-x").cap & (
+        enums.CAP_INACTIVE
+    ), "the reloaded option is still inactive"
+    assert (
+        not dialog.option_widgets["adf-justification-x"].get_parent().get_sensitive()
+    ), "inactive option widget is insensitive"
+
+
 def test_unsetting_profile(
     sane_scan_dialog: SaneScanDialog,
     set_device_wait_reload: Callable[[SaneScanDialog, str], None],
