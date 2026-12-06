@@ -447,9 +447,7 @@ def test_paste_selection_complex() -> None:
     slist.thread.send = mock_send
 
     # Paste AFTER index 0 (so at index 1)
-    slist.paste_selection(
-        data=data_to_paste, dest=0, how="after"
-    )
+    slist.paste_selection(data=data_to_paste, dest=0, how="after")
 
     assert len(slist.data) == 3
     assert slist.data[1][2] == 103
@@ -1355,9 +1353,7 @@ def test_paste_selection_after_into_or_after() -> None:
 
     slist.thread.send = mock_send
 
-    slist.paste_selection(
-        data=data_to_paste, dest=0, how="after"
-    )
+    slist.paste_selection(data=data_to_paste, dest=0, how="after")
     assert len(slist.data) == 2
     assert slist.data[1][2] == 102
 
@@ -1576,9 +1572,7 @@ def test_paste_selection_insert_after() -> None:
     slist.thread.send = mock_send
 
     # dest is path string or index? code says dest = int(kwargs["dest"])
-    slist.paste_selection(
-        data=data_to_paste, dest=0, how="after"
-    )
+    slist.paste_selection(data=data_to_paste, dest=0, how="after")
     # 102 should be inserted at index 1
     assert slist.data[1][2] == 102
     assert slist.data[1][0] == 2  # renumbered to dest-1[0] + 1 = 1 + 1 = 2
