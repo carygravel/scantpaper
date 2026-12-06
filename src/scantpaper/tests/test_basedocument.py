@@ -448,7 +448,7 @@ def test_paste_selection_complex() -> None:
 
     # Paste AFTER index 0 (so at index 1)
     slist.paste_selection(
-        data=data_to_paste, dest=0, how=Gtk.TreeViewDropPosition.AFTER
+        data=data_to_paste, dest=0, how="after"
     )
 
     assert len(slist.data) == 3
@@ -480,7 +480,7 @@ def test_on_row_changed_sorting() -> None:
     # Edit page 2 to become page 0 (should sort before page 1)
     slist.data[1][0] = 0
     # Manually trigger row-changed
-    slist._on_row_changed(None, None, None)
+    slist._on_row_changed(None, 1, 0, 0)
 
     # After sort and renumber, they should be 1 and 2
     # renumber() sets ascending if no start/step given.
@@ -910,18 +910,11 @@ def test_on_drop_rows_reorders() -> None:
     slist.select(0)
     slist.reorder_pages = MagicMock()
 
-    mock_path = MagicMock()
-    mock_path.to_string.return_value = "2"
-    slist.get_dest_row_at_pos = MagicMock(
-        return_value=(mock_path, Gtk.TreeViewDropPosition.AFTER)
-    )
+    slist.get_drop_index = MagicMock(return_value=(2, True))
 
     assert slist._on_drop_rows(MagicMock(), "scantpaper-rows", 0.0, 0.0) is True
-    mock_path.to_string.assert_called_once()
-    # AFTER at path "2" → dest = 2 + 1 = 3
-    slist.reorder_pages.assert_called_once_with(
-        [101], 3, Gtk.TreeViewDropPosition.AFTER
-    )
+    # A drop after row 2 inserts at index 3.
+    slist.reorder_pages.assert_called_once_with([101], 3)
 
 
 def test_on_drop_rows_no_selection() -> None:
@@ -943,10 +936,10 @@ def test_on_drop_rows_appends_without_dest_row() -> None:
     slist.get_selection().unselect_all()
     slist.select(0)
     slist.reorder_pages = MagicMock()
-    slist.get_dest_row_at_pos = MagicMock(return_value=None)
+    slist.get_drop_index = MagicMock(return_value=None)
 
     assert slist._on_drop_rows(MagicMock(), "scantpaper-rows", 0.0, 500.0) is True
-    slist.reorder_pages.assert_called_once_with([101], 2, None)
+    slist.reorder_pages.assert_called_once_with([101], 2)
 
 
 def test_on_drop_files_imports_files() -> None:
@@ -985,7 +978,7 @@ def test_reorder_pages_data_callback() -> None:
     slist.add_page(3, None, 103)
     slist.thread.send = MagicMock()
 
-    slist.reorder_pages([101], 2, None)
+    slist.reorder_pages([101], 2)
     assert slist._suppress_delete is True, "deletion suppressed during reorder"
 
     # invoke the data callback captured from thread.send to simulate the
@@ -1010,7 +1003,7 @@ def test_reorder_then_stray_deletion_not_double_deleted() -> None:
     slist.add_page(3, None, 103)
     slist.thread.send = MagicMock()
 
-    slist.reorder_pages([101], 2, None)
+    slist.reorder_pages([101], 2)
 
     # the worker reorder response is delivered (fast path) before the drag ends
     data_callback = slist.thread.send.call_args.kwargs["data_callback"]
@@ -1221,10 +1214,8 @@ def test_delete_selection_extra_reselect() -> None:
         del context
         # We MUST capture the indices before deleting anything from data.
         indices_to_del = sorted(slist.get_selected_indices(), reverse=True)
-        model = slist.get_model()
         for i in indices_to_del:
-            itr = model.iter_nth_child(None, i)
-            model.remove(itr)
+            del slist.data[i]
 
         if "finished_callback" in kwargs:
             cast("Callable[..., object]", kwargs["finished_callback"])()
@@ -1365,7 +1356,7 @@ def test_paste_selection_after_into_or_after() -> None:
     slist.thread.send = mock_send
 
     slist.paste_selection(
-        data=data_to_paste, dest=0, how=Gtk.TreeViewDropPosition.INTO_OR_AFTER
+        data=data_to_paste, dest=0, how="after"
     )
     assert len(slist.data) == 2
     assert slist.data[1][2] == 102
@@ -1545,12 +1536,12 @@ def test_delete_all_pages_without_finished_callback() -> None:
 
 
 def test_delete_selection_extra_signal() -> None:
-    """Test delete_selection_extra emits changed signal."""
+    """Test delete_selection_extra emits the selection-changed signal."""
     slist = Document()
     slist.add_page(1, None, 101)
     mock_changed = MagicMock()
     slist.selection_changed_signal = slist.get_selection().connect(
-        "changed", mock_changed
+        "selection-changed", mock_changed
     )
     slist.select([0])
     slist.delete_selection_extra()
@@ -1586,7 +1577,7 @@ def test_paste_selection_insert_after() -> None:
 
     # dest is path string or index? code says dest = int(kwargs["dest"])
     slist.paste_selection(
-        data=data_to_paste, dest=0, how=Gtk.TreeViewDropPosition.AFTER
+        data=data_to_paste, dest=0, how="after"
     )
     # 102 should be inserted at index 1
     assert slist.data[1][2] == 102

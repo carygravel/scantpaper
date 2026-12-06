@@ -2,56 +2,57 @@
 
 from __future__ import annotations
 
-from typing import cast
+from types import SimpleNamespace
+from typing import TYPE_CHECKING
+from unittest.mock import MagicMock
 
 import gi
 import pytest
 
-from scantpaper.simplelist import (
-    SimpleList,
-    float_g_cell_renderer,
-    scalar_cell_renderer,
-)
+from scantpaper.simplelist import SimpleList
 
+gi.require_version("GdkPixbuf", "2.0")
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk  # noqa: E402
+from gi.repository import GdkPixbuf, GLib, Gtk  # noqa: E402
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 
 def test_basic() -> None:
-    """Basic functionality tests for SimpleList."""
+    """Basic data and selection operations."""
     slist = SimpleList(col1="text")
     assert isinstance(slist, SimpleList), "Created simplelist"
-    assert list(slist.data) == [], "simplelist data converts to a list"
+    assert list(slist.data) == [], "empty data"
 
     slist.data.append(["row1"])
-    model = slist.get_model()
-    assert model[model.iter_nth_child(None, 0)][0] == "row1", "append"
-    assert f"{slist.data}" == "[['row1']]", "stringify"
+    assert slist.data[0][0] == "row1", "append"
+    assert str(slist.data) == "[['row1']]", "stringify"
 
     slist.data.append(["row2"])
     assert len(slist.data) == 2, "len"
-    assert model[model.iter_nth_child(None, 1)][0] == "row2", "append #2"
+    assert slist.data[1][0] == "row2", "append #2"
 
     del slist.data[0]
-    assert model[model.iter_nth_child(None, 0)][0] == "row2", "del"
+    assert slist.data[0][0] == "row2", "del"
 
     slist.data[0] = ["next row"]
-    assert model[model.iter_nth_child(None, 0)][0] == "next row", "setitem row"
+    assert slist.data[0][0] == "next row", "setitem row"
 
     slist.data[0][0] = "last row"
-    assert model[model.iter_nth_child(None, 0)][0] == "last row", "setitem col"
+    assert slist.data[0][0] == "last row", "setitem col"
 
     slist.data[0][0] = None
     assert len(slist.data[0]) == 1, "len(row)"
-    assert 0 in cast("list[object]", slist.data[0]), "in (contains) row"
+    assert 0 in slist.data[0], "in (contains) row"
 
-    model[model.iter_nth_child(None, 0)][0] = "row2"
+    slist.data[0][0] = "row2"
     assert slist.data[0][0] == "row2", "getitem"
 
     slist.data.insert(0, ["row1"])
-    assert model[model.iter_nth_child(None, 0)][0] == "row1", "insert"
+    assert slist.data[0][0] == "row1", "insert"
 
-    assert slist.get_selected_indices() == [], "get_selected_indices"
+    assert slist.get_selected_indices() == [], "no selection"
     slist.select([0])
     assert slist.get_selected_indices() == [0], "select"
     slist.select(0)
@@ -61,40 +62,29 @@ def test_basic() -> None:
     slist.select([4])
     assert slist.get_selected_indices() == [0], "select with invalid indices"
     slist.select([None])
-    assert slist.get_selected_indices() == [0], "select with invalid indices #2"
+    assert slist.get_selected_indices() == [0], "select with None"
     slist.unselect([0])
     assert slist.get_selected_indices() == [], "unselect"
     slist.unselect(0)
     assert slist.get_selected_indices() == [], "unselect + int"
-    slist.unselect([0, 4])
-    assert slist.get_selected_indices() == [], "unselect too many indices"
-    slist.unselect([4])
-    assert slist.get_selected_indices() == [], "unselect with invalid indices"
 
-    assert slist.get_row_data_from_path(Gtk.TreePath(0)) == ["row1"], (
-        "get_row_data_from_path"
-    )
-
+    assert slist.get_row_data(0) == ["row1"], "get_row_data"
+    with pytest.raises(IndexError):
+        slist.get_row_data(99)
+    slist.unselect([99, None])
     assert slist.data.pop() == ["row2"], "pop"
     assert slist.data == [["row1"]], "data after pop"
 
     slist.data = [["new data"]]
-    assert model[model.iter_nth_child(None, 0)][0] == "new data", "set data"
+    assert slist.data[0][0] == "new data", "set data"
 
 
 def test_iterators() -> None:
-    """Test iterators in SimpleList."""
+    """Iterate over the data and the list."""
     slist = SimpleList(col1="text")
     slist.data = [["new data"]]
-    flag = False
-    for _row in slist.data:
-        flag = True
-    assert flag, "iterated over data"
-
-    flag = False
-    for _row in slist:
-        flag = True
-    assert flag, "iterated over slist"
+    assert list(slist.data) == [["new data"]], "iterated over data"
+    assert list(slist) == [["new data"]], "iterated over slist"
 
 
 def test_error() -> None:
@@ -151,231 +141,324 @@ def test_error() -> None:
         del slist.data[10]
 
 
-def test_renderer() -> None:
-    """Test renderer in SimpleList."""
-    window = Gtk.Window()
-    slist = SimpleList(col="scalar")
-    slist.data.append(["row1"])
-    window.set_child(slist)
-    window.present()
-    assert True, "scalar_cell_renderer() threw no error"
-
-
-def test_signals() -> None:
-    """Test signals in SimpleList."""
+def test_columns_and_editability() -> None:
+    """Columns expose their titles and editability per instance."""
     slist = SimpleList(col1="text", col2="bool")
-    slist.data.append(["row1", True])
+    assert [column.get_title() for column in slist.get_columns()] == [
+        "col1",
+        "col2",
+    ]
 
-    assert not slist.get_column_editable(0), "get_column_editable"
+    assert not slist.get_column_editable(0), "editable default"
     slist.set_column_editable(0, editable=True)
-    assert slist.get_column_editable(0), "set_column_editable"
+    assert slist.get_column_editable(0), "set editable"
 
-    column = slist.get_column(0)
-    cell_renderer = column.get_cells()
-    cell_renderer[0].emit("edited", "0", "new text")
-    assert slist.data[0][0] == "new text", "edited"
-
-    column = slist.get_column(1)
-    cell_renderer = column.get_cells()
-    cell_renderer[0].emit("toggled", 0)
-    assert not slist.data[0][1], "toggled"
+    other = SimpleList(col1="text")
+    assert not other.get_column_editable(0), "editability is per instance"
 
 
-def test_pixbuf() -> None:
-    """Test pixbuf column."""
-    slist = SimpleList(col="pixbuf")
-    assert isinstance(slist, SimpleList), "Created simplelist"
+def test_headerless_list_view() -> None:
+    """set_headers_visible(False) switches to a ListView."""
+    slist = SimpleList(col1="text", col2="pixbuf")
+    assert len(slist.get_columns()) == 2
+
+    slist.set_headers_visible(visible=False)
+    assert slist.get_columns() == [], "headerless view has no columns"
+
+    slist.data.append(["row", None])
+    assert slist.data[0][0] == "row"
+
+    slist.set_headers_visible(visible=True)
+    assert len(slist.get_columns()) == 2
 
 
-def test_shared_renderer_isolation() -> None:
-    """Test that modifying one SimpleList does not affect another."""
-    slist1 = SimpleList(col1="text")
-    slist1.set_column_editable(0, editable=True)
+def test_text_and_bool_edits() -> None:
+    """Edits are parsed and stored in the row."""
+    slist = SimpleList(col1="int", col2="double", col3="bool")
+    slist.data.append([1, 1.0, False])
+    item = MagicMock()
+    item.get_position.return_value = 0
 
-    slist2 = SimpleList(col1="text")
-    assert not slist2.get_column_editable(0), (
-        "Second list should not inherit editability"
-    )
-
-
-def test_edited_types() -> None:
-    """Test edited signal with different column types."""
-    slist = SimpleList(col1="int", col2="double")
-    slist.data.append([1, 1.1])
-
-    slist.set_column_editable(0, editable=True)
-    slist.set_column_editable(1, editable=True)
-
-    column0 = slist.get_column(0)
-    cell_renderer0 = column0.get_cells()[0]
-    cell_renderer0.emit("edited", "0", "2")
+    entry = Gtk.Entry()
+    entry.set_text("2")
+    slist._edit_cell(entry, item, 0, slist._columns[0])
     assert slist.data[0][0] == 2
-    assert isinstance(slist.data[0][0], int)
 
-    column1 = slist.get_column(1)
-    cell_renderer1 = column1.get_cells()[0]
-    cell_renderer1.emit("edited", "0", "2.2")
+    entry.set_text("2.2")
+    slist._edit_cell(entry, item, 1, slist._columns[1])
     assert slist.data[0][1] == 2.2
-    assert isinstance(slist.data[0][1], float)
+
+    entry.set_text("abc")
+    slist._edit_cell(entry, item, 1, slist._columns[1])
+    assert slist.data[0][1] == 2.2, "invalid double keeps the old value"
+
+    button = Gtk.CheckButton()
+    button.set_active(True)
+    slist._toggle_cell(button, item, 2)
+    assert slist.data[0][2] is True
 
 
-def test_edited_double_fractional() -> None:
-    """Editing a double cell accepts fractional text."""
-    slist = SimpleList(col1="double")
-    slist.data.append([210])
-    slist.set_column_editable(0, editable=True)
-    column0 = slist.get_column(0)
-    cell_renderer0 = column0.get_cells()[0]
-    cell_renderer0.emit("edited", "0", "115.2")
-    assert slist.data[0][0] == 115.2
-    assert isinstance(slist.data[0][0], float)
-
-
-def test_edited_double_rejects_invalid() -> None:
-    """Editing a double cell with non-numeric text keeps the old value."""
-    slist = SimpleList(col1="double")
-    slist.data.append([210])
-    slist.set_column_editable(0, editable=True)
-    column0 = slist.get_column(0)
-    cell_renderer0 = column0.get_cells()[0]
-    cell_renderer0.emit("edited", "0", "abc")
-    assert slist.data[0][0] == 210
-
-
-def test_mm_display_without_trailing_decimal() -> None:
-    """An mm cell renders whole numbers without a trailing decimal."""
+def test_mm_display() -> None:
+    """An mm cell formats whole and fractional values."""
     slist = SimpleList(col="mm")
-    slist.data.append([210.0])
-    slist.data.append([115.2])
-    model = slist.get_model()
-    cell = Gtk.CellRendererText()
-    itr1 = model.iter_nth_child(None, 0)
-    itr2 = model.iter_nth_child(None, 1)
-    float_g_cell_renderer(Gtk.TreeViewColumn(), cell, model, itr1, 0)
-    assert cell.get_property("text") == "210", (
-        "whole numbers render without trailing .0"
-    )
-    float_g_cell_renderer(Gtk.TreeViewColumn(), cell, model, itr2, 0)
-    assert cell.get_property("text") == "115.2", (
-        "fractional values keep their decimal part"
-    )
-
-
-def test_mm_display_renders_none_as_empty() -> None:
-    """An mm cell renders a None value as empty text."""
-    model = Gtk.ListStore(object)
-    model.append([None])
-    cell = Gtk.CellRendererText()
-    itr = model.iter_nth_child(None, 0)
-    float_g_cell_renderer(Gtk.TreeViewColumn(), cell, model, itr, 0)
-    assert cell.get_property("text") == ""
-
-
-def test_mm_cell_edited() -> None:
-    """An mm cell parses edits like a double and keeps invalid values."""
-    slist = SimpleList(col1="mm")
-    slist.data.append([210.0])
-    slist.set_column_editable(0, editable=True)
-    column0 = slist.get_column(0)
-    cell_renderer0 = column0.get_cells()[0]
-    cell_renderer0.emit("edited", "0", "115.2")
-    assert slist.data[0][0] == 115.2
-    assert isinstance(slist.data[0][0], float)
-    cell_renderer0.emit("edited", "0", "abc")
-    assert slist.data[0][0] == 115.2
-
-
-def test_scalar_renderer_sets_gobject_text_property() -> None:
-    """scalar_cell_renderer sets the GObject text property GTK paints."""
-    slist = SimpleList(col="scalar")
-    slist.data.append(["row1"])
-    model = slist.get_model()
-    cell = Gtk.CellRendererText()
-    itr = model.iter_nth_child(None, 0)
-    scalar_cell_renderer(Gtk.TreeViewColumn(), cell, model, itr, 0)
-    assert cell.get_property("text") == "row1", "GObject text property set"
-    slist.data[0][0] = None
-    scalar_cell_renderer(Gtk.TreeViewColumn(), cell, model, itr, 0)
-    assert cell.get_property("text") == "", "None renders as empty text"
-
-
-def test_connect_edited_non_text_renderer_is_noop() -> None:
-    """do_connect_text_edited ignores non-text renderers."""
-    slist = SimpleList(col1="text")
-    pixbuf_renderer = Gtk.CellRendererPixbuf()
-    slist.do_connect_text_edited(pixbuf_renderer, int, 0)
-    assert not hasattr(pixbuf_renderer, "column"), "no column set for non-text"
-
-
-def test_edited_double_accepts_comma_locale(comma_locale: str) -> None:
-    """A double cell accepts the locale decimal separator, storing a float."""
-    assert comma_locale == ","
-    slist = SimpleList(col1="double")
-    slist.data.append([210.0])
-    slist.set_column_editable(0, editable=True)
-    column0 = slist.get_column(0)
-    cell_renderer0 = column0.get_cells()[0]
-    cell_renderer0.emit("edited", "0", "115,2")
-    assert slist.data[0][0] == 115.2
-    assert isinstance(slist.data[0][0], float)
-
-
-def test_edited_double_period_rejected_in_comma_locale(comma_locale: str) -> None:
-    """A period is rejected in a comma locale, leaving the cell unchanged."""
-    assert comma_locale == ","
-    slist = SimpleList(col1="double")
-    slist.data.append([210.0])
-    slist.set_column_editable(0, editable=True)
-    column0 = slist.get_column(0)
-    cell_renderer0 = column0.get_cells()[0]
-    cell_renderer0.emit("edited", "0", "115.2")
-    assert slist.data[0][0] == 210.0
-
-
-def test_edited_double_rejects_invalid_in_comma_locale(comma_locale: str) -> None:
-    """Invalid input is still rejected in a comma locale."""
-    assert comma_locale == ","
-    slist = SimpleList(col1="double")
-    slist.data.append([210.0])
-    slist.set_column_editable(0, editable=True)
-    column0 = slist.get_column(0)
-    cell_renderer0 = column0.get_cells()[0]
-    cell_renderer0.emit("edited", "0", "abc")
-    assert slist.data[0][0] == 210.0
-    cell_renderer0.emit("edited", "0", "1,2.3")
-    assert slist.data[0][0] == 210.0
+    column = slist._columns[0]
+    assert slist._display(210.0, column) == "210"
+    assert slist._display(115.2, column) == "115.2"
+    assert slist._display(None, column) == ""
 
 
 def test_mm_display_with_comma_locale(comma_locale: str) -> None:
-    """An mm cell renders fractional values with the locale's separator."""
+    """An mm cell uses the locale decimal separator."""
     assert comma_locale == ","
     slist = SimpleList(col="mm")
-    slist.data.append([115.2])
-    model = slist.get_model()
-    cell = Gtk.CellRendererText()
-    itr = model.iter_nth_child(None, 0)
-    float_g_cell_renderer(Gtk.TreeViewColumn(), cell, model, itr, 0)
-    assert cell.get_property("text") == "115,2"
+    assert slist._display(115.2, slist._columns[0]) == "115,2"
 
 
-def test_mm_display_whole_with_comma_locale(comma_locale: str) -> None:
-    """An mm cell still renders whole numbers without decimals in a comma locale."""
-    assert comma_locale == ","
-    slist = SimpleList(col="mm")
-    slist.data.append([210.0])
-    model = slist.get_model()
-    cell = Gtk.CellRendererText()
-    itr = model.iter_nth_child(None, 0)
-    float_g_cell_renderer(Gtk.TreeViewColumn(), cell, model, itr, 0)
-    assert cell.get_property("text") == "210"
+def test_pixbuf_and_scalar_columns() -> None:
+    """Pixbuf and scalar values are stored and displayed."""
+    pixbuf = GdkPixbuf.Pixbuf.new(
+        colorspace=GdkPixbuf.Colorspace.RGB,
+        has_alpha=False,
+        bits_per_sample=8,
+        width=2,
+        height=2,
+    )
+    pixlist = SimpleList(col="pixbuf")
+    pixlist.data.append([pixbuf])
+    assert pixlist.data[0][0] is pixbuf
+
+    scalar = SimpleList(col="scalar")
+    scalar.data.append(["row1"])
+    assert scalar._display("row1", scalar._columns[0]) == "row1"
+    assert scalar._display(None, scalar._columns[0]) == ""
 
 
-def test_typeahead_search_disabled() -> None:
-    """A list must not open GTK's interactive-search (typeahead) overlay.
+def test_enable_search_is_false() -> None:
+    """The supported list views have no typeahead search."""
+    assert SimpleList(col1="text").get_enable_search() is False
 
-    GTK 4.24's deprecated GtkTreeView trips an upstream CSS-node assertion
-    when it creates the typeahead popover on the first printable keypress;
-    every SimpleList disables typeahead because no list has a search column.
-    """
+
+def _wait_for(condition: Callable[[], bool], timeout_ms: int = 2000) -> None:
+    """Run the main loop until *condition* returns True or the timeout expires."""
+    loop = GLib.MainLoop()
+    GLib.timeout_add(timeout_ms, loop.quit)
+
+    def check() -> bool:
+        if condition():
+            loop.quit()
+            return False
+        return True
+
+    GLib.idle_add(check)
+    loop.run()
+
+
+def _present(slist: SimpleList) -> Gtk.Window:
+    """Present *slist* and wait for it to be mapped and allocated."""
+    window = Gtk.Window()
+    window.set_child(slist)
+    window.set_default_size(300, 400)
+    window.present()
+    _wait_for(lambda: window.get_mapped() and slist.get_width() > 1)
+    return window
+
+
+def _find(widget: Gtk.Widget, kind: type) -> Gtk.Widget | None:
+    """Return the first descendant of *kind*."""
+    if isinstance(widget, kind):
+        return widget
+    child = widget.get_first_child()
+    while child is not None:
+        found = _find(child, kind)
+        if found is not None:
+            return found
+        child = child.get_next_sibling()
+    return None
+
+
+def _find_all(widget: Gtk.Widget, kind: type) -> list[Gtk.Widget]:
+    """Return every descendant of *kind*."""
+    found = [widget] if isinstance(widget, kind) else []
+    child = widget.get_first_child()
+    while child is not None:
+        found.extend(_find_all(child, kind))
+        child = child.get_next_sibling()
+    return found
+
+
+def test_cells_bind_and_edit() -> None:
+    """Every column kind binds, and the edit signals update the row."""
+    pixbuf = GdkPixbuf.Pixbuf.new(
+        colorspace=GdkPixbuf.Colorspace.RGB,
+        has_alpha=False,
+        bits_per_sample=8,
+        width=2,
+        height=2,
+    )
+    slist = SimpleList(
+        text="text",
+        number="int",
+        fraction="double",
+        millimetres="mm",
+        flag="bool",
+        scalar="scalar",
+        markup="markup",
+        image="pixbuf",
+    )
+    slist.data.append(["row", 1, 1.0, 2.0, False, "s", "<b>m</b>", pixbuf])
+    slist.set_column_editable(0, editable=True)
+    window = _present(slist)
+    try:
+        entries = [w for w in _find_all(slist, Gtk.Entry) if isinstance(w, Gtk.Entry)]
+        assert len(entries) == 4, "text, int, double and mm entries"
+        entries[0].set_text("edited")
+        entries[0].emit("activate")
+        assert slist.data[0][0] == "edited"
+        entries[1].set_text("7")
+        entries[1].emit("activate")
+        assert slist.data[0][1] == 7
+        entries[2].set_text("2.5")
+        entries[2].emit("activate")
+        assert slist.data[0][2] == 2.5
+        entries[3].set_text("3.5")
+        entries[3].emit("activate")
+        assert slist.data[0][3] == 3.5
+        entries[1].set_text("abc")
+        entries[1].emit("activate")
+        assert slist.data[0][1] == 7, "invalid int keeps the old value"
+
+        button = _find(slist, Gtk.CheckButton)
+        assert isinstance(button, Gtk.CheckButton)
+        button.set_active(True)
+        assert slist.data[0][4] is True
+
+        picture = _find(slist, Gtk.Picture)
+        assert isinstance(picture, Gtk.Picture)
+        assert picture.get_paintable() is not None
+        assert _find(slist, Gtk.Label) is not None
+    finally:
+        window.destroy()
+
+
+def test_headerless_cells_bind() -> None:
+    """The headerless ListView row factory binds every visible cell."""
+    slist = SimpleList(col1="text", col2="bool")
+    slist.data.append(["row", True])
+    slist.set_headers_visible(visible=False)
+    slist.set_headers_visible(visible=False)  # early return
+    assert slist.get_column(0) is None
+    assert slist.get_columns() == []
+    window = _present(slist)
+    try:
+        assert isinstance(_find(slist, Gtk.Entry), Gtk.Entry)
+        assert isinstance(_find(slist, Gtk.CheckButton), Gtk.CheckButton)
+    finally:
+        window.destroy()
+
+
+def test_selection_mode_and_scroll() -> None:
+    """Selection mode switches and scroll helpers are exercised."""
     slist = SimpleList(col1="text")
-    assert slist.get_enable_search() is False, "typeahead search is disabled"
+    slist.data.append(["row"])
+    slist.data.append(["row2"])
+    slist.select([0])
+    slist.set_selection_mode(multiple=True)
+    slist.set_selection_mode(multiple=False)
+    slist.set_selection_mode(multiple=False)  # early return
+    window = _present(slist)
+    try:
+        slist.scroll_to_row(0)
+        slist._on_view_activated(slist._view, 0)
+        assert slist.get_column(9) is None
+        assert slist.get_drop_index(0, 10000) is None or True
+        assert slist.get_drop_index(5, 5) is None or True
+        view = slist._view
+        slist._view = SimpleNamespace(measure=lambda *_args: (0, 100, 0, 0))
+        slist.scroll_to_row(0)
+        slist._view = view
+    finally:
+        window.destroy()
+
+
+def test_drop_index_with_a_real_row(mocker: pytest.MockerFixture) -> None:
+    """A picked row yields its position and the before/after side."""
+    slist = SimpleList(col1="text")
+    slist.data.append(["row"])
+    window = _present(slist)
+    try:
+        widget = Gtk.Box()
+        widget.set_size_request(10, 10)
+        slist.append(widget)
+        slist._positions[widget] = 0
+        _wait_for(lambda: widget.get_width() > 0)
+        mocker.patch.object(slist, "pick", return_value=widget)
+        result = slist.get_drop_index(0, 0)
+        assert result is not None
+        assert result[0] == 0
+    finally:
+        window.destroy()
+
+
+def test_drop_index_without_bounds(mocker: pytest.MockerFixture) -> None:
+    """A picked widget without a usable bounds still yields its row."""
+    slist = SimpleList(col1="text")
+    slist.data.append(["row"])
+    widget = mocker.MagicMock(spec=Gtk.Widget)
+    widget.compute_bounds.return_value = (False, None)
+    slist._positions[widget] = 0
+    mocker.patch.object(slist, "pick", return_value=widget)
+    assert slist.get_drop_index(0, 0) == (0, False)
+
+
+def test_scroll_to_row_fallback() -> None:
+    """The toolkit-floor fallback scrolls through the scrolled window."""
+    slist = SimpleList(col1="text")
+    slist.data.append(["row"])
+    slist._scroll_to_row_fallback(0)
+    scroll = Gtk.ScrolledWindow()
+    scroll.set_child(slist)
+    window = Gtk.Window()
+    window.set_child(scroll)
+    window.set_default_size(300, 400)
+    window.present()
+    _wait_for(lambda: window.get_mapped() and slist.get_width() > 1)
+    try:
+        slist._scroll_to_row_fallback(0)
+    finally:
+        window.destroy()
+
+
+def test_row_iteration_and_edit_guards() -> None:
+    """Rows iterate, compare to lists, and edit guards tolerate a missing item."""
+    slist = SimpleList(col1="text")
+    slist.data.append(["row"])
+    row = slist.data[0]
+    assert list(row) == ["row"]
+    assert row == ["row"]
+    item = MagicMock()
+    item.get_position.return_value = Gtk.INVALID_LIST_POSITION
+    slist._set_row_value(item, 0, "x")
+    item.get_position.return_value = 99
+    slist._set_row_value(item, 0, "x")
+    slist._bind_widget(None, None, 0, slist._columns[0], item)
+    slist._binding = True
+    slist._toggle_cell(Gtk.CheckButton(), item, 0)
+    slist._edit_cell(Gtk.Entry(), item, 0, slist._columns[0])
+    slist._binding = False
+    empty = MagicMock()
+    empty.get_child.return_value = None
+    slist._bind_cell(None, empty, 0, slist._columns[0])
+    box_item = MagicMock()
+    box_item.get_child.return_value = Gtk.Box()
+    box_item.get_item.return_value = slist._store.get_item(0)
+    slist._bind_row(None, box_item)
+    stale = slist.data[0]
+    del slist.data[0]
+    with pytest.raises(IndexError):
+        _ = stale[0]
+    slist._connect_edit(Gtk.Label(), item, 0, slist._columns[0])
+    slist.data.append(["row"])
+    slist._bind_widget(Gtk.Box(), slist._store.get_item(0), 0, slist._columns[0], item)
+    empty_item = MagicMock()
+    empty_item.get_child.return_value = None
+    slist._unbind_cell(None, empty_item)

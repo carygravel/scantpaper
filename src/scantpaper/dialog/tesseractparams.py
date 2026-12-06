@@ -18,16 +18,13 @@ if TYPE_CHECKING:
 
 gi.require_version("Gdk", "4.0")
 gi.require_version("Gtk", "4.0")
-gi.require_version("Pango", "1.0")
 from gi.repository import (  # noqa: E402
     Gdk,
     Gtk,
-    Pango,
 )
 
 # Keep the description readable without letting one long row widen the dialog
 # beyond the screen.
-_DESCRIPTION_WRAP_WIDTH = 420
 
 
 class TesseractParametersDialog(Dialog):
@@ -72,17 +69,14 @@ class TesseractParametersDialog(Dialog):
             }
         )
         self._list.set_vexpand(True)
-        self._list.get_selection().connect("changed", self._on_selection_changed)
+        self._list.get_selection().connect(
+            "selection-changed", self._on_selection_changed
+        )
         self._list.connect("row-activated", self._on_row_activated)
-        self._name_column = cast("Gtk.TreeViewColumn", self._list.get_column(0))
-        for cell in self._name_column.get_cells():
-            cell.set_property("family", "monospace")
-        description_column = cast("Gtk.TreeViewColumn", self._list.get_column(2))
-        description_column.set_expand(True)
-        description_column.set_resizable(True)
-        for cell in description_column.get_cells():
-            cell.set_property("wrap-mode", Pango.WrapMode.WORD_CHAR)
-            cell.set_property("wrap-width", _DESCRIPTION_WRAP_WIDTH)
+        description_column = self._list.get_column(2)
+        if description_column is not None:
+            description_column.set_expand(True)
+            description_column.set_resizable(True)
 
         self._scrolled = Gtk.ScrolledWindow()
         self._scrolled.set_policy(Gtk.PolicyType.AUTOMATIC, Gtk.PolicyType.AUTOMATIC)
@@ -162,18 +156,18 @@ class TesseractParametersDialog(Dialog):
         """Return whether a name may be written into the advanced field."""
         return name is not None and name not in self._managed
 
-    def _on_selection_changed(self, _selection: Gtk.TreeSelection) -> None:
+    def _on_selection_changed(
+        self,
+        _selection: Gtk.SelectionModel,
+        _position: int = 0,
+        _n_items: int = 0,
+    ) -> None:
         """Enable Insert only for an insertable selection."""
         self._insert_button.set_sensitive(self._is_insertable(self._selected_name()))
 
-    def _on_row_activated(
-        self,
-        _list: Gtk.TreeView,
-        path: Gtk.TreePath,
-        _column: Gtk.TreeViewColumn,
-    ) -> None:
+    def _on_row_activated(self, _list: object, position: int) -> None:
         """Insert the activated row, as Enter or a double click does."""
-        self._list.select([path.get_indices()[0]])
+        self._list.select([position])
         if self._is_insertable(self._selected_name()):
             self.response(Gtk.ResponseType.OK)
 

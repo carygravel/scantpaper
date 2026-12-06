@@ -68,71 +68,10 @@ _FLOOR_ENTRIES = [
     _floor("Gdk.cairo_set_source_pixbuf", "libglycin", "external"),
 ]
 
-_TREE_SYMBOLS = [
-    "Gtk.CellLayout.get_cells",
-    "Gtk.TreeCellDataFunc",
-    "Gtk.TreeIter.copy",
-    "Gtk.TreeModel.get_column_type",
-    "Gtk.TreeModel.get_iter",
-    "Gtk.TreeModel.get_iter_first",
-    "Gtk.TreeModel.get_n_columns",
-    "Gtk.TreeModel.get_path",
-    "Gtk.TreeModel.get_value",
-    "Gtk.TreeModel.iter_n_children",
-    "Gtk.TreeModel.iter_next",
-    "Gtk.TreeModel.iter_nth_child",
-    "Gtk.TreePath.get_indices",
-    "Gtk.TreePath.new_from_indices",
-    "Gtk.TreePath.new_from_string",
-    "Gtk.TreePath.to_string",
-    "Gtk.TreeSelection.get_mode",
-    "Gtk.TreeSelection.get_selected_rows",
-    "Gtk.TreeSelection.select_iter",
-    "Gtk.TreeSelection.set_mode",
-    "Gtk.TreeSelection.unselect_all",
-    "Gtk.TreeSelection.unselect_iter",
-    "Gtk.TreeView.append_column",
-    "Gtk.TreeView.get_column",
-    "Gtk.TreeView.get_columns",
-    "Gtk.TreeView.get_dest_row_at_pos",
-    "Gtk.TreeView.get_drag_dest_row",
-    "Gtk.TreeView.get_enable_search",
-    "Gtk.TreeView.get_model",
-    "Gtk.TreeView.get_selection",
-    "Gtk.TreeView.insert_column_with_data_func",
-    "Gtk.TreeView.set_enable_search",
-    "Gtk.TreeView.set_headers_visible",
-    "Gtk.TreeView.set_model",
-    "Gtk.TreeViewColumn.add_attribute",
-    "Gtk.TreeViewColumn.get_expand",
-    "Gtk.TreeViewColumn.get_title",
-    "Gtk.TreeViewColumn.pack_start",
-    "Gtk.TreeViewColumn.set_expand",
-    "Gtk.TreeViewColumn.set_resizable",
-    "Gtk.TreeViewColumn.set_sort_column_id",
-]
-
-# A ListStore and TreeModel iteration remain in the tree/list wrapper.
-_LIST_STORE_SYMBOLS = [
-    "Gtk.ListStore.clear",
-    "Gtk.ListStore.insert_with_values",
-    "Gtk.ListStore.remove",
-    "Gtk.ListStore.set_column_types",
-    "Gtk.ListStore.set_value",
-]
-
-_FOREACH_SYMBOLS = [
-    "Gtk.TreeModel.foreach",
-    "Gtk.TreeModelForeachFunc",
-]
-
 ALLOWED_DEPRECATIONS: dict[str, DeprecationEntry] = {
     entry.api: entry
     for entry in [
         *_FLOOR_ENTRIES,
-        *(_deferred(api, "tree-view-to-list-view") for api in _TREE_SYMBOLS),
-        *(_deferred(api, "tree-view-to-list-view") for api in _LIST_STORE_SYMBOLS),
-        *(_deferred(api, "tree-view-to-list-view") for api in _FOREACH_SYMBOLS),
     ]
 }
 

@@ -182,7 +182,7 @@ class SessionMixins:
         box.append(label)
         columns = {_("Session"): "text"}
         sessionlist = SimpleList(**columns)
-        sessionlist.get_selection().set_mode(Gtk.SelectionMode.MULTIPLE)
+        sessionlist.set_selection_mode(multiple=True)
         for db in crashed:
             sessionlist.data.append([db])
         box.append(sessionlist)

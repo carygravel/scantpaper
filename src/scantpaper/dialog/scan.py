@@ -1162,7 +1162,7 @@ class Scan(PageControls):
         slist = PaperList(self.paper_sizes)
         dbutton.connect("clicked", slist.do_add_clicked)
         rbutton.connect("clicked", slist.do_remove_paper, self)
-        slist.get_model().connect("row-changed", slist.do_paper_sizes_row_changed)
+        slist.get_model().connect("items-changed", slist.do_paper_sizes_row_changed)
 
         hboxl.append(slist)
 

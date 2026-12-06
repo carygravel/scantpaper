@@ -1192,7 +1192,7 @@ def test_import_files_session_opens_full_resolution(
     slist.thread.send = fake_send
 
     # Seed the sidebar row so on_table -> select(0) selects it, like the real UI.
-    slist.get_model().append([1, None, 101])
+    slist.data.append([1, None, 101])
 
     mocker.patch(
         "scantpaper.session_mixins.Bboxtree",

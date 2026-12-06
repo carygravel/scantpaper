@@ -34,6 +34,10 @@ def _texture_nodes(node: Gsk.RenderNode) -> Iterator[Gsk.TextureNode]:
             child = node.get_child(index)
             if child is not None:
                 yield from _texture_nodes(child)
+    elif isinstance(node, Gsk.TransformNode):
+        child = node.get_child()
+        if child is not None:
+            yield from _texture_nodes(child)
 
 
 def _wait_for(condition: Callable[[], bool], timeout_ms: int = 5000) -> None:
@@ -51,7 +55,7 @@ def _wait_for(condition: Callable[[], bool], timeout_ms: int = 5000) -> None:
     loop.run()
 
 
-def _snapshot_render_tree(slist: Gtk.TreeView) -> Gsk.RenderNode:
+def _snapshot_render_tree(slist: Gtk.Widget) -> Gsk.RenderNode:
     """Realize the thumbnail list in a mapped, allocated window and snapshot it."""
     win = Gtk.Window()
     win.set_child(slist)
@@ -143,7 +147,7 @@ def test_wait_for_stops_on_timeout() -> None:
     _wait_for(lambda: False, timeout_ms=1)
 
 
-def _realize_and_paint(slist: Gtk.TreeView) -> Gsk.RenderNode:
+def _realize_and_paint(slist: Gtk.Widget) -> Gsk.RenderNode:
     """Map ``slist`` in the app's nesting and paint it.
 
     Like _snapshot_render_tree, but puts the list inside a Gtk.ScrolledWindow
@@ -163,7 +167,9 @@ def _realize_and_paint(slist: Gtk.TreeView) -> Gsk.RenderNode:
     # let the frame clock run one paint cycle now that the widget is allocated
     _wait_for(lambda: False, timeout_ms=100)
     snapshot = Gtk.Snapshot.new()
-    scroll.snapshot_child(slist, snapshot)
+    child = scroll.get_child()
+    if child is not None:
+        scroll.snapshot_child(child, snapshot)
     node = snapshot.to_node()
     win.destroy()
     assert node is not None, "expected a render tree from the thumbnail list"
@@ -197,10 +203,6 @@ def test_drag_motion_does_not_arm_highlight_on_realized_tree(
     _realize_and_paint(slist)
     slist.rows_drop_target.emit("motion", 20, 30)
     _realize_and_paint(slist)  # repaint after motion: the former crash site
-    path, _pos = slist.get_drag_dest_row()
-    assert path is None, (
-        "drag motion must not arm the native drop highlight (crash path)"
-    )
 
 
 @pytest.mark.skipif(

@@ -63,14 +63,13 @@ def test_columns_and_rows() -> None:
     assert rows["tessedit_char_whitelist"][1] == ""
     column = dialog._list.get_column(0)
     assert column is not None
-    assert column.get_cells()[0].get_property("family") == "monospace"
+    assert column.get_title() == "Name"
     description = dialog._list.get_column(2)
     assert description is not None
     assert description.get_expand() is True
-    cell = description.get_cells()[0]
-    assert cell.get_property("wrap-mode") == Pango.WrapMode.WORD_CHAR
-    assert cell.get_property("wrap-width") > 0
-    assert dialog._scrolled.get_child() is dialog._list
+    viewport = dialog._scrolled.get_child()
+    assert viewport is not None
+    assert viewport.get_child() is dialog._list
 
 
 def test_unavailable_list() -> None:
@@ -181,11 +180,7 @@ def test_managed_parameter_is_annotated_and_not_insertable() -> None:
     dialog._insert()
     assert dialog.selected_name is None
 
-    dialog._on_row_activated(
-        dialog._list,
-        Gtk.TreePath.new_from_string(str(index)),
-        dialog._list.get_column(0),
-    )
+    dialog._on_row_activated(dialog._list, index)
 
     assert Gtk.ResponseType.OK not in responses
     assert dialog.selected_name is None
@@ -228,11 +223,7 @@ def test_row_activation_returns_the_selected_name() -> None:
     dialog.connect("response", lambda _dialog, response: responses.append(response))
     index = row_names(dialog).index("user_defined_dpi")
 
-    dialog._on_row_activated(
-        dialog._list,
-        Gtk.TreePath.new_from_string(str(index)),
-        dialog._list.get_column(0),
-    )
+    dialog._on_row_activated(dialog._list, index)
 
     assert responses == [Gtk.ResponseType.OK]
     assert dialog.selected_name == "user_defined_dpi"

@@ -9,6 +9,7 @@ import pytest
 from scantpaper import conftest
 from scantpaper.deprecations import (
     ALLOWED_DEPRECATIONS,
+    _deferred,
     deprecated_symbol,
     is_allowed,
 )
@@ -38,7 +39,7 @@ def test_deprecated_symbol(message: str, expected: str | None) -> None:
 
 def test_allowlisted_symbol() -> None:
     """A tracked deprecation is allowed; an untracked one is not."""
-    assert is_allowed("Gtk.TreeView.set_model")
+    assert is_allowed("Gtk.Calendar.select_day")
     assert not is_allowed("Gtk.Widget.show")
 
 
@@ -101,7 +102,7 @@ def test_hook_ignores_allowlisted_and_test_warnings() -> None:
     conftest._VIOLATIONS.clear()
     try:
         conftest.pytest_warning_recorded(
-            _warning("Gtk.TreeView.set_model is deprecated"),
+            _warning("Gtk.Calendar.select_day is deprecated"),
             "runtest",
             "",
             None,
@@ -205,3 +206,11 @@ def test_sessionfinish_without_reporter_still_fails() -> None:
         conftest._VIOLATIONS.clear()
         conftest._VIOLATIONS.update(saved)
     assert session.exitstatus == 1
+
+
+def test_deferred_entry_names_its_change() -> None:
+    """A deferred entry carries the change that will remove it."""
+    entry = _deferred("Gtk.Widget.show", "example-change")
+    assert entry.changes == ("example-change",)
+    assert entry.replacement is None
+    assert entry.since is None

@@ -22,7 +22,6 @@ from scantpaper.clipboard import Clipboard
 from scantpaper.const import (
     DRAGGER_TOOL,
     EMPTY,
-    HALF,
     LOCAL_DOCS_URI,
     PROG_NAME,
     SELECTOR_TOOL,
@@ -194,7 +193,7 @@ def _attach_selection_css() -> Gtk.CssProvider | None:
 
 
 def drag_motion_callback(
-    target: Gtk.DropTarget, _x: float, y: float, tree: Gtk.TreeView
+    target: Gtk.DropTarget, _x: float, y: float, slist: Gtk.Widget
 ) -> Gdk.DragAction:
     """Handle drag motion over the thumbnail list.
 
@@ -212,7 +211,7 @@ def drag_motion_callback(
     if target.get_actions() == Gdk.DragAction.COPY:
         action = Gdk.DragAction.COPY
 
-    scroll = cast("Gtk.ScrolledWindow | None", tree.get_parent())
+    scroll = cast("Gtk.ScrolledWindow | None", slist.get_parent())
     if scroll is not None:
         adj = scroll.get_vadjustment()
         value, step = adj.get_value(), adj.get_step_increment()
@@ -597,7 +596,7 @@ class ApplicationWindow(
 
         # Set up call back for list selection to update detail view
         self.slist.selection_changed_signal = self.slist.get_selection().connect(
-            "changed", self._page_selection_changed_callback
+            "selection-changed", self._page_selection_changed_callback
         )
 
         # This controller runs in the bubble phase, so a focused text control
@@ -1171,7 +1170,12 @@ class ApplicationWindow(
         self._sync_editmode_action(layer)
         self._update_layer_visibility()
 
-    def _page_selection_changed_callback(self, _selection: Gtk.TreeSelection) -> None:
+    def _page_selection_changed_callback(
+        self,
+        _selection: Gtk.SelectionModel,
+        _position: int = 0,
+        _n_items: int = 0,
+    ) -> None:
         selection = self.slist.get_selected_indices()
 
         # Display the new image
@@ -1179,14 +1183,7 @@ class ApplicationWindow(
         # can be undefined
         if selection:
             i = selection.pop(0)
-            path = Gtk.TreePath.new_from_indices([i])
-            self.slist.scroll_to_cell(
-                path,
-                self.slist.get_column(0),
-                use_align=True,
-                row_align=HALF,
-                col_align=HALF,
-            )
+            self.slist.scroll_to_row(i)
             with contextlib.suppress(ValueError):
                 # if a page is deleted this is still fired, so ignore it
                 self._display_image(self.slist.data[i][2])

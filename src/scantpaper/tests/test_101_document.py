@@ -883,7 +883,7 @@ def test_document(rose_tif: str) -> None:
                 slist.paste_selection(
                     data=[cast("list[Any]", clipboard)[0]],
                     dest=0,
-                    how=Gtk.TreeViewDropPosition.BEFORE,
+                    how="before",
                     finished_callback=step4,
                 )  # paste page before 1
 
@@ -919,7 +919,7 @@ def test_document(rose_tif: str) -> None:
             slist.paste_selection(
                 data=[cast("list[Any]", clipboard)[0]],
                 dest=0,
-                how=Gtk.TreeViewDropPosition.AFTER,
+                how="after",
                 select_new_pages=True,
                 finished_callback=step2,
             )  # copy-paste page 1->2

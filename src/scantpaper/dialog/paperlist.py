@@ -3,13 +3,15 @@
 from __future__ import annotations
 
 import re
-from typing import TYPE_CHECKING, cast
+from typing import cast
+
+import gi
 
 from scantpaper.i18n import _
-from scantpaper.simplelist import SimpleList
+from scantpaper.simplelist import SimpleList, _Row
 
-if TYPE_CHECKING:
-    from gi.repository import Gtk
+gi.require_version("Gtk", "4.0")
+from gi.repository import Gtk  # noqa: E402
 
 
 class PaperList(SimpleList):
@@ -43,7 +45,16 @@ class PaperList(SimpleList):
         for col in range(len(columns) - 1):
             self.set_column_editable(col, editable=True)
 
-        self.get_column(0).set_sort_column_id(0)
+        name_column = self.get_column(0)
+        if name_column is not None:
+            name_column.set_sorter(Gtk.CustomSorter.new(self._compare_names))
+
+    @staticmethod
+    def _compare_names(a: object, b: object, *_args: object) -> int:
+        """Compare two paper rows by name for the column sorter."""
+        left = cast("str", cast("_Row", a).get(0))
+        right = cast("str", cast("_Row", b).get(0))
+        return (left > right) - (left < right)
 
     def do_add_clicked(self, _widget: Gtk.Button) -> None:
         """Add button callback."""
@@ -76,10 +87,10 @@ class PaperList(SimpleList):
             del self.data[rows.pop(0)]
 
     def do_paper_sizes_row_changed(
-        self, _model: Gtk.TreeModel, path: Gtk.TreePath, _iter: Gtk.TreeIter
+        self, _model: object, position: int, _removed: int, _added: int
     ) -> None:
         """Check that no two names are the same."""
-        path = int(path.to_string())
+        path = position
         for index, row in enumerate(self.data):
             if index != path and self.data[path][0] == row[0]:
                 name = cast("str", row[0])

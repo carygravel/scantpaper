@@ -4,14 +4,10 @@ from __future__ import annotations
 
 import json
 
-import gi
 import pytest
 
 from scantpaper.const import A4_HEIGHT_MM, A4_WIDTH_MM
 from scantpaper.dialog.paperlist import PaperList
-
-gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk  # noqa: E402
 
 
 def test_paperlist() -> None:
@@ -32,18 +28,16 @@ def test_paperlist() -> None:
 
     plist.data[1][0] = "A4"
     model = plist.get_model()
-    path = Gtk.TreePath(1)
-    plist.do_paper_sizes_row_changed(model, path, model.get_iter(path))
+    plist.do_paper_sizes_row_changed(model, 1, 0, 0)
     assert plist.data[1][0] == "A4 (2)", "failed to remove the version from the name"
 
     plist.data[0][0] = "A4 (2)"
-    plist.do_paper_sizes_row_changed(model, path, model.get_iter(path))
+    plist.do_paper_sizes_row_changed(model, 1, 0, 0)
     assert plist.data[1][0] == "A4 (3)", "failed to duplicate the version in the name"
 
     # to cover the branch when the name has no version
     plist.data[0][0] = "A4"
-    path = Gtk.TreePath(0)
-    plist.do_paper_sizes_row_changed(model, path, model.get_iter(path))
+    plist.do_paper_sizes_row_changed(model, 0, 0, 0)
     assert plist.data[0][0] == "A4", "name unchanged"
 
     plist.select([1])
@@ -100,3 +94,23 @@ def test_apply_roundtrip_json_identical() -> None:
     assert roundtrip["A4"]["x"] == A4_WIDTH_MM, "width preserved in JSON"
     assert isinstance(roundtrip["A4"]["x"], float), "stored as float"
     assert roundtrip["A4"]["y"] == A4_HEIGHT_MM, "height preserved in JSON"
+
+
+def test_paperlist_sorter_compares_names() -> None:
+    """The name column sorter orders rows by their name."""
+    plist = PaperList({"A4": {"x": A4_WIDTH_MM, "y": A4_HEIGHT_MM, "l": 0, "t": 0}})
+    plist.data.append(["A3", A4_WIDTH_MM, A4_HEIGHT_MM, 0, 0, "mm"])
+    first = plist.get_model().get_item(0)
+    second = plist.get_model().get_item(1)
+    assert first is not None
+    assert second is not None
+    assert PaperList._compare_names(first, second) == 1
+    assert PaperList._compare_names(second, first) == -1
+    assert PaperList._compare_names(first, first) == 0
+
+
+def test_paperlist_without_a_name_column(mocker: pytest.MockerFixture) -> None:
+    """A list without a name column skips the sorter installation."""
+    mocker.patch.object(PaperList, "get_column", return_value=None)
+    plist = PaperList({"A4": {"x": A4_WIDTH_MM, "y": A4_HEIGHT_MM, "l": 0, "t": 0}})
+    assert plist is not None

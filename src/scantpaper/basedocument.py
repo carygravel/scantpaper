@@ -28,6 +28,7 @@ gi.require_version("GdkPixbuf", "2.0")
 from gi.repository import (  # noqa: E402
     Gdk,
     GdkPixbuf,
+    Gio,
     GLib,
     GObject,
     Gtk,
@@ -50,8 +51,8 @@ class BaseDocument(SimpleList):
         self.thread = DocThread(**kwargs)
         self.thread.register_callback("display", "after", "data")
         self.thread.register_callback("updated_page", "after", "data")
-        self.get_selection().set_mode(Gtk.SelectionMode.MULTIPLE)
-        self.set_headers_visible(False)
+        self.set_selection_mode(multiple=True)
+        self.set_headers_visible(visible=False)
         self.dir: str | pathlib.Path | None = None
         self._context = {}
         self._suppress_delete = False
@@ -95,24 +96,28 @@ class BaseDocument(SimpleList):
         # Set the page number to be editable
         self.set_column_editable(0, editable=True)
         self.row_changed_signal = self.get_model().connect(
-            "row-changed", _weak_callback(self, "_on_row_changed")
+            "items-changed", _weak_callback(self, "_on_row_changed")
         )
         self.selection_changed_signal = self.get_selection().connect(
-            "changed", _weak_callback(self, "_on_selection_changed")
+            "selection-changed", _weak_callback(self, "_on_selection_changed")
         )
 
         # selection changed signal is not being blocked correctly, so add an extra flag
         self._block_signals = False
 
     def _on_row_changed(
-        self, _self: Gtk.TreeModel, _path: Gtk.TreePath, _iter: Gtk.TreeIter
+        self,
+        _model: Gio.ListStore,
+        _position: int,
+        _removed: int,
+        _added: int,
     ) -> None:
         """Set up the callback when the page number has been edited."""
         # Note uuids for selected pages
         selection = self.get_selected_indices()
         uuids = [self.data[i][2] for i in selection]
 
-        self.get_model().handler_block(self.row_changed_signal)
+        self._block_row_changed()
 
         # Move the edited page to the position given by its number
         edited = None
@@ -125,14 +130,13 @@ class BaseDocument(SimpleList):
                 1, min(int(cast("int", self.data[edited][0])), len(self.data))
             )
             if new_position - 1 != edited:
-                model = self.get_model()
-                row = list(model[edited])
+                row = self.get_row_data(edited)
                 del self.data[edited]
                 self.data.insert(new_position - 1, row)
 
         # Page numbers are always consecutive 1..n
         self.renumber()
-        self.get_model().handler_unblock(self.row_changed_signal)
+        self._unblock_row_changed()
 
         # Select the renumbered pages via uuid
         selection = []
@@ -140,7 +144,32 @@ class BaseDocument(SimpleList):
             selection.append(self.find_page_by_uuid(i))
         self.select(selection)
 
-    def _on_selection_changed(self, _selection: Gtk.TreeSelection) -> None:
+    def _block_row_changed(self) -> None:
+        """Block the list store's items-changed handler."""
+        if self.row_changed_signal is not None:
+            GObject.signal_handler_block(self.get_model(), self.row_changed_signal)
+
+    def _block_selection_changed(self) -> None:
+        """Block the selection model's selection-changed handler."""
+        if self.selection_changed_signal is not None:
+            GObject.signal_handler_block(
+                self.get_selection(), self.selection_changed_signal
+            )
+
+    def _unblock_selection_changed(self) -> None:
+        """Unblock the selection model's selection-changed handler."""
+        if self.selection_changed_signal is not None:
+            GObject.signal_handler_unblock(
+                self.get_selection(), self.selection_changed_signal
+            )
+
+    def _on_selection_changed(
+        self,
+        _selection: Gtk.SelectionModel,
+        _position: int = 0,
+        _n_items: int = 0,
+    ) -> None:
+        """Store the new selection in the worker."""
         if self._block_signals:
             return
         self.thread.send("set_selection", self.get_selected_indices())
@@ -286,10 +315,10 @@ class BaseDocument(SimpleList):
             return False
         logger.info("Removing stale page %s from the page list", uid)
         if self.row_changed_signal is not None:
-            self.get_model().handler_block(self.row_changed_signal)
+            self._block_row_changed()
         del self.data[i]
         if self.row_changed_signal is not None:
-            self.get_model().handler_unblock(self.row_changed_signal)
+            self._unblock_row_changed()
         self.renumber()
         return True
 
@@ -312,7 +341,7 @@ class BaseDocument(SimpleList):
 
         # Block the row-changed signal whilst adding the scan (row).
         if self.row_changed_signal:
-            self.get_model().handler_block(self.row_changed_signal)
+            self._block_row_changed()
 
         # Add to the page list
         if i is None:
@@ -351,15 +380,15 @@ class BaseDocument(SimpleList):
         # Block selection_changed_signal
         # to prevent its firing changing pagerange to all
         if self.selection_changed_signal:
-            self.get_selection().handler_block(self.selection_changed_signal)
+            self._block_selection_changed()
 
         self.get_selection().unselect_all()
 
         if self.selection_changed_signal:
-            self.get_selection().handler_unblock(self.selection_changed_signal)
+            self._unblock_selection_changed()
 
         if self.row_changed_signal:
-            self.get_model().handler_unblock(self.row_changed_signal)
+            self._unblock_row_changed()
 
         self.select([new_index])
         return new_index
@@ -393,16 +422,13 @@ class BaseDocument(SimpleList):
         # Block row-changed signal so that the list can be updated before the sort
         # takes over.
         if self.row_changed_signal is not None:
-            self.get_model().handler_block(self.row_changed_signal)
+            self._block_row_changed()
 
         if kwargs.get("dest") is None:
             self._send_clone_pages(kwargs, len(self.data), "extend")
         else:
             dest = int(cast("int", kwargs["dest"]))
-            if kwargs["how"] in (
-                Gtk.TreeViewDropPosition.AFTER,
-                Gtk.TreeViewDropPosition.INTO_OR_AFTER,
-            ):
+            if kwargs.get("how") == "after":
                 dest += 1
             self._send_clone_pages(kwargs, dest, "insert")
 
@@ -438,9 +464,6 @@ class BaseDocument(SimpleList):
         """Renumber, select and finalise the page list after a paste."""
         # Renumber the newly pasted rows positionally
         self.renumber()
-        self.get_model().emit(
-            "row-changed", Gtk.TreePath(), self.get_model().get_iter_first()
-        )
 
         # Select the new pages
         if kwargs.get("select_new_pages"):
@@ -452,7 +475,7 @@ class BaseDocument(SimpleList):
             self.select(selection)
 
         if self.row_changed_signal is not None:
-            self.get_model().handler_unblock(self.row_changed_signal)
+            self._unblock_row_changed()
 
         logger.info(
             "Pasted %s pages at position %s",
@@ -487,21 +510,19 @@ class BaseDocument(SimpleList):
 
             self._context[context] = 1
 
+        paths = self.get_selected_indices()
+
         def _data_callback(response: Response) -> None:
             info = response.info
             if isinstance(info, dict) and "type" in info and info["type"] == "page":
-                # Reverse the rows in order not to invalid the iters
-                if paths:
-                    for path in reversed(paths):
-                        itr = model.get_iter(path)
-                        model.remove(itr)
+                for i in reversed(paths):
+                    del self.data[i]
                 self.renumber()
 
             if "finished_callback" in kwargs:
                 cast("Callable[..., object]", kwargs["finished_callback"])()
 
-        model, paths = self.get_selection().get_selected_rows()
-        page_ids = [model.get_value(model.get_iter(path), 2) for path in paths]
+        page_ids = [self.data[i][2] for i in paths]
         send_kwargs = kwargs.copy()
         if "finished_callback" in send_kwargs:
             del send_kwargs["finished_callback"]
@@ -519,15 +540,15 @@ class BaseDocument(SimpleList):
             info = response.info
             if isinstance(info, dict) and "type" in info and info["type"] == "page":
                 # Block slist signals whilst updating
-                self.get_model().handler_block(self.row_changed_signal)
-                self.get_selection().handler_block(self.selection_changed_signal)
+                self._block_row_changed()
+                self._block_selection_changed()
                 self._block_signals = True
                 self.data = []
                 self._block_signals = False
 
                 # Unblock slist signals now finished
-                self.get_selection().handler_unblock(self.selection_changed_signal)
-                self.get_model().handler_unblock(self.row_changed_signal)
+                self._unblock_selection_changed()
+                self._unblock_row_changed()
 
                 self.renumber()
 
@@ -550,7 +571,7 @@ class BaseDocument(SimpleList):
     ) -> None:
         """Reorder self.data to match the worker's new ordering after a drag."""
         if self.row_changed_signal is not None:
-            self.get_model().handler_block(self.row_changed_signal)
+            self._block_row_changed()
 
         rows = [list(row) for row in self.data]
         moved = {row[2]: row for row in rows if row[2] in page_ids}
@@ -562,14 +583,12 @@ class BaseDocument(SimpleList):
         self.renumber()
 
         if self.row_changed_signal is not None:
-            self.get_model().handler_unblock(self.row_changed_signal)
+            self._unblock_row_changed()
 
         self.get_selection().unselect_all()
         self.select([i for i, row in enumerate(self.data) if row[2] in moved])
 
-    def reorder_pages(
-        self, page_ids: list[int], dest: int, how: Gtk.TreeViewDropPosition
-    ) -> None:
+    def reorder_pages(self, page_ids: list[int], dest: int) -> None:
         """Reorder the given pages to the given position by drag-and-drop."""
 
         def _data_callback(response: Response) -> None:
@@ -590,7 +609,7 @@ class BaseDocument(SimpleList):
         self._suppress_delete = True
         self.thread.send(
             "reorder_pages",
-            {"page_ids": page_ids, "dest": dest, "how": how},
+            {"page_ids": page_ids, "dest": dest},
             data_callback=_data_callback,
         )
 
@@ -633,24 +652,14 @@ class BaseDocument(SimpleList):
         if not rows:
             return False
 
-        row = self.get_dest_row_at_pos(int(x), int(y))
-        path, how = None, None
-        if row:
-            path, how = row
-            if path is not None:
-                path = path.to_string()
-
         dest = len(self.data)
-        if path is not None:
-            dest = int(path)
-            if how in (
-                Gtk.TreeViewDropPosition.AFTER,
-                Gtk.TreeViewDropPosition.INTO_OR_AFTER,
-            ):
-                dest += 1
+        drop = self.get_drop_index(x, y)
+        if drop is not None:
+            position, after = drop
+            dest = position + (1 if after else 0)
 
         page_ids = [cast("int", self.data[i][2]) for i in rows]
-        self.reorder_pages(page_ids, dest, how)
+        self.reorder_pages(page_ids, dest)
         return True
 
     def _on_drop_files(
@@ -679,7 +688,7 @@ class BaseDocument(SimpleList):
         ids = (str(self.data[x][2]) for x in page)
         logger.info("Deleting page ids %s", " ".join(ids))
         if self.selection_changed_signal is not None:
-            self.get_selection().handler_block(self.selection_changed_signal)
+            self._block_selection_changed()
 
         def _after_delete() -> None:
             # Select nearest page to last current page
@@ -696,12 +705,12 @@ class BaseDocument(SimpleList):
                 # manually. Even if the index has changed, if it has the focus, the
                 # signal is still not fired (is this a bug in gtk+-3?), so do it here.
                 if old_selection == new_sel[0] or self.has_focus():
-                    self.get_selection().emit("changed")
+                    self.get_selection().emit("selection-changed", 0, 0)
 
             # No pages left, and having blocked the selection_changed_signal,
             # we've got to clear the image
             else:
-                self.get_selection().emit("changed")
+                self.get_selection().emit("selection-changed", 0, 0)
 
             logger.info("Deleted %s pages", npages)
 
@@ -711,7 +720,7 @@ class BaseDocument(SimpleList):
         self.delete_selection(finished_callback=_after_delete)
 
         if self.selection_changed_signal is not None:
-            self.get_selection().handler_unblock(self.selection_changed_signal)
+            self._unblock_selection_changed()
 
     def save_session(self, filename: str) -> None:
         """Write the session db to a file."""
@@ -760,7 +769,7 @@ class BaseDocument(SimpleList):
 
         # Block the row-changed signal for the entire async sequence
         if self.row_changed_signal is not None:
-            self.get_model().handler_block(self.row_changed_signal)
+            self._block_row_changed()
 
         error_callback = kwargs.get("error_callback")
         finished_callback = kwargs.get("finished_callback")
@@ -813,7 +822,7 @@ class BaseDocument(SimpleList):
             return
 
         if self.row_changed_signal is not None:
-            self.get_model().handler_block(self.row_changed_signal)
+            self._block_row_changed()
 
         error_callback = kwargs.get("error_callback")
         finished_callback = kwargs.get("finished_callback")
@@ -852,18 +861,18 @@ class BaseDocument(SimpleList):
     def _unblock_row_changed(self) -> None:
         """Re-enable the row-changed signal if it was blocked."""
         if self.row_changed_signal is not None:
-            self.get_model().handler_unblock(self.row_changed_signal)
+            GObject.signal_handler_unblock(self.get_model(), self.row_changed_signal)
 
     def renumber(self) -> None:
         """Renumber pages so that page numbers are consecutive 1..n."""
         if self.row_changed_signal is not None:
-            self.get_model().handler_block(self.row_changed_signal)
+            self._block_row_changed()
 
         for i, row in enumerate(self.data):
             row[0] = i + 1
 
         if self.row_changed_signal is not None:
-            self.get_model().handler_unblock(self.row_changed_signal)
+            self._unblock_row_changed()
 
     def get_page_index(
         self, page_range: str, error_callback: Callable[..., object]

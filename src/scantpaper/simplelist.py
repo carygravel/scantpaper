@@ -1,105 +1,106 @@
-"""A simple interface to Gtk's complex MVC list widget."""
+"""A simple interface to GTK's list widgets."""
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, cast
+from dataclasses import dataclass
+from typing import TYPE_CHECKING, ClassVar, cast
 from warnings import warn
 
 import gi
 from typing_extensions import override
 
-from scantpaper.helpers import _weak_callback, format_number, parse_number
+from scantpaper.helpers import format_number, parse_number
 
 gi.require_version("Gtk", "4.0")
 from gi.repository import (  # noqa: E402
+    Gdk,
     GdkPixbuf,
+    Gio,
+    GObject,
     Gtk,
 )
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterable, Iterator
+    from collections.abc import Iterable, Iterator
 
 
-def scalar_cell_renderer(
-    _tree_column: Gtk.TreeViewColumn,
-    cell: Gtk.CellRendererText,
-    model: Gtk.TreeModel,
-    itr: Gtk.TreeIter,
-    i: int,
-) -> None:
-    """Provide a custom cell renderer gtype scalar."""
-    info = model[itr][i]
-    cell.set_property("text", "" if info is None else info)
+def _coerce(typ: type, value: object) -> object:
+    """Coerce *value* to a column type where it is safe to do so."""
+    if value is None:
+        return value
+    if typ is bool:
+        return bool(value)
+    if typ is int:
+        return int(cast("int", value))
+    if typ is float:
+        return float(cast("float", value))
+    if typ is str:
+        return str(value)
+    return value
 
 
-def float_g_cell_renderer(
-    _tree_column: Gtk.TreeViewColumn,
-    cell: Gtk.CellRendererText,
-    model: Gtk.TreeModel,
-    itr: Gtk.TreeIter,
-    i: int,
-) -> None:
-    """Provide a custom cell renderer gtype float without a trailing decimal.
+class _Row(GObject.Object):
+    """One list row, storing the column values by index."""
 
-    Whole numbers such as 210.0 are displayed as 210, while fractional
-    values such as 115.2 keep their decimal part.
-    """
-    info = model[itr][i]
-    if info is None:
-        cell.set_property("text", "")
-        return
-    cell.set_property("text", format_number(info))
+    def __init__(self, values: Iterable[object]) -> None:
+        """Store a copy of *values*."""
+        super().__init__()
+        self.values = list(values)
+
+    def get(self, index: int) -> object:
+        """Return the value at *index*."""
+        return self.values[index]
+
+    def set(self, index: int, value: object) -> None:
+        """Set the value at *index*."""
+        self.values[index] = value
+
+
+@dataclass(frozen=True)
+class _Column:
+    """One visible or hidden column in a SimpleList."""
+
+    title: str
+    type: type
+    kind: str
+    visible: bool
 
 
 column_types: dict[str, dict[str, object]] = {
-    "hstring": {"type": str, "attr": "hidden"},
-    "hint": {"type": int, "attr": "hidden"},
-    "text": {"type": str, "renderer": Gtk.CellRendererText, "attr": "text"},
-    "markup": {"type": str, "renderer": Gtk.CellRendererText, "attr": "markup"},
-    "int": {"type": int, "renderer": Gtk.CellRendererText, "attr": "text"},
-    "double": {"type": float, "renderer": Gtk.CellRendererText, "attr": "text"},
-    "mm": {
-        "type": float,
-        "renderer": Gtk.CellRendererText,
-        "attr": float_g_cell_renderer,
-    },
-    "bool": {"type": bool, "renderer": Gtk.CellRendererToggle, "attr": "active"},
-    "scalar": {
-        "type": object,
-        "renderer": Gtk.CellRendererText,
-        "attr": scalar_cell_renderer,
-    },
-    "pixbuf": {
-        "type": GdkPixbuf.Pixbuf,
-        "renderer": Gtk.CellRendererPixbuf,
-        "attr": "pixbuf",
-    },
+    "hstring": {"type": str, "kind": "hidden"},
+    "hint": {"type": int, "kind": "hidden"},
+    "text": {"type": str, "kind": "text"},
+    "markup": {"type": str, "kind": "markup"},
+    "int": {"type": int, "kind": "int"},
+    "double": {"type": float, "kind": "double"},
+    "mm": {"type": float, "kind": "mm"},
+    "bool": {"type": bool, "kind": "bool"},
+    "scalar": {"type": object, "kind": "scalar"},
+    "pixbuf": {"type": GdkPixbuf.Pixbuf, "kind": "pixbuf"},
 }
 
 
-class SimpleList(Gtk.TreeView):
-    """A simple interface to Gtk's complex MVC list widget."""
+class SimpleList(Gtk.Box):
+    """A simple interface to a Gio.ListStore with a GTK list view."""
+
+    __gsignals__: ClassVar[
+        dict[str, tuple[GObject.SignalFlags, object, tuple[object, ...]]]
+    ] = {
+        "row-activated": (GObject.SignalFlags.RUN_FIRST, None, (int,)),
+    }
 
     def __init__(self, **columns: object) -> None:
-        """Create a SimpleList from keyword arguments mapping column names to types."""
-        super().__init__()
-        # Disable GtkTreeView interactive (typeahead) search. GTK 4.24's
-        # deprecated treeview opens a typeahead popover on the first printable
-        # keypress while the widget has focus, and
-        # gtk_tree_view_ensure_interactive_directory trips an upstream
-        # gtk_css_node_insert_after CSS-node assertion in that path (still
-        # present through gtk-4-24). No SimpleList configures a search column,
-        # so typeahead shows nothing anyway. Re-enabling search requires the
-        # upstream GTK fix.
-        self.set_enable_search(False)
-        if len(columns.keys()) < 1:
+        """Create a SimpleList from keyword arguments mapping names to types."""
+        super().__init__(orientation=Gtk.Orientation.VERTICAL)
+        if len(columns) < 1:
             msg = (
                 f"Usage: {__class__.__name__}(title=type, ...)\n"
                 " expecting a list of column title and type name pairs.\n"
                 " can't create a SimpleList with no columns"
             )
             raise TypeError(msg)
-        column_info = []
+
+        self._columns: list[_Column] = []
         for name, typekey in columns.items():
             typekey = cast("str", typekey)
             if typekey not in column_types:
@@ -115,225 +116,495 @@ class SimpleList(Gtk.TreeView):
                     f"limping along with '{column_types[typekey]['type']}'",
                     stacklevel=2,
                 )
-            column_info.append(
-                {
-                    "title": name,
-                    "type": column_types[typekey]["type"],
-                    "renderer": (
-                        cast(
-                            "Callable[[], object]",
-                            column_types[typekey]["renderer"],
-                        )()
-                        if "renderer" in column_types[typekey]
-                        and isinstance(column_types[typekey]["renderer"], type)
-                        else (column_types[typekey].get("renderer", None))
-                    ),
-                    "attr": (column_types[typekey].get("attr", "hidden")),
-                }
+            self._columns.append(
+                _Column(
+                    title=name,
+                    type=cast("type", column_types[typekey]["type"]),
+                    kind=cast("str", column_types[typekey].get("kind", "text")),
+                    visible=column_types[typekey].get("kind", "text") != "hidden",
+                )
             )
 
-        model = Gtk.ListStore(*[x["type"] for x in column_info])
-        self.set_model(model)
-        i = 0
-        for col in column_info:
-            if type(col["attr"]).__name__ == "function":
-                self.insert_column_with_data_func(
-                    -1,
-                    col["title"],
-                    col["renderer"],
-                    col["attr"],
-                    i,
-                )
-                self.do_connect_text_edited(col["renderer"], col["type"], i)
-                i += 1
-
-            elif col["attr"] == "hidden":  # skip hidden column
-                pass
-
-            else:
-                attr = {cast("str", col["attr"]): i}
-                column = Gtk.TreeViewColumn(
-                    col["title"],
-                    col["renderer"],
-                    **attr,
-                )
-                self.append_column(column)
-                if col["attr"] == "active":
-                    # make boolean columns respond to editing.
-                    row = column.get_cells()[0]
-                    row.activatable = True
-                    row.connect("toggled", _weak_callback(self, "do_toggled"))
-                    col["renderer"].column = i
-                    i += 1
-
-                elif col["attr"] == "text":
-                    # attach a decent 'edited' callback to any
-                    # columns using a text renderer.  we do NOT
-                    # turn on editing by default.
-                    self.do_connect_text_edited(col["renderer"], col["type"], i)
-                    i += 1
-
-    def do_connect_text_edited(
-        self, renderer: Gtk.CellRendererText, col_type: object, i: int
-    ) -> None:
-        """Connect the 'edited' signal of a text cell renderer."""
-        if not isinstance(renderer, Gtk.CellRendererText):
-            return
-        renderer.connect(
-            "edited",
-            _weak_callback(self, "do_text_cell_edited"),
-            col_type,
+        self._store: Gio.ListStore = Gio.ListStore(item_type=_Row)
+        self._multi = False
+        self._selection = Gtk.SingleSelection(
+            model=self._store, autoselect=False, can_unselect=True
         )
-        renderer.column = i
+        self._visible_indices = [
+            i for i, column in enumerate(self._columns) if column.visible
+        ]
+        self._editable: list[bool] = [False for _ in self._columns]
+        self._headers_visible = True
+        self._binding = False
+        self._handlers: dict[Gtk.Widget, int] = {}
+        self._positions: dict[Gtk.Widget, int] = {}
+        self._view = self._build_view()
+        self.append(self._view)
 
-    def __iter__(self, *args: object, **kwargs: object) -> Iterator[object]:
-        """Iterate over the rows of the list model."""
-        return iter(self.get_model(), *args, **kwargs)
+    def _build_view(self) -> Gtk.Widget:
+        """Build the ColumnView or the headerless ListView."""
+        if self._headers_visible:
+            view = Gtk.ColumnView()
+            view.set_vexpand(True)
+            view.set_hexpand(True)
+            for index, column in enumerate(self._columns):
+                if not column.visible:
+                    continue
+                column_view = Gtk.ColumnViewColumn(
+                    title=column.title,
+                    factory=self._make_factory(index, column),
+                )
+                column_view.set_expand(True)
+                view.append_column(column_view)
+            view.set_model(self._selection)
+            view.connect("activate", self._on_view_activated)
+            return view
+        view = Gtk.ListView()
+        view.set_vexpand(True)
+        view.set_hexpand(True)
+        view.set_factory(self._make_row_factory())
+        view.set_model(self._selection)
+        view.connect("activate", self._on_view_activated)
+        return view
+
+    def _make_factory(self, index: int, column: _Column) -> Gtk.SignalListItemFactory:
+        """Create a factory for one ColumnView column."""
+        factory = Gtk.SignalListItemFactory()
+        factory.connect("setup", self._setup_cell, column)
+        factory.connect("bind", self._bind_cell, index, column)
+        factory.connect("unbind", self._unbind_cell)
+        return factory
+
+    def _make_row_factory(self) -> Gtk.SignalListItemFactory:
+        """Create a row factory for the headerless ListView."""
+        factory = Gtk.SignalListItemFactory()
+        factory.connect("setup", self._setup_row)
+        factory.connect("bind", self._bind_row)
+        factory.connect("unbind", self._unbind_cell)
+        return factory
+
+    def _setup_cell(
+        self,
+        _factory: Gtk.SignalListItemFactory,
+        item: Gtk.ListItem,
+        column: _Column,
+    ) -> None:
+        """Create the widget for one ColumnView cell."""
+        item.set_child(self._create_cell(column))
+
+    def _setup_row(
+        self, _factory: Gtk.SignalListItemFactory, item: Gtk.ListItem
+    ) -> None:
+        """Create the widgets for one headerless row."""
+        box = Gtk.Box(spacing=6)
+        for column in self._columns:
+            if column.visible:
+                box.append(self._create_cell(column))
+        item.set_child(box)
+
+    def _create_cell(self, column: _Column) -> Gtk.Widget:
+        """Create the widget for one column value."""
+        if column.kind == "bool":
+            return Gtk.CheckButton()
+        if column.kind == "pixbuf":
+            picture = Gtk.Picture()
+            picture.set_can_shrink(False)
+            return picture
+        if column.kind in {"text", "int", "double", "mm"}:
+            entry = Gtk.Entry()
+            entry.set_activates_default(False)
+            return entry
+        return Gtk.Label(xalign=0)
+
+    def _bind_cell(
+        self,
+        _factory: Gtk.SignalListItemFactory,
+        item: Gtk.ListItem,
+        index: int,
+        column: _Column,
+    ) -> None:
+        """Fill one ColumnView cell from its row."""
+        self._bind_widget(item.get_child(), item.get_item(), index, column, item)
+        child = item.get_child()
+        if child is not None:
+            self._positions[child] = item.get_position()
+
+    def _bind_row(
+        self, _factory: Gtk.SignalListItemFactory, item: Gtk.ListItem
+    ) -> None:
+        """Fill one headerless row from its row object."""
+        box = item.get_child()
+        child = box.get_first_child()
+        for index, column in enumerate(self._columns):
+            if not column.visible:
+                continue
+            if child is None:
+                return
+            self._bind_widget(child, item.get_item(), index, column, item)
+            child = child.get_next_sibling()
+        self._positions[box] = item.get_position()
+
+    def _bind_widget(
+        self,
+        widget: Gtk.Widget | None,
+        row: _Row | None,
+        index: int,
+        column: _Column,
+        item: Gtk.ListItem,
+    ) -> None:
+        """Set one widget's value from *row* and wire its edit signal."""
+        if widget is None or row is None:
+            return
+        self._disconnect_edit(widget)
+        self._binding = True
+        try:
+            value = row.get(index)
+            if isinstance(widget, Gtk.CheckButton):
+                widget.set_active(bool(value))
+            elif isinstance(widget, Gtk.Picture):
+                pixbuf = cast("GdkPixbuf.Pixbuf | None", value)
+                widget.set_paintable(
+                    None if pixbuf is None else Gdk.Texture.new_for_pixbuf(pixbuf)
+                )
+            elif isinstance(widget, Gtk.Entry):
+                widget.set_text(self._display(value, column))
+                widget.set_editable(self._editable[index])
+                widget.set_has_frame(self._editable[index])
+            elif isinstance(widget, Gtk.Label):
+                if column.kind == "markup":
+                    widget.set_markup(self._display(value, column))
+                else:
+                    widget.set_text(self._display(value, column))
+        finally:
+            self._binding = False
+        self._connect_edit(widget, item, index, column)
+
+    def _connect_edit(
+        self,
+        widget: Gtk.Widget,
+        item: Gtk.ListItem,
+        index: int,
+        column: _Column,
+    ) -> None:
+        """Connect the widget's edit signal for the current list item."""
+        if isinstance(widget, Gtk.CheckButton):
+            self._handlers[widget] = widget.connect(
+                "toggled", self._toggle_cell, item, index
+            )
+        elif isinstance(widget, Gtk.Entry):
+            self._handlers[widget] = widget.connect(
+                "activate", self._edit_cell, item, index, column
+            )
+
+    def _disconnect_edit(self, widget: Gtk.Widget) -> None:
+        """Disconnect a previously wired edit signal."""
+        handler = self._handlers.pop(widget, None)
+        if handler is not None:
+            widget.disconnect(handler)
+
+    def _clear_edits(self, widget: Gtk.Widget) -> None:
+        """Disconnect edit signals from a reused widget tree."""
+        self._disconnect_edit(widget)
+        child = widget.get_first_child()
+        while child is not None:
+            self._clear_edits(child)
+            child = child.get_next_sibling()
+
+    def _unbind_cell(
+        self, _factory: Gtk.SignalListItemFactory, item: Gtk.ListItem
+    ) -> None:
+        """Clear the binding guard and edit handlers (widgets are reused)."""
+        self._binding = False
+        child = item.get_child()
+        if child is not None:
+            self._positions.pop(child, None)
+            self._clear_edits(child)
+
+    def _display(self, value: object, column: _Column) -> str:
+        """Render *value* as text for *column*."""
+        if value is None:
+            return ""
+        if column.kind == "mm":
+            return format_number(cast("float", value))
+        return str(value)
+
+    def _toggle_cell(
+        self, button: Gtk.CheckButton, item: Gtk.ListItem, index: int
+    ) -> None:
+        """Store a boolean cell edit."""
+        if self._binding:
+            return
+        self._set_row_value(item, index, button.get_active())
+
+    def _edit_cell(
+        self,
+        entry: Gtk.Entry,
+        item: Gtk.ListItem,
+        index: int,
+        column: _Column,
+    ) -> None:
+        """Store a text cell edit."""
+        if self._binding:
+            return
+        text = entry.get_text()
+        try:
+            if column.kind == "int":
+                value: object = int(text)
+            elif column.kind in {"double", "mm"}:
+                value = parse_number(text)
+            else:
+                value = text
+        except ValueError:
+            return
+        self._set_row_value(item, index, value)
+
+    def _set_row_value(self, item: Gtk.ListItem, index: int, value: object) -> None:
+        """Update a row value in place and refresh the view."""
+        position = item.get_position()
+        if position == Gtk.INVALID_LIST_POSITION:
+            return
+        row = cast("_Row | None", self._store.get_item(position))
+        if row is None:
+            return
+        row.set(index, value)
+        self._store.items_changed(position, 0, 0)
+
+    def scroll_to_row(self, index: int) -> None:
+        """Scroll the row at *index* into view."""
+        if hasattr(self._view, "scroll_to"):
+            self._view.scroll_to(index, None, Gtk.ListScrollFlags.NONE, None)
+            return
+        self._scroll_to_row_fallback(index)
+
+    def _scroll_to_row_fallback(self, index: int) -> None:
+        """Scroll the row into view on toolkits without ColumnView.scroll_to."""
+        scroll = self._scrolled_window()
+        count = len(self._store)
+        if scroll is None or count == 0:
+            return
+        _, natural, _, _ = self._view.measure(Gtk.Orientation.VERTICAL, -1)
+        row_height = max(1, natural // count)
+        adj = scroll.get_vadjustment()
+        target = index * row_height - (adj.get_page_size() - row_height) / 2
+        adj.set_value(
+            max(
+                adj.get_lower(),
+                min(target, adj.get_upper() - adj.get_page_size()),
+            )
+        )
+
+    def _scrolled_window(self) -> Gtk.ScrolledWindow | None:
+        """Return the nearest scrolled window ancestor."""
+        parent = self.get_parent()
+        while parent is not None:
+            if isinstance(parent, Gtk.ScrolledWindow):
+                return parent
+            parent = parent.get_parent()
+        return None
+
+    def get_drop_index(self, x: float, y: float) -> tuple[int, bool] | None:
+        """Return the row under (x, y) and whether to insert after it."""
+        picked = self.pick(x, y, Gtk.PickFlags.DEFAULT)
+        widget = picked
+        while widget is not None and widget not in self._positions:
+            widget = widget.get_parent()
+        if widget is None:
+            return None
+        result = widget.compute_bounds(self)
+        if result is None or not result[0]:
+            return cast("int", self._positions[widget]), False
+        bounds = result[1]
+        after = y > bounds.get_y() + bounds.get_height() / 2
+        return cast("int", self._positions[widget]), after
+
+    def _on_view_activated(self, _view: Gtk.Widget, position: int) -> None:
+        """Forward a row activation to the SimpleList signal."""
+        self.emit("row-activated", position)
+
+    def set_headers_visible(self, *, visible: bool) -> None:
+        """Show column headers or switch to a headerless list view."""
+        if visible == self._headers_visible:
+            return
+        self._headers_visible = visible
+        self.remove(self._view)
+        self._view = self._build_view()
+        self.append(self._view)
+
+    def get_model(self) -> Gio.ListStore:
+        """Return the backing list store."""
+        return self._store
+
+    def get_selection(self) -> Gtk.SelectionModel:
+        """Return the selection model."""
+        return self._selection
+
+    def set_selection_mode(self, *, multiple: bool) -> None:
+        """Select one row or many rows."""
+        if multiple == self._multi:
+            return
+        self._multi = multiple
+        selected = self.get_selected_indices()
+        self._selection = (
+            Gtk.MultiSelection(model=self._store)
+            if multiple
+            else Gtk.SingleSelection(model=self._store, autoselect=False)
+        )
+        self._view.set_model(self._selection)
+        self.select(selected)
+
+    def get_selected_indices(self) -> list[int]:
+        """Return the selected row indices."""
+        bitset = self._selection.get_selection()
+        return [bitset.get_nth(i) for i in range(bitset.get_size())]
+
+    def select(self, indices: int | Iterable[int | None]) -> None:
+        """Select row indices."""
+        indices = [indices] if isinstance(indices, int) else list(indices)
+        if not self._multi:
+            indices = indices[:1]
+        for index in indices:
+            if index is None or index >= len(self._store):
+                continue
+            self._selection.select_item(index, unselect_rest=False)
+
+    def unselect(self, indices: int | Iterable[int | None]) -> None:
+        """Unselect row indices."""
+        indices = [indices] if isinstance(indices, int) else list(indices)
+        for index in indices:
+            if index is None or index >= len(self._store):
+                continue
+            self._selection.unselect_item(index)
+
+    def get_column(self, index: int) -> Gtk.ColumnViewColumn | None:
+        """Return a ColumnView column by index."""
+        if not isinstance(self._view, Gtk.ColumnView):
+            return None
+        columns = self._view.get_columns()
+        if index >= columns.get_n_items():
+            return None
+        return cast("Gtk.ColumnViewColumn", columns.get_item(index))
+
+    def get_columns(self) -> list[Gtk.ColumnViewColumn]:
+        """Return the ColumnView columns."""
+        if not isinstance(self._view, Gtk.ColumnView):
+            return []
+        columns = self._view.get_columns()
+        return [
+            cast("Gtk.ColumnViewColumn", columns.get_item(i))
+            for i in range(columns.get_n_items())
+        ]
+
+    def set_column_editable(self, index: int, *, editable: bool) -> None:
+        """Set whether a column's cells can be edited."""
+        if index >= len(self._visible_indices):
+            msg = f"invalid column index {index}"
+            raise ValueError(msg)
+        self._editable[self._visible_indices[index]] = editable
+        self.set_headers_visible(visible=self._headers_visible)
+
+    def get_column_editable(self, index: int) -> bool:
+        """Return whether a column's cells can be edited."""
+        if index >= len(self._visible_indices):
+            msg = f"invalid column index {index}"
+            raise ValueError(msg)
+        return cast("bool", self._editable[self._visible_indices[index]])
+
+    def get_row_data(self, index: int) -> list[object]:
+        """Return the row values at *index*."""
+        row = cast("_Row | None", self._store.get_item(index))
+        if row is None:
+            msg = "list index out of range"
+            raise IndexError(msg)
+        return list(row.values)
+
+    def __iter__(self) -> Iterator[object]:
+        """Iterate over the rows like the old TreeView did."""
+        return iter(self.data)
+
+    def get_enable_search(self) -> bool:
+        """Return whether the supported list views have typeahead search."""
+        return False
 
     @property
     def data(self) -> TiedList:
-        """Getter for data property."""
-        return TiedList(self.get_model())
+        """Return the list's rows as a TiedList."""
+        return TiedList(self._store, [column.type for column in self._columns])
 
     @data.setter
     def data(self, new_data: object) -> None:
-        """Setter for data property."""
-        self.get_model().clear()
-        self.data.extend(cast("Iterable[object]", new_data))
-
-    def do_toggled(self, renderer: Gtk.CellRendererToggle, row: str) -> None:
-        """Handle toggled signal of boolean cell."""
-        col = renderer.column
-        model = self.get_model()
-        itr = model.iter_nth_child(None, int(row))
-        model[itr][col] = not model[itr][col]
-
-    def do_text_cell_edited(
-        self,
-        renderer: Gtk.CellRendererText,
-        text_path: str,
-        new_text: str,
-        col_type: object,
-    ) -> None:
-        """Handle edited signal of text cell."""
-        path = Gtk.TreePath.new_from_string(text_path)
-        model = self.get_model()
-        value: str | int | float = new_text
-        if col_type is int:
-            value = int(new_text)
-        elif col_type is float:
-            try:
-                value = parse_number(new_text)
-            except ValueError:
-                return
-        model[model.get_iter(path)][renderer.column] = value
-
-    def set_column_editable(self, index: int, *, editable: bool) -> None:
-        """Set whether a column can be edited."""
-        column = self.get_column(index)
-        if column is None:
-            msg = f"invalid column index {index}"
-            raise ValueError(msg)
-        cell_renderer = column.get_cells()
-        cell_renderer[0].set_property("editable", editable)
-
-    def get_column_editable(self, index: int) -> object:
-        """Return whether a column can be edited."""
-        column = self.get_column(index)
-        if column is None:
-            msg = f"invalid column index {index}"
-            raise ValueError(msg)
-        cell_renderer = column.get_cells()
-        return cell_renderer[0].get_property("editable")
-
-    def get_selected_indices(self) -> list[int]:
-        """Get selected indices."""
-        selection = self.get_selection()
-
-        # warning: this assumes that the TreeModel is actually a ListStore.
-        # if the model is a TreeStore, get_indices will return more than one
-        # index, which tells you how to get all the way down into the tree,
-        # but all the indices will be squashed into one array... so, ah,
-        # don't use this for TreeStores!
-        _model, indices = selection.get_selected_rows()
-        return [x.get_indices()[0] for x in indices]
-
-    def _modify_selection(self, indices: int | list[int | None], func: str) -> None:
-        """Modify selection for select/unselect()."""
-        selection = self.get_selection()
-        if (
-            isinstance(indices, list)
-            and len(indices) > 1
-            and selection.get_mode() != Gtk.SelectionMode.MULTIPLE
-        ):
-            indices = [indices[0]]
-        elif isinstance(indices, int):
-            indices = [indices]
-        model = self.get_model()
-        method = getattr(selection, func)
-        for i in indices:
-            # to avoid TypeError: Argument 3 does not allow None as a value from iter_nth_child()
-            if i is None:
-                continue
-            itr = model.iter_nth_child(None, i)
-            if not itr:
-                continue
-            method(itr)
-
-    def select(self, indices: int | list[int | None]) -> None:
-        """Select indices."""
-        self._modify_selection(indices, "select_iter")
-
-    def unselect(self, indices: int | list[int | None]) -> None:
-        """Unselect indices."""
-        self._modify_selection(indices, "unselect_iter")
-
-    def get_row_data_from_path(self, path: Gtk.TreePath) -> list[object]:
-        """Get row for given path.
-
-        path.get_depth() always 1 for SimpleList
-        depth = path.get_depth()
-        array has only one member for SimpleList
-        """
-        indices = path.get_indices()
-        index = indices[0]
-        return list(self.get_model()[index])
+        """Replace all rows."""
+        self._store.remove_all()
+        self._store.splice(
+            0,
+            0,
+            [
+                _Row(
+                    [
+                        _coerce(column.type, value)
+                        for column, value in zip(self._columns, row, strict=False)
+                    ]
+                )
+                for row in cast("Iterable[Iterable[object]]", new_data)
+            ],
+        )
 
     @classmethod
     def add_column_type(cls: type[SimpleList], **kwargs: dict[str, object]) -> None:
-        """Add column type."""
+        """Add a custom column type."""
         column_types.update(kwargs)
 
     @classmethod
     def get_column_types(cls: type[SimpleList]) -> dict[str, dict[str, object]]:
-        """Return column types."""
+        """Return the column types."""
         return column_types
 
 
 class TiedRow:
-    """TiedRow is the lowest-level tie, allowing you to treat a row as an array of column data."""
+    """A row facade over the list store."""
 
-    def __init__(self, model: Gtk.TreeModel, itr: Gtk.TreeIter) -> None:
-        """Store a reference to the TreeModel and tree iterator for this row."""
+    def __init__(self, store: Gio.ListStore, index: int, types: list[type]) -> None:
+        """Store the list store, row index and column types."""
         super().__init__()
-        self.model = model
-        self.iter = itr
+        self.store = store
+        self.index = index
+        self.types = types
+
+    def _row(self) -> _Row:
+        row = cast("_Row | None", self.store.get_item(self.index))
+        if row is None:
+            msg = "list index out of range"
+            raise IndexError(msg)
+        return row
 
     def __getitem__(self, index: object) -> object:
-        """Return the column data at *index*."""
-        return self.model[self.iter][index]
+        """Return the column value at *index*."""
+        return self._row().get(cast("int", index))
 
     def __setitem__(self, index: object, value: object) -> None:
-        """Set the item at the given index."""
-        self.model[self.iter][index] = value
+        """Set the column value at *index*."""
+        row = self._row()
+        col = cast("int", index)
+        row.set(col, _coerce(self.types[col], value))
+        self.store.items_changed(self.index, 0, 0)
 
     def __len__(self) -> int:
-        """Return the number of items."""
-        return cast("int", (self.model.get_n_columns()))
+        """Return the number of columns."""
+        return len(self._row().values)
 
     def __contains__(self, index: object) -> bool:
-        """Check if the index is within range."""
-        return cast("bool", (index < self.model.get_n_columns()))
+        """Return whether the column index is in range."""
+        return cast("int", index) < len(self)
+
+    def __iter__(self) -> Iterator[object]:
+        """Iterate over the row values."""
+        return iter(self._row().values)
+
+    @override
+    def __eq__(self, other: object) -> bool:
+        """Compare the row values to a list."""
+        return cast("bool", self._row().values == other)
+
+    __hash__ = None
 
     def __delitem__(self, _index: int) -> None:
         """Raise NotImplementedError — fixed-size row."""
@@ -341,109 +612,138 @@ class TiedRow:
         raise NotImplementedError(msg)
 
     def extend(self, _items: object) -> None:
-        """Extend the list with items (not supported)."""
+        """Raise NotImplementedError — fixed-size row."""
         msg = "extend called on a TiedRow, but you can't change its size"
         raise NotImplementedError(msg)
 
     def clear(self) -> None:
-        """Clear all items (not supported)."""
+        """Raise NotImplementedError — fixed-size row."""
         msg = "clear called on a TiedRow, but you can't change its size"
         raise NotImplementedError(msg)
 
     def pop(self) -> None:
-        """Pop the last item (not supported)."""
+        """Raise NotImplementedError — fixed-size row."""
         msg = "pop called on a TiedRow, but you can't change its size"
         raise NotImplementedError(msg)
 
     def append(self, _item: object) -> None:
-        """Append an item (not supported)."""
+        """Raise NotImplementedError — fixed-size row."""
         msg = "append called on a TiedRow, but you can't change its size"
         raise NotImplementedError(msg)
 
     def insert(self, _index: int, _item: object) -> None:
-        """Insert an item at position (not supported)."""
+        """Raise NotImplementedError — fixed-size row."""
         msg = "push called on a TiedRow, but you can't change its size"
         raise NotImplementedError(msg)
 
 
 class TiedList:
-    """TiedList is an array in which each element is a row in the liststore."""
+    """The list rows, with a TiedRow facade."""
 
-    def __init__(self, model: Gtk.TreeModel) -> None:
-        """Init attributes."""
+    def __init__(self, store: Gio.ListStore, types: list[type]) -> None:
+        """Store the list store and column types."""
         super().__init__()
-        self.model = model
+        self.store = store
+        self.types = types
 
     def __getitem__(self, index: int) -> TiedRow:
-        """Return the item at the given index."""
-        itr = self.model.iter_nth_child(None, index)
-        if itr is None:
+        """Return the row at *index*."""
+        if index < 0 or index >= len(self.store):
             msg = "list index out of range"
             raise IndexError(msg)
-        return TiedRow(self.model, itr)
+        return TiedRow(self.store, index, self.types)
 
     def __setitem__(self, index: int, value: object) -> None:
-        """Set the item at the given index."""
-        itr = self.model.iter_nth_child(None, index)
-        if itr is None:
+        """Replace the row at *index*."""
+        if index < 0 or index >= len(self.store):
             msg = "list index out of range"
             raise IndexError(msg)
-        self.model[itr] = value
+        self.store.splice(
+            index,
+            1,
+            [
+                _Row(
+                    [
+                        _coerce(typ, item)
+                        for typ, item in zip(
+                            self.types, cast("Iterable[object]", value), strict=False
+                        )
+                    ]
+                )
+            ],
+        )
 
     def __len__(self) -> int:
-        """Return the number of items."""
-        return len(self.model)
+        """Return the number of rows."""
+        return len(self.store)
 
     @override
     def __str__(self) -> str:
         """Return a string representation."""
-        return str([list(x) for x in self.model])
+        return str([list(cast("_Row", row).values) for row in self.store])
 
     @override
     def __eq__(self, other: object) -> bool:
         """Compare equality with another instance."""
-        return [list(x) for x in self.model] == other
+        return [list(cast("_Row", row).values) for row in self.store] == other
 
     __hash__ = None
 
     def append(self, values: object) -> None:
-        """Append."""
-        self.model.append(values)
+        """Append a row."""
+        self.store.append(
+            _Row(
+                [
+                    _coerce(typ, item)
+                    for typ, item in zip(
+                        self.types, cast("Iterable[object]", values), strict=False
+                    )
+                ]
+            )
+        )
 
-    def __iter__(self) -> Iterator[list[object]]:
-        """Iterate over the rows."""
-        return iter(self.model)
+    def __iter__(self) -> Iterator[TiedRow]:
+        """Iterate over the row proxies."""
+        for index in range(len(self.store)):
+            yield TiedRow(self.store, index, self.types)
 
     def extend(self, values: Iterable[object]) -> None:
-        """Extend."""
+        """Extend with rows."""
         for row in values:
-            self.model.append(row)
+            self.append(row)
 
     def clear(self) -> None:
-        """Clear all rows."""
-        self.model.clear()
+        """Remove every row."""
+        self.store.remove_all()
 
     def insert(self, position: int, row: object) -> None:
-        """Insert."""
-        self.model.insert(position, row)
+        """Insert a row at *position*."""
+        self.store.insert(
+            position,
+            _Row(
+                [
+                    _coerce(typ, item)
+                    for typ, item in zip(
+                        self.types, cast("Iterable[object]", row), strict=False
+                    )
+                ]
+            ),
+        )
 
     def pop(self) -> list[object]:
-        """Pop."""
-        model = self.model
-        index = model.iter_n_children(None) - 1
-        itr = model.iter_nth_child(None, index)
-        if itr is None:
+        """Remove and return the last row."""
+        index = len(self.store) - 1
+        if index < 0:
             msg = "pop from empty list"
             raise IndexError(msg)
-        ret = list(model[itr])
-        model.remove(itr)
-        return cast("list[object]", (ret))
+        row = cast("_Row", self.store.get_item(index))
+        values = cast("list[object]", list(row.values))
+        self.store.remove(index)
+        return values
 
     def __delitem__(self, index: int) -> None:
-        """Raise NotImplementedError — fixed-size row."""
-        model = self.model
-        itr = model.iter_nth_child(None, index)
-        if itr is None:
+        """Remove the row at *index*."""
+        if index < 0 or index >= len(self.store):
             msg = "list assignment index out of range"
             raise IndexError(msg)
-        model.remove(itr)
+        self.store.remove(index)
