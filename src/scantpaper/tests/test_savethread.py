@@ -2644,7 +2644,9 @@ def test_page_images_ignores_images_inside_form_xobjects(
     with pikepdf.open(path) as pdf:
         page = pdf.pages[0]
         assert list(page_images(page)) == []
-        assert list(page.get_images(recursive=True)) == ["/Nested"]
+        if not hasattr(page, "get_images"):
+            pytest.skip("pikepdf without Page.get_images")
+        assert list(page_images(page, recursive=True)) == ["/Nested"]
 
 
 def test_fix_pdf_metadata_leaves_the_producer_alone(temp_pdf: object) -> None:

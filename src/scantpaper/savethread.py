@@ -1120,16 +1120,19 @@ def _convert_bilevel_images_to_jbig2(path: pathlib.Path, root: pathlib.Path) -> 
         pdf.save(path)
 
 
-def page_images(page: pikepdf.Page) -> _ObjectMapping:
-    """Return the images the page references directly.
+def page_images(page: pikepdf.Page, *, recursive: bool = False) -> _ObjectMapping:
+    """Return the images the page references.
 
     ``Page.get_images`` replaces the deprecated ``Page.images`` property in
     pikepdf 10.9.  ``recursive=False`` preserves the old behaviour, which
     reported only images referenced directly by the page and ignored images
     nested inside form XObjects.
     """
-    if hasattr(page, "get_images"):
-        return page.get_images(recursive=False)
+    get_images = cast(
+        "Callable[..., _ObjectMapping] | None", getattr(page, "get_images", None)
+    )
+    if get_images is not None:
+        return get_images(recursive=recursive)
     return page.images
 
 
