@@ -1282,7 +1282,7 @@ class ApplicationWindow(
             if self._dependencies["xdg"]:
                 self._actions["email"].set_enabled(False)
                 if self._windowe is not None:
-                    self._windowe.hide()
+                    self._windowe.set_visible(False)
 
             self._actions["print"].set_enabled(False)
             self._actions["save"].set_enabled(False)
@@ -1358,7 +1358,7 @@ class ApplicationWindow(
         if signal is not None:
             self._scan_progress.disconnect(signal)
 
-        self._scan_progress.hide()
+        self._scan_progress.set_visible(False)
         if process == "open_device" and re.search(
             r"(Invalid[ ]argument|Device[ ]busy|Error[ ]during[ ]device[ ]I/O)", msg
         ):
@@ -1390,7 +1390,7 @@ class ApplicationWindow(
         # The modal dialog runs a nested main loop, so the progress bar may
         # have been re-shown by running callbacks. Ensure it stays hidden
         # regardless of the option chosen.
-        self._scan_progress.hide()
+        self._scan_progress.set_visible(False)
         self._windows = None  # force scan dialog to be rebuilt
         if response == "reopen":
             self.scan_dialog(None, None)

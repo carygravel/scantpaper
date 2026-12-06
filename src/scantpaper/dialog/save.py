@@ -17,8 +17,10 @@ from scantpaper.gobject import property_
 from scantpaper.helpers import icon_button, pack_box
 from scantpaper.i18n import _
 
+gi.require_version("Gdk", "4.0")
 gi.require_version("Gtk", "4.0")
 from gi.repository import (  # noqa: E402
+    Gdk,
     GLib,
     GObject,
     Gtk,
@@ -414,10 +416,15 @@ class Save(Dialog):
         self._meta_datetime_widget.set_activates_default(True)
         self._meta_datetime_widget.set_tooltip_text(_("Year-Month-Day"))
         self._meta_datetime_widget.set_alignment(1.0)  # Right justify
-        self._meta_datetime_widget.connect("insert-text", self._insert_text_handler)
+        self._meta_datetime_widget.get_buffer().connect(
+            "inserted-text", self._inserted_text_handler
+        )
         focus_controller = Gtk.EventControllerFocus()
         focus_controller.connect("leave", self._datetime_focus_out_callback)
         self._meta_datetime_widget.add_controller(focus_controller)
+        key_controller = Gtk.EventControllerKey()
+        key_controller.connect("key-pressed", self._date_key_pressed)
+        self._meta_datetime_widget.add_controller(key_controller)
         button = icon_button(
             "document-properties-symbolic", _("Select date with calendar")
         )
@@ -525,40 +532,52 @@ class Save(Dialog):
         today_b.set_vexpand(True)
         window_date.present()
 
-    def _insert_text_handler(
-        self, widget: Gtk.Entry, string: str, _length: int, _position: int
+    def _inserted_text_handler(
+        self, buffer: Gtk.EntryBuffer, position: int, string: str, _length: int
     ) -> None:
-        text = widget.get_text()
-        text_len = len(text)
-        widget.handler_block_by_func(self._insert_text_handler)
+        """Keep only date characters in the date entry.
 
-        # trap + & - for incrementing and decrementing date
-        if (
-            (not self.include_time and text_len == ENTRY_WIDTH_DATE)
-            or (self.include_time and text_len == ENTRY_WIDTH_DATETIME)
-        ) and string in ["+", "-"]:
-            day_offset = 1
-            if string == "-":
-                day_offset = -day_offset
-            date = dt.datetime.fromisoformat(text) + dt.timedelta(days=day_offset)
-            widget.set_text(date.isoformat(sep=" "))
-        elif (
-            not self.include_time
-            and re.search(
-                r"^[\d\-]+$", string[:ENTRY_WIDTH_DATE], re.ASCII
-            )  # only allow integers and -
-        ) or (
-            self.include_time
-            and re.search(
-                r"^[\d\-: ]+$", string, re.ASCII
-            )  # only allow integers and -:
+        Connected to ``Gtk.EntryBuffer::inserted-text`` rather than
+        ``Gtk.Editable::insert-text``: PyGObject's marshalling of the latter
+        raises a GLib critical when the entry is changed programmatically.
+        """
+        if self.include_time:
+            allowed = re.search(r"^[\d\-: ]+$", string, re.ASCII)
+        else:
+            allowed = re.search(r"^[\d\-]+$", string[:ENTRY_WIDTH_DATE], re.ASCII)
+        widget = self._meta_datetime_widget
+        if allowed:
+            widget.set_position(position + len(string))
+        else:
+            buffer.delete_text(position, len(string))
+            widget.set_position(position)
+
+    def _date_key_pressed(
+        self,
+        _controller: Gtk.EventControllerKey,
+        keyval: int,
+        _keycode: int,
+        _state: Gdk.ModifierType,
+    ) -> bool:
+        """Step the date forward or back when ``+`` or ``-`` is pressed."""
+        if keyval not in (
+            Gdk.KEY_plus,
+            Gdk.KEY_KP_Add,
+            Gdk.KEY_minus,
+            Gdk.KEY_KP_Subtract,
         ):
-            position = widget.get_position()
-            widget.insert_text(string, position)
-            GLib.idle_add(widget.set_position, position + len(string))
-
-        widget.handler_unblock_by_func(self._insert_text_handler)
-        widget.stop_emission_by_name("insert-text")
+            return False
+        text = self._meta_datetime_widget.get_text()
+        width = ENTRY_WIDTH_DATETIME if self.include_time else ENTRY_WIDTH_DATE
+        if len(text) != width:
+            return False
+        day_offset = 1 if keyval in (Gdk.KEY_plus, Gdk.KEY_KP_Add) else -1
+        try:
+            date = dt.datetime.fromisoformat(text) + dt.timedelta(days=day_offset)
+        except ValueError:
+            return False
+        self._meta_datetime_widget.set_text(date.isoformat(sep=" "))
+        return True
 
     def _add_metadata_widgets(self, grid: Gtk.Grid, row: int) -> None:
         for name, label_text in [
@@ -645,9 +664,9 @@ class Save(Dialog):
         def tiff_compression_changed_callback(_widget: Gtk.ComboBox) -> None:
             self.tiff_compression = combobtc.get_active_index()
             if self.tiff_compression == "jpeg":
-                hboxtq.show()
+                hboxtq.set_visible(True)
             else:
-                hboxtq.hide()
+                hboxtq.set_visible(False)
 
         combobtc.connect("changed", tiff_compression_changed_callback)
         combobtc.set_active_index(self.tiff_compression)
@@ -686,43 +705,43 @@ class Save(Dialog):
         if re.search(r"pdf", self.image_type):
             self._pdf_selected_callback(data)
         elif self.image_type == "djvu":
-            self._meta_box_widget.show()
-            hboxc.hide()
-            vboxp.hide()
-            hboxpq.hide()
-            hboxtq.hide()
-            hboxps.hide()
+            self._meta_box_widget.set_visible(True)
+            hboxc.set_visible(False)
+            vboxp.set_visible(False)
+            hboxpq.set_visible(False)
+            hboxtq.set_visible(False)
+            hboxps.set_visible(False)
         elif self.image_type == "tif":
-            hboxc.show()
-            self._meta_box_widget.hide()
-            vboxp.hide()
-            hboxpq.hide()
+            hboxc.set_visible(True)
+            self._meta_box_widget.set_visible(False)
+            vboxp.set_visible(False)
+            hboxpq.set_visible(False)
             if self.tiff_compression == "jpeg":
-                hboxtq.show()
+                hboxtq.set_visible(True)
             else:
-                hboxtq.hide()
-            hboxps.hide()
+                hboxtq.set_visible(False)
+            hboxps.set_visible(False)
         elif self.image_type == "ps":
-            hboxc.hide()
-            self._meta_box_widget.hide()
-            vboxp.hide()
-            hboxpq.hide()
-            hboxtq.hide()
-            hboxps.show()
+            hboxc.set_visible(False)
+            self._meta_box_widget.set_visible(False)
+            vboxp.set_visible(False)
+            hboxpq.set_visible(False)
+            hboxtq.set_visible(False)
+            hboxps.set_visible(True)
         elif self.image_type == "jpg":
-            self._meta_box_widget.hide()
-            hboxc.hide()
-            vboxp.hide()
-            hboxpq.hide()
-            hboxtq.show()
-            hboxps.hide()
+            self._meta_box_widget.set_visible(False)
+            hboxc.set_visible(False)
+            vboxp.set_visible(False)
+            hboxpq.set_visible(False)
+            hboxtq.set_visible(True)
+            hboxps.set_visible(False)
         else:
-            self._meta_box_widget.hide()
-            vboxp.hide()
-            hboxc.hide()
-            hboxpq.hide()
-            hboxtq.hide()
-            hboxps.hide()
+            self._meta_box_widget.set_visible(False)
+            vboxp.set_visible(False)
+            hboxc.set_visible(False)
+            hboxpq.set_visible(False)
+            hboxtq.set_visible(False)
+            hboxps.set_visible(False)
 
     def _pdf_selected_callback(self, data: list[Gtk.Widget]) -> None:
         (
@@ -732,19 +751,19 @@ class Save(Dialog):
             hboxtq,
             hboxps,
         ) = data
-        vboxp.show()
-        hboxc.hide()
-        hboxtq.hide()
-        hboxps.hide()
+        vboxp.set_visible(True)
+        hboxc.set_visible(False)
+        hboxtq.set_visible(False)
+        hboxps.set_visible(False)
         if self.image_type == "pdf":
-            self._meta_box_widget.show()
+            self._meta_box_widget.set_visible(True)
         else:  # don't show metadata for pre-/append to pdf
-            self._meta_box_widget.hide()
+            self._meta_box_widget.set_visible(False)
 
         if self.pdf_compression in ("jpg", "jp2"):
-            hboxpq.show()
+            hboxpq.set_visible(True)
         else:
-            hboxpq.hide()
+            hboxpq.set_visible(False)
 
     def add_quality_spinbutton(self, vbox: Gtk.Box) -> tuple[Gtk.Box, Gtk.SpinButton]:
         """Set up quality spinbutton here so that it can be shown or hidden by callback."""
@@ -793,7 +812,7 @@ class Save(Dialog):
             passb.set_vexpand(True)
             passb.connect("clicked", self._encrypt_clicked_callback)
 
-        vboxp.show()
+        vboxp.set_visible(True)
         hboxq.set_visible(False)
         vboxp.set_visible(False)
 
@@ -831,9 +850,9 @@ class Save(Dialog):
     ) -> None:
         self.pdf_compression = widget.get_active_index()
         if self.pdf_compression in ("jpg", "jp2"):
-            hboxq.show()
+            hboxq.set_visible(True)
         else:
-            hboxq.hide()
+            hboxq.set_visible(False)
 
     def _encrypt_clicked_callback(self, _widget: Gtk.Button) -> None:
         passwin = Dialog(

@@ -26,6 +26,7 @@ from scantpaper.const import (
     VIEWER_MIN_SIZE,
 )
 from scantpaper.gobject import property_
+from scantpaper.helpers import widget_allocation
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -608,7 +609,7 @@ class Canvas(Gtk.DrawingArea):
     @offset.setter
     def offset(self, newval: Gdk.Rectangle) -> None:
         """Setter for offset attribute."""
-        self._set_offset(newval, self.get_allocation())
+        self._set_offset(newval, widget_allocation(self))
 
     def _set_offset(self, newval: Gdk.Rectangle, allocation: Gdk.Rectangle) -> None:
         """Store the offset, clamped against the given allocation."""
@@ -947,12 +948,11 @@ class Canvas(Gtk.DrawingArea):
         wy = (rect.y + self._offset.y) * sy
         ww = rect.width * sx
         wh = rect.height * sy
+        self.add_css_class(STYLE_CLASS_RUBBERBAND)
         style = self.get_style_context()
-        style.save()
-        style.add_class(STYLE_CLASS_RUBBERBAND)
         Gtk.render_background(style, ctx, wx, wy, ww, wh)
         Gtk.render_frame(style, ctx, wx, wy, ww, wh)
-        style.restore()
+        self.remove_css_class(STYLE_CLASS_RUBBERBAND)
 
     def _draw_tree(self, ctx: object, item: _CanvasRoot | Bbox | None) -> None:
         """Recursively draw bbox tree."""
@@ -1520,7 +1520,7 @@ class Canvas(Gtk.DrawingArea):
     ) -> None:
         """Set zoom with centre in image coordinates."""
         zoom = min(zoom, MAX_ZOOM)
-        allocation = self.get_allocation()
+        allocation = widget_allocation(self)
         factor = self.get_scale_factor()
         ratio = self._resolution_ratio
         offset_x = allocation.width * factor / 2 / zoom * ratio - center_x

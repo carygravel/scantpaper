@@ -90,6 +90,14 @@ class Dialog(Gtk.Dialog):
         type=str, default="selected", nick="page-range", blurb="Either selected or all"
     )
 
+    def show(self) -> None:
+        """Show the dialog without the deprecated ``Gtk.Widget.show``."""
+        self.set_visible(True)
+
+    def hide(self) -> None:
+        """Hide the dialog without the deprecated ``Gtk.Widget.hide``."""
+        self.set_visible(False)
+
     def _on_close_request(self, _widget: Gtk.Widget) -> bool:
         """Handle the close-request signal (replaces the GTK3 delete-event)."""
         if self.hide_on_delete:
@@ -226,7 +234,7 @@ class MultipleMessage(Dialog):
     def _on_close_request(self, _widget: Gtk.Widget) -> bool:
         """Close via a response so a waiting run_dialog() loop returns."""
         self.response(Gtk.ResponseType.CLOSE)
-        self.hide()
+        self.set_visible(False)
         return True
 
     @override
@@ -240,7 +248,7 @@ class MultipleMessage(Dialog):
         """Close on Escape via a response so a waiting loop returns."""
         if keyval == Gdk.KEY_Escape:
             self.response(Gtk.ResponseType.CLOSE)
-            self.hide()
+            self.set_visible(False)
             return True
         return False
 

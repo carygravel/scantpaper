@@ -1060,7 +1060,8 @@ class TestFileMenuMixins:
         mock_gtk.FileChooserDialog.assert_called_once()
         mock_dialog.set_current_name.assert_called_with("filename.pdf")
         mock_dialog.connect.assert_called_once()
-        mock_dialog.show.assert_called_once()
+        mock_dialog.set_visible.assert_called_once()
+        assert mock_dialog.set_visible.call_args.args == (True,)
         assert mock_os.chdir.call_count >= 2
 
     @unittest.mock.patch("scantpaper.file_menu_mixins.Gtk")
@@ -1075,7 +1076,8 @@ class TestFileMenuMixins:
 
         mock_gtk.FileChooserDialog.assert_called_once()
         mock_dialog.connect.assert_called_once()
-        mock_dialog.show.assert_called_once()
+        mock_dialog.set_visible.assert_called_once()
+        assert mock_dialog.set_visible.call_args.args == (True,)
 
     def test_list_of_page_uuids(self, app: MockApp) -> None:
         """_list_of_page_uuids returns correct UUIDs."""
@@ -1109,7 +1111,8 @@ class TestFileMenuMixins:
         mock_dialog.get_file.assert_called_once()
         assert app.settings["cwd"] == "/path/to"
         app._save_pdf.assert_called_with("/path/to/file.pdf", ["uuid1"], "pdf")
-        app._windowi.hide.assert_called_once()
+        app._windowi.set_visible.assert_called_once()
+        assert app._windowi.set_visible.call_args.args == (False,)
         mock_dialog.destroy.assert_called_once()
 
     @unittest.mock.patch("scantpaper.file_menu_mixins.Gtk")
@@ -1348,7 +1351,8 @@ class TestFileMenuMixins:
         ):
             app._save_image(["uuid1"])
         app.slist.save_image.assert_called()
-        app._windowi.hide.assert_called_once()
+        app._windowi.set_visible.assert_called_once()
+        assert app._windowi.set_visible.call_args.args == (False,)
 
     @unittest.mock.patch("scantpaper.file_menu_mixins.Gtk")
     @unittest.mock.patch("scantpaper.file_menu_mixins.file_exists")
@@ -1526,7 +1530,8 @@ class TestFileMenuMixins:
         call_kwargs = mock_gtk.FileChooserDialog.call_args[1]
         assert "scantpaper session" in call_kwargs["title"]
         mock_dialog.connect.assert_called_once()
-        mock_dialog.show.assert_called_once()
+        mock_dialog.set_visible.assert_called_once()
+        assert mock_dialog.set_visible.call_args.args == (True,)
 
     @unittest.mock.patch("scantpaper.file_menu_mixins.file_exists")
     def test_file_chooser_response_callback_append_extension(
@@ -1707,7 +1712,8 @@ class TestFileMenuMixins:
 
             mock_dialog.connect.assert_called_once()
             mock_dialog.set_current_folder.assert_called_once()
-            mock_dialog.show.assert_called_once()
+            mock_dialog.set_visible.assert_called_once()
+            assert mock_dialog.set_visible.call_args.args == (True,)
             mock_dialog.reset_mock()
 
     def test_file_chooser_response_callback_session_save_error_reported(

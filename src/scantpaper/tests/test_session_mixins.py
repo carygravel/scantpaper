@@ -780,7 +780,7 @@ def test_finished_process_callback(
 
     # Simple case
     mock_session_window._finished_process_callback(None, "other_process")
-    mock_session_window._scan_progress.hide.assert_called()
+    assert mock_session_window._scan_progress.set_visible.call_args.args == (False,)
 
     # Double sided scanning case - facing
     mock_session_window._scan_progress.reset_mock()
@@ -1238,7 +1238,9 @@ def test_error_callback(
     mock_session_window._error_callback(mock_response)
 
     mock_session_window._show_message_dialog.assert_called()
-    mock_session_window.post_process_progress.hide.assert_called()
+    assert mock_session_window.post_process_progress.set_visible.call_args.args == (
+        False,
+    )
 
     # Test without page info
     mock_response.request.args = [{}]

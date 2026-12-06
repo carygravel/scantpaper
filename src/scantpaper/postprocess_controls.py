@@ -137,11 +137,11 @@ class RotateControls(Gtk.Box):
             return
         self._can_duplex = newval
         if newval:
-            self._side1.side_cmbx.show()
-            self._side2.side_cmbx.show()
+            self._side1.side_cmbx.set_visible(True)
+            self._side2.side_cmbx.set_visible(True)
         else:
-            self._side1.side_cmbx.hide()
-            self._side2.side_cmbx.hide()
+            self._side1.side_cmbx.set_visible(False)
+            self._side2.side_cmbx.set_visible(False)
 
     def __init__(self, *args: object, **kwargs: object) -> None:
         """Initialise ."""

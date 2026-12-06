@@ -7,8 +7,10 @@ import json
 import pathlib
 import subprocess
 import tempfile
+import warnings
 import weakref
 import zlib
+from types import SimpleNamespace
 from typing import cast
 from unittest.mock import ANY, MagicMock, mock_open, patch
 
@@ -51,6 +53,7 @@ from scantpaper.savethread import (
     _set_timestamp,
     _without_ligature_shaping,
     get_progressbar_class,
+    page_images,
     prepare_output_metadata,
 )
 
@@ -1966,6 +1969,28 @@ def _write_inline_image_pdf(
         pdf.save(path)
 
 
+def _write_form_xobject_image_pdf(path: pathlib.Path) -> None:
+    """Write a one-page PDF whose only image is inside a form XObject."""
+    with pikepdf.Pdf.new() as pdf:
+        page = pdf.add_blank_page(page_size=(8, 8))
+        image = pdf.make_stream(zlib.compress(bytes(8)))
+        image.Type = pikepdf.Name.XObject
+        image.Subtype = pikepdf.Name.Image
+        image.Width = 8
+        image.Height = 8
+        image.BitsPerComponent = 8
+        image.ColorSpace = pikepdf.Name.DeviceGray
+        image.Filter = pikepdf.Name.FlateDecode
+        form = pdf.make_stream(b"q 8 0 0 8 0 0 cm /Nested Do Q")
+        form.Type = pikepdf.Name.XObject
+        form.Subtype = pikepdf.Name.Form
+        form.BBox = pikepdf.Array([0, 0, 8, 8])
+        form.Resources = pikepdf.Dictionary(XObject=pikepdf.Dictionary(Nested=image))
+        page.obj.Resources = pikepdf.Dictionary(XObject=pikepdf.Dictionary(Fm0=form))
+        page.obj.Contents = pdf.make_stream(b"q 8 0 0 8 0 0 cm /Fm0 Do Q")
+        pdf.save(path)
+
+
 def test_page_xobjects_creates_missing_resources() -> None:
     """A page with no resources gets a fresh XObject dictionary."""
     page = MagicMock()
@@ -2003,7 +2028,7 @@ def test_restore_bilevel_g4_reencodes_flate_image(tmp_path: pathlib.Path) -> Non
     _restore_bilevel_g4(path, tmp_path)
 
     with pikepdf.open(path) as pdf:
-        stream = cast("pikepdf.Stream", pdf.pages[0].images["/Im0"])
+        stream = cast("pikepdf.Stream", page_images(pdf.pages[0])["/Im0"])
         image = pikepdf.PdfImage(stream)
         assert "/CCITTFaxDecode" in {str(codec) for codec in image.filters}
         assert image.bits_per_component == 1
@@ -2036,7 +2061,7 @@ def test_restore_bilevel_g4_leaves_other_images_alone(
     _restore_bilevel_g4(path, tmp_path)
 
     with pikepdf.open(path) as pdf:
-        stream = cast("pikepdf.Stream", pdf.pages[0].images["/Im0"])
+        stream = cast("pikepdf.Stream", page_images(pdf.pages[0])["/Im0"])
         assert str(stream.get("/Filter")) == expected_codec
 
 
@@ -2056,7 +2081,7 @@ def test_restore_bilevel_g4_converts_inline_flate_image(
             isinstance(item, pikepdf.ContentStreamInlineImage) for item in instructions
         )
         assert any(str(item.operator) == "Do" for item in instructions)
-        stream = cast("pikepdf.Stream", page.images["/ScantpaperIm0"])
+        stream = cast("pikepdf.Stream", page_images(page)["/ScantpaperIm0"])
         assert "/CCITTFaxDecode" in {
             str(codec) for codec in pikepdf.PdfImage(stream).filters
         }
@@ -2584,6 +2609,42 @@ def test_restore_bilevel_g4_does_not_save_without_changes(
     _restore_bilevel_g4("unused.pdf", pathlib.Path("/tmp"))
 
     pdf.save.assert_not_called()
+
+
+def test_page_images_uses_the_non_deprecated_accessor(
+    tmp_path: pathlib.Path,
+) -> None:
+    """A pikepdf that provides get_images is not made to warn."""
+    path = tmp_path / "images.pdf"
+    _write_flate_image_pdf(path)
+
+    with pikepdf.open(path) as pdf:
+        with warnings.catch_warnings():
+            warnings.simplefilter("error", DeprecationWarning)
+            images = page_images(pdf.pages[0])
+
+        assert list(images) == ["/Im0"]
+
+
+def test_page_images_falls_back_to_the_deprecated_property() -> None:
+    """A pikepdf without get_images still returns the page's images."""
+    fallback = {"/Im0": object()}
+    page = cast("pikepdf.Page", SimpleNamespace(images=fallback))
+
+    assert page_images(page) is fallback
+
+
+def test_page_images_ignores_images_inside_form_xobjects(
+    tmp_path: pathlib.Path,
+) -> None:
+    """recursive=False preserves the deprecated property's direct-only set."""
+    path = tmp_path / "form.pdf"
+    _write_form_xobject_image_pdf(path)
+
+    with pikepdf.open(path) as pdf:
+        page = pdf.pages[0]
+        assert list(page_images(page)) == []
+        assert list(page.get_images(recursive=True)) == ["/Nested"]
 
 
 def test_fix_pdf_metadata_leaves_the_producer_alone(temp_pdf: object) -> None:

@@ -299,7 +299,7 @@ class LayerControls(Gtk.Box):
         button = Gtk.Button.new_with_mnemonic(label=label)
         button.set_tooltip_text(tooltip)
         if close:
-            button.connect("clicked", lambda _: self.hide())
+            button.connect("clicked", lambda _: self.set_visible(False))
         else:
             button.connect("clicked", lambda _: self.emit(signal))
         return button
@@ -657,7 +657,7 @@ class LayerEditor:
             return
         textbuffer = self.controls.textbuffer
         textbuffer.set_text(bbox.text)
-        self.controls.show()
+        self.controls.set_visible(True)
         self.controls.textview.grab_focus()
         textbuffer.select_range(textbuffer.get_start_iter(), textbuffer.get_end_iter())
         self._view.set_selection(bbox.bbox)
@@ -729,7 +729,7 @@ class LayerEditor:
             )
             if offset is not None:
                 self.canvas.set_offset(offset.x, offset.y)
-            self.canvas.show()
+            self.canvas.set_visible(True)
 
         if getattr(page, self.page_attr):
             self._parse(getattr(page, self.page_attr), on_parsed)
@@ -823,10 +823,10 @@ class LayerEditor:
     def set_active(self, *, active: bool) -> None:
         """Show or hide the control bar."""
         if active:
-            self.controls.show()
+            self.controls.set_visible(True)
         else:
             self.controls.close_focus_zoom()
-            self.controls.hide()
+            self.controls.set_visible(False)
 
     def _new_layer_json(
         self, selection: Gdk.Rectangle | None, text: str, textangle: int = 0

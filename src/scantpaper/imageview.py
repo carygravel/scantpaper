@@ -19,6 +19,7 @@ from scantpaper.const import (
     VIEWER_MIN_SIZE,
 )
 from scantpaper.gobject import property_
+from scantpaper.helpers import widget_allocation
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Gdk", "4.0")
@@ -501,7 +502,7 @@ class ImageView(Gtk.DrawingArea):
         if newval is None:
             self._offset = None
             return
-        self._set_offset(newval, self.get_allocation())
+        self._set_offset(newval, widget_allocation(self))
 
     def _set_offset(self, newval: Gdk.Rectangle, allocation: Gdk.Rectangle) -> None:
         """Store the offset, clamped against the given allocation."""
@@ -619,13 +620,12 @@ class ImageView(Gtk.DrawingArea):
         self, _area: Gtk.DrawingArea, context: object, _width: int, _height: int
     ) -> None:
         """GTK4 draw function."""
-        allocation = self.get_allocation()
-        style = self.get_style_context()
+        allocation = widget_allocation(self)
         pixbuf = self.get_pixbuf()
         ratio = self.get_resolution_ratio()
-        style.add_class("imageview")
-        style.save()
-        style.add_class(STYLE_CLASS_BACKGROUND)
+        self.add_css_class("imageview")
+        self.add_css_class(STYLE_CLASS_BACKGROUND)
+        style = self.get_style_context()
         Gtk.render_background(
             style,
             context,
@@ -634,7 +634,7 @@ class ImageView(Gtk.DrawingArea):
             allocation.width,
             allocation.height,
         )
-        style.restore()
+        self.remove_css_class(STYLE_CLASS_BACKGROUND)
         offset = self.get_offset()
         if pixbuf is None or offset is None:
             # Without an offset the image position is undefined; render the
@@ -647,18 +647,17 @@ class ImageView(Gtk.DrawingArea):
         context.clip()
 
         if pixbuf.get_has_alpha():
-            style.save()
-
             # '.imageview' affects also area outside of the image. But only
             # when background-image is specified. background-color seems to
             # have no effect there. Probably a bug in Gtk? Either way, this is
             # why need a special class 'transparent' to match the correct area
             # inside the image where both image and color work.
-            style.add_class("transparent")
+            self.add_css_class("transparent")
+            style = self.get_style_context()
             x1, y1 = self.to_widget_coords(0, 0)
             x2, y2 = self.to_widget_coords(pixbuf.get_width(), pixbuf.get_height())
             Gtk.render_background(style, context, x1, y1, x2 - x1, y2 - y1)
-            style.restore()
+            self.remove_css_class("transparent")
 
         zoom = self.get_zoom() / self.get_scale_factor()
         context.scale(zoom / ratio, zoom)
@@ -679,11 +678,11 @@ class ImageView(Gtk.DrawingArea):
             h = y2 - y
             if w <= 0 or h <= 0:
                 return
-            style.save()
-            style.add_class(STYLE_CLASS_RUBBERBAND)
+            self.add_css_class(STYLE_CLASS_RUBBERBAND)
+            style = self.get_style_context()
             Gtk.render_background(style, context, x, y, w, h)
             Gtk.render_frame(style, context, x, y, w, h)
-            style.restore()
+            self.remove_css_class(STYLE_CLASS_RUBBERBAND)
 
     def _button_pressed(
         self, gesture: Gtk.GestureClick, _n_press: int, x: float, y: float
@@ -917,7 +916,7 @@ class ImageView(Gtk.DrawingArea):
     def _set_zoom_with_center(
         self, zoom: float, center_x: float, center_y: float
     ) -> None:
-        allocation = self.get_allocation()
+        allocation = widget_allocation(self)
         ratio = self.get_resolution_ratio()
         factor = self.get_scale_factor()
         offset_x = allocation.width * factor / 2 / zoom * ratio - center_x
@@ -926,7 +925,7 @@ class ImageView(Gtk.DrawingArea):
         self.set_offset(offset_x, offset_y)
 
     def _set_zoom_no_center(self, zoom: float) -> None:
-        allocation = self.get_allocation()
+        allocation = widget_allocation(self)
         center_x, center_y = self.to_image_coords(
             allocation.width / 2, allocation.height / 2
         )
@@ -968,7 +967,7 @@ class ImageView(Gtk.DrawingArea):
         usable allocation yet, or the box is degenerate. The result includes
         the scale factor, so it can be used directly as a zoom value.
         """
-        allocation = self.get_allocation()
+        allocation = widget_allocation(self)
         if allocation.width <= 0 or allocation.height <= 0:
             # GTK4 gives an unallocated widget a 0x0 allocation (GTK3 used
             # 1x1). Zooming to fit now would divide by zero; the
@@ -1042,7 +1041,7 @@ class ImageView(Gtk.DrawingArea):
 
     def get_viewport(self) -> Gdk.Rectangle:
         """Get current viewport."""
-        allocation = self.get_allocation()
+        allocation = widget_allocation(self)
         pixbuf = self.get_pixbuf()
         viewport = Gdk.Rectangle()
         if pixbuf is not None:

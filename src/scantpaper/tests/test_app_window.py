@@ -960,7 +960,8 @@ def test_update_uimanager_no_pages_hide_email_dialog(
     app_window._update_uimanager()
 
     assert not app_window._actions["email"].get_enabled()
-    app_window._windowe.hide.assert_called_once()
+    app_window._windowe.set_visible.assert_called_once()
+    assert app_window._windowe.set_visible.call_args.args == (False,)
 
 
 def test_update_uimanager_xdg_missing(app_window: ApplicationWindow) -> None:
@@ -1008,7 +1009,8 @@ def test_update_uimanager_ghost_ocr_and_hide_email(
     app_window._update_uimanager()
 
     assert not app_window._actions["ocr"].get_enabled()
-    app_window._windowe.hide.assert_called_once()
+    app_window._windowe.set_visible.assert_called_once()
+    assert app_window._windowe.set_visible.call_args.args == (False,)
 
 
 def test_process_error_reopen(
@@ -1552,7 +1554,8 @@ def test_process_error_callback(
     # Basic error
     app_window._process_error_callback(None, "some_process", "some error", 123)
     app_window._scan_progress.disconnect.assert_called_once_with(123)
-    app_window._scan_progress.hide.assert_called_once()
+    app_window._scan_progress.set_visible.assert_called_once()
+    assert app_window._scan_progress.set_visible.call_args.args == (False,)
     app_window._show_message_dialog.assert_called_once()
 
     # open_device error - ignore
@@ -1651,7 +1654,7 @@ def test_process_error_callback_ignore_hides_bar_after_dialog(
 
     # The bar is hidden once before the dialog and once after it returns,
     # so that no dialog option leaves the progress bar visible.
-    assert app_window._scan_progress.hide.call_count == 2
+    assert app_window._scan_progress.set_visible.call_count == 2
     assert app_window._windows is None
     app_window.scan_dialog.assert_not_called()
 

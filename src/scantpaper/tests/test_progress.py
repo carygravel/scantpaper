@@ -258,7 +258,7 @@ def test_progress_update() -> None:
 def test_progress_finish() -> None:
     """Test finish method."""
     progress = Progress()
-    progress.show()
+    progress.set_visible(True)
 
     response = Mock()
     response.pending = False
@@ -276,7 +276,7 @@ def test_progress_finish() -> None:
     assert not progress.get_visible()
 
     # Check if finish handles None response
-    progress.show()
+    progress.set_visible(True)
     progress.finish(None)
     assert not progress.get_visible()
 
@@ -286,7 +286,7 @@ def test_progress_finish() -> None:
 def test_progress_finish_with_pending() -> None:
     """Test finish with pending=True does not hide but disconnects signal."""
     progress = Progress()
-    progress.show()
+    progress.set_visible(True)
 
     # Setup _signal via queued
     response_q = Mock()
@@ -377,7 +377,7 @@ def test_progress_child_widgets_visible_after_show() -> None:
     assert not progress.get_visible()
 
     # After show(), the progress should be visible
-    progress.show()
+    progress.set_visible(True)
     assert progress.get_visible()
 
     # Get child widgets
@@ -390,10 +390,10 @@ def test_progress_child_widgets_visible_after_show() -> None:
     assert btn.get_visible()
 
     # Now hide and show again (simulating the app_window.py pattern)
-    progress.hide()
+    progress.set_visible(False)
     assert not progress.get_visible()
 
-    progress.show()
+    progress.set_visible(True)
     assert progress.get_visible()
     assert pbar.get_visible()
     assert btn.get_visible()
@@ -409,8 +409,8 @@ def test_progress_visibility_after_hide_then_show() -> None:
     btn = next(c for c in children if isinstance(c, Gtk.Button))
 
     # Prepare: show() then hide() (app_window.py pattern)
-    progress.show()
-    progress.hide()
+    progress.set_visible(True)
+    progress.set_visible(False)
 
     # Child widgets should still be flagged as "visible" (just their parent is hidden)
     assert pbar.get_visible()
@@ -418,7 +418,7 @@ def test_progress_visibility_after_hide_then_show() -> None:
     assert not progress.get_visible()
 
     # Now call show() - this should make the progress visible
-    progress.show()
+    progress.set_visible(True)
     assert progress.get_visible()
     assert pbar.get_visible()
     assert btn.get_visible()
@@ -469,7 +469,7 @@ def test_progress_child_widgets_shown_after_init() -> None:
 
     # Call show() on parent - this should make the container visible
     # (children are already visible)
-    progress.show()
+    progress.set_visible(True)
     assert progress.get_visible()
     assert pbar.get_visible()
     assert btn.get_visible()

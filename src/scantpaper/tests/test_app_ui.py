@@ -338,5 +338,5 @@ def test_context_menu_anchors_at_the_pointer(ui_builder: Gtk.Builder) -> None:
     # destroyed after a popover was mapped: the orphaned popup surface's
     # teardown corrupts the CSS/render state. The hidden window is unmapped;
     # no test enumerates toplevels, so it cannot interfere.
-    window.hide()
+    window.set_visible(False)
     _pump_gtk()

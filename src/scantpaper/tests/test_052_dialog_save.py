@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from datetime import date, datetime, timedelta, tzinfo
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, cast
 from unittest.mock import MagicMock
 
 import gi
@@ -16,7 +16,7 @@ if TYPE_CHECKING:
     import pytest
 
 gi.require_version("Gtk", "4.0")
-from gi.repository import GLib, Gtk  # noqa: E402
+from gi.repository import Gdk, GLib, Gtk  # noqa: E402
 
 _LOCAL_TZ = datetime.now().astimezone().tzinfo
 
@@ -252,46 +252,38 @@ def test_pdf_options(mocker: pytest.MockerFixture) -> None:
 
     dialog._pdf_compression_changed_callback(widget, hboxq)
     assert dialog.pdf_compression == "jpg"
-    hboxq.show.assert_called_once()
+    hboxq.set_visible.assert_called_once()
+    assert hboxq.set_visible.call_args.args == (True,)
 
+    hboxq.set_visible.reset_mock()
     widget.get_active_index.return_value = "g4"
     dialog._pdf_compression_changed_callback(widget, hboxq)
     assert dialog.pdf_compression == "g4"
-    hboxq.hide.assert_called_once()
+    hboxq.set_visible.assert_called_once()
+    assert hboxq.set_visible.call_args.args == (False,)
 
 
-def test_date_entry_validation(mocker: pytest.MockerFixture) -> None:
+def test_date_entry_validation() -> None:
     """Test date entry validation."""
-    mocker.patch(
-        "scantpaper.dialog.save.GLib.idle_add", side_effect=lambda f, *a: f(*a)
-    )
     dialog = Save(transient_for=Gtk.Window())
     entry = dialog._meta_datetime_widget
-
-    # Mock stop_emission_by_name and insert_text
-    # We use mocker.patch.object to avoid RecursionError by keeping real block/unblock
-    cast("Any", entry).stop_emission_by_name = mocker.Mock()
-    cast("Any", entry).insert_text = mocker.Mock()
+    buffer = entry.get_buffer()
 
     # Test valid date char
-    mocker.patch.object(entry, "get_text", return_value="2020")
-    mocker.patch.object(entry, "get_position", return_value=4)
-    dialog._insert_text_handler(entry, "-", 0, 4)
-    entry.insert_text.assert_called_with("-", 4)
-
-    entry.insert_text.reset_mock()
+    buffer.set_text("2020", -1)
+    buffer.insert_text(4, "-", 1)
+    assert entry.get_text() == "2020-"
 
     # Test invalid date char
-    dialog._insert_text_handler(entry, "a", 0, 4)
-    entry.insert_text.assert_not_called()
+    buffer.set_text("2020", -1)
+    buffer.insert_text(4, "a", 1)
+    assert entry.get_text() == "2020"
 
     # Test include_time=True
     dialog.include_time = True
-    # Refresh entry text mock
-    mocker.patch.object(entry, "get_text", return_value="2020-01-01 ")
-    mocker.patch.object(entry, "get_position", return_value=11)
-    dialog._insert_text_handler(entry, ":", 0, 11)
-    entry.insert_text.assert_called_with(":", 11)
+    buffer.set_text("2020-01-01 ", -1)
+    buffer.insert_text(11, ":", 1)
+    assert entry.get_text() == "2020-01-01 :"
 
 
 def test_edit_date_button(mocker: pytest.MockerFixture) -> None:
@@ -400,29 +392,28 @@ def test_image_type_changed_branches(mocker: pytest.MockerFixture) -> None:
     widget.get_active_index.return_value = "tif"
     dialog.tiff_compression = "jpeg"
     dialog._image_type_changed_callback(widget, data)
-    hboxtq.show.assert_called()
+    assert hboxtq.set_visible.call_args.args == (True,)
 
     # Test 'tif' without jpeg compression
-    hboxtq.show.reset_mock()
-    hboxtq.hide = mocker.Mock()
+    hboxtq.set_visible.reset_mock()
     dialog.tiff_compression = "lzw"
     dialog._image_type_changed_callback(widget, data)
-    hboxtq.hide.assert_called()
+    assert hboxtq.set_visible.call_args.args == (False,)
 
     # Test 'ps'
     widget.get_active_index.return_value = "ps"
     dialog._image_type_changed_callback(widget, data)
-    hboxps.show.assert_called()
+    assert hboxps.set_visible.call_args.args == (True,)
 
     # Test 'jpg'
     widget.get_active_index.return_value = "jpg"
     dialog._image_type_changed_callback(widget, data)
-    hboxtq.show.assert_called()
+    assert hboxtq.set_visible.call_args.args == (True,)
 
     # Test other
     widget.get_active_index.return_value = "png"
     dialog._image_type_changed_callback(widget, data)
-    hboxps.hide.assert_called()
+    assert hboxps.set_visible.call_args.args == (False,)
 
 
 def test_datetime_focus_out(mocker: pytest.MockerFixture) -> None:
@@ -598,42 +589,30 @@ def test_other_save_dialog_callbacks() -> None:
     assert found_pdf_spin, "Could not find PDF Quality SpinButton"
 
 
-def test_date_entry_inc_dec(mocker: pytest.MockerFixture) -> None:
+def test_date_entry_inc_dec() -> None:
     """Test + and - keys in date entry."""
-    mocker.patch(
-        "scantpaper.dialog.save.GLib.idle_add", side_effect=lambda f, *a: f(*a)
-    )
     dialog = Save(transient_for=Gtk.Window())
     entry = dialog._meta_datetime_widget
     entry.get_buffer().set_text("2020-01-01", -1)
 
-    # Mock stop_emission_by_name but keep other behavior
-    cast("Any", entry).stop_emission_by_name = mocker.Mock()
-
     # Test + key
-    dialog._insert_text_handler(entry, "+", 1, 10)
+    assert dialog._date_key_pressed(None, Gdk.KEY_plus, 0, Gdk.ModifierType(0))
     assert entry.get_text() == "2020-01-02"
 
     # Test - key
-    dialog._insert_text_handler(entry, "-", 1, 10)
+    assert dialog._date_key_pressed(None, Gdk.KEY_minus, 0, Gdk.ModifierType(0))
     assert entry.get_text() == "2020-01-01"
 
 
-def test_date_entry_cursor_position(mocker: pytest.MockerFixture) -> None:
+def test_date_entry_cursor_position() -> None:
     """Test cursor position update in date entry."""
-    mocker.patch(
-        "scantpaper.dialog.save.GLib.idle_add", side_effect=lambda f, *a: f(*a)
-    )
     dialog = Save(transient_for=Gtk.Window())
     entry = dialog._meta_datetime_widget
     entry.get_buffer().set_text("2020", -1)
     entry.set_position(4)
 
-    # Mock stop_emission_by_name
-    cast("Any", entry).stop_emission_by_name = mocker.Mock()
-
     # Simulate typing '-' at position 4
-    dialog._insert_text_handler(entry, "-", 1, 4)
+    entry.get_buffer().insert_text(4, "-", 1)
 
     assert entry.get_text() == "2020-"
     assert entry.get_position() == 5, "Cursor should have moved to position 5"

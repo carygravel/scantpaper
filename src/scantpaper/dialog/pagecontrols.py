@@ -516,9 +516,9 @@ class PageControls(Dialog):
             if self.flatbed_source_selected() or (
                 options.can_duplex() and not self.ignore_duplex_capabilities
             ):
-                self._vboxx.hide()
+                self._vboxx.set_visible(False)
             else:
-                self._vboxx.show()
+                self._vboxx.set_visible(True)
 
 
 def spinbutton_in_hbox(
@@ -538,8 +538,8 @@ def _extended_pagenumber_checkbox_callback(
 ) -> None:
     dialog = data[0]
     if widget.get_active():
-        dialog.frames.hide()
-        dialog.framex.show()
+        dialog.frames.set_visible(False)
+        dialog.framex.set_visible(True)
     else:
-        dialog.frames.show()
-        dialog.framex.hide()
+        dialog.frames.set_visible(True)
+        dialog.framex.set_visible(False)

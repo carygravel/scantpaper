@@ -95,7 +95,7 @@ class EditMenuMixins:
         self.slist.get_selection().connect("changed", selection_changed_callback)
 
         def properties_apply_callback() -> None:
-            self._windowp.hide()
+            self._windowp.set_visible(False)
             xresolution = xspinbutton.get_value()
             yresolution = yspinbutton.get_value()
             # All selected pages change in one undo step.

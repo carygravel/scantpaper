@@ -89,9 +89,9 @@ class SaneScanDialog(Scan):
             pbar.set_text(_("Fetching list of devices"))
             hboxd.append(pbar)
             pbar.set_hexpand(True)
-            hboxd.hide()
-            hboxd.show()
-            pbar.show()
+            hboxd.set_visible(False)
+            hboxd.set_visible(True)
+            pbar.set_visible(True)
 
         def running_callback(_data: object) -> None:
             nonlocal pbar
@@ -108,7 +108,7 @@ class SaneScanDialog(Scan):
                 self.emit("process-error", "get_devices", _("No devices found"))
                 self.destroy()
 
-            hboxd.show()
+            hboxd.set_visible(True)
             self.cursor = "default"
 
         self.thread.get_devices(
@@ -221,7 +221,7 @@ class SaneScanDialog(Scan):
 
         # Show new pages
         for i in range(2, self.notebook.get_n_pages()):
-            self.notebook.get_nth_page(i).show()
+            self.notebook.get_nth_page(i).set_visible(True)
 
         self._scan_available = True
         self._end_busy()

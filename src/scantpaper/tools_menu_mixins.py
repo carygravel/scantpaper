@@ -720,7 +720,7 @@ class ToolsMenuMixins:
                     error_callback=self._error_callback,
                     display_callback=self._display_callback,
                 )
-            self._windowu.hide()
+            self._windowu.set_visible(False)
 
         self._windowu.add_actions(
             [(_("_OK"), unpaper_apply_callback), (_("_Cancel"), self._windowu.hide)]
@@ -842,7 +842,7 @@ class ToolsMenuMixins:
         pagelist = self.slist.indices2pages(index)
         kwargs["pages"] = pagelist
         self.slist.ocr_pages(**kwargs)
-        self._windowo.hide()
+        self._windowo.set_visible(False)
 
     def user_defined_dialog(
         self, _action: Gio.SimpleAction, _param: GLib.Variant | None
@@ -894,7 +894,7 @@ class ToolsMenuMixins:
                         error_callback=self._error_callback,
                         display_callback=self._display_callback,
                     )
-            windowudt.hide()
+            windowudt.set_visible(False)
 
         windowudt.add_actions(
             [(_("_OK"), udt_apply_callback), (_("_Cancel"), windowudt.hide)]
@@ -1060,7 +1060,7 @@ class ToolsMenuMixins:
                 finished_callback=email_finished_callback,
                 error_callback=self._error_callback,
             )
-            self._windowe.hide()
+            self._windowe.set_visible(False)
 
         self._windowe.add_actions(
             [(_("_OK"), email_callback), (_("_Cancel"), self._windowe.hide)]

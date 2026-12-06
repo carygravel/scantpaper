@@ -279,7 +279,7 @@ class TestScanDialog:
             callback = args[1]
             callback(None)
 
-            scan._geometry_boxes["br-x"].show.assert_called()
+            assert scan._geometry_boxes["br-x"].set_visible.call_args.args == (True,)
             assert scan.paper is None
 
     def test_create_paper_widget_edit(self) -> None:
@@ -818,9 +818,8 @@ class TestScanDialog:
         profile.add_frontend_option("fopt", "val")
         options = MockOptions([MockOption("opt", enums.TYPE_INT)])
         vbox = unittest.mock.Mock()
-        vbox.show = unittest.mock.Mock()
         _build_profile_table(profile, cast("Options", options), vbox)
-        vbox.show.assert_called()
+        assert vbox.set_visible.call_args.args == (True,)
 
     def test_set_paper_with_geometry(self) -> None:
         """Test _set_paper with geometry options."""

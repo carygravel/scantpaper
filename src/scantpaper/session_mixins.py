@@ -321,7 +321,7 @@ class SessionMixins:
     def _finished_process_callback(self, widget: SaneScanDialog, process: str) -> None:
         """Handle the completion of a process."""
         logger.debug("signal 'finished-process' emitted with data: %s", process)
-        self._scan_progress.hide()
+        self._scan_progress.set_visible(False)
         if process == "scan_pages" and widget.sided == "double":
 
             def prompt_reverse_sides() -> None:
@@ -496,7 +496,7 @@ class SessionMixins:
             self._show_message_dialog(**kwargs)
 
         GLib.idle_add(show_message_dialog_wrapper)
-        self.post_process_progress.hide()
+        self.post_process_progress.set_visible(False)
 
     def _ask_question(self, **kwargs: object) -> object:
         """Display a message dialog, wait for a response, and return it."""

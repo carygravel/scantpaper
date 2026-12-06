@@ -528,7 +528,7 @@ class FileMenuMixins:
             self._file_chooser_response_callback,
             [self.settings["image type"], uuids],
         )
-        file_chooser.show()
+        file_chooser.set_visible(True)
 
         # cd back to tempdir
         os.chdir(self.session.name)
@@ -609,7 +609,7 @@ class FileMenuMixins:
                     cast("SaveDialog | None", self._windowi) is not None
                     and self.settings["close_dialog_on_save"]
                 ):
-                    self._windowi.hide()
+                    self._windowi.set_visible(False)
 
         dialog.destroy()
 
@@ -866,7 +866,7 @@ class FileMenuMixins:
                 error_callback=self._error_callback,
             )
             if cast("SaveDialog | None", self._windowi) is not None:
-                self._windowi.hide()
+                self._windowi.set_visible(False)
 
         file_chooser.destroy()
 

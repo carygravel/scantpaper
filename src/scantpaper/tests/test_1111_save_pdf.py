@@ -33,6 +33,7 @@ from scantpaper.docthread import DocThread
 from scantpaper.document import Document
 from scantpaper.loop_helpers import safe_mainloop
 from scantpaper.page import Page
+from scantpaper.savethread import page_images
 from scantpaper.tests.environment import (
     DE_LOCALE,
     requires_jbig2,
@@ -250,8 +251,9 @@ def get_pdf_image_codecs(path: str) -> list[str]:
     codecs: list[str] = []
     with pikepdf.open(path) as pdf:
         for page in pdf.pages:
-            for key in page.images:
-                stream = cast("pikepdf.Stream", page.images[key])
+            images = page_images(page)
+            for key in images:
+                stream = cast("pikepdf.Stream", images[key])
                 img = pikepdf.PdfImage(stream)
                 filters = [str(f) for f in img.filters]
                 codecs.extend(filters)

@@ -596,6 +596,19 @@ def chooser_paths(chooser: Gtk.FileChooser) -> list[str]:
     return [cast("str", gfile.get_path()) for gfile in chooser.get_files()]
 
 
+def widget_allocation(widget: Gtk.Widget) -> Gdk.Rectangle:
+    """Return a zero-origin allocation from a widget's current size.
+
+    ``Gtk.Widget.get_allocation`` is deprecated in GTK 4.12; its supported
+    replacements are the width and height accessors. The returned
+    rectangle's ``x`` and ``y`` are always 0.
+    """
+    allocation = Gdk.Rectangle()
+    allocation.width = widget.get_width()
+    allocation.height = widget.get_height()
+    return allocation
+
+
 def slurp(file: str | PathLike[str] | TextIO | BinaryIO) -> str:
     """Slurp file."""
     if hasattr(file, "read"):

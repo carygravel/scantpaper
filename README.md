@@ -963,6 +963,15 @@ a complete environment; on a system with the supported-floor toolkit or
 without the third-party `openspec` CLI, exclude the tests that need them
 explicitly.
 
+The suite also enforces a deprecation-warning budget. A full run fails when
+shipped code (or the PyGObject overrides it triggers) emits a
+`DeprecationWarning` that is not on the allowlist in
+`src/scantpaper/deprecations.py`. Each entry is either floor-pinned, naming
+the replacement and the toolkit version that provides it, or deferred,
+naming the follow-up OpenSpec change that removes it. When a follow-up
+lands, remove its entries so the gate catches a reappearance. Test-code
+warnings and unrelated third-party warnings are out of scope.
+
 ---
 
 ## Download, Installation & Removal

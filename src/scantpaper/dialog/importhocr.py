@@ -91,4 +91,4 @@ class ImportHocrDialog(Dialog):
             return
         if self._on_accept is not None:
             self._on_accept(self._path, self.page_range)
-        self.hide()
+        self.set_visible(False)

@@ -39,14 +39,14 @@ class Progress(Gtk.Box):
         self._pbar.set_show_text(True)
         self._pbar.set_hexpand(True)
         self.append(self._pbar)
-        self._pbar.show()
+        self._pbar.set_visible(True)
         self._button = Gtk.Button.new_with_mnemonic(label=_("_Cancel"))
         self._button.connect("clicked", self._on_button_clicked)
         self.append(self._button)
-        self._button.show()
+        self._button.set_visible(True)
         # GTK4 widgets are visible by default; keep the container hidden until
         # work starts, matching the GTK3 behaviour (where it was never shown).
-        self.hide()
+        self.set_visible(False)
 
     def _on_button_clicked(self, _button: Gtk.Button) -> None:
         self.emit("clicked")
@@ -84,7 +84,7 @@ class Progress(Gtk.Box):
                 }
             )
             self.set_fraction(min(1.0, (num_completed + 0.5) / total))
-            self.show()
+            self.set_visible(True)
 
             def cancel_process(_widget: Gtk.Widget) -> None:
                 """Pass the signal back.
@@ -96,7 +96,7 @@ class Progress(Gtk.Box):
                 """
                 if self.cancel_callback is not None:
                     self.cancel_callback()
-                self.hide()
+                self.set_visible(False)
 
             self._signal = self.connect("clicked", cancel_process)
 
@@ -107,10 +107,10 @@ class Progress(Gtk.Box):
         if response.type == ResponseType.DATA:
             if isinstance(response.info, str):
                 self.set_text(response.info)
-                self.show()
+                self.set_visible(True)
             elif isinstance(response.info, float):
                 self.set_fraction(response.info)
-                self.show()
+                self.set_visible(True)
             return
         if response.total_jobs is not None and response.total_jobs > 0:
             if response.request.process:
@@ -137,12 +137,12 @@ class Progress(Gtk.Box):
                     / cast("float", response.total_jobs),
                 )
             )
-            self.show()
+            self.set_visible(True)
 
     def finish(self, response: Response | None) -> None:
         """Hide progress bar and disconnect signals."""
         if not response or not response.pending:
-            self.hide()
+            self.set_visible(False)
         if self._signal is not None:
             self.disconnect(self._signal)
             self._signal = None

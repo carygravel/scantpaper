@@ -133,7 +133,8 @@ def test_show(mocker: pytest.MockerFixture) -> None:
     dialog.show()
 
     # Assertions
-    dialog.framex.hide.assert_called_once()
+    dialog.framex.set_visible.assert_called_once()
+    assert dialog.framex.set_visible.call_args.args == (False,)
     dialog._flatbed_or_duplex_callback.assert_called_once()
     dialog._hide_geometry.assert_called_once_with(dialog.available_scan_options)
     assert dialog.cursor == "default"
@@ -421,10 +422,10 @@ def test_rescan_hides_widgets(mocker: pytest.MockerFixture) -> None:
             break
     assert labeld is not None
 
-    # Spy on hide methods
-    # We patch the hide method on the instances
-    mock_combobd_hide = mocker.patch.object(dialog.combobd, "hide")
-    mock_labeld_hide = mocker.patch.object(labeld, "hide")
+    # Spy on the visibility setter
+    # We patch set_visible on the instances
+    mock_combobd_hide = mocker.patch.object(dialog.combobd, "set_visible")
+    mock_labeld_hide = mocker.patch.object(labeld, "set_visible")
 
     # Select Rescan (index 1)
     # device_list has 1 item (index 0). Rescan is index 1.
@@ -432,7 +433,9 @@ def test_rescan_hides_widgets(mocker: pytest.MockerFixture) -> None:
 
     # Verification
     mock_combobd_hide.assert_called_once()
+    assert mock_combobd_hide.call_args.args == (False,)
     mock_labeld_hide.assert_called_once()
+    assert mock_labeld_hide.call_args.args == (False,)
     assert dialog.device is None
     dialog.get_devices.assert_called_once()
 

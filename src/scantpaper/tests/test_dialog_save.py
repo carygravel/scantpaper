@@ -3,7 +3,8 @@
 from __future__ import annotations
 
 import datetime as dt
-from typing import TYPE_CHECKING, Any, cast
+import warnings
+from typing import TYPE_CHECKING
 from unittest.mock import MagicMock
 
 import gi
@@ -16,7 +17,7 @@ if TYPE_CHECKING:
     import pytest
 
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gtk  # noqa: E402
+from gi.repository import Gdk, Gtk  # noqa: E402
 
 _LOCAL_TZ = dt.datetime.now().astimezone().tzinfo
 
@@ -103,47 +104,77 @@ def test_meta_datetime_property(mocker: pytest.MockerFixture) -> None:
     assert dialog.meta_datetime == test_date
 
 
-def test_insert_text_handler_inc_dec(mocker: pytest.MockerFixture) -> None:
-    """Test increment/decrement date via + and - keys."""
-    mocker.patch(
-        "scantpaper.dialog.save.GLib.idle_add", side_effect=lambda f, *a: f(*a)
-    )
+def test_date_key_pressed_steps_the_date() -> None:
+    """Pressing + or - steps the date by one day."""
     dialog = Save()
     dialog.present()
     dialog._meta_specify_widget.set_active(True)
     entry = dialog._meta_datetime_widget
     entry.get_buffer().set_text("2023-01-01", -1)
-    cast("Any", entry).stop_emission_by_name = mocker.Mock()
 
     # Increment
-    dialog._insert_text_handler(entry, "+", 1, 10)
+    assert dialog._date_key_pressed(None, Gdk.KEY_plus, 0, Gdk.ModifierType(0))
     assert entry.get_text() == "2023-01-02"
 
     # Decrement
-    dialog._insert_text_handler(entry, "-", 1, 10)
+    assert dialog._date_key_pressed(None, Gdk.KEY_minus, 0, Gdk.ModifierType(0))
     assert entry.get_text() == "2023-01-01"
 
 
-def test_insert_text_handler_filtering(mocker: pytest.MockerFixture) -> None:
-    """Test character filtering in _insert_text_handler."""
-    mocker.patch(
-        "scantpaper.dialog.save.GLib.idle_add", side_effect=lambda f, *a: f(*a)
-    )
+def test_date_key_pressed_ignores_other_keys_and_bad_text() -> None:
+    """Only +/- on a complete, valid date steps the date."""
+    dialog = Save()
+    entry = dialog._meta_datetime_widget
+    entry.get_buffer().set_text("2023-01-01", -1)
+
+    assert not dialog._date_key_pressed(None, Gdk.KEY_a, 0, Gdk.ModifierType(0))
+
+    entry.get_buffer().set_text("2023", -1)
+    assert not dialog._date_key_pressed(None, Gdk.KEY_plus, 0, Gdk.ModifierType(0))
+
+    entry.get_buffer().set_text("2023-99-99", -1)
+    assert not dialog._date_key_pressed(None, Gdk.KEY_plus, 0, Gdk.ModifierType(0))
+
+    dialog.include_time = True
+    entry.get_buffer().set_text("2023-01-01", -1)
+    assert not dialog._date_key_pressed(None, Gdk.KEY_plus, 0, Gdk.ModifierType(0))
+
+
+def test_inserted_text_handler_filtering() -> None:
+    """The date entry rejects characters outside the date alphabet."""
     dialog = Save()
     dialog.present()
     entry = dialog._meta_datetime_widget
-    cast("Any", entry).stop_emission_by_name = mocker.Mock()
+    buffer = entry.get_buffer()
 
     # Allow numbers and dashes for date
     dialog.include_time = False
-    entry.get_buffer().set_text("", -1)
-    dialog._insert_text_handler(entry, "2023-01-01", 10, 0)
+    buffer.set_text("", -1)
+    buffer.insert_text(0, "2023-01-01", 10)
     assert entry.get_text() == "2023-01-01"
 
     # Block letters
-    entry.get_buffer().set_text("", -1)
-    dialog._insert_text_handler(entry, "abc", 3, 0)
+    buffer.set_text("", -1)
+    buffer.insert_text(0, "abc", 3)
     assert entry.get_text() == ""
+
+
+def test_setting_the_date_entry_emits_no_glib_warning() -> None:
+    """Programmatic text changes must not trigger a PyGObject GLib critical.
+
+    ``Gtk.Editable::insert-text`` is marshalled through ``g_value_get_int`` on
+    this PyGObject build, which warns when the entry is set programmatically.
+    The date entry listens to ``Gtk.EntryBuffer::inserted-text`` instead.
+    """
+    dialog = Save()
+
+    with warnings.catch_warnings(record=True) as caught:
+        warnings.simplefilter("always")
+        dialog._meta_datetime_widget.get_buffer().set_text("2023-01-01", -1)
+
+    assert not [
+        warning for warning in caught if "g_value_get_int" in str(warning.message)
+    ]
 
 
 def test_add_image_type(mocker: pytest.MockerFixture) -> None:
@@ -229,18 +260,18 @@ def test_pdf_compression_changed_callback() -> None:
     # Set to JPEG (should show quality)
     mock_combo.get_active_index.return_value = "jpg"
     dialog._pdf_compression_changed_callback(mock_combo, mock_hboxq)
-    mock_hboxq.show.assert_called()
+    assert mock_hboxq.set_visible.call_args.args == (True,)
 
     # Set to JPEG 2000 (should also show quality)
     mock_hboxq.reset_mock()
     mock_combo.get_active_index.return_value = "jp2"
     dialog._pdf_compression_changed_callback(mock_combo, mock_hboxq)
-    mock_hboxq.show.assert_called()
+    assert mock_hboxq.set_visible.call_args.args == (True,)
 
     # Set to Group 4 (should hide quality)
     mock_combo.get_active_index.return_value = "g4"
     dialog._pdf_compression_changed_callback(mock_combo, mock_hboxq)
-    mock_hboxq.hide.assert_called()
+    assert mock_hboxq.set_visible.call_args.args == (False,)
 
 
 def test_jpeg_quality_property_is_integer_typed() -> None:
@@ -457,8 +488,8 @@ def test_pdf_selected_callback(mocker: pytest.MockerFixture) -> None:
         mocker.Mock(spec=Gtk.Box),
     ]
     dialog._pdf_selected_callback(args)
-    dialog._meta_box_widget.hide.assert_called()
-    args[1].show.assert_called()  # hboxpq
+    assert dialog._meta_box_widget.set_visible.call_args.args == (False,)
+    assert args[1].set_visible.call_args.args == (True,)  # hboxpq
 
 
 def test_meta_datetime_reads_from_widget_immediately() -> None:

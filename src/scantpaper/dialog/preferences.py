@@ -428,7 +428,7 @@ The other variable available is:
 
         button.connect("clicked", delete_udt)
         hbox.append(button)
-        hbox.show()
+        hbox.set_visible(True)
 
     def _apply_callback(self) -> None:
         # Validate user-defined tools before hiding
@@ -469,7 +469,7 @@ The other variable available is:
             dialog.destroy()
             return
 
-        self.hide()
+        self.set_visible(False)
 
         self.settings["auto-open-scan-dialog"] = self._cbo.get_active()
         self.settings["device blacklist"] = self._blacklist.get_text()

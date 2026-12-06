@@ -234,7 +234,7 @@ class ScanMenuItemMixins:
             logger.debug("'started-process' emitted with message: %s", message)
             self._scan_progress.set_fraction(0)
             self._scan_progress.set_text(message)
-            self._scan_progress.show()
+            self._scan_progress.set_visible(True)
 
         window.connect("started-process", started_progress_callback)
         window.connect("changed-progress", self._changed_progress_callback)
@@ -618,7 +618,7 @@ class ScanMenuItemMixins:
             self._scan_progress.pulse()
         if message is not None:
             self._scan_progress.set_text(message)
-        self._scan_progress.show()
+        self._scan_progress.set_visible(True)
 
     def _changed_profile_callback(self, _widget: Gtk.Widget, profile: str) -> None:
         self.settings["default profile"] = profile

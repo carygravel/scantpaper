@@ -406,7 +406,7 @@ def test_properties_dialog(
 
     apply_callback()
 
-    mock_dialog_instance.hide.assert_called()
+    assert mock_dialog_instance.set_visible.call_args.args == (False,)
     mock_edit_window.slist.thread.send.assert_called_with(
         "set_resolution", page, 300, 300
     )

@@ -51,6 +51,8 @@ if TYPE_CHECKING:
     from collections.abc import Callable, Generator, Sequence
     from typing import Self
 
+    from pikepdf._core import _ObjectMapping
+
 logger = logging.getLogger(__name__)
 
 img2pdf.default_dpi = 72.0
@@ -1118,6 +1120,19 @@ def _convert_bilevel_images_to_jbig2(path: pathlib.Path, root: pathlib.Path) -> 
         pdf.save(path)
 
 
+def page_images(page: pikepdf.Page) -> _ObjectMapping:
+    """Return the images the page references directly.
+
+    ``Page.get_images`` replaces the deprecated ``Page.images`` property in
+    pikepdf 10.9.  ``recursive=False`` preserves the old behaviour, which
+    reported only images referenced directly by the page and ignored images
+    nested inside form XObjects.
+    """
+    if hasattr(page, "get_images"):
+        return page.get_images(recursive=False)
+    return page.images
+
+
 def _group4_stream(image: Image.Image, root: pathlib.Path) -> bytes:
     """Return the CCITT Group 4 bytes img2pdf writes for a 1-bit image."""
     with tempfile.NamedTemporaryFile(dir=root, suffix=".pbm", delete=False) as tmp:
@@ -1129,7 +1144,8 @@ def _group4_stream(image: Image.Image, root: pathlib.Path) -> bytes:
         filename.unlink()
     with pikepdf.open(io.BytesIO(pdf_bytes)) as pdf:
         page = pdf.pages[0]
-        stream = page.images[next(iter(page.images))]
+        images = page_images(page)
+        stream = images[next(iter(images))]
         return bytes(stream.read_raw_bytes())
 
 
@@ -1240,8 +1256,9 @@ def _restore_bilevel_g4(path: str | pathlib.Path, root: pathlib.Path) -> None:
         changed = False
         for page in pdf.pages:
             changed = _restore_inline_bilevel_g4(pdf, page, root) or changed
-            for key in list(page.images):
-                stream = cast("pikepdf.Stream", page.images[key])
+            images = page_images(page)
+            for key in list(images):
+                stream = cast("pikepdf.Stream", images[key])
                 pdf_image = pikepdf.PdfImage(stream)
                 if not _is_unconverted_bilevel_image(
                     int(stream.BitsPerComponent),

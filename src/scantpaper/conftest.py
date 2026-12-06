@@ -29,6 +29,7 @@ from PIL import Image, ImageDraw, ImageFont
 from scantpaper import config
 from scantpaper.app_window import _attach_selection_css
 from scantpaper.basethread import BaseThread
+from scantpaper.deprecations import deprecated_symbol, is_allowed
 from scantpaper.dialog.sane import SaneScanDialog
 from scantpaper.frontend import enums
 from scantpaper.frontend.image_sane import decode_info
@@ -38,11 +39,30 @@ from scantpaper.tests.environment import DE_LOCALE, has_locale
 from scantpaper.tests.scan_mocks import build_scan_options
 
 if TYPE_CHECKING:
+    import warnings
     from collections.abc import Callable, Generator, Iterable
+    from typing import Protocol
 
     from scantpaper.basethread import Request, Response
     from scantpaper.frontend.image_sane import SaneThread
     from scantpaper.scanner.options import Option
+
+    class _TerminalReporter(Protocol):
+        def write_line(self, text: str, **markup: object) -> None: ...
+
+    class _PluginManager(Protocol):
+        def get_plugin(self, name: str) -> _TerminalReporter | None: ...
+
+    class _SessionConfig(Protocol):
+        @property
+        def pluginmanager(self) -> _PluginManager: ...
+
+    class _Session(Protocol):
+        @property
+        def config(self) -> _SessionConfig: ...
+
+        exitstatus: int
+
 
 gi.require_version("Gtk", "4.0")
 
@@ -992,3 +1012,50 @@ def clean_up_files() -> Callable[[list[str]], None]:
 def datadir(request: pytest.FixtureRequest) -> str:
     """Return the directory for test data."""
     return f"{request.fspath.dirname}/"
+
+
+# Deprecation warnings from shipped code or from PyGObject overrides it
+# triggers. Test-code and unrelated third-party warnings are out of scope.
+_VIOLATIONS: dict[str, set[str]] = {}
+
+
+def _is_shipped_warning(filename: str) -> bool:
+    path = filename.replace("\\", "/")
+    if "/scantpaper/tests/" in path or path.endswith("/conftest.py"):
+        return False
+    return "/scantpaper/" in path or "/gi/overrides/" in path
+
+
+def pytest_warning_recorded(
+    warning_message: warnings.WarningMessage,
+    when: str,
+    nodeid: str,
+    location: tuple[str, int, str] | None,
+) -> None:
+    """Collect deprecations that are neither allowlisted nor test-only."""
+    del when, nodeid, location
+    if not issubclass(warning_message.category, DeprecationWarning):
+        return
+    filename = warning_message.filename or ""
+    if not _is_shipped_warning(filename):
+        return
+    symbol = deprecated_symbol(str(warning_message.message))
+    if symbol is None or is_allowed(symbol):
+        return
+    _VIOLATIONS.setdefault(symbol, set()).add(f"{filename}:{warning_message.lineno}")
+
+
+def pytest_sessionfinish(session: _Session, exitstatus: int) -> None:
+    """Fail the run when an unallowlisted shipped deprecation appeared."""
+    del exitstatus
+    if not _VIOLATIONS:
+        return
+    reporter = session.config.pluginmanager.get_plugin("terminalreporter")
+    if reporter is not None:
+        reporter.write_line("")
+        reporter.write_line("Unallowlisted deprecation warnings:", red=True)
+        for symbol, locations in sorted(_VIOLATIONS.items()):
+            reporter.write_line(f"  {symbol}")
+            for location in sorted(locations):
+                reporter.write_line(f"    {location}")
+    session.exitstatus = int(pytest.ExitCode.TESTS_FAILED)

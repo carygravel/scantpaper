@@ -514,6 +514,7 @@ class Scan(PageControls):
             "changed-scan-option", self._changed_scan_option_callback, self._bscannum
         )
 
+    @override
     def hide(self) -> None:
         """Hide the dialog, recording its size before GTK4 zeroes it.
 
@@ -543,9 +544,9 @@ class Scan(PageControls):
             device_list = self.device_list
             self._update_blacklist_button_sensitivity()
             if index > len(device_list) - 1:
-                self.combobd.hide()
-                labeld.hide()
-                self.blacklist_button.hide()
+                self.combobd.set_visible(False)
+                labeld.set_visible(False)
+                self.blacklist_button.set_visible(False)
                 self.device = None  # to make sure that the device is reloaded
                 self.get_devices()
 
@@ -662,9 +663,10 @@ class Scan(PageControls):
         self.num_reloads = 0  # num-reloads is read-only
         self.profile = combobsp.get_active_text()
 
+    @override
     def show(self, _widget: Gtk.Widget | None = None) -> None:
         """Respond to the show signal."""
-        self.framex.hide()
+        self.framex.set_visible(False)
         self._flatbed_or_duplex_callback()
         self._update_unbounded_label()
         if (
@@ -726,7 +728,7 @@ class Scan(PageControls):
             self.combobd.insert_text(i, dev.label)
 
         self.combobd.handler_unblock(self.combobd_changed_signal)
-        self.blacklist_button.show()
+        self.blacklist_button.set_visible(True)
         self._update_blacklist_button_sensitivity()
 
     def _pack_widget(
@@ -826,7 +828,7 @@ class Scan(PageControls):
                 "page-width",
             ):
                 if option in self._geometry_boxes:
-                    self._geometry_boxes[option].show()
+                    self._geometry_boxes[option].set_visible(True)
 
             self.paper = None
         else:
@@ -840,7 +842,7 @@ class Scan(PageControls):
         """Hide geometry options."""
         for option in ("tl-x", "tl-y", "br-x", "br-y", "page-height", "page-width"):
             if option in self._geometry_boxes:
-                self._geometry_boxes[option].hide()
+                self._geometry_boxes[option].set_visible(False)
 
     def _get_paper_by_geometry(self) -> str | None:
         """Return the paper size that matches the current geometry settings."""
@@ -1878,7 +1880,7 @@ def _build_profile_table(profile: Profile, options: Options, vbox: Gtk.Box) -> N
         row.set_child(hbox)
         listbox.append(row)
 
-    vbox.show()
+    vbox.set_visible(True)
 
 
 def _new_val(oldval: object, newval: object) -> bool:

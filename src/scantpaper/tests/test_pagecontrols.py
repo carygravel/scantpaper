@@ -161,16 +161,20 @@ def test_extended_pagenumber_checkbox_callback() -> None:
     # Extended numbering active
     widget.get_active.return_value = True
     _extended_pagenumber_checkbox_callback(widget, None, [page_controls])
-    page_controls.frames.hide.assert_called_once()
-    page_controls.framex.show.assert_called_once()
+    page_controls.frames.set_visible.assert_called_once()
+    assert page_controls.frames.set_visible.call_args.args == (False,)
+    page_controls.framex.set_visible.assert_called_once()
+    assert page_controls.framex.set_visible.call_args.args == (True,)
 
     # Extended numbering inactive
-    page_controls.frames.hide.reset_mock()
-    page_controls.framex.show.reset_mock()
+    page_controls.frames.set_visible.reset_mock()
+    page_controls.framex.set_visible.reset_mock()
     widget.get_active.return_value = False
     _extended_pagenumber_checkbox_callback(widget, None, [page_controls])
-    page_controls.frames.show.assert_called_once()
-    page_controls.framex.hide.assert_called_once()
+    page_controls.frames.set_visible.assert_called_once()
+    assert page_controls.frames.set_visible.call_args.args == (True,)
+    page_controls.framex.set_visible.assert_called_once()
+    assert page_controls.framex.set_visible.call_args.args == (False,)
 
 
 def test_page_controls(

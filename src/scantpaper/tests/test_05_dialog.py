@@ -78,6 +78,16 @@ def test_dialog() -> None:
     assert True, "no crash due to undefined response"
 
 
+def test_show_and_hide_set_visibility() -> None:
+    """The non-deprecated wrappers toggle the dialog's visibility."""
+    dialog = Dialog()
+    dialog.show()
+    assert dialog.get_visible()
+    dialog.hide()
+    assert not dialog.get_visible()
+    dialog.destroy()
+
+
 def test_multiple_message() -> None:
     """Test MultipleMessage."""
     dialog = MultipleMessage()

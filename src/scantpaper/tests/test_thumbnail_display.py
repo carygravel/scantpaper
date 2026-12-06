@@ -58,7 +58,7 @@ def _snapshot_render_tree(slist: Gtk.TreeView) -> Gsk.RenderNode:
     win.set_default_size(300, 400)
     win.present()
     _wait_for(
-        lambda: win.get_mapped() and slist.get_allocated_width() > 1,
+        lambda: win.get_mapped() and slist.get_width() > 1,
     )
     # let the frame clock run one paint cycle now that the widget is allocated
     _wait_for(lambda: False, timeout_ms=100)
@@ -158,7 +158,7 @@ def _realize_and_paint(slist: Gtk.TreeView) -> Gsk.RenderNode:
     win.set_default_size(300, 400)
     win.present()
     _wait_for(
-        lambda: win.get_mapped() and slist.get_allocated_width() > 1,
+        lambda: win.get_mapped() and slist.get_width() > 1,
     )
     # let the frame clock run one paint cycle now that the widget is allocated
     _wait_for(lambda: False, timeout_ms=100)

@@ -644,6 +644,8 @@ def test_drag_text_layer(mocker: pytest.MockerFixture) -> None:
     # image coordinates), so panning is free to move the offset.
     allocation = Rectangle(x=0, y=0, width=100, height=100)
     canvas.get_allocation = MagicMock(return_value=allocation)
+    canvas.get_width = MagicMock(return_value=allocation.width)
+    canvas.get_height = MagicMock(return_value=allocation.height)
     canvas._to_image_distance = MagicMock(return_value=(50, 50))
     canvas.get_scale_factor = MagicMock(return_value=1)
     page = Bbox(
@@ -699,6 +701,8 @@ def _routing_canvas(mocker: pytest.MockerFixture) -> Canvas:
     allocation = Gdk.Rectangle()
     allocation.width, allocation.height = 100, 100
     canvas.get_allocation = MagicMock(return_value=allocation)
+    canvas.get_width = MagicMock(return_value=allocation.width)
+    canvas.get_height = MagicMock(return_value=allocation.height)
     canvas.get_scale_factor = MagicMock(return_value=1)
     return canvas
 
@@ -788,6 +792,8 @@ def test_canvas_cursor_follows_tool(mocker: pytest.MockerFixture) -> None:
     allocation = Gdk.Rectangle()
     allocation.width, allocation.height = 100, 100
     canvas.get_allocation = MagicMock(return_value=allocation)
+    canvas.get_width = MagicMock(return_value=allocation.width)
+    canvas.get_height = MagicMock(return_value=allocation.height)
     canvas.get_scale_factor = MagicMock(return_value=1)
 
     # Pan over the page shows a grab cursor, and repeats are cached.
@@ -849,6 +855,8 @@ def test_canvas_set_offset_clamping() -> None:
     rect.width = 200
     rect.height = 200
     canvas_obj.get_allocation = MagicMock(return_value=rect)
+    canvas_obj.get_width = MagicMock(return_value=rect.width)
+    canvas_obj.get_height = MagicMock(return_value=rect.height)
     canvas_obj._to_image_distance = MagicMock(return_value=(200, 200))
     canvas_obj.get_scale_factor = MagicMock(return_value=1)
 
@@ -886,6 +894,8 @@ def test_canvas_scroll() -> None:
     rect.width = 200
     rect.height = 200
     canvas_obj.get_allocation = MagicMock(return_value=rect)
+    canvas_obj.get_width = MagicMock(return_value=rect.width)
+    canvas_obj.get_height = MagicMock(return_value=rect.height)
 
     # _scroll zooms around the last pointer position tracked by _motion.
     canvas_obj._motion(None, 50, 50)
@@ -2314,6 +2324,8 @@ def test_draw_bbox_full(mocker: pytest.MockerFixture) -> None:
     rect.width = 200
     rect.height = 200
     canvas.get_allocation = MagicMock(return_value=rect)
+    canvas.get_width = MagicMock(return_value=rect.width)
+    canvas.get_height = MagicMock(return_value=rect.height)
     canvas.confidence_index = ListIter()
     root = canvas.get_root_item()
 
@@ -2391,6 +2403,8 @@ def test_set_zoom_with_center_clamp(mocker: pytest.MockerFixture) -> None:
     rect.width = 200
     rect.height = 200
     canvas.get_allocation = MagicMock(return_value=rect)
+    canvas.get_width = MagicMock(return_value=rect.width)
+    canvas.get_height = MagicMock(return_value=rect.height)
     canvas._set_zoom_with_center(100, 0, 0)
     assert canvas.zoom == MAX_ZOOM
 
@@ -2408,6 +2422,8 @@ def test_draw_bbox_none_confidence(mocker: pytest.MockerFixture) -> None:
     rect.width = 200
     rect.height = 200
     canvas.get_allocation = MagicMock(return_value=rect)
+    canvas.get_width = MagicMock(return_value=rect.width)
+    canvas.get_height = MagicMock(return_value=rect.height)
     canvas.confidence_index = ListIter()
     root = canvas.get_root_item()
 
@@ -2436,6 +2452,8 @@ def test_hit_test_with_valid_state(mocker: pytest.MockerFixture) -> None:
     rect.width = 200
     rect.height = 200
     canvas.get_allocation = MagicMock(return_value=rect)
+    canvas.get_width = MagicMock(return_value=rect.width)
+    canvas.get_height = MagicMock(return_value=rect.height)
     canvas.confidence_index = ListIter()
     root = canvas.get_root_item()
 
@@ -2463,6 +2481,8 @@ def test_hit_test_nonzero_offset(mocker: pytest.MockerFixture) -> None:
     rect.width = 200
     rect.height = 200
     canvas.get_allocation = MagicMock(return_value=rect)
+    canvas.get_width = MagicMock(return_value=rect.width)
+    canvas.get_height = MagicMock(return_value=rect.height)
     canvas.confidence_index = ListIter()
     root = canvas.get_root_item()
 
@@ -2852,6 +2872,8 @@ def test_draw_bbox_more_branches(mocker: pytest.MockerFixture) -> None:
     rect.width = 200
     rect.height = 200
     canvas.get_allocation = MagicMock(return_value=rect)
+    canvas.get_width = MagicMock(return_value=rect.width)
+    canvas.get_height = MagicMock(return_value=rect.height)
     canvas.confidence_index = ListIter()
     root = canvas.get_root_item()
 
@@ -2958,6 +2980,8 @@ def test_button_pressed_released_more(mocker: pytest.MockerFixture) -> None:
     rect.width = 200
     rect.height = 200
     canvas.get_allocation = MagicMock(return_value=rect)
+    canvas.get_width = MagicMock(return_value=rect.width)
+    canvas.get_height = MagicMock(return_value=rect.height)
     canvas.confidence_index = ListIter()
     root = canvas.get_root_item()
     canvas.add_box(
@@ -3997,6 +4021,8 @@ def test_bbox_text_placement_with_baseline_coverage() -> None:
     rect.x = rect.y = 0
     rect.width = rect.height = 200
     c.get_allocation = MagicMock(return_value=rect)
+    c.get_width = MagicMock(return_value=rect.width)
+    c.get_height = MagicMock(return_value=rect.height)
     c.confidence_index = ListIter()
     root = c.get_root_item()
 
@@ -4027,6 +4053,8 @@ def test_bbox_text_placement_with_bad_baseline() -> None:
     rect.x = rect.y = 0
     rect.width = rect.height = 200
     c.get_allocation = MagicMock(return_value=rect)
+    c.get_width = MagicMock(return_value=rect.width)
+    c.get_height = MagicMock(return_value=rect.height)
     c.confidence_index = ListIter()
     root = c.get_root_item()
 
@@ -4057,6 +4085,8 @@ def test_bbox_text_placement_with_bad_baseline2() -> None:
     rect.x = rect.y = 0
     rect.width = rect.height = 200
     c.get_allocation = MagicMock(return_value=rect)
+    c.get_width = MagicMock(return_value=rect.width)
+    c.get_height = MagicMock(return_value=rect.height)
     c.confidence_index = ListIter()
     root = c.get_root_item()
 
@@ -4087,6 +4117,8 @@ def test_bbox_text_placement_with_bad_baseline3() -> None:
     rect.x = rect.y = 0
     rect.width = rect.height = 200
     c.get_allocation = MagicMock(return_value=rect)
+    c.get_width = MagicMock(return_value=rect.width)
+    c.get_height = MagicMock(return_value=rect.height)
     c.confidence_index = ListIter()
     root = c.get_root_item()
 
@@ -4117,6 +4149,8 @@ def test_bbox_text_placement_with_baseline_raises() -> None:
     rect.x = rect.y = 0
     rect.width = rect.height = 200
     c.get_allocation = MagicMock(return_value=rect)
+    c.get_width = MagicMock(return_value=rect.width)
+    c.get_height = MagicMock(return_value=rect.height)
     c.confidence_index = ListIter()
     root = c.get_root_item()
 

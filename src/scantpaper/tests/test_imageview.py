@@ -73,6 +73,8 @@ def _mock_allocation(view: ImageView, width: int, height: int) -> None:
         return rect
 
     view.get_allocation = MagicMock(side_effect=allocation)
+    view.get_width = MagicMock(side_effect=lambda: allocation().width)
+    view.get_height = MagicMock(side_effect=lambda: allocation().height)
 
 
 @pytest.fixture
@@ -350,7 +352,7 @@ def test_selector_tool(datadir: str) -> None:
         zoom_to_fit=True,
     )
     window.present()
-    window.hide()
+    window.set_visible(False)
 
     view.set_zoom(8)
     event = MockEvent(button=1, x=7, y=5)
@@ -1096,6 +1098,8 @@ def test_dragger_dnd_start(rose_png: str, mock_view: ImageView) -> None:
     alloc = Gdk.Rectangle()
     alloc.x, alloc.y, alloc.width, alloc.height = 0, 0, 100, 100
     view.get_allocation = MagicMock(return_value=alloc)
+    view.get_width = MagicMock(return_value=alloc.width)
+    view.get_height = MagicMock(return_value=alloc.height)
     view.get_scale_factor = MagicMock(return_value=1)
     dragger = Dragger(view)
     view.set_tool(dragger)
@@ -1124,6 +1128,8 @@ def test_imageview_clamping(rose_png: str) -> None:
     alloc = Gdk.Rectangle()
     alloc.x, alloc.y, alloc.width, alloc.height = 0, 0, 100, 100
     view.get_allocation = MagicMock(return_value=alloc)
+    view.get_width = MagicMock(return_value=alloc.width)
+    view.get_height = MagicMock(return_value=alloc.height)
     # Use real to_image_distance but ensure scale factor is 1
     view.get_scale_factor = MagicMock(return_value=1.0)
 
@@ -1520,6 +1526,8 @@ def test_imageview_coverage_complex(rose_png: str, mock_view: ImageView) -> None
     alloc = Gdk.Rectangle()
     alloc.x, alloc.y, alloc.width, alloc.height = 0, 0, 10, 10
     view7.get_allocation = MagicMock(return_value=alloc)
+    view7.get_width = MagicMock(return_value=alloc.width)
+    view7.get_height = MagicMock(return_value=alloc.height)
     view7.get_scale_factor = MagicMock(return_value=1.0)
 
     # Try to set offset to -100 (way past -36 which is 10 - 46)
@@ -1571,7 +1579,7 @@ def test_selection_drawing_coordinates() -> None:
     rubberband_calls = []
 
     def capture_render_background(
-        style_ctx: Gtk.StyleContext,
+        _style_ctx: Gtk.StyleContext,
         cr: object,
         x: float,
         y: float,
@@ -1579,7 +1587,7 @@ def test_selection_drawing_coordinates() -> None:
         h: float,
     ) -> None:
         del cr
-        if style_ctx.has_class(STYLE_CLASS_RUBBERBAND):
+        if view.has_css_class(STYLE_CLASS_RUBBERBAND):
             rubberband_calls.append((x, y, w, h))
 
     with (

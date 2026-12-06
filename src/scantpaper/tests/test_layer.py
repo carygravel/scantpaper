@@ -142,7 +142,7 @@ def test_layer_controls_get_sort_method_defaults_when_no_sort() -> None:
 def test_layer_controls_cancel_button_hides() -> None:
     """The cancel button hides the control bar."""
     controls = LayerControls()
-    controls.show()
+    controls.set_visible(True)
     cancel = None
     for child in list(controls.observe_children()):
         if child.get_tooltip_text() == "Cancel corrections":
@@ -225,7 +225,7 @@ def test_edit_sets_focus(mocker: pytest.MockerFixture) -> None:
 
     assert editor._current_bbox is bbox
     editor.controls.textbuffer.set_text.assert_called_with("word")
-    editor.controls.show.assert_called()
+    assert editor.controls.set_visible.call_args.args == (True,)
     editor.controls.textview.grab_focus.assert_called_once_with()
     editor.controls.textbuffer.select_range.assert_called_once_with(
         editor.controls.textbuffer.get_start_iter.return_value,
@@ -478,7 +478,7 @@ def test_edit_ignores_non_slice(mocker: pytest.MockerFixture) -> None:
 
     assert editor._current_bbox is previous
     editor.controls.textbuffer.set_text.assert_not_called()
-    editor.controls.show.assert_not_called()
+    editor.controls.set_visible.assert_not_called()
     editor.canvas.set_index_by_bbox.assert_not_called()
 
 
@@ -962,7 +962,7 @@ def test_create_with_layer(mocker: pytest.MockerFixture) -> None:
     captured_cb(result)
     editor.canvas.set_text.assert_called()
     editor.canvas.set_offset.assert_called_with(10, 20)
-    editor.canvas.show.assert_called()
+    assert editor.canvas.set_visible.call_args.args == (True,)
 
 
 def test_create_without_layer(mocker: pytest.MockerFixture) -> None:
@@ -1046,9 +1046,12 @@ def test_set_active_toggles_controls(mocker: pytest.MockerFixture) -> None:
     editor, _page, _thread, _view = make_editor(mocker)
     editor.controls = mocker.Mock()
     editor.set_active(active=True)
-    editor.controls.show.assert_called_once()
+    editor.controls.set_visible.assert_called_once()
+    assert editor.controls.set_visible.call_args.args == (True,)
+    editor.controls.set_visible.reset_mock()
     editor.set_active(active=False)
-    editor.controls.hide.assert_called_once()
+    editor.controls.set_visible.assert_called_once()
+    assert editor.controls.set_visible.call_args.args == (False,)
 
 
 def test_hiding_the_bar_closes_the_focus_zoom_popover(
@@ -1061,7 +1064,7 @@ def test_hiding_the_bar_closes_the_focus_zoom_popover(
     # GTK 4.6 corrupts state if a popover is shown on an unmapped window,
     # segfaulting a later test's main loop.
     window.present()
-    editor.controls.show()
+    editor.controls.set_visible(True)
     button = editor.controls.focus_zoom_button
     assert button is not None
     popover = button.get_popover()
