@@ -51,6 +51,21 @@ _FLOOR_ENTRIES = [
         "GTK 4.12",
     ),
     _floor("Gdk.Texture.new_for_pixbuf", "libglycin", "external"),
+    # A CSS-styled rubberband needs the computed background and border
+    # colours. Gtk.Widget.get_color arrives in GTK 4.10, and the pixbuf
+    # source needs libglycin, so these stay floor-pinned.
+    _floor("Gtk.Widget.get_style_context", "Gtk.Widget.get_color", "GTK 4.10"),
+    _floor(
+        "Gtk.render_background",
+        "Gtk.Snapshot + Gtk.Widget.get_color",
+        "GTK 4.10",
+    ),
+    _floor(
+        "Gtk.render_frame",
+        "Gtk.Snapshot + Gtk.Widget.get_color",
+        "GTK 4.10",
+    ),
+    _floor("Gdk.cairo_set_source_pixbuf", "libglycin", "external"),
 ]
 
 _TREE_SYMBOLS = [
@@ -111,13 +126,6 @@ _FOREACH_SYMBOLS = [
     "Gtk.TreeModelForeachFunc",
 ]
 
-_RENDER_SYMBOLS = [
-    "Gdk.cairo_set_source_pixbuf",
-    "Gtk.Widget.get_style_context",
-    "Gtk.render_background",
-    "Gtk.render_frame",
-]
-
 ALLOWED_DEPRECATIONS: dict[str, DeprecationEntry] = {
     entry.api: entry
     for entry in [
@@ -125,7 +133,6 @@ ALLOWED_DEPRECATIONS: dict[str, DeprecationEntry] = {
         *(_deferred(api, "tree-view-to-list-view") for api in _TREE_SYMBOLS),
         *(_deferred(api, "tree-view-to-list-view") for api in _LIST_STORE_SYMBOLS),
         *(_deferred(api, "tree-view-to-list-view") for api in _FOREACH_SYMBOLS),
-        *(_deferred(api, "cairo-render-to-snapshot") for api in _RENDER_SYMBOLS),
     ]
 }
 
