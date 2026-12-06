@@ -78,6 +78,29 @@ def test_dialog() -> None:
     assert True, "no crash due to undefined response"
 
 
+def test_action_button_response_and_default_widget() -> None:
+    """A button reports its response and can become the default widget."""
+    dialog = Dialog()
+    ok = dialog.add_button("_OK", Gtk.ResponseType.OK)
+    cancel = dialog.add_button("_Cancel", Gtk.ResponseType.CANCEL)
+
+    assert dialog.get_widget_for_response(Gtk.ResponseType.OK) is ok
+    assert dialog.get_widget_for_response(Gtk.ResponseType.CANCEL) is cancel
+    assert dialog.get_widget_for_response(Gtk.ResponseType.NONE) is None
+
+    dialog.set_default_response(Gtk.ResponseType.OK)
+    assert dialog.get_default_widget() is ok
+
+    responses = []
+    dialog.connect("response", lambda _widget, response: responses.append(response))
+    ok.emit("clicked")
+    assert responses == [Gtk.ResponseType.OK]
+
+    dialog.set_default_response(Gtk.ResponseType.NONE)
+    assert dialog.get_default_widget() is ok
+    dialog.destroy()
+
+
 def test_show_and_hide_set_visibility() -> None:
     """The non-deprecated wrappers toggle the dialog's visibility."""
     dialog = Dialog()
@@ -252,10 +275,28 @@ def test_pad_action_area_empty() -> None:
     dialog.destroy()
 
 
+def test_pad_action_area_without_outer_child() -> None:
+    """A dialog with no child at all is left alone."""
+    dialog = MagicMock()
+    dialog.get_first_child.return_value = None
+
+    pad_action_area(cast("Gtk.Dialog", dialog))
+
+
+def test_pad_action_area_without_content() -> None:
+    """A dialog whose outer box has no content child is left alone."""
+    dialog = MagicMock()
+    dialog.get_first_child.return_value = Gtk.Box()
+
+    pad_action_area(cast("Gtk.Dialog", dialog))
+
+
 def test_pad_action_area_without_action_box() -> None:
     """A dialog without an action box is left alone."""
+    outer = Gtk.Box()
+    outer.append(Gtk.Box())
     dialog = MagicMock()
-    dialog.get_content_area.return_value = Gtk.Box()
+    dialog.get_first_child.return_value = outer
 
     pad_action_area(cast("Gtk.Dialog", dialog))
 
@@ -269,7 +310,7 @@ def test_pad_action_area_without_action_area() -> None:
     parent.append(action_box)
 
     dialog = MagicMock()
-    dialog.get_content_area.return_value = content
+    dialog.get_first_child.return_value = parent
 
     pad_action_area(cast("Gtk.Dialog", dialog))
 

@@ -15,6 +15,7 @@ import gi
 import pytest
 
 from scantpaper import helpers
+from scantpaper.dialog import Dialog
 from scantpaper.helpers import (
     PROCESS_FAILED,
     Proc,
@@ -525,9 +526,9 @@ def test_configure_fractional_spinbutton_focus_leave_commits() -> None:
 
 def test_run_dialog_returns_response() -> None:
     """run_dialog runs a nested main loop until the dialog responds."""
-    dialog = Gtk.Dialog()
+    dialog = Dialog()
     dialog.add_button("OK", Gtk.ResponseType.OK)
-    GLib.timeout_add(0, dialog.response, Gtk.ResponseType.OK)
+    GLib.timeout_add(0, dialog.emit, "response", Gtk.ResponseType.OK)
     try:
         assert run_dialog(dialog) == Gtk.ResponseType.OK
     finally:

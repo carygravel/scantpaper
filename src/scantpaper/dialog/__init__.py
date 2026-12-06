@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import re
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING, ClassVar, cast
 
 import gi
 from typing_extensions import override
@@ -42,7 +42,7 @@ def pad_content_area(content: Gtk.Box) -> None:
     content.set_margin_end(DIALOG_CONTENT_MARGIN)
 
 
-def pad_action_area(dialog: Gtk.Dialog) -> None:
+def pad_action_area(dialog: Gtk.Dialog | Dialog) -> None:
     """Inset and space a dialog's action buttons.
 
     GTK3 took the action area's inset and the gap between its buttons from
@@ -53,8 +53,16 @@ def pad_action_area(dialog: Gtk.Dialog) -> None:
     A joined, homogeneous action area - the bar a message dialog presents -
     keeps its presentation. An empty action area is left alone so a dialog
     without action buttons does not gain blank space.
+
+    The action area is found from the window's first child rather than
+    ``Gtk.Dialog.get_content_area``, which is deprecated.
     """
-    content = dialog.get_content_area()
+    outer = dialog.get_first_child()
+    if outer is None:
+        return
+    content = outer.get_first_child()
+    if content is None:
+        return
     action_box = content.get_next_sibling()
     if action_box is None:
         return
@@ -77,8 +85,14 @@ def pad_action_area(dialog: Gtk.Dialog) -> None:
     action_area.set_margin_end(DIALOG_CONTENT_MARGIN)
 
 
-class Dialog(Gtk.Dialog):
-    """subclass Gtk.Dialog to add some boilerplate."""
+class Dialog(Gtk.Window):
+    """A Gtk.Window with a content area and an action area."""
+
+    __gsignals__: ClassVar[
+        dict[str, tuple[GObject.SignalFlags, object, tuple[object, ...]]]
+    ] = {
+        "response": (GObject.SignalFlags.RUN_FIRST, None, (int,)),
+    }
 
     hide_on_delete = GObject.Property(
         type=bool,
@@ -89,6 +103,59 @@ class Dialog(Gtk.Dialog):
     page_range = GObject.Property(
         type=str, default="selected", nick="page-range", blurb="Either selected or all"
     )
+
+    def __init__(self, *args: object, **kwargs: object) -> None:
+        """Build the content area and the action area."""
+        super().__init__(*args, **kwargs)
+        self._content = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        self._action_box = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        self._action_area = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL)
+        self._action_area.set_halign(Gtk.Align.END)
+        self._action_box.append(self._action_area)
+        outer = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+        outer.append(self._content)
+        outer.append(self._action_box)
+        self.set_child(outer)
+        self._buttons: dict[int, Gtk.Button] = {}
+        pad_content_area(self._content)
+
+        self.connect("close-request", self._on_close_request)
+        self._key_controller = Gtk.EventControllerKey()
+        self._key_controller.connect("key-pressed", self._on_key_pressed)
+        self.add_controller(self._key_controller)
+
+    def get_content_area(self) -> Gtk.Box:
+        """Return the box that holds the dialog's content."""
+        return self._content
+
+    def add_button(self, text: str, response_id: int) -> Gtk.Button:
+        """Add an action button that emits *response_id* when clicked."""
+        button = Gtk.Button(label=text)
+        button.set_use_underline(True)
+        button.set_receives_default(True)
+        button.connect("clicked", lambda _button: self.response(response_id))
+        self._action_area.append(button)
+        self._buttons[response_id] = button
+        return button
+
+    def add_buttons(self, *args: object) -> None:
+        """Add buttons from alternating label and response-id arguments."""
+        for i in range(0, len(args), 2):
+            self.add_button(cast("str", args[i]), cast("int", args[i + 1]))
+
+    def set_default_response(self, response_id: int) -> None:
+        """Activate the button for *response_id* when Enter is pressed."""
+        button = self._buttons.get(response_id)
+        if button is not None:
+            self.set_default_widget(button)
+
+    def get_widget_for_response(self, response_id: int) -> Gtk.Widget | None:
+        """Return the button added for *response_id*, if any."""
+        return self._buttons.get(response_id)
+
+    def response(self, response_id: int) -> None:
+        """Emit the ``response`` signal for *response_id*."""
+        self.emit("response", response_id)
 
     def show(self) -> None:
         """Show the dialog without the deprecated ``Gtk.Widget.show``."""
@@ -122,20 +189,6 @@ class Dialog(Gtk.Dialog):
                 self.destroy()
             return True
         return False
-
-    def __init__(self, *args: object, **kwargs: object) -> None:
-        """Initialise ."""
-        super().__init__(*args, **kwargs)
-
-        # Inset the content from the window edge and space the blocks appended
-        # to it. GTK3 took the inset from the theme; GTK4 does not, and a
-        # Gtk.Box spaces its children by 0, so both are set here.
-        pad_content_area(self.get_content_area())
-
-        self.connect("close-request", self._on_close_request)
-        self._key_controller = Gtk.EventControllerKey()
-        self._key_controller.connect("key-pressed", self._on_key_pressed)
-        self.add_controller(self._key_controller)
 
     def add_page_range(self) -> None:
         """Add a frame and radio buttons to content area."""

@@ -86,9 +86,7 @@ class EntryCompletion(Gtk.Entry):
         """Refresh the suggestions when the text changes."""
         self._refresh_matches()
 
-    def _on_row_activated(
-        self, _listbox: Gtk.ListBox, row: Gtk.ListBoxRow
-    ) -> None:
+    def _on_row_activated(self, _listbox: Gtk.ListBox, row: Gtk.ListBoxRow) -> None:
         """Insert the clicked suggestion."""
         label = row.get_child()
         if isinstance(label, Gtk.Label):

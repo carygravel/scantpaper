@@ -18,7 +18,7 @@ import gi
 from scantpaper import config
 from scantpaper.comboboxtext import ComboBoxText
 from scantpaper.const import _LOCAL_TZ, ASTERISK, DIALOG_ROW_SPACING, EMPTY, EMPTY_LIST
-from scantpaper.dialog import pad_action_area, pad_content_area
+from scantpaper.dialog import Dialog, pad_action_area, pad_content_area
 from scantpaper.dialog.importhocr import ImportHocrDialog
 from scantpaper.dialog.save import Save as SaveDialog
 from scantpaper.helpers import (
@@ -53,7 +53,7 @@ def file_exists(chooser: Gtk.FileChooser, filename: str) -> bool:
         chooser.set_file(Gio.File.new_for_path(filename))
 
         # Give the name change a chance to take effect
-        GLib.idle_add(lambda: chooser.response(Gtk.ResponseType.OK))
+        GLib.idle_add(lambda: chooser.emit("response", Gtk.ResponseType.OK))
         return True
 
     return False
@@ -160,7 +160,7 @@ class FileMenuMixins:
     def _select_pagerange_callback(
         self, info: dict[str, object]
     ) -> tuple[int, int] | tuple[None, None]:
-        dialog = Gtk.Dialog(
+        dialog = Dialog(
             title=_("Pages to extract"),
             transient_for=self,
             modal=True,

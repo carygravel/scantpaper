@@ -1697,7 +1697,7 @@ def _option_value_message(opt: Option, curval: object, val: object) -> str:
 
 
 def _save_profile_callback(_widget: Gtk.Button, parent: Scan) -> None:
-    dialog = Gtk.Dialog(
+    dialog = Dialog(
         title=_("Name of scan profile"),
         transient_for=parent,
         destroy_with_parent=True,
@@ -1722,7 +1722,7 @@ def _save_profile_callback(_widget: Gtk.Button, parent: Scan) -> None:
             if not re.search(r"^\s*$", name, re.MULTILINE | re.DOTALL | re.VERBOSE):
                 if name in parent.profiles:
                     warning = _("Profile '%s' exists. Overwrite?") % (name)
-                    dialog2 = Gtk.Dialog(
+                    dialog2 = Dialog(
                         title=warning,
                         transient_for=dialog,
                         destroy_with_parent=True,
@@ -1765,7 +1765,7 @@ def _edit_profile_callback(_widget: Gtk.Button, parent: Scan) -> None:
         msg = _('Editing scan profile "%s"') % (name)
         profile = parent.profiles[name]
 
-    dialog = Gtk.Dialog(
+    dialog = Dialog(
         title=msg,
         transient_for=parent,
         destroy_with_parent=True,

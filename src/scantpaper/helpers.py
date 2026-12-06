@@ -17,7 +17,7 @@ from typing import TYPE_CHECKING, Any, cast
 import gi
 
 from scantpaper.const import DIALOG_ROW_SPACING, EMPTY, FRACTIONAL_DIGITS
-from scantpaper.dialog import MultipleMessage
+from scantpaper.dialog import Dialog, MultipleMessage
 from scantpaper.i18n import _
 
 gi.require_version("Gtk", "4.0")
@@ -503,7 +503,7 @@ def expand_metadata_pattern(**kwargs: object) -> str:
     return cast("str", (kwargs["template"]))
 
 
-def run_dialog(dialog: Gtk.Dialog) -> int | None:
+def run_dialog(dialog: Gtk.Dialog | Dialog) -> int | None:
     """Run a modal dialog synchronously, returning its response id.
 
     Gtk.Dialog.run() was removed in GTK4. GTK3 implemented run() as a nested

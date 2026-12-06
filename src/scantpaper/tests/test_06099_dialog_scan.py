@@ -729,7 +729,7 @@ class TestScanDialog:
         parent.available_scan_options = MockOptions([])
 
         with (
-            unittest.mock.patch("scantpaper.dialog.scan.Gtk.Dialog") as mockdialogclass,
+            unittest.mock.patch("scantpaper.dialog.scan.Dialog") as mockdialogclass,
             unittest.mock.patch("scantpaper.dialog.scan.Gtk.Label"),
             unittest.mock.patch("scantpaper.dialog.scan._build_profile_table"),
             unittest.mock.patch(
@@ -759,7 +759,7 @@ class TestScanDialog:
         parent.set_profile = unittest.mock.Mock()
 
         with (
-            unittest.mock.patch("scantpaper.dialog.scan.Gtk.Dialog") as mockdialogclass,
+            unittest.mock.patch("scantpaper.dialog.scan.Dialog") as mockdialogclass,
             unittest.mock.patch("scantpaper.dialog.scan.Gtk.Label"),
             unittest.mock.patch("scantpaper.dialog.scan._build_profile_table"),
             unittest.mock.patch(
@@ -783,7 +783,7 @@ class TestScanDialog:
         parent.set_current_scan_options = unittest.mock.Mock()
 
         with (
-            unittest.mock.patch("scantpaper.dialog.scan.Gtk.Dialog") as mockdialogclass,
+            unittest.mock.patch("scantpaper.dialog.scan.Dialog") as mockdialogclass,
             unittest.mock.patch("scantpaper.dialog.scan.Gtk.Label"),
             unittest.mock.patch("scantpaper.dialog.scan._build_profile_table"),
             unittest.mock.patch(

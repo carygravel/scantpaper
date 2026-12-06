@@ -130,9 +130,7 @@ def _prepared(
     mocker.patch.object(entry, "has_focus", return_value=True)
     mocker.patch.object(entry._popover, "popup")
     popdown = mocker.patch.object(entry._popover, "popdown")
-    get_visible = mocker.patch.object(
-        entry._popover, "get_visible", return_value=True
-    )
+    get_visible = mocker.patch.object(entry._popover, "get_visible", return_value=True)
     entry.add_to_suggestions(["one", "two", "three"])
     entry.set_text("o")
     return entry, cast("MagicMock", popdown), cast("MagicMock", get_visible)

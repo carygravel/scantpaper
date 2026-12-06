@@ -22,6 +22,7 @@ from scantpaper.const import (
 )
 from scantpaper.dependencies import DEPS
 from scantpaper.dialog import (
+    Dialog,
     filter_message,
     pad_action_area,
     pad_content_area,
@@ -165,7 +166,7 @@ class SessionMixins:
                 )
             return
 
-        dialog = Gtk.Dialog(
+        dialog = Dialog(
             title=_("Crashed sessions"),
             transient_for=self,
             modal=True,

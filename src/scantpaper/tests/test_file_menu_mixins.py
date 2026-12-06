@@ -601,7 +601,6 @@ class TestFileMenuMixins:
     ) -> None:
         """Test _select_pagerange_callback returns correct range on OK."""
         mock_dialog = unittest.mock.Mock()
-        mock_gtk.Dialog.return_value = mock_dialog
         mock_spinbuttonf = unittest.mock.Mock()
         mock_spinbuttonf.get_value.return_value = 1
         mock_spinbuttonl = unittest.mock.Mock()
@@ -614,6 +613,9 @@ class TestFileMenuMixins:
         mock_dialog.get_content_area.return_value = vbox
 
         with (
+            unittest.mock.patch(
+                "scantpaper.file_menu_mixins.Dialog", return_value=mock_dialog
+            ),
             unittest.mock.patch(
                 "scantpaper.file_menu_mixins.run_dialog",
                 return_value=mock_gtk.ResponseType.OK,
@@ -635,11 +637,15 @@ class TestFileMenuMixins:
     ) -> None:
         """Test _select_pagerange_callback returns None on cancel."""
         mock_dialog = unittest.mock.Mock()
-        mock_gtk.Dialog.return_value = mock_dialog
 
-        with unittest.mock.patch(
-            "scantpaper.file_menu_mixins.run_dialog",
-            return_value=mock_gtk.ResponseType.CANCEL,
+        with (
+            unittest.mock.patch(
+                "scantpaper.file_menu_mixins.Dialog", return_value=mock_dialog
+            ),
+            unittest.mock.patch(
+                "scantpaper.file_menu_mixins.run_dialog",
+                return_value=mock_gtk.ResponseType.CANCEL,
+            ),
         ):
             first, last = app._select_pagerange_callback({"pages": 10})
 

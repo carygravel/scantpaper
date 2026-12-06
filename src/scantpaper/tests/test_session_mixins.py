@@ -456,7 +456,7 @@ def test_show_crashed_sessions_restore(
     mock_release = mocker.patch.object(
         mock_session_window, "_release_crashed_session_locks"
     )
-    mocker.patch("scantpaper.session_mixins.Gtk.Dialog")
+    mocker.patch("scantpaper.session_mixins.Dialog")
     mocker.patch("scantpaper.session_mixins.Gtk.Label")
     mocker.patch("scantpaper.session_mixins.pad_action_area")
     mocker.patch("scantpaper.session_mixins.pad_content_area")
@@ -483,7 +483,7 @@ def test_show_crashed_sessions_discard(
     mock_release = mocker.patch.object(
         mock_session_window, "_release_crashed_session_locks"
     )
-    mocker.patch("scantpaper.session_mixins.Gtk.Dialog")
+    mocker.patch("scantpaper.session_mixins.Dialog")
     mocker.patch("scantpaper.session_mixins.Gtk.Label")
     mocker.patch("scantpaper.session_mixins.pad_action_area")
     mocker.patch("scantpaper.session_mixins.pad_content_area")
@@ -512,7 +512,7 @@ def test_show_crashed_sessions_cancel(
     mock_release = mocker.patch.object(
         mock_session_window, "_release_crashed_session_locks"
     )
-    mocker.patch("scantpaper.session_mixins.Gtk.Dialog")
+    mocker.patch("scantpaper.session_mixins.Dialog")
     mocker.patch("scantpaper.session_mixins.Gtk.Label")
     mocker.patch("scantpaper.session_mixins.pad_action_area")
     mocker.patch("scantpaper.session_mixins.pad_content_area")
@@ -564,7 +564,7 @@ def test_show_crashed_sessions_releases_on_error(
     mock_release = mocker.patch.object(
         mock_session_window, "_release_crashed_session_locks"
     )
-    mocker.patch("scantpaper.session_mixins.Gtk.Dialog")
+    mocker.patch("scantpaper.session_mixins.Dialog")
     mocker.patch("scantpaper.session_mixins.Gtk.Label")
     mocker.patch("scantpaper.session_mixins.pad_action_area")
     mocker.patch("scantpaper.session_mixins.pad_content_area")

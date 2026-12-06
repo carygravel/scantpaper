@@ -85,7 +85,7 @@ def test_edit_profile_dialog(
     parent.current_scan_options = Profile()
     dialog_mock = MagicMock()
     patch_dialog = mocker.patch(
-        "scantpaper.dialog.scan.Gtk.Dialog", return_value=dialog_mock
+        "scantpaper.dialog.scan.Dialog", return_value=dialog_mock
     )
     mock_pad = mocker.patch("scantpaper.dialog.scan.pad_content_area")
     mocker.patch("scantpaper.dialog.scan.run_dialog", return_value=Gtk.ResponseType.OK)

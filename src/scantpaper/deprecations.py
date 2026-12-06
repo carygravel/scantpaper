@@ -111,14 +111,6 @@ _FOREACH_SYMBOLS = [
     "Gtk.TreeModelForeachFunc",
 ]
 
-_DIALOG_SYMBOLS = [
-    "Gtk.Dialog.add_button",
-    "Gtk.Dialog.get_content_area",
-    "Gtk.Dialog.get_widget_for_response",
-    "Gtk.Dialog.response",
-    "Gtk.Dialog.set_default_response",
-]
-
 _RENDER_SYMBOLS = [
     "Gdk.cairo_set_source_pixbuf",
     "Gtk.Widget.get_style_context",
@@ -131,15 +123,8 @@ ALLOWED_DEPRECATIONS: dict[str, DeprecationEntry] = {
     for entry in [
         *_FLOOR_ENTRIES,
         *(_deferred(api, "tree-view-to-list-view") for api in _TREE_SYMBOLS),
-        *(
-            _deferred(api, "tree-view-to-list-view")
-            for api in _LIST_STORE_SYMBOLS
-        ),
-        *(
-            _deferred(api, "tree-view-to-list-view")
-            for api in _FOREACH_SYMBOLS
-        ),
-        *(_deferred(api, "dialog-to-window") for api in _DIALOG_SYMBOLS),
+        *(_deferred(api, "tree-view-to-list-view") for api in _LIST_STORE_SYMBOLS),
+        *(_deferred(api, "tree-view-to-list-view") for api in _FOREACH_SYMBOLS),
         *(_deferred(api, "cairo-render-to-snapshot") for api in _RENDER_SYMBOLS),
     ]
 }
