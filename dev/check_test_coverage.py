@@ -33,9 +33,10 @@ TEST_ROOTS = (
     REPO_ROOT / "dev" / "tests",
 )
 
-# Partial branches in test code at adoption. Ratchet this DOWN as branches are
-# exercised; raise it only when a defensive branch is deliberately added.
-PARTIAL_BRANCH_BASELINE = 85
+# Partial branches in test code at the current ratchet. Ratchet this DOWN as
+# branches are exercised; raise it only when a defensive branch is deliberately
+# added.
+PARTIAL_BRANCH_BASELINE = 84
 
 
 class AuditResult(NamedTuple):

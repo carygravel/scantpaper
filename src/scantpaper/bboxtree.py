@@ -592,7 +592,7 @@ def _prune_empty_branches(boxes: list[BBox]) -> None:
             if len(child["contents"]) == 0:
                 del child["contents"]
 
-        if len(boxes) > 0 and is_empty_branch(
+        if is_empty_branch(
             has_text="text" in child, has_descendants="contents" in child
         ):
             del boxes[i]
@@ -1000,27 +1000,6 @@ def _crop_axis(
     if text1 > crop2 or text2 < crop1:
         return None, None
 
-    # crop inside edges of box
-    # The equality cases fall through to the branches below and produce the
-    # same result, so relaxing either comparison is equivalent.
-    # gremlin: pardon[equivalent] boundaries give the same result
-    if text1 <= crop1 and text2 >= crop2:
-        text1 = 0
-        text2 = crop2 - crop1
-
-    # crop outside edges of box
-    elif text1 >= crop1 and text2 <= crop2:
-        text1 -= crop1
-        text2 -= crop1
-
-    # crop over 2nd edge of box
-    elif crop1 <= text2 <= crop2:
-        text1 = 0
-        text2 -= crop1
-
-    # crop over 1st edge of box
-    else:
-        text1 -= crop1
-        text2 = crop2 - crop1
-
-    return text1, text2
+    # Clamp the box to the crop window. A box touching an edge keeps a
+    # zero-width span there instead of being dropped.
+    return max(text1, crop1) - crop1, min(text2, crop2) - crop1

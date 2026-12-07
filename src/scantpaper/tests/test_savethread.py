@@ -50,6 +50,7 @@ from scantpaper.savethread import (
     _pdfa_image_compression,
     _post_save_hook,
     _restore_bilevel_g4,
+    _restore_inline_bilevel_g4,
     _set_timestamp,
     _without_ligature_shaping,
     get_progressbar_class,
@@ -229,8 +230,10 @@ def test_save_pdf_cancelled_during_text_embed_raises(
     with (
         patch.object(mock_thread_instance, "_assemble_pdf", return_value=[]),
         patch.object(
-            mock_thread_instance, "_embed_text_layer", side_effect=cancel_during_embed
-        ),
+            mock_thread_instance,
+            "_embed_text_layer",
+            side_effect=cancel_during_embed,
+        ) as mock_embed,
         patch.object(mock_thread_instance, "_maybe_convert_to_jbig2") as mock_jbig2,
         patch.object(mock_thread_instance, "_finalize_pdf") as mock_finalize,
         patch.object(mock_thread_instance, "do_set_saved") as mock_set_saved,
@@ -238,6 +241,7 @@ def test_save_pdf_cancelled_during_text_embed_raises(
     ):
         mock_thread_instance.do_save_pdf(request)
 
+    assert mock_embed.call_args.kwargs["has_lossless"] is False
     mock_jbig2.assert_not_called()
     mock_finalize.assert_not_called()
     mock_set_saved.assert_not_called()
@@ -406,10 +410,13 @@ def test_save_pdf_metadata_fixup_failure_is_non_fatal(
         mock_post_save.assert_called_once()
 
 
+@pytest.mark.parametrize("estimated_size", [_2GIB, _2GIB + 1])
 def test_save_pdf_rejects_oversized_output(
-    mock_thread_instance: MockSaveThread, mock_page_instance: MagicMock
+    mock_thread_instance: MockSaveThread,
+    mock_page_instance: MagicMock,
+    estimated_size: int,
 ) -> None:
-    """Test save_pdf rejects output exceeding 2 GiB with RuntimeError."""
+    """Test save_pdf rejects output at or above 2 GiB with RuntimeError."""
     mock_thread_instance.mock_pages[1] = mock_page_instance
 
     options = {
@@ -433,7 +440,7 @@ def test_save_pdf_rejects_oversized_output(
         patch("scantpaper.savethread.pathlib.Path") as mock_path,
         patch(
             "scantpaper.savethread._estimate_page_pdf_size",
-            return_value=_2GIB + 1,
+            return_value=estimated_size,
         ),
     ):
         mock_tempdir.return_value.__enter__.return_value = "/tmp/tempdir"
@@ -905,6 +912,9 @@ def test_user_defined_batch_no_changes(
         ]
         assert any(info.info.get("type") == "user-message" for info in infos), (
             "no-changes user message emitted"
+        )
+        assert not any(info.info.get("type") == "message" for info in infos), (
+            "empty stderr must not emit a message"
         )
 
 
@@ -1378,11 +1388,13 @@ def test_savethread_progressbar_basic() -> None:
     # Test update with increment
     progressbar.update(n=5)
     assert progressbar.current == 5
+    mock_request.data.assert_any_call(0.5)
     mock_request.data.assert_called_with("Test operation")
 
     # Test update with completed value
     progressbar.update(completed=8)
     assert progressbar.current == 8
+    mock_request.data.assert_any_call(0.8)
     mock_request.data.assert_called_with("Test operation")
 
 
@@ -2133,6 +2145,15 @@ def test_restore_bilevel_g4_noop_without_images(temp_pdf: object) -> None:
         assert len(pdf.pages) == 1, "blank page still present"
 
 
+def test_restore_inline_bilevel_g4_reports_no_change_for_blank_page(
+    tmp_path: pathlib.Path,
+) -> None:
+    """A page with no inline images is not reported as changed."""
+    with pikepdf.Pdf.new() as pdf:
+        pdf.add_blank_page(page_size=(200, 200))
+        assert _restore_inline_bilevel_g4(pdf, pdf.pages[0], tmp_path) is False
+
+
 def test_jbig2_options_expose_fields_ocrmypdf_reads() -> None:
     """The options namespace must satisfy OCRmyPDF's optimize pass.
 
@@ -2251,6 +2272,39 @@ def test_assemble_pdf_jpeg_fallback_is_not_lossless(
         thread._assemble_pdf(tmp_path, options, request, metadata={})
 
     assert thread._saw_lossless_image is False
+
+
+def test_assemble_pdf_writes_no_sidecar_without_text_layer(
+    tmp_path: pathlib.Path,
+) -> None:
+    """A page without a text layer produces no hOCR sidecar files."""
+
+    class OnePageThread(MockSaveThread):
+        """MockSaveThread returning one page with no text layer."""
+
+        @override
+        def get_page(self, page_id: int | None = None, **kwargs: object) -> Page:
+            del page_id, kwargs
+            page = Page(image_object=Image.new("RGB", (8, 8)))
+            page.resolution = (300, 300, "PixelsPerInch")
+            return page
+
+    thread = OnePageThread()
+    options = {
+        "dir": str(tmp_path),
+        "path": str(tmp_path / "output.pdf"),
+        "list_of_pages": [1],
+        "options": {"compression": "auto"},
+    }
+    request = MagicMock()
+    request.data = MagicMock()
+    request.args = (options,)
+
+    with patch("scantpaper.savethread.img2pdf.convert", return_value=b"pdf_data"):
+        thread._assemble_pdf(tmp_path, options, request, metadata={})
+
+    assert not list(tmp_path.glob("*_ocr_hocr.hocr"))
+    assert not list(tmp_path.glob("*_hocr.json"))
 
 
 def test_estimate_page_pdf_size_uses_pixels_for_bilevel() -> None:
