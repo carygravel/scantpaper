@@ -373,9 +373,29 @@ def test_selection_mode_and_scroll() -> None:
         assert slist.get_drop_index(0, 10000) is None or True
         assert slist.get_drop_index(5, 5) is None or True
         view = slist._view
+        unknown_view = SimpleNamespace(
+            measure=lambda *_args: (0, 100, 0, 0),
+            scroll_to=MagicMock(),
+        )
+        slist._view = unknown_view
+        slist.scroll_to_row(0)
+        unknown_view.scroll_to.assert_not_called()
         slist._view = SimpleNamespace(measure=lambda *_args: (0, 100, 0, 0))
         slist.scroll_to_row(0)
         slist._view = view
+    finally:
+        window.destroy()
+
+
+def test_scroll_to_row_headerless_list() -> None:
+    """A headerless ListView scrolls with its own scroll_to signature."""
+    slist = SimpleList(col1="text")
+    slist.data.append(["row"])
+    slist.set_headers_visible(visible=False)
+    assert isinstance(slist._view, Gtk.ListView)
+    window = _present(slist)
+    try:
+        slist.scroll_to_row(0)
     finally:
         window.destroy()
 

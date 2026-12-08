@@ -371,13 +371,19 @@ class SimpleList(Gtk.Box):
 
     def scroll_to_row(self, index: int) -> None:
         """Scroll the row at *index* into view."""
-        if hasattr(self._view, "scroll_to"):
-            self._view.scroll_to(index, None, Gtk.ListScrollFlags.NONE, None)
+        view = self._view
+        if not hasattr(view, "scroll_to"):
+            self._scroll_to_row_fallback(index)
             return
-        self._scroll_to_row_fallback(index)
+        if isinstance(view, Gtk.ColumnView):
+            view.scroll_to(index, None, Gtk.ListScrollFlags.NONE, None)
+        elif isinstance(view, Gtk.ListView):
+            view.scroll_to(index, Gtk.ListScrollFlags.NONE, None)
+        else:
+            self._scroll_to_row_fallback(index)
 
     def _scroll_to_row_fallback(self, index: int) -> None:
-        """Scroll the row into view on toolkits without ColumnView.scroll_to."""
+        """Scroll the row into view when the list widget lacks scroll_to()."""
         scroll = self._scrolled_window()
         count = len(self._store)
         if scroll is None or count == 0:

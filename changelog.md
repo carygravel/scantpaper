@@ -6,6 +6,10 @@
   as the Ricoh SP C261SFNw, mark `adf-justification-x` as inactive once the
   ADF is selected. The inactive option is now left unread and its widget
   stays disabled, so the remaining scan options still refresh normally.
+* Selecting a page no longer raises a `TypeError` on GTK 4.12 and newer, so
+  the selected page is displayed again. The thumbnail list and headed lists
+  now call the scrolling method belonging to the widget that renders them;
+  toolkits before GTK 4.12 keep the adjustment-based fallback. Closes #121
 
 
 ## 4.1.0 (2026-12-05)
