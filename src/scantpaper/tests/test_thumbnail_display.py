@@ -86,6 +86,56 @@ def thumbnail_list(
     return slist
 
 
+@pytest.fixture
+def two_page_thumbnail_list(
+    rose_png: str,
+    rose_jpg: str,
+    temp_db: object,
+    import_in_mainloop: Callable[[object, list[str]], None],
+) -> Document:
+    """Return a document containing two generated thumbnails."""
+    slist = Document(db=temp_db.name)
+    import_in_mainloop(slist, [rose_png, rose_jpg])
+    return slist
+
+
+def _entry_texts(slist: Gtk.Widget) -> list[str]:
+    """Return the text of every entry in the widget tree."""
+    texts: list[str] = []
+
+    def walk(widget: Gtk.Widget) -> None:
+        if isinstance(widget, Gtk.Entry):
+            texts.append(widget.get_text())
+        child = widget.get_first_child()
+        while child is not None:
+            walk(child)
+            child = child.get_next_sibling()
+
+    walk(slist)
+    return texts
+
+
+def test_page_numbers_repaint_after_renumber(
+    two_page_thumbnail_list: Document,
+) -> None:
+    """The thumbnail list repaints renumbered page numbers 1..n."""
+    slist = two_page_thumbnail_list
+    assert [row[0] for row in slist.data] == [1, 2]
+    win = Gtk.Window()
+    win.set_child(slist)
+    win.set_default_size(300, 400)
+    win.present()
+    _wait_for(lambda: win.get_mapped() and slist.get_width() > 1)
+    try:
+        assert _entry_texts(slist) == ["1", "2"]
+        del slist.data[0]
+        slist.renumber()
+        _wait_for(lambda: _entry_texts(slist) == ["1"])
+        assert _entry_texts(slist) == ["1"]
+    finally:
+        win.destroy()
+
+
 def test_thumbnail_generates_at_expected_size(thumbnail_list: Document) -> None:
     """The stylesheet and generated pixbuf agree on the thumbnail size."""
     provider = _attach_thumbnail_css()

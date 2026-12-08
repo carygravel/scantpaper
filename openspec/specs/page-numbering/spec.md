@@ -26,6 +26,12 @@ numbers SHALL be re-derived from the new positions so that numbers are exactly
 - **THEN** every page SHALL be renumbered so that number equals position in the
   new order
 
+#### Scenario: Renumbering repaints the displayed numbers
+- **WHEN** pages are renumbered after a delete, insert, paste or reorder
+- **THEN** the page-number column SHALL display the new 1..n numbers
+  immediately, without requiring another action to refresh it
+- **AND** the current page selection SHALL be preserved
+
 ### Requirement: Page number is derived, not stored
 The page number SHALL be derived from the page's position when displayed. No
 page number SHALL be persisted in document storage.

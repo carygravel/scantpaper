@@ -3,11 +3,50 @@
 from __future__ import annotations
 
 import json
+from typing import TYPE_CHECKING
 
+import gi
 import pytest
 
 from scantpaper.const import A4_HEIGHT_MM, A4_WIDTH_MM
 from scantpaper.dialog.paperlist import PaperList
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
+
+gi.require_version("Gtk", "4.0")
+from gi.repository import GLib, Gtk  # noqa: E402
+
+
+def _wait_for(condition: Callable[[], bool], timeout_ms: int = 2000) -> None:
+    """Run the main loop until *condition* returns True or the timeout expires."""
+    loop = GLib.MainLoop()
+    GLib.timeout_add(timeout_ms, loop.quit)
+
+    def check() -> bool:
+        if condition():
+            loop.quit()
+            return False
+        return True
+
+    GLib.idle_add(check)
+    loop.run()
+
+
+def _entries(widget: Gtk.Widget) -> list[Gtk.Entry]:
+    """Return every entry in the widget tree."""
+    found: list[Gtk.Entry] = []
+
+    def walk(current: Gtk.Widget) -> None:
+        if isinstance(current, Gtk.Entry):
+            found.append(current)
+        child = current.get_first_child()
+        while child is not None:
+            walk(child)
+            child = child.get_next_sibling()
+
+    walk(widget)
+    return found
 
 
 def test_paperlist() -> None:
@@ -47,6 +86,29 @@ def test_paperlist() -> None:
     plist.select([0])
     with pytest.raises(IndexError):
         plist.do_remove_clicked()
+
+
+def test_duplicate_name_rename_repaints_entry() -> None:
+    """A duplicate-name rename updates the presented name entry."""
+    plist = PaperList({"A4": {"x": A4_WIDTH_MM, "y": A4_HEIGHT_MM, "l": 0, "t": 0}})
+    plist.data.append(["A4", A4_WIDTH_MM, A4_HEIGHT_MM, 0, 0, "mm"])
+    plist.get_model().connect("items-changed", plist.do_paper_sizes_row_changed)
+    window = Gtk.Window()
+    window.set_child(plist)
+    window.set_default_size(600, 400)
+    window.present()
+    _wait_for(lambda: window.get_mapped() and plist.get_width() > 1)
+    # let the frame clock run one paint cycle now that the widget is allocated
+    _wait_for(lambda: False, timeout_ms=50)
+    try:
+        names = [entry for entry in _entries(plist) if entry.get_text() == "A4"]
+        assert len(names) == 2, "both rows show the duplicate name"
+        names[-1].emit("activate")
+        _wait_for(lambda: names[-1].get_text() == "A4 (2)")
+        assert names[-1].get_text() == "A4 (2)"
+        assert plist.data[1][0] == "A4 (2)"
+    finally:
+        window.destroy()
 
 
 def test_remove_paper_empty(mocker: pytest.MockerFixture) -> None:

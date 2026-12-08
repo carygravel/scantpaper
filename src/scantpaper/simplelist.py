@@ -42,6 +42,12 @@ def _coerce(typ: type, value: object) -> object:
 class _Row(GObject.Object):
     """One list row, storing the column values by index."""
 
+    __gsignals__: ClassVar[
+        dict[str, tuple[GObject.SignalFlags, object, tuple[object, ...]]]
+    ] = {
+        "changed": (GObject.SignalFlags.RUN_FIRST, None, (int,)),
+    }
+
     def __init__(self, values: Iterable[object]) -> None:
         """Store a copy of *values*."""
         super().__init__()
@@ -52,8 +58,9 @@ class _Row(GObject.Object):
         return self.values[index]
 
     def set(self, index: int, value: object) -> None:
-        """Set the value at *index*."""
+        """Set the value at *index* and notify the bound cells."""
         self.values[index] = value
+        self.emit("changed", index)
 
 
 @dataclass(frozen=True)
@@ -137,6 +144,7 @@ class SimpleList(Gtk.Box):
         self._headers_visible = True
         self._binding = False
         self._handlers: dict[Gtk.Widget, int] = {}
+        self._row_handlers: dict[Gtk.Widget, tuple[_Row, int]] = {}
         self._positions: dict[Gtk.Widget, int] = {}
         self._view = self._build_view()
         self.append(self._view)
@@ -252,10 +260,21 @@ class SimpleList(Gtk.Box):
         column: _Column,
         item: Gtk.ListItem,
     ) -> None:
-        """Set one widget's value from *row* and wire its edit signal."""
+        """Set one widget's value from *row* and wire its signals."""
         if widget is None or row is None:
             return
         self._disconnect_edit(widget)
+        self._apply_value(widget, row, index, column)
+        self._connect_edit(widget, item, index, column)
+        self._row_handlers[widget] = (
+            row,
+            row.connect("changed", self._on_row_value_changed, widget, index, column),
+        )
+
+    def _apply_value(
+        self, widget: Gtk.Widget, row: _Row, index: int, column: _Column
+    ) -> None:
+        """Render one cell's value from *row*."""
         self._binding = True
         try:
             value = row.get(index)
@@ -277,7 +296,19 @@ class SimpleList(Gtk.Box):
                     widget.set_text(self._display(value, column))
         finally:
             self._binding = False
-        self._connect_edit(widget, item, index, column)
+
+    def _on_row_value_changed(
+        self,
+        row: _Row,
+        column_index: int,
+        widget: Gtk.Widget,
+        index: int,
+        column: _Column,
+    ) -> None:
+        """Re-render a bound cell after its row value changes in place."""
+        if self._binding or column_index != index:
+            return
+        self._apply_value(widget, row, index, column)
 
     def _connect_edit(
         self,
@@ -297,10 +328,14 @@ class SimpleList(Gtk.Box):
             )
 
     def _disconnect_edit(self, widget: Gtk.Widget) -> None:
-        """Disconnect a previously wired edit signal."""
+        """Disconnect a previously wired edit or row-change signal."""
         handler = self._handlers.pop(widget, None)
         if handler is not None:
             widget.disconnect(handler)
+        row_handler = self._row_handlers.pop(widget, None)
+        if row_handler is not None:
+            row, row_handler_id = row_handler
+            row.disconnect(row_handler_id)
 
     def _clear_edits(self, widget: Gtk.Widget) -> None:
         """Disconnect edit signals from a reused widget tree."""

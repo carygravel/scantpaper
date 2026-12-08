@@ -10,6 +10,11 @@
   the selected page is displayed again. The thumbnail list and headed lists
   now call the scrolling method belonging to the widget that renders them;
   toolkits before GTK 4.12 keep the adjustment-based fallback. Closes #121
+* Renumbering pages after a delete, insert, paste, reorder or number edit now
+  updates the numbers shown next to the thumbnails immediately. The page-number
+  list stopped repainting those cells when the list widgets were migrated to
+  `Gtk.ListView`, so the numbers could disagree with the page order until the
+  document was reopened.
 
 
 ## 4.1.0 (2026-12-05)

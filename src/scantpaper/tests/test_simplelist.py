@@ -356,6 +356,88 @@ def test_headerless_cells_bind() -> None:
         window.destroy()
 
 
+def test_row_changed_signal_reports_column() -> None:
+    """An in-place value change notifies observers with its column index."""
+    slist = SimpleList(first="int", second="int")
+    slist.data.append([1, 2])
+    row = slist._store.get_item(0)
+    assert row is not None
+    seen: list[int] = []
+    row.connect("changed", lambda _row, index: seen.append(index))
+    slist.data[0][1] = 5
+    assert slist.data[0][1] == 5
+    assert seen == [1], "the changed signal names the edited column"
+
+
+def test_in_place_value_repaints_cell() -> None:
+    """An in-place row change repaints the bound entry."""
+    slist = SimpleList(number="int")
+    slist.data.append([1])
+    window = _present(slist)
+    try:
+        entry = _find(slist, Gtk.Entry)
+        assert isinstance(entry, Gtk.Entry)
+        assert entry.get_text() == "1"
+        slist.data[0][0] = 7
+        _wait_for(lambda: entry.get_text() == "7")
+        assert entry.get_text() == "7"
+    finally:
+        window.destroy()
+
+
+def test_rebinding_row_disconnects_old_handler() -> None:
+    """A rebind stops updates from the row the cell no longer shows."""
+    slist = SimpleList(number="int")
+    slist.data = [[1], [2]]
+    widget = Gtk.Entry()
+    item = MagicMock()
+    item.get_position.return_value = 0
+    first = slist._store.get_item(0)
+    second = slist._store.get_item(1)
+    assert first is not None
+    assert second is not None
+    slist._bind_widget(widget, first, 0, slist._columns[0], item)
+    slist._bind_widget(widget, second, 0, slist._columns[0], item)
+    assert widget.get_text() == "2"
+    slist.data[0][0] = 99
+    assert widget.get_text() == "2", "old row no longer updates the widget"
+    slist.data[1][0] = 3
+    assert widget.get_text() == "3", "bound row still updates the widget"
+
+
+def test_renumber_repaints_and_keeps_selection() -> None:
+    """Renumbering after a delete and an insert repaints 1..n."""
+    slist = SimpleList(number="int")
+    slist.set_selection_mode(multiple=True)
+    slist.data = [[1], [2], [3]]
+    slist.select([1])
+    window = _present(slist)
+    try:
+
+        def _texts() -> list[str]:
+            return [
+                entry.get_text()
+                for entry in _find_all(slist, Gtk.Entry)
+                if isinstance(entry, Gtk.Entry)
+            ]
+
+        assert _texts() == ["1", "2", "3"]
+        del slist.data[0]
+        for index, row in enumerate(slist.data):
+            row[0] = index + 1
+        _wait_for(lambda: _texts() == ["1", "2"])
+        assert _texts() == ["1", "2"]
+        assert slist.get_selected_indices() == [0]
+        slist.data.insert(1, [99])
+        for index, row in enumerate(slist.data):
+            row[0] = index + 1
+        _wait_for(lambda: _texts() == ["1", "2", "3"])
+        assert _texts() == ["1", "2", "3"]
+        assert slist.get_selected_indices() == [0]
+    finally:
+        window.destroy()
+
+
 def test_selection_mode_and_scroll() -> None:
     """Selection mode switches and scroll helpers are exercised."""
     slist = SimpleList(col1="text")
