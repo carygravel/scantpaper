@@ -60,6 +60,17 @@ def page_number_rows(thread: DocThread) -> list[list[object]]:
     return cast("list[list[object]]", thread.page_number_table())
 
 
+def page_image(thread: DocThread, page_id: int) -> bytes:
+    """Return the stored image blob for a page."""
+    thread._execute(
+        """SELECT image.image FROM page
+           JOIN image ON image.id = page.image_id
+           WHERE page.id = ?""",
+        (page_id,),
+    )
+    return cast("bytes", cast("tuple[object, ...]", thread._fetchone())[0])
+
+
 def get_page_index_selected_callback(
     _uuid: object, _process: str, _message: str
 ) -> None:
@@ -853,6 +864,81 @@ def test_reorder_pages_unknown_id(temp_db: object) -> None:
     after = [row[2] for row in page_number_rows(thread)]
     assert after == before, "order unchanged when all ids are unknown"
     assert after == ids, "ordering matches the pre-reorder page order"
+
+
+def test_clone_pages_preserves_order_and_is_independent(temp_db: object) -> None:
+    """Clone a block in the caller's order and copy its image data."""
+    thread = DocThread(db=temp_db.name)
+
+    # spoof the write thread check
+    thread._write_tid = threading.get_native_id()
+    for index in range(4):
+        thread.add_page(
+            Page(image_object=Image.new("RGB", (70, 46), (index * 40, 0, 0)))
+        )
+
+    ids = [cast("int", row[2]) for row in page_number_rows(thread)]
+    original_images = [page_image(thread, page_id) for page_id in ids]
+
+    # label the source pages so the clone order is observable
+    thread.do_set_text(Request("set_text", (ids[1], "second"), thread.responses))
+    thread.do_set_text(Request("set_text", (ids[2], "third"), thread.responses))
+
+    thread._execute("SELECT COUNT(*) FROM image")
+    image_count_before = cast("int", cast("tuple[object, ...]", thread._fetchone())[0])
+
+    # clone the pages in reverse document order to prove the input order wins
+    request = Request(
+        "clone_pages",
+        ({"page_ids": [ids[2], ids[1]], "dest": 2},),
+        thread.responses,
+    )
+    thread.do_clone_pages(request)
+
+    after = [cast("int", row[2]) for row in page_number_rows(thread)]
+    assert after[:2] == ids[:2], "originals before the drop point unchanged"
+    assert after[4:] == ids[2:], "originals after the drop point unchanged"
+    assert thread.get_text(after[2]) == "third", "first requested page cloned first"
+    assert thread.get_text(after[3]) == "second", "second requested page cloned second"
+    assert page_image(thread, after[2]) == original_images[2], (
+        "first copy keeps its original image"
+    )
+    assert page_image(thread, after[3]) == original_images[1], (
+        "second copy keeps its original image"
+    )
+
+    thread._execute("SELECT COUNT(*) FROM image")
+    image_count_after = cast("int", cast("tuple[object, ...]", thread._fetchone())[0])
+    assert image_count_after == image_count_before + 2, "copies duplicate image data"
+
+    thread._execute("SELECT image_id FROM page WHERE id = ?", (after[2],))
+    clone_image_id = cast("tuple[object, ...]", thread._fetchone())[0]
+    thread._execute("SELECT image_id FROM page WHERE id = ?", (ids[2],))
+    original_image_id = cast("tuple[object, ...]", thread._fetchone())[0]
+    assert clone_image_id != original_image_id, "copy has its own image reference"
+
+
+def test_clone_pages_single_undo_restores_original_pages(temp_db: object) -> None:
+    """One undo removes a cloned block and restores the original page list."""
+    thread = DocThread(db=temp_db.name)
+
+    # spoof the write thread check
+    thread._write_tid = threading.get_native_id()
+    for _ in range(3):
+        thread.add_page(Page(image_object=Image.new("RGB", (70, 46))))
+
+    ids = [row[2] for row in page_number_rows(thread)]
+    request = Request(
+        "clone_pages",
+        ({"page_ids": [ids[1]], "dest": 2},),
+        thread.responses,
+    )
+    thread.do_clone_pages(request)
+    assert len(page_number_rows(thread)) == 4, "copy inserted"
+
+    result = thread.do_undo(Request("undo", (), thread.responses))
+    after = [row[2] for row in cast("list[list[object]]", result["snapshot"])]
+    assert after == ids, "single undo restores the original pages"
 
 
 def test_document(rose_tif: str) -> None:

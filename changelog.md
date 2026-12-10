@@ -15,6 +15,10 @@
   list stopped repainting those cells when the list widgets were migrated to
   `Gtk.ListView`, so the numbers could disagree with the page order until the
   document was reopened.
+* Dragging a page or a selection in the thumbnail panel with **Ctrl** held now
+  copies the pages at the drop position instead of moving them. The originals
+  stay in place, the copies are selected, and **Undo** removes them in a single
+  step. A plain drag still reorders the pages in place.
 
 
 ## 4.1.0 (2026-12-05)

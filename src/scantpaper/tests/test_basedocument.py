@@ -833,6 +833,21 @@ def _icon_args(source: MagicMock) -> tuple[Gdk.Texture, int, int]:
     return icon, hot_x, hot_y
 
 
+def _drop_target(state: Gdk.ModifierType) -> MagicMock:
+    """Return a drop target whose keyboard reports the given modifier state."""
+    keyboard = MagicMock()
+    keyboard.get_modifier_state.return_value = state
+    seat = MagicMock()
+    seat.get_keyboard.return_value = keyboard
+    device = MagicMock()
+    device.get_seat.return_value = seat
+    drop = MagicMock()
+    drop.get_device.return_value = device
+    target = MagicMock()
+    target.get_current_drop.return_value = drop
+    return target
+
+
 def test_on_drag_begin_uses_selected_thumbnail() -> None:
     """Test the drag icon is the selected page's thumbnail."""
     slist = Document()
@@ -910,7 +925,12 @@ def test_on_drop_rows_reorders() -> None:
 
     slist.get_drop_index = MagicMock(return_value=(2, True))
 
-    assert slist._on_drop_rows(MagicMock(), "scantpaper-rows", 0.0, 0.0) is True
+    assert (
+        slist._on_drop_rows(
+            _drop_target(Gdk.ModifierType(0)), "scantpaper-rows", 0.0, 0.0
+        )
+        is True
+    )
     # A drop after row 2 inserts at index 3.
     slist.reorder_pages.assert_called_once_with([101], 3)
 
@@ -922,7 +942,12 @@ def test_on_drop_rows_no_selection() -> None:
     slist.get_selection().unselect_all()
     slist.reorder_pages = MagicMock()
 
-    assert slist._on_drop_rows(MagicMock(), "scantpaper-rows", 0.0, 0.0) is False
+    assert (
+        slist._on_drop_rows(
+            _drop_target(Gdk.ModifierType(0)), "scantpaper-rows", 0.0, 0.0
+        )
+        is False
+    )
     slist.reorder_pages.assert_not_called()
 
 
@@ -936,8 +961,197 @@ def test_on_drop_rows_appends_without_dest_row() -> None:
     slist.reorder_pages = MagicMock()
     slist.get_drop_index = MagicMock(return_value=None)
 
-    assert slist._on_drop_rows(MagicMock(), "scantpaper-rows", 0.0, 500.0) is True
+    assert (
+        slist._on_drop_rows(
+            _drop_target(Gdk.ModifierType(0)), "scantpaper-rows", 0.0, 500.0
+        )
+        is True
+    )
     slist.reorder_pages.assert_called_once_with([101], 2)
+
+
+def test_copy_pages_to_clones_and_selects() -> None:
+    """Test copy_pages_to dispatches clone_pages at dest and selects the copies."""
+    slist = Document()
+    slist.add_page(1, None, 101)
+    slist.add_page(2, None, 102)
+    slist.get_selection().unselect_all()
+    slist.select(0)
+
+    sent: dict[str, object] = {}
+
+    def mock_send(cmd: str, args: object, **kwargs: object) -> None:
+        if cmd == "clone_pages":
+            sent["cmd"] = cmd
+            sent["args"] = args
+            response = MagicMock(info={"type": "page", "new_pages": [[1, None, 201]]})
+            cast("Callable[..., object]", kwargs["data_callback"])(response)
+
+    slist.thread.send = mock_send
+
+    slist.copy_pages_to([101], 1)
+
+    assert sent == {"cmd": "clone_pages", "args": {"page_ids": [101], "dest": 1}}
+    assert [row[2] for row in slist.data] == [101, 201, 102]
+    assert slist.get_selected_indices() == [1]
+
+
+def test_on_drop_rows_ctrl_copies_instead_of_reordering() -> None:
+    """Test a Ctrl-drop clones the selection at the drop position."""
+    slist = Document()
+    slist.add_page(1, None, 101)
+    slist.add_page(2, None, 102)
+    slist.get_selection().unselect_all()
+    slist.select(0)
+    slist.reorder_pages = MagicMock()
+    slist.get_drop_index = MagicMock(return_value=(1, True))
+
+    commands: list[str] = []
+
+    def mock_send(cmd: str, _args: object, **kwargs: object) -> None:
+        commands.append(cmd)
+        if cmd == "clone_pages":
+            response = MagicMock(info={"type": "page", "new_pages": [[2, None, 201]]})
+            cast("Callable[..., object]", kwargs["data_callback"])(response)
+
+    slist.thread.send = mock_send
+
+    assert (
+        slist._on_drop_rows(
+            _drop_target(Gdk.ModifierType.CONTROL_MASK),
+            "scantpaper-rows",
+            0.0,
+            0.0,
+        )
+        is True
+    )
+    slist.reorder_pages.assert_not_called()
+    assert "clone_pages" in commands
+    assert [row[2] for row in slist.data] == [101, 102, 201]
+    assert slist.get_selected_indices() == [2]
+
+
+def test_on_drop_rows_ctrl_copies_multi_page_in_order() -> None:
+    """Test a Ctrl-drop copies a block in its original order and selects it."""
+    slist = Document()
+    slist.add_page(1, None, 101)
+    slist.add_page(2, None, 102)
+    slist.add_page(3, None, 103)
+    slist.get_selection().unselect_all()
+    slist.select([0, 1])
+    slist.get_drop_index = MagicMock(return_value=(2, True))
+
+    sent_args: list[object] = []
+
+    def mock_send(cmd: str, args: object, **kwargs: object) -> None:
+        if cmd == "clone_pages":
+            sent_args.append(args)
+            response = MagicMock(
+                info={
+                    "type": "page",
+                    "new_pages": [[3, None, 201], [4, None, 202]],
+                }
+            )
+            cast("Callable[..., object]", kwargs["data_callback"])(response)
+
+    slist.thread.send = mock_send
+
+    assert (
+        slist._on_drop_rows(
+            _drop_target(Gdk.ModifierType.CONTROL_MASK),
+            "scantpaper-rows",
+            0.0,
+            0.0,
+        )
+        is True
+    )
+    assert sent_args == [{"page_ids": [101, 102], "dest": 3}]
+    assert [row[2] for row in slist.data] == [101, 102, 103, 201, 202]
+    assert slist.get_selected_indices() == [3, 4]
+
+
+def test_on_drop_rows_ctrl_keeps_clipboard_and_delete_state() -> None:
+    """Test a Ctrl-drop leaves the clipboard alone and never suppresses delete."""
+    slist = Document()
+    slist.add_page(1, None, 101)
+    slist.get_selection().unselect_all()
+    slist.select(0)
+    slist.get_drop_index = MagicMock(return_value=(0, True))
+
+    clipboard = MagicMock()
+    clipboard.data = [[1, None, 999]]
+    slist.clipboard = clipboard
+
+    commands: list[str] = []
+
+    def mock_send(cmd: str, _args: object, **kwargs: object) -> None:
+        commands.append(cmd)
+        if cmd == "clone_pages":
+            response = MagicMock(info={"type": "page", "new_pages": [[1, None, 201]]})
+            cast("Callable[..., object]", kwargs["data_callback"])(response)
+
+    slist.thread.send = mock_send
+
+    assert (
+        slist._on_drop_rows(
+            _drop_target(Gdk.ModifierType.CONTROL_MASK),
+            "scantpaper-rows",
+            0.0,
+            0.0,
+        )
+        is True
+    )
+
+    assert clipboard.data == [[1, None, 999]]
+    assert slist._suppress_delete is False
+    assert "delete_pages" not in commands
+
+
+def test_control_held_reads_keyboard_state() -> None:
+    """Test _control_held reflects the keyboard modifier state."""
+    slist = Document()
+    assert slist._control_held(_drop_target(Gdk.ModifierType.CONTROL_MASK)) is True
+    assert slist._control_held(_drop_target(Gdk.ModifierType(0))) is False
+
+
+def test_control_held_without_drop() -> None:
+    """Test _control_held is false when there is no current drop."""
+    target = MagicMock()
+    target.get_current_drop.return_value = None
+    assert Document()._control_held(target) is False
+
+
+def test_control_held_without_device() -> None:
+    """Test _control_held is false when the drop carries no device."""
+    drop = MagicMock()
+    drop.get_device.return_value = None
+    target = MagicMock()
+    target.get_current_drop.return_value = drop
+    assert Document()._control_held(target) is False
+
+
+def test_control_held_without_seat() -> None:
+    """Test _control_held is false when the device has no seat."""
+    device = MagicMock()
+    device.get_seat.return_value = None
+    drop = MagicMock()
+    drop.get_device.return_value = device
+    target = MagicMock()
+    target.get_current_drop.return_value = drop
+    assert Document()._control_held(target) is False
+
+
+def test_control_held_without_keyboard() -> None:
+    """Test _control_held is false when the seat has no keyboard."""
+    seat = MagicMock()
+    seat.get_keyboard.return_value = None
+    device = MagicMock()
+    device.get_seat.return_value = seat
+    drop = MagicMock()
+    drop.get_device.return_value = device
+    target = MagicMock()
+    target.get_current_drop.return_value = drop
+    assert Document()._control_held(target) is False
 
 
 def test_on_drop_files_imports_files() -> None:

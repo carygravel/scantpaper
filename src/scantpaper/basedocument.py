@@ -424,52 +424,73 @@ class BaseDocument(SimpleList):
         if self.row_changed_signal is not None:
             self._block_row_changed()
 
-        if kwargs.get("dest") is None:
-            self._send_clone_pages(kwargs, len(self.data), "extend")
-        else:
+        data = cast("list[list[object]]", kwargs["data"])
+        page_ids = [cast("int", row[2]) for row in data]
+        dest = len(self.data)
+        if kwargs.get("dest") is not None:
             dest = int(cast("int", kwargs["dest"]))
             if kwargs.get("how") == "after":
                 dest += 1
-            self._send_clone_pages(kwargs, dest, "insert")
+        self._send_clone_pages(
+            page_ids,
+            dest,
+            select_new_pages=bool(kwargs.get("select_new_pages")),
+            finished_callback=kwargs.get("finished_callback"),
+        )
+
+    def copy_pages_to(self, page_ids: list[int], dest: int) -> None:
+        """Copy pages at dest and select the copies, without using the clipboard."""
+        if self.row_changed_signal is not None:
+            self._block_row_changed()
+        self._send_clone_pages(page_ids, dest, select_new_pages=True, action="Copied")
 
     def _send_clone_pages(
-        self, kwargs: dict[str, object], dest: int, action: str
+        self,
+        page_ids: list[int],
+        dest: int,
+        *,
+        select_new_pages: bool = False,
+        finished_callback: object | None = None,
+        action: str = "Pasted",
     ) -> None:
-        """Clone pages into this document, extending or inserting."""
+        """Clone pages into this document, inserting them at dest."""
 
         def _data_callback(response: Response) -> None:
             logger.debug("%s _data_callback(%s)", action, response)
             info = response.info
             if isinstance(info, dict) and "type" in info and info["type"] == "page":
-                new_pages = info["new_pages"]
-                if action == "extend":
-                    self.data.extend(new_pages)
-                else:
-                    for row in new_pages:
-                        self.data.insert(dest, row)
-                self._post_paste_logic(dest, kwargs)
+                for offset, row in enumerate(info["new_pages"]):
+                    self.data.insert(dest + offset, row)
+                self._post_paste_logic(
+                    dest,
+                    len(page_ids),
+                    select_new_pages=select_new_pages,
+                    finished_callback=finished_callback,
+                    action=action,
+                )
 
         self.thread.send(
             "clone_pages",
-            {
-                "page_ids": [
-                    row[2] for row in cast("list[list[object]]", kwargs["data"])
-                ],
-                "dest": dest,
-            },
+            {"page_ids": page_ids, "dest": dest},
             data_callback=_data_callback,
         )
 
-    def _post_paste_logic(self, dest: int, kwargs: dict[str, object]) -> None:
-        """Renumber, select and finalise the page list after a paste."""
+    def _post_paste_logic(
+        self,
+        dest: int,
+        count: int,
+        *,
+        select_new_pages: bool = False,
+        finished_callback: object | None = None,
+        action: str = "Pasted",
+    ) -> None:
+        """Renumber, select and finalise the page list after a clone."""
         # Renumber the newly pasted rows positionally
         self.renumber()
 
         # Select the new pages
-        if kwargs.get("select_new_pages"):
-            selection: list[int | None] = list(
-                range(dest, dest + len(cast("list[object]", kwargs["data"])))
-            )
+        if select_new_pages:
+            selection: list[int | None] = list(range(dest, dest + count))
 
             self.get_selection().unselect_all()
             self.select(selection)
@@ -477,13 +498,9 @@ class BaseDocument(SimpleList):
         if self.row_changed_signal is not None:
             self._unblock_row_changed()
 
-        logger.info(
-            "Pasted %s pages at position %s",
-            len(cast("list[object]", kwargs["data"])),
-            dest,
-        )
-        if "finished_callback" in kwargs:
-            cast("Callable[..., object]", kwargs["finished_callback"])()
+        logger.info("%s %s pages at position %s", action, count, dest)
+        if finished_callback is not None:
+            cast("Callable[..., object]", finished_callback)()
 
     def delete_selection(
         self,
@@ -644,10 +661,29 @@ class BaseDocument(SimpleList):
         """Accept only our own row drags, not external text drops."""
         return bool(self._internal_drag)
 
+    def _control_held(self, target: Gtk.DropTarget) -> bool:
+        """Return whether Control is held for the drop in progress."""
+        # Drag-and-drop events carry no modifier state, so
+        # Gtk.EventController.get_current_event_state() returns 0 here. Ask the
+        # keyboard device for the live state instead.
+        drop = target.get_current_drop()
+        if drop is None:
+            return False
+        device = drop.get_device()
+        if device is None:
+            return False
+        seat = device.get_seat()
+        if seat is None:
+            return False
+        keyboard = seat.get_keyboard()
+        if keyboard is None:
+            return False
+        return bool(keyboard.get_modifier_state() & Gdk.ModifierType.CONTROL_MASK)
+
     def _on_drop_rows(
-        self, _target: Gtk.DropTarget, _value: str, x: float, y: float
+        self, target: Gtk.DropTarget, _value: str, x: float, y: float
     ) -> bool:
-        """Reorder the dragged pages at the drop position."""
+        """Copy or reorder the dragged pages at the drop position."""
         rows = self.get_selected_indices()
         if not rows:
             return False
@@ -659,7 +695,10 @@ class BaseDocument(SimpleList):
             dest = position + (1 if after else 0)
 
         page_ids = [cast("int", self.data[i][2]) for i in rows]
-        self.reorder_pages(page_ids, dest)
+        if self._control_held(target):
+            self.copy_pages_to(page_ids, dest)
+        else:
+            self.reorder_pages(page_ids, dest)
         return True
 
     def _on_drop_files(

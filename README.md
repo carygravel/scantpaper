@@ -301,7 +301,9 @@ next time scantpaper starts.
   that was drawn while dragging has been removed; the same drag still reorders
   the pages, the moved pages stay selected, and **Edit → Undo** restores the
   previous order in one step. While dragging, the pointer shows the page's
-  thumbnail instead of the internal `scantpaper-rows` payload text.
+  thumbnail instead of the internal `scantpaper-rows` payload text. Hold
+  **Ctrl** while dropping to copy the pages at the drop position instead: the
+  originals stay in place and the new copies are selected.
 - **Email as PDF:** Attach pages as PDF to a blank email (requires xdg-email).
 - **Print:** Print selected/all pages.
 - **Dialogs:** Every dialog insets its content and its action buttons from the

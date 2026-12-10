@@ -845,28 +845,38 @@ class DocThread(SaveThread):
         self._check_write_tid()
         self._take_snapshot()
         kwargs = cast("dict[str, Any]", request.args[0])
-        page_ids = kwargs["page_ids"]
+        page_ids = cast("list[int]", kwargs["page_ids"])
         dest = kwargs["dest"]
         self._execute(
-            f"""SELECT image_id, x_res, y_res, mean, std_dev, saved, text, annotations FROM page
-                WHERE id IN (
-                    SELECT page_id FROM page_order po1
-                    WHERE initial_page_id IN ({", ".join(["?"] * len(page_ids))})
-                    AND action_id = (
-                        SELECT MAX(action_id) FROM page_order po2
-                        WHERE po2.initial_page_id = po1.initial_page_id
-                        AND po2.action_id <= ?
-                    )
-                )""",  # noqa: S608 - placeholder count only; values are bound below
+            f"""SELECT po1.initial_page_id, page.image_id, page.x_res,
+                       page.y_res, page.mean, page.std_dev, page.saved,
+                       page.text, page.annotations
+                FROM page_order po1
+                JOIN page ON page.id = po1.page_id
+                WHERE po1.initial_page_id IN ({", ".join(["?"] * len(page_ids))})
+                  AND po1.action_id = (
+                      SELECT MAX(action_id) FROM page_order po2
+                      WHERE po2.initial_page_id = po1.initial_page_id
+                      AND po2.action_id <= ?
+                  )""",  # noqa: S608 - placeholder count only; values are bound below
             (*page_ids, self._action_id),
         )
-        pages = self._fetchall()
+        # Preserve the caller's page order rather than SQLite's row order.
+        order = {page_id: index for index, page_id in enumerate(page_ids)}
+        fetched = sorted(
+            self._fetchall(),
+            key=lambda row: order.get(cast("int", row[0]), len(order)),
+        )
+        pages = [row[1:] for row in fetched]
         image_ids = [page[0] for page in pages]
         self._execute(
-            f"SELECT image, thumb FROM image WHERE id IN ({', '.join(['?'] * len(image_ids))})",  # noqa: S608 - placeholder count only; values are bound below
+            f"SELECT id, image, thumb FROM image WHERE id IN ({', '.join(['?'] * len(image_ids))})",  # noqa: S608 - placeholder count only; values are bound below
             (*image_ids,),
         )
-        images = self._fetchall()
+        # Keep the image rows in the same order as the pages they belong to, so
+        # the inserted rows below pair each copy with its own image.
+        image_rows = {cast("int", row[0]): (row[1], row[2]) for row in self._fetchall()}
+        images = [image_rows[cast("int", image_id)] for image_id in image_ids]
         self._executemany(
             "INSERT INTO image (id, image, thumb) VALUES (NULL, ?, ?)",
             images,
@@ -924,7 +934,8 @@ class DocThread(SaveThread):
                           WHERE action_id = ?
                            AND page_id = page.id
                            AND image_id = image.id
-                           AND page_id IN ({", ".join(["?"] * len(new_pages))})""",  # noqa: S608 - placeholder count only; values are bound below
+                           AND page_id IN ({", ".join(["?"] * len(new_pages))})
+                          ORDER BY row_id""",  # noqa: S608 - placeholder count only; values are bound below
             (self._action_id, *[row[2] for row in new_pages]),
         )
         rows = []
