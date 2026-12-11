@@ -67,10 +67,11 @@ branch = true
 [tool.coverage.report]
 # Test modules are traced but excluded from the reported total: the 99% gate
 # answers whether the shipped package is covered. The execution data is kept
-# for dev/check_test_coverage.py, which audits test code for unexecuted
-# statements. Use report-level omit rather than run-level, which would
-# discard that data. Both test roots are measured by pytest (--cov=...), so
-# the relocated developer-tooling tests stay in the audit.
+# for dev/check_test_coverage.py, which audits both scopes for unexecuted
+# statements and ratchets their partial branches separately. Use report-level
+# omit rather than run-level, which would discard that data. Both test roots
+# are measured by pytest (--cov=...), so the relocated developer-tooling tests
+# stay in the audit.
 omit = ["*/scantpaper/tests/*", "*/dev/tests/*"]
 exclude_lines = [
     "if TYPE_CHECKING:",

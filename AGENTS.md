@@ -93,10 +93,11 @@ This document provides essential context for anyone working on this project. Adh
     autopkgtest. Do not enable it where a supported-floor toolkit or a
     third-party tool is intentionally absent; exclude such a test with
     `--ignore` instead. Developer-tooling tests live under `dev/tests/` next
-    to the scripts they exercise. After a complete run, audit test code for
-    unexecuted statements with `python3 dev/check_test_coverage.py`; it runs
-    in GitHub's `latest` job and ratchets partial branches at the recorded
-    baseline.
+    to the scripts they exercise. After a complete run, audit both shipped and
+    test code for unexecuted statements with
+    `python3 dev/check_test_coverage.py`; it runs in the complete GitHub jobs,
+    requires zero unexecuted statements in either scope, and ratchets partial
+    branches separately at the recorded test-code and application baselines.
 -   **Mutation testing:** an advisory developer-only check, not part of the
     required gate. Run `python3 dev/run_mutations.py` from a Python 3.11+
     environment with the pinned `pytest-gremlins` from

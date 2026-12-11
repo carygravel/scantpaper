@@ -7,6 +7,8 @@ import sys
 from pathlib import Path
 from typing import TYPE_CHECKING
 
+import pytest
+
 if TYPE_CHECKING:
     from types import ModuleType
 
@@ -83,3 +85,119 @@ def test_partial_branches_over_baseline_fail() -> None:
     assert len(result.errors) == 1
     assert "86" in result.errors[0]
     assert "85" in result.errors[0]
+
+
+def _write_module(root: Path, relative: str) -> Path:
+    """Create an empty module at ``relative`` under ``root``."""
+    path = root / relative
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text("", encoding="utf-8")
+    return path
+
+
+def test_iter_package_modules_skips_the_test_tree(tmp_path: Path) -> None:
+    """The package iterator walks subpackages and drops any ``tests`` part."""
+    check = _load_check()
+    app = _write_module(tmp_path, "scantpaper/app.py")
+    options = _write_module(tmp_path, "scantpaper/scanner/options.py")
+    conftest = _write_module(tmp_path, "scantpaper/conftest.py")
+    _write_module(tmp_path, "scantpaper/tests/test_app.py")
+    _write_module(tmp_path, "scantpaper/tests/nested/test_more.py")
+    helpers = _write_module(tmp_path, "scantpaper/test_helpers.py")
+
+    assert check.iter_package_modules(tmp_path) == sorted(
+        [app, conftest, helpers, options]
+    )
+
+
+def test_audit_names_the_application_scope() -> None:
+    """A label distinguishes an application-scope failure from test code."""
+    check = _load_check()
+    module = Path("/repo/a.py")
+
+    result = check.audit(
+        [module], {module: _entry(partial=176)}, baseline=175, label="application"
+    )
+
+    assert result.errors == ["application partial branches 176 exceed baseline 175"]
+
+
+def _stub_main(
+    check: ModuleType,
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    report: dict[Path, dict[str, object]],
+    seen: list[Path],
+) -> Path:
+    """Point ``main`` at a stubbed report and one module per scope."""
+    data_file = tmp_path / ".coverage"
+    data_file.write_text("", encoding="utf-8")
+
+    def fake_load(path: Path) -> dict[Path, dict[str, object]]:
+        seen.append(path)
+        return report
+
+    monkeypatch.setattr(check, "load_report", fake_load)
+    monkeypatch.setattr(check, "iter_test_modules", lambda: [Path("/repo/test_a.py")])
+    monkeypatch.setattr(check, "iter_package_modules", lambda: [Path("/repo/app.py")])
+    return data_file
+
+
+@pytest.mark.parametrize(
+    ("package_entry", "expected"),
+    [
+        (_entry(missing=(7,)), "app.py: 1 unexecuted statement(s) at 7"),
+        (None, "app.py: not measured (module was not imported)"),
+    ],
+)
+def test_main_fails_when_the_application_scope_fails(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    package_entry: dict[str, object] | None,
+    expected: str,
+) -> None:
+    """A failing application scope makes ``main`` exit non-zero."""
+    check = _load_check()
+    seen: list[Path] = []
+    report: dict[Path, dict[str, object]] = {Path("/repo/test_a.py"): _entry()}
+    if package_entry is not None:
+        report[Path("/repo/app.py")] = package_entry
+    data_file = _stub_main(check, monkeypatch, tmp_path, report, seen)
+
+    status = check.main(["--data-file", str(data_file)])
+
+    assert status == 1
+    assert seen == [data_file]
+    output = capsys.readouterr().out
+    assert f"[FAIL] /repo/{expected}" in output
+    assert "Audited 1 test modules" in output
+    assert "Audited 1 application modules" in output
+
+
+def test_main_passes_when_both_scopes_are_complete(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """Complete modules in both scopes pass with their own baselines."""
+    check = _load_check()
+    seen: list[Path] = []
+    report = {
+        Path("/repo/test_a.py"): _entry(partial=40),
+        Path("/repo/app.py"): _entry(partial=170),
+    }
+    data_file = _stub_main(check, monkeypatch, tmp_path, report, seen)
+
+    status = check.main(["--data-file", str(data_file)])
+
+    assert status == 0
+    output = capsys.readouterr().out
+    assert (
+        "Audited 1 test modules: 0 unexecuted statements, "
+        "40 partial branches (baseline 84)."
+    ) in output
+    assert (
+        "Audited 1 application modules: 0 unexecuted statements, "
+        "170 partial branches (baseline 175)."
+    ) in output

@@ -92,7 +92,7 @@ jobs:
         env:
           SCANTPAPER_FAIL_ON_SKIP: "1"
         run: pytest
-      - name: Audit test-code coverage
+      - name: Audit coverage
         run: python3 dev/check_test_coverage.py
 
   stonking:
@@ -177,7 +177,7 @@ jobs:
         env:
           SCANTPAPER_FAIL_ON_SKIP: "1"
         run: pytest
-      - name: Audit test-code coverage
+      - name: Audit coverage
         run: python3 dev/check_test_coverage.py
 
   resolute:
@@ -257,7 +257,7 @@ jobs:
         env:
           SCANTPAPER_FAIL_ON_SKIP: "1"
         run: pytest
-      - name: Audit test-code coverage
+      - name: Audit coverage
         run: python3 dev/check_test_coverage.py
 
   noble:
