@@ -1492,6 +1492,48 @@ def test_infinite_loop_reproduction(
     assert call_count <= 10, "Loop detected (call count > 10)"
 
 
+def test_set_option_profile_without_device_handle_covers_both_cleanups(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """A vanished device handle clears a stale profile but keeps a pending one.
+
+    Both outcomes are driven directly, so the cleanup branch is not left to
+    the timing of the race-condition tests above.
+    """
+    dialog = SaneScanDialog(title="title", transient_for=Gtk.Window())
+    profile = Profile(backend=[("resolution", 100)])
+
+    opt = mocker.Mock()
+    opt.name = "resolution"
+    opt.type = enums.TYPE_INT
+    opt.cap = 0
+    opt.constraint = None
+    options = mocker.Mock()
+    options.by_name.return_value = opt
+    dialog.available_scan_options = options
+
+    dialog.thread = mocker.Mock()
+    dialog.thread.device_handle = None
+    complete = mocker.patch.object(dialog, "_complete_profile_setting")
+
+    # Nothing is being applied: a stale profile name is cleared.
+    dialog._profile = "stale"
+    dialog.setting_profile = []
+    dialog._set_option_profile(profile, profile.each_backend_option())
+
+    assert dialog.profile is None
+    complete.assert_called_once_with(profile)
+
+    # A named profile is being applied: its name survives the cleanup.
+    complete.reset_mock()
+    dialog._profile = "active"
+    dialog.setting_profile = [profile.uuid]
+    dialog._set_option_profile(profile, profile.each_backend_option())
+
+    assert dialog.profile == "active"
+    complete.assert_called_once_with(profile)
+
+
 def test_do_profile_changed(mocker: pytest.MockerFixture) -> None:
     """Test _do_profile_changed callback."""
     dialog = Scan(title="title", transient_for=Gtk.Window())

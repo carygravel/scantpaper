@@ -2930,6 +2930,17 @@ def test_page_images_uses_the_non_deprecated_accessor(
         assert list(images) == ["/Im0"]
 
 
+def test_page_images_uses_get_images_when_the_page_provides_it() -> None:
+    """The shim calls the accessor even where pikepdf is too old to have it."""
+    images = {"/Im0": object()}
+    get_images = MagicMock(return_value=images)
+    page = cast("pikepdf.Page", SimpleNamespace(get_images=get_images))
+
+    assert page_images(page, recursive=True) is images
+
+    get_images.assert_called_once_with(recursive=True)
+
+
 def test_page_images_falls_back_to_the_deprecated_property() -> None:
     """A pikepdf without get_images still returns the page's images."""
     fallback = {"/Im0": object()}
