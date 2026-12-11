@@ -789,9 +789,9 @@ def _deployment_from_record(
     if record.get("headers") is not None:
         deployment["headers"] = record["headers"]
     if not force:
-        for field in ("quantization", "prompt_hash", "decoding"):
-            if field in previous:
-                deployment[field] = previous[field]
+        for key in ("quantization", "prompt_hash", "decoding"):
+            if key in previous:
+                deployment[key] = previous[key]
     return deployment
 
 
