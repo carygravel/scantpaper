@@ -350,6 +350,91 @@ def test_save_djvu_with_metadata(
 
 
 @requires_tool("cjb2")
+def test_save_djvu_non_ascii_layers_and_metadata(
+    rose_pnm: str,
+    temp_db: object,
+    temp_djvu: object,
+    import_in_mainloop: Callable[[object, list[str]], None],
+    set_text_in_mainloop: Callable[[object, str, str], None],
+) -> None:
+    """Non-ASCII text and metadata survive the DjVu round trip."""
+    slist = Document(db=temp_db.name)
+
+    import_in_mainloop(slist, [rose_pnm])
+
+    set_text_in_mainloop(
+        slist,
+        cast("str", cast("object", 1)),
+        '[{"bbox": [0, 0, 422, 61], "type": "page", "depth": 0}, '
+        '{"bbox": [1, 14, 420, 59], "type": "column", "depth": 1}, '
+        '{"bbox": [1, 14, 420, 59], "type": "line", "depth": 2}, '
+        '{"bbox": [1, 14, 77, 48], "type": "word", '
+        '"text": "Příliš žluťoučký", "depth": 3}]',
+    )
+    metadata = {
+        "datetime": dt.datetime(2016, 2, 10, 0, 0, tzinfo=dt.timezone.utc),
+        "title": "Žluťoučký kůň",
+    }
+    slist.save_djvu(
+        path=temp_djvu.name,
+        list_of_pages=[slist.data[0][2]],
+        metadata=metadata,
+        finished_callback=lambda _response: mlp.quit(),
+    )
+    mlp = safe_mainloop(2000)
+    mlp.run()
+
+    capture = subprocess.check_output(["djvutxt", temp_djvu.name], text=True)
+    assert "Příliš žluťoučký" in capture, "non-ASCII text layer in DjVu"
+
+    info = subprocess.check_output(
+        ["djvused", "-u", temp_djvu.name, "-e", "print-meta"], text=True
+    )
+    assert "Žluťoučký kůň" in info, "non-ASCII metadata in DjVu"
+
+
+@requires_tool("cjb2")
+def test_save_djvu_keeps_page_layers_separate(
+    rose_pnm: str,
+    rose_png: str,
+    temp_db: object,
+    temp_djvu: object,
+    import_in_mainloop: Callable[[object, list[str]], None],
+    set_text_in_mainloop: Callable[[object, str, str], None],
+) -> None:
+    """Each page keeps its own text layer in the merged DjVu."""
+    slist = Document(db=temp_db.name)
+
+    import_in_mainloop(slist, [rose_pnm, rose_png])
+
+    for page_id, word in ((1, "alpha"), (2, "omega")):
+        set_text_in_mainloop(
+            slist,
+            cast("str", cast("object", page_id)),
+            '[{"bbox": [0, 0, 422, 61], "type": "page", "depth": 0}, '
+            '{"bbox": [1, 14, 420, 59], "type": "column", "depth": 1}, '
+            '{"bbox": [1, 14, 420, 59], "type": "line", "depth": 2}, '
+            '{"bbox": [1, 14, 77, 48], "type": "word", '
+            f'"text": "{word}", "depth": 3}}]',
+        )
+
+    slist.save_djvu(
+        path=temp_djvu.name,
+        list_of_pages=[slist.data[0][2], slist.data[1][2]],
+        finished_callback=lambda _response: mlp.quit(),
+    )
+    mlp = safe_mainloop(2000)
+    mlp.run()
+
+    first = subprocess.check_output(["djvutxt", "-page=1", temp_djvu.name], text=True)
+    second = subprocess.check_output(["djvutxt", "-page=2", temp_djvu.name], text=True)
+    assert "alpha" in first, "first page keeps its own text"
+    assert "omega" not in first, "first page does not inherit a later layer"
+    assert "omega" in second, "second page keeps its own text"
+    assert "alpha" not in second, "second page does not inherit an earlier layer"
+
+
+@requires_tool("cjb2")
 def test_save_djvu_with_old_metadata(
     rose_pnm: str,
     temp_db: object,

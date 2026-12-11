@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 import datetime as dt
+import io
 import json
+import logging
 import pathlib
 import subprocess
 import tempfile
@@ -456,10 +458,14 @@ def test_save_pdf_rejects_oversized_output(
 
 
 def test_save_djvu(
-    mock_thread_instance: MockSaveThread, mock_page_instance: MagicMock
+    mock_thread_instance: MockSaveThread,
+    mock_page_instance: MagicMock,
+    mocker: pytest.MockerFixture,
 ) -> None:
     """Test save_djvu method."""
     mock_thread_instance.mock_pages[1] = mock_page_instance
+    embed = mocker.patch("scantpaper.djvu.embed_payload")
+    embed.return_value = subprocess.CompletedProcess([], 0, "", "")
     options = {
         "dir": "/tmp",
         "path": "/tmp/output.djvu",
@@ -476,7 +482,6 @@ def test_save_djvu(
         patch("scantpaper.savethread.pathlib.Path.unlink"),
         patch("scantpaper.savethread._set_timestamp"),
         patch("scantpaper.savethread._post_save_hook"),
-        patch("scantpaper.savethread.exec_command_run") as mock_run,
     ):
         mock_temp.return_value.__enter__.return_value.name = "/tmp/temp.djvu"
         mock_exec.return_value.returncode = 0
@@ -489,15 +494,20 @@ def test_save_djvu(
         assert args[0][0] == "djvm"
 
         # Check metadata call
-        assert mock_run.called
-        assert "djvused" in mock_run.call_args[0][0]
+        assert embed.call_args.args[0] == "/tmp/output.djvu"
+        assert embed.call_args.args[1] == "set-meta"
+        assert embed.call_args.kwargs["pidfile"] == "pidfile"
 
 
 def test_save_djvu_failure(
-    mock_thread_instance: MockSaveThread, mock_page_instance: MagicMock
+    mock_thread_instance: MockSaveThread,
+    mock_page_instance: MagicMock,
+    mocker: pytest.MockerFixture,
 ) -> None:
     """Test save_djvu method with merging failure."""
     mock_thread_instance.mock_pages[1] = mock_page_instance
+    embed = mocker.patch("scantpaper.djvu.embed_payload")
+    embed.return_value = subprocess.CompletedProcess([], 0, "", "")
     options = {
         "dir": "/tmp",
         "path": "/tmp/output.djvu",
@@ -514,7 +524,6 @@ def test_save_djvu_failure(
         patch("scantpaper.savethread.pathlib.Path.unlink"),
         patch("scantpaper.savethread._set_timestamp"),
         patch("scantpaper.savethread._post_save_hook"),
-        patch("scantpaper.savethread.exec_command_run"),
     ):
         mock_temp.return_value.__enter__.return_value.name = "/tmp/temp.djvu"
         mock_exec.return_value.returncode = 1
@@ -525,6 +534,247 @@ def test_save_djvu_failure(
         # Verify the error message was sent
         args, _ = mock_thread_instance.responses.put.call_args
         assert args[0].type.name == "ERROR"
+
+
+def test_save_djvu_embeds_page_layers(
+    mock_thread_instance: MockSaveThread,
+    mock_page_instance: MagicMock,
+    mocker: pytest.MockerFixture,
+) -> None:
+    """Text and annotation layers are embedded into the page DjVu."""
+    mock_thread_instance.mock_pages[1] = mock_page_instance
+    mock_page_instance.text_layer = '[{"type": "page"}]'
+    mock_page_instance.annotations = '[{"type": "page"}]'
+    mock_page_instance.export_djvu_txt.return_value = "(page 0 0 1 1)"
+    mock_page_instance.export_djvu_ann.return_value = "(maparea)"
+    embed = mocker.patch("scantpaper.djvu.embed_payload")
+    embed.return_value = subprocess.CompletedProcess([], 0, "", "")
+    options = {
+        "dir": "/tmp",
+        "path": "/tmp/output.djvu",
+        "list_of_pages": [1],
+        "options": {},
+        "pidfile": "pidfile",
+    }
+    request = Request("save_djvu", (options,), mock_thread_instance.responses)
+
+    with (
+        patch("scantpaper.savethread.tempfile.NamedTemporaryFile") as mock_temp,
+        patch("scantpaper.savethread.exec_command") as mock_exec,
+        patch("scantpaper.savethread.pathlib.Path.unlink"),
+        patch("scantpaper.savethread._set_timestamp"),
+        patch("scantpaper.savethread._post_save_hook"),
+    ):
+        mock_temp.return_value.__enter__.return_value.name = "/tmp/temp.djvu"
+        mock_exec.return_value.returncode = 0
+
+        mock_thread_instance.do_save_djvu(request)
+
+    assert [call.args[1] for call in embed.call_args_list] == [
+        "select 1; set-txt",
+        "select 1; set-ant",
+    ]
+    assert [call.args[2] for call in embed.call_args_list] == [
+        "(page 0 0 1 1)",
+        "(maparea)",
+    ]
+    for call in embed.call_args_list:
+        assert call.args[0] == "/tmp/temp.djvu"
+        assert call.kwargs == {"dirname": "/tmp", "pidfile": "pidfile"}
+
+
+def test_save_djvu_without_layers_does_not_embed(
+    mock_thread_instance: MockSaveThread,
+    mock_page_instance: MagicMock,
+    mocker: pytest.MockerFixture,
+) -> None:
+    """A page without layers embeds nothing."""
+    mock_thread_instance.mock_pages[1] = mock_page_instance
+    embed = mocker.patch("scantpaper.djvu.embed_payload")
+    options = {
+        "dir": "/tmp",
+        "path": "/tmp/output.djvu",
+        "list_of_pages": [1],
+        "options": {},
+        "pidfile": "pidfile",
+    }
+    request = Request("save_djvu", (options,), mock_thread_instance.responses)
+
+    with (
+        patch("scantpaper.savethread.tempfile.NamedTemporaryFile") as mock_temp,
+        patch("scantpaper.savethread.exec_command") as mock_exec,
+        patch("scantpaper.savethread.pathlib.Path.unlink"),
+        patch("scantpaper.savethread._set_timestamp"),
+        patch("scantpaper.savethread._post_save_hook"),
+    ):
+        mock_temp.return_value.__enter__.return_value.name = "/tmp/temp.djvu"
+        mock_exec.return_value.returncode = 0
+
+        mock_thread_instance.do_save_djvu(request)
+
+    assert not embed.called
+
+
+def test_save_djvu_skips_unparseable_layer(
+    mock_thread_instance: MockSaveThread,
+    mock_page_instance: MagicMock,
+    mocker: pytest.MockerFixture,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    """A stored layer that is not valid JSON is skipped with a warning."""
+    mock_thread_instance.mock_pages[1] = mock_page_instance
+    mock_page_instance.text_layer = "not json"
+    mock_page_instance.export_djvu_txt.side_effect = json.decoder.JSONDecodeError(
+        "Expecting value", "not json", 0
+    )
+    embed = mocker.patch("scantpaper.djvu.embed_payload")
+    options = {
+        "dir": "/tmp",
+        "path": "/tmp/output.djvu",
+        "list_of_pages": [1],
+        "options": {},
+        "pidfile": "pidfile",
+    }
+    request = Request("save_djvu", (options,), mock_thread_instance.responses)
+
+    with (
+        caplog.at_level(logging.WARNING),
+        patch("scantpaper.savethread.tempfile.NamedTemporaryFile") as mock_temp,
+        patch("scantpaper.savethread.exec_command") as mock_exec,
+        patch("scantpaper.savethread.pathlib.Path.unlink"),
+        patch("scantpaper.savethread._set_timestamp"),
+        patch("scantpaper.savethread._post_save_hook"),
+    ):
+        mock_temp.return_value.__enter__.return_value.name = "/tmp/temp.djvu"
+        mock_exec.return_value.returncode = 0
+
+        mock_thread_instance.do_save_djvu(request)
+
+    assert "Skipping the text layer" in caplog.text
+    assert not embed.called
+
+
+def test_save_djvu_skips_layer_with_empty_export(
+    mock_thread_instance: MockSaveThread,
+    mock_page_instance: MagicMock,
+    mocker: pytest.MockerFixture,
+) -> None:
+    """A stored layer whose export yields no data is skipped."""
+    mock_thread_instance.mock_pages[1] = mock_page_instance
+    mock_page_instance.text_layer = "[]"
+    mock_page_instance.annotations = "[]"
+    mock_page_instance.export_djvu_txt.return_value = None
+    mock_page_instance.export_djvu_ann.return_value = ""
+    embed = mocker.patch("scantpaper.djvu.embed_payload")
+    options = {
+        "dir": "/tmp",
+        "path": "/tmp/output.djvu",
+        "list_of_pages": [1],
+        "options": {},
+        "pidfile": "pidfile",
+    }
+    request = Request("save_djvu", (options,), mock_thread_instance.responses)
+
+    with (
+        patch("scantpaper.savethread.tempfile.NamedTemporaryFile") as mock_temp,
+        patch("scantpaper.savethread.exec_command") as mock_exec,
+        patch("scantpaper.savethread.pathlib.Path.unlink"),
+        patch("scantpaper.savethread._set_timestamp"),
+        patch("scantpaper.savethread._post_save_hook"),
+    ):
+        mock_temp.return_value.__enter__.return_value.name = "/tmp/temp.djvu"
+        mock_exec.return_value.returncode = 0
+
+        mock_thread_instance.do_save_djvu(request)
+
+    assert not embed.called
+
+
+def test_save_djvu_layer_failure_reports_error(
+    mock_thread_instance: MockSaveThread,
+    mock_page_instance: MagicMock,
+    mocker: pytest.MockerFixture,
+) -> None:
+    """A failed layer embedding reports an error and never finishes."""
+    mock_thread_instance.mock_pages[1] = mock_page_instance
+    mock_page_instance.text_layer = '[{"type": "page"}]'
+    mock_page_instance.export_djvu_txt.return_value = "(page 0 0 1 1)"
+    embed = mocker.patch("scantpaper.djvu.embed_payload")
+    embed.return_value = subprocess.CompletedProcess([], 1, "", "djvused exploded")
+    pidfile = io.StringIO()
+    options = {
+        "dir": "/tmp",
+        "path": "/tmp/output.djvu",
+        "list_of_pages": [1],
+        "options": {},
+        "pidfile": pidfile,
+    }
+    request = Request("save_djvu", (options,), mock_thread_instance.responses)
+
+    with (
+        patch("scantpaper.savethread.tempfile.NamedTemporaryFile") as mock_temp,
+        patch("scantpaper.savethread.exec_command") as mock_exec,
+        patch("scantpaper.savethread.pathlib.Path.unlink"),
+        patch("scantpaper.savethread._set_timestamp"),
+        patch("scantpaper.savethread._post_save_hook"),
+    ):
+        mock_temp.return_value.__enter__.return_value.name = "/tmp/temp.djvu"
+        mock_exec.return_value.returncode = 0
+
+        mock_thread_instance.handler_wrapper(request, mock_thread_instance.do_save_djvu)
+
+    responses = [
+        call.args[0] for call in mock_thread_instance.responses.put.call_args_list
+    ]
+    types = [response.type.name for response in responses]
+    assert "ERROR" in types
+    assert "FINISHED" not in types
+    error = next(response for response in responses if response.type.name == "ERROR")
+    assert "text layer" in (error.status or "")
+    assert "djvused exploded" in (error.status or "")
+
+
+def test_save_djvu_layer_embedding_reports_cancelled(
+    mock_thread_instance: MockSaveThread,
+    mock_page_instance: MagicMock,
+    mocker: pytest.MockerFixture,
+) -> None:
+    """A layer embedding killed by a cancel reports CANCELLED, not ERROR."""
+    mock_thread_instance.mock_pages[1] = mock_page_instance
+    mock_thread_instance.cancel = True
+    mock_page_instance.text_layer = '[{"type": "page"}]'
+    mock_page_instance.export_djvu_txt.return_value = "(page 0 0 1 1)"
+    embed = mocker.patch("scantpaper.djvu.embed_payload")
+    embed.return_value = subprocess.CompletedProcess([], -9, "", "")
+    pidfile = io.StringIO()
+    options = {
+        "dir": "/tmp",
+        "path": "/tmp/output.djvu",
+        "list_of_pages": [1],
+        "options": {},
+        "pidfile": pidfile,
+    }
+    request = Request("save_djvu", (options,), mock_thread_instance.responses)
+
+    with (
+        patch("scantpaper.savethread.tempfile.NamedTemporaryFile") as mock_temp,
+        patch("scantpaper.savethread.exec_command") as mock_exec,
+        patch("scantpaper.savethread.pathlib.Path.unlink"),
+        patch("scantpaper.savethread._set_timestamp"),
+        patch("scantpaper.savethread._post_save_hook"),
+    ):
+        mock_temp.return_value.__enter__.return_value.name = "/tmp/temp.djvu"
+        mock_exec.return_value.returncode = 0
+
+        mock_thread_instance.handler_wrapper(request, mock_thread_instance.do_save_djvu)
+
+    types = [
+        call.args[0].type.name
+        for call in mock_thread_instance.responses.put.call_args_list
+    ]
+    assert "CANCELLED" in types
+    assert "ERROR" not in types
+    assert "FINISHED" not in types
 
 
 def test_save_tiff(
@@ -2823,11 +3073,15 @@ def test_add_annotations_uses_the_configured_colour() -> None:
 
 
 def test_save_djvu_progress_uses_a_page_fraction(
-    mock_thread_instance: MockSaveThread, mock_page_instance: MagicMock
+    mock_thread_instance: MockSaveThread,
+    mock_page_instance: MagicMock,
+    mocker: pytest.MockerFixture,
 ) -> None:
     """DjVu progress reports the current page as a fraction of the total."""
     mock_thread_instance.mock_pages[1] = mock_page_instance
     mock_thread_instance.mock_pages[2] = mock_page_instance
+    embed = mocker.patch("scantpaper.djvu.embed_payload")
+    embed.return_value = subprocess.CompletedProcess([], 0, "", "")
     options = {
         "dir": "/tmp",
         "path": "/tmp/output.djvu",
@@ -2844,7 +3098,6 @@ def test_save_djvu_progress_uses_a_page_fraction(
         patch("scantpaper.savethread.pathlib.Path.unlink"),
         patch("scantpaper.savethread._set_timestamp"),
         patch("scantpaper.savethread._post_save_hook"),
-        patch("scantpaper.savethread.exec_command_run"),
     ):
         mock_temp.return_value.__enter__.return_value.name = "/tmp/temp.djvu"
         mock_exec.return_value.returncode = 0
@@ -2858,18 +3111,23 @@ def test_save_djvu_progress_uses_a_page_fraction(
     assert 2 / 3 in infos
 
 
-def test_save_djvu_metadata_run_is_checked(
-    mock_thread_instance: MockSaveThread, mock_page_instance: MagicMock
+def test_save_djvu_metadata_failure_is_reported(
+    mock_thread_instance: MockSaveThread,
+    mock_page_instance: MagicMock,
+    mocker: pytest.MockerFixture,
 ) -> None:
     """The djvu metadata command fails the save when it returns non-zero."""
     mock_thread_instance.mock_pages[1] = mock_page_instance
+    embed = mocker.patch("scantpaper.djvu.embed_payload")
+    embed.return_value = subprocess.CompletedProcess([], 2, "", "bad metadata")
+    pidfile = io.StringIO()
     options = {
         "dir": "/tmp",
         "path": "/tmp/output.djvu",
         "list_of_pages": [1],
         "metadata": {"datetime": dt.datetime.now(_LOCAL_TZ)},
         "options": {},
-        "pidfile": "pidfile",
+        "pidfile": pidfile,
     }
     request = Request("save_djvu", (options,), mock_thread_instance.responses)
 
@@ -2879,14 +3137,22 @@ def test_save_djvu_metadata_run_is_checked(
         patch("scantpaper.savethread.pathlib.Path.unlink"),
         patch("scantpaper.savethread._set_timestamp"),
         patch("scantpaper.savethread._post_save_hook"),
-        patch("scantpaper.savethread.exec_command_run") as mock_run,
     ):
         mock_temp.return_value.__enter__.return_value.name = "/tmp/temp.djvu"
         mock_exec.return_value.returncode = 0
 
-        mock_thread_instance.do_save_djvu(request)
+        mock_thread_instance.handler_wrapper(request, mock_thread_instance.do_save_djvu)
 
-    assert mock_run.call_args.kwargs["check"] is True
+    responses = [
+        call.args[0] for call in mock_thread_instance.responses.put.call_args_list
+    ]
+    types = [response.type.name for response in responses]
+    assert "ERROR" in types
+    assert "FINISHED" not in types
+    error = next(response for response in responses if response.type.name == "ERROR")
+    assert "metadata" in (error.status or "")
+    assert "bad metadata" in (error.status or "")
+    assert embed.call_args.args[1] == "set-meta"
 
 
 def test_save_tiff_marks_the_pages_saved(

@@ -28,6 +28,7 @@ from ocrmypdf.pluginspec import ProgressBar
 from PIL import Image
 from typing_extensions import override
 
+from scantpaper import djvu
 from scantpaper.basethread import Request
 from scantpaper.bboxtree import Bboxtree
 from scantpaper.const import ANNOTATION_COLOR, POINTS_PER_INCH, VERSION
@@ -634,9 +635,10 @@ class SaveThread(Importhread):
             )
             with tempfile.NamedTemporaryFile(
                 dir=args.get("dir"), suffix=".djvu", delete=False
-            ) as djvu:
-                page.write_image_for_djvu(djvu.name, args)
-                filelist.append(djvu.name)
+            ) as page_djvu:
+                page.write_image_for_djvu(page_djvu.name, args)
+                self._add_page_layers_to_djvu(page, page_djvu.name, args)
+                filelist.append(page_djvu.name)
 
         request.data(1.0)
         request.data(_("Merging DjVu"))
@@ -655,49 +657,90 @@ class SaveThread(Importhread):
             Request("set_saved", (args["list_of_pages"], True), self.responses)
         )
 
+    def _add_page_layers_to_djvu(
+        self, page: Page, djvu_path: str, options: dict[str, Any]
+    ) -> None:
+        """Embed the page's text and annotation layers into its DjVu."""
+        for name, payload, export, expression, message in (
+            (
+                "text",
+                page.text_layer,
+                page.export_djvu_txt,
+                "select 1; set-txt",
+                _("Error adding the text layer to the DjVu: %(detail)s"),
+            ),
+            (
+                "annotation",
+                page.annotations,
+                page.export_djvu_ann,
+                "select 1; set-ant",
+                _("Error adding the annotation layer to the DjVu: %(detail)s"),
+            ),
+        ):
+            if payload is None or payload == "":
+                continue
+            try:
+                data = export()
+            except json.decoder.JSONDecodeError as err:
+                logger.warning("Skipping the %s layer: %s", name, err)
+                continue
+            if data is None or data == "":
+                continue
+            self._embed_djvu_payload(djvu_path, expression, data, message, options)
+
+    def _embed_djvu_payload(
+        self,
+        djvu_path: str,
+        expression: str,
+        payload: str,
+        message: str,
+        options: dict[str, Any],
+    ) -> None:
+        """Write one payload into a DjVu, reporting cancel before failure."""
+        proc = djvu.embed_payload(
+            djvu_path,
+            expression,
+            payload,
+            dirname=cast("str | None", options.get("dir")),
+            pidfile=options.get("pidfile"),
+        )
+        if proc.returncode:
+            self.check_cancelled()
+            raise RuntimeError(
+                message % {"detail": proc.stderr or str(proc.returncode)}
+            )
+        self.check_cancelled()
+
     def _add_metadata_to_djvu(self, options: dict[str, Any]) -> None:
         if "metadata" in options and options["metadata"] is not None:
             metadata = prepare_output_metadata("DjVu", options["metadata"])
 
-            # Write djvusedmetafile
-            with tempfile.NamedTemporaryFile(
-                mode="wt",
-                dir=cast("str | None", options.get("dir")),
-                suffix=".txt",
-            ) as fhd:
-                fhd.write("(metadata\n")
+            payload = "(metadata\n"
+            for key, raw_val in metadata.items():
+                if raw_val is not None:
+                    # backslash-escape any double quotes and bashslashes
+                    val = re.sub(
+                        r"\\",
+                        r"\\\\",
+                        str(raw_val),
+                        flags=re.MULTILINE | re.DOTALL | re.VERBOSE,
+                    )
+                    val = re.sub(
+                        r"\"",
+                        r"\\\"",
+                        val,
+                        flags=re.MULTILINE | re.DOTALL | re.VERBOSE,
+                    )
+                    payload += f'{key} "{val}"\n'
+            payload += ")\n"
 
-                # Write the metadata
-                for key, raw_val in metadata.items():
-                    if raw_val is not None:
-                        # backslash-escape any double quotes and bashslashes
-                        val = re.sub(
-                            r"\\",
-                            r"\\\\",
-                            str(raw_val),
-                            flags=re.MULTILINE | re.DOTALL | re.VERBOSE,
-                        )
-                        val = re.sub(
-                            r"\"",
-                            r"\\\"",
-                            val,
-                            flags=re.MULTILINE | re.DOTALL | re.VERBOSE,
-                        )
-                        fhd.write(f'{key} "{val}"\n')
-
-                fhd.write(")\n")
-                fhd.flush()
-
-                # Write djvusedmetafile
-                cmd = [
-                    "djvused",
-                    "-e",
-                    f'"set-meta" {fhd.name}',
-                    options["path"],
-                    "-s",
-                ]
-                exec_command_run(cmd, options.get("pidfile"), check=True)
-                self.check_cancelled()
+            self._embed_djvu_payload(
+                options["path"],
+                "set-meta",
+                payload,
+                _("Error adding the metadata to the DjVu: %(detail)s"),
+                options,
+            )
 
     def save_tiff(self, **kwargs: object) -> uuid.UUID:
         """Save TIFF."""

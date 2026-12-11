@@ -19,6 +19,12 @@
   copies the pages at the drop position instead of moving them. The originals
   stay in place, the copies are selected, and **Undo** removes them in a single
   step. A plain drag still reorders the pages in place.
+* DjVu text layers, annotation layers and metadata are now written as UTF-8,
+  so non-ASCII text such as accented or Cyrillic characters survives the save
+  regardless of the system locale. Embedding a layer can now be cancelled, and
+  an interrupted save is reported as cancelled rather than as an error. A
+  failed embedding aborts the save with a message naming the layer and the
+  `djvused` error instead of silently omitting the layer.
 
 
 ## 4.1.0 (2026-12-05)

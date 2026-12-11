@@ -7,7 +7,6 @@ import pathlib
 import subprocess
 import tempfile
 from typing import IO, TYPE_CHECKING, cast
-from unittest.mock import patch
 
 import img2pdf
 import pikepdf
@@ -194,26 +193,6 @@ def test_1(temp_pnm: object, temp_jpg: object) -> None:
         assert page.export_djvu_txt() is None, "export_djvu_txt() without bboxes"
         assert page.export_text() == "", "export_text() without bboxes"
         assert page.export_djvu_ann() is None, "export_djvu_ann() without bboxes"
-        page.text_layer = ""
-        assert page._add_txt_to_djvu("file.djvu", dirname) is None, (
-            "_add_txt_to_djvu() without bboxes"
-        )
-        page.annotations = ""
-        assert page._add_ann_to_djvu("file.djvu", dirname) is None, (
-            "_add_ann_to_djvu() without bboxes"
-        )
-
-        page.text_layer = "[]"
-        with patch.object(page, "export_djvu_txt", return_value=None):
-            assert page._add_txt_to_djvu("file.djvu", dirname) is None, (
-                "_add_txt_to_djvu() when export returns None"
-            )
-
-        page.annotations = "[]"
-        with patch.object(page, "export_djvu_ann", return_value=None):
-            assert page._add_ann_to_djvu("file.djvu", dirname) is None, (
-                "_add_ann_to_djvu() when export returns None"
-            )
 
 
 def test_2(temp_pnm: object) -> None:

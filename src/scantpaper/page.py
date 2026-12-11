@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import io
-import json
 import locale
 import logging
 import math
@@ -1094,7 +1093,11 @@ class Page:
         return written
 
     def write_image_for_djvu(self, filename: str, options: dict[str, Any]) -> None:
-        """Save the image as a DjVu file."""
+        """Save the image as a DjVu file.
+
+        The text and annotation layers are embedded by the save thread, which
+        owns the pidfile and cancellation context.
+        """
         # Check the image depth to decide what sort of compression to use
 
         # c44 and cjb2 do not support different resolutions in the x and y
@@ -1127,69 +1130,6 @@ class Page:
             )
             if proc.returncode:
                 logger.error("Error creating DjVu: %s", proc.stderr)
-            self._add_txt_to_djvu(filename, options.get("dir"))
-            self._add_ann_to_djvu(filename, options.get("dir"))
-
-    def _add_txt_to_djvu(self, djvu: str, dirname: str | None) -> None:
-        if self.text_layer is not None:
-            try:
-                txt = self.export_djvu_txt()
-            except json.decoder.JSONDecodeError:
-                return
-            if txt is None:
-                return
-            logger.debug(txt)
-
-            # Write djvusedtxtfile
-            with tempfile.NamedTemporaryFile(
-                mode="wt", dir=dirname, suffix=".txt"
-            ) as fhd:
-                fhd.write(txt)
-                fhd.flush()
-
-                # Run djvusedtxtfile
-                cmd = [
-                    "djvused",
-                    djvu,
-                    "-e",
-                    f"select 1; set-txt {fhd.name}",
-                    "-s",
-                ]
-                logger.info(cmd)
-                subprocess.run(  # noqa: S603 - trusted internal binary + NamedTemporaryFile path; shell=False
-                    cmd, check=True, shell=False
-                )
-
-    def _add_ann_to_djvu(self, djvu: str, dirname: str | None) -> None:
-        """FIXME - refactor this together with _add_txt_to_djvu."""
-        if self.annotations is not None:
-            try:
-                ann = self.export_djvu_ann()
-            except json.decoder.JSONDecodeError:
-                return
-            if ann is None:
-                return
-            logger.debug(ann)
-
-            # Write djvusedtxtfile
-            with tempfile.NamedTemporaryFile(
-                mode="w", dir=dirname, suffix=".txt"
-            ) as fhd:
-                fhd.write(ann)
-                fhd.flush()
-
-                # Run djvusedtxtfile
-                cmd = [
-                    "djvused",
-                    djvu,
-                    "-e",
-                    f"select 1; set-ant {fhd.name}",
-                    "-s",
-                ]
-                logger.info(cmd)
-                subprocess.run(  # noqa: S603 - trusted internal binary + NamedTemporaryFile path; shell=False
-                    cmd, check=True, shell=False
-                )
 
     def write_image_for_tiff(self, filename: str, options: dict[str, Any]) -> None:
         """Save the image as a TIFF file."""
