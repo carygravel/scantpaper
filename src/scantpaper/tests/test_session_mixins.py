@@ -1325,30 +1325,8 @@ def test_ask_question_with_default_response(
     mock_dialog.set_default_response.assert_called_with(Gtk.ResponseType.OK)
 
 
-def test_tool_actions(mock_session_window: object) -> None:
-    """Test tool action callbacks."""
-    mock_session_window._on_zoom_100(None)
-    mock_session_window._on_zoom_to_fit(None)
-    mock_session_window._on_zoom_in(None)
-    mock_session_window._on_zoom_out(None)
-    mock_session_window._on_rotate_90(None)
-    mock_session_window._on_rotate_180(None)
-    mock_session_window._on_rotate_270(None)
-    mock_session_window._on_save(None)
-    mock_session_window._on_email(None)
-    mock_session_window._on_print(None)
-    mock_session_window._on_select_all(None)
-    mock_session_window._on_select_odd(None)
-    mock_session_window._on_select_even(None)
-    mock_session_window._on_invert_selection(None)
-    mock_session_window._on_crop(None)
-    mock_session_window._on_cut(None)
-    mock_session_window._on_copy(None)
-    mock_session_window._on_paste(None)
-    mock_session_window._on_delete(None)
-    mock_session_window._on_clear_ocr(None)
-    mock_session_window._on_properties(None)
-
+def test_quit_action(mock_session_window: object) -> None:
+    """Test the quit action callback."""
     mock_session_window._on_quit(None, None)
     mock_session_window.get_application().quit.assert_called()
 

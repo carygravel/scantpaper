@@ -223,6 +223,12 @@ after the floor moves; they are independent and can be done one per release.
 - Replace the `placeholder-text` property assignment on the parameter
   browser's filter with `Gtk.SearchEntry.set_placeholder_text()` again. The
   property is used only because jammy's GTK 4.6 lacks that method.
+- Revisit the context-menu tool radio group: GTK 4.6 (and 4.24) exposes
+  generated `GtkPopoverMenu` items as menu items, not radio items, even though
+  the radio indicator and checked state render correctly. Once the floor
+  moves, check whether a newer GTK exposes the radio accessible role; if not,
+  the generated tool items need a custom accessible presentation. Until then
+  the checked state remains visual.
 
 A release that ships a GTK4 widget must drop jammy in the same release, so a
 jammy user never installs a build that requires a widget its GTK4 cannot

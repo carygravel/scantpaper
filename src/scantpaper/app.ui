@@ -1,225 +1,184 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <interface>
   <!-- interface-requires gtk 4.0 -->
-  <object class="GtkPopover" id="detail_popup">
+  <menu id="detail-menu">
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">_Pan</attribute>
+        <attribute name="action">win.tooltype</attribute>
+        <attribute name="target">dragger</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">_Select</attribute>
+        <attribute name="action">win.tooltype</attribute>
+        <attribute name="target">selector</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">Select &amp; p_an</attribute>
+        <attribute name="action">win.tooltype</attribute>
+        <attribute name="target">selectordragger</attribute>
+      </item>
+    </section>
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">Zoom _100%</attribute>
+        <attribute name="action">win.zoom-100</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">Zoom to _fit</attribute>
+        <attribute name="action">win.zoom-to-fit</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">Zoom _in</attribute>
+        <attribute name="action">win.zoom-in</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">Zoom _out</attribute>
+        <attribute name="action">win.zoom-out</attribute>
+      </item>
+    </section>
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">Rotate 90° clockwise</attribute>
+        <attribute name="action">win.rotate-90</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">Rotate 180°</attribute>
+        <attribute name="action">win.rotate-180</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">Rotate 90° anticlockwise</attribute>
+        <attribute name="action">win.rotate-270</attribute>
+      </item>
+    </section>
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">_Crop</attribute>
+        <attribute name="action">win.crop-selection</attribute>
+      </item>
+    </section>
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">C_ut</attribute>
+        <attribute name="action">win.cut</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">Cop_y</attribute>
+        <attribute name="action">win.copy</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">Pas_te</attribute>
+        <attribute name="action">win.paste</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">_Delete</attribute>
+        <attribute name="action">win.delete</attribute>
+      </item>
+    </section>
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">Properties</attribute>
+        <attribute name="action">win.properties</attribute>
+      </item>
+    </section>
+  </menu>
+  <menu id="thumb-menu">
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">Save</attribute>
+        <attribute name="action">win.save</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">_Email as PDF</attribute>
+        <attribute name="action">win.email</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">_Print</attribute>
+        <attribute name="action">win.print</attribute>
+      </item>
+    </section>
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">Select _All</attribute>
+        <attribute name="action">win.select-all</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">Select _Odd</attribute>
+        <attribute name="action">win.select-odd</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">Select E_ven</attribute>
+        <attribute name="action">win.select-even</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">_Invert selection</attribute>
+        <attribute name="action">win.select-invert</attribute>
+      </item>
+    </section>
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">Rotate 90° clockwise</attribute>
+        <attribute name="action">win.rotate-90</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">Rotate 180°</attribute>
+        <attribute name="action">win.rotate-180</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">Rotate 90° anticlockwise</attribute>
+        <attribute name="action">win.rotate-270</attribute>
+      </item>
+    </section>
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">_Crop</attribute>
+        <attribute name="action">win.crop-selection</attribute>
+      </item>
+    </section>
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">C_ut</attribute>
+        <attribute name="action">win.cut</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">Cop_y</attribute>
+        <attribute name="action">win.copy</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">Pas_te</attribute>
+        <attribute name="action">win.paste</attribute>
+      </item>
+      <item>
+        <attribute name="label" translatable="yes">_Delete</attribute>
+        <attribute name="action">win.delete</attribute>
+      </item>
+    </section>
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">Clea_r OCR</attribute>
+        <attribute name="action">win.clear-ocr</attribute>
+      </item>
+    </section>
+    <section>
+      <item>
+        <attribute name="label" translatable="yes">Propertie_s</attribute>
+        <attribute name="action">win.properties</attribute>
+      </item>
+    </section>
+  </menu>
+  <object class="GtkPopoverMenu" id="detail_popup">
+    <property name="menu-model">detail-menu</property>
     <property name="autohide">True</property>
-    <child>
-      <object class="GtkBox">
-        <property name="orientation">vertical</property>
-        <child>
-          <object class="GtkToggleButton" id="context_dragger">
-            <property name="label" translatable="yes">Pan</property>
-            <property name="action-name">win.tooltype</property>
-            <property name="action-target">'dragger'</property>
-          </object>
-        </child>
-        <child>
-          <object class="GtkToggleButton" id="context_selector">
-            <property name="label" translatable="yes">Select</property>
-            <property name="action-name">win.tooltype</property>
-            <property name="action-target">'selector'</property>
-          </object>
-        </child>
-        <child>
-          <object class="GtkToggleButton" id="context_selectordragger">
-            <property name="label" translatable="yes">Select &amp; pan</property>
-            <property name="action-name">win.tooltype</property>
-            <property name="action-target">'selectordragger'</property>
-          </object>
-        </child>
-        <child>
-          <object class="GtkSeparator" />
-        </child>
-        <child>
-          <object class="GtkButton" id="detail_zoom_100">
-            <property name="label" translatable="yes">Zoom 100%</property>
-          </object>
-        </child>
-        <child>
-          <object class="GtkButton" id="detail_zoom_to_fit">
-            <property name="label" translatable="yes">Zoom to fit</property>
-          </object>
-        </child>
-        <child>
-          <object class="GtkButton" id="detail_zoom_in">
-            <property name="label" translatable="yes">Zoom in</property>
-          </object>
-        </child>
-        <child>
-          <object class="GtkButton" id="detail_zoom_out">
-            <property name="label" translatable="yes">Zoom out</property>
-          </object>
-        </child>
-        <child>
-          <object class="GtkSeparator" />
-        </child>
-        <child>
-          <object class="GtkButton" id="detail_rotate_90">
-            <property name="label" translatable="yes">Rotate 90° clockwise</property>
-          </object>
-        </child>
-        <child>
-          <object class="GtkButton" id="detail_rotate_180">
-            <property name="label" translatable="yes">Rotate 180°</property>
-          </object>
-        </child>
-        <child>
-          <object class="GtkButton" id="detail_rotate_270">
-            <property name="label" translatable="yes">Rotate 90° anticlockwise</property>
-          </object>
-        </child>
-        <child>
-          <object class="GtkSeparator" />
-        </child>
-        <child>
-          <object class="GtkButton" id="detail_crop">
-            <property name="label" translatable="yes">Crop</property>
-          </object>
-        </child>
-        <child>
-          <object class="GtkSeparator" />
-        </child>
-        <child>
-          <object class="GtkButton" id="detail_cut">
-            <property name="label" translatable="yes">Cut</property>
-          </object>
-        </child>
-        <child>
-          <object class="GtkButton" id="detail_copy">
-            <property name="label" translatable="yes">Copy</property>
-          </object>
-        </child>
-        <child>
-          <object class="GtkButton" id="detail_paste">
-            <property name="label" translatable="yes">Paste</property>
-          </object>
-        </child>
-        <child>
-          <object class="GtkButton" id="detail_delete">
-            <property name="label" translatable="yes">Delete</property>
-          </object>
-        </child>
-        <child>
-          <object class="GtkSeparator" />
-        </child>
-        <child>
-          <object class="GtkButton" id="detail_properties">
-            <property name="label" translatable="yes">Properties</property>
-          </object>
-        </child>
-      </object>
-    </child>
+    <property name="has-arrow">False</property>
+    <property name="halign">start</property>
+    <property name="position">bottom</property>
   </object>
-  <object class="GtkPopover" id="thumb_popup">
+  <object class="GtkPopoverMenu" id="thumb_popup">
+    <property name="menu-model">thumb-menu</property>
     <property name="autohide">True</property>
-    <child>
-      <object class="GtkBox">
-        <property name="orientation">vertical</property>
-        <child>
-          <object class="GtkButton" id="thumb_save">
-            <property name="label" translatable="yes">Save</property>
-          </object>
-        </child>
-        <child>
-          <object class="GtkButton" id="thumb_email">
-            <property name="label" translatable="yes">Email as PDF</property>
-          </object>
-        </child>
-        <child>
-          <object class="GtkButton" id="thumb_print">
-            <property name="label" translatable="yes">Print</property>
-          </object>
-        </child>
-        <child>
-          <object class="GtkSeparator" />
-        </child>
-        <child>
-          <object class="GtkButton" id="thumb_select_all">
-            <property name="label" translatable="yes">Select All</property>
-          </object>
-        </child>
-        <child>
-          <object class="GtkButton" id="thumb_select_odd">
-            <property name="label" translatable="yes">Select Odd</property>
-          </object>
-        </child>
-        <child>
-          <object class="GtkButton" id="thumb_select_even">
-            <property name="label" translatable="yes">Select Even</property>
-          </object>
-        </child>
-        <child>
-          <object class="GtkButton" id="thumb_invert_selection">
-            <property name="label" translatable="yes">Invert selection</property>
-          </object>
-        </child>
-        <child>
-          <object class="GtkSeparator" />
-        </child>
-        <child>
-          <object class="GtkButton" id="thumb_rotate_90">
-            <property name="label" translatable="yes">Rotate 90° clockwise</property>
-          </object>
-        </child>
-        <child>
-          <object class="GtkButton" id="thumb_rotate_180">
-            <property name="label" translatable="yes">Rotate 180°</property>
-          </object>
-        </child>
-        <child>
-          <object class="GtkButton" id="thumb_rotate_270">
-            <property name="label" translatable="yes">Rotate 90° anticlockwise</property>
-          </object>
-        </child>
-        <child>
-          <object class="GtkSeparator" />
-        </child>
-        <child>
-          <object class="GtkButton" id="thumb_crop">
-            <property name="label" translatable="yes">Crop</property>
-          </object>
-        </child>
-        <child>
-          <object class="GtkSeparator" />
-        </child>
-        <child>
-          <object class="GtkButton" id="thumb_cut">
-            <property name="label" translatable="yes">Cut</property>
-          </object>
-        </child>
-        <child>
-          <object class="GtkButton" id="thumb_copy">
-            <property name="label" translatable="yes">Copy</property>
-          </object>
-        </child>
-        <child>
-          <object class="GtkButton" id="thumb_paste">
-            <property name="label" translatable="yes">Paste</property>
-          </object>
-        </child>
-        <child>
-          <object class="GtkButton" id="thumb_delete">
-            <property name="label" translatable="yes">Delete</property>
-          </object>
-        </child>
-        <child>
-          <object class="GtkSeparator" />
-        </child>
-        <child>
-          <object class="GtkButton" id="thumb_clear_ocr">
-            <property name="label" translatable="yes">Clear OCR</property>
-          </object>
-        </child>
-        <child>
-          <object class="GtkSeparator" />
-        </child>
-        <child>
-          <object class="GtkButton" id="thumb_properties">
-            <property name="label" translatable="yes">Properties</property>
-          </object>
-        </child>
-      </object>
-    </child>
+    <property name="has-arrow">False</property>
+    <property name="halign">start</property>
+    <property name="position">bottom</property>
   </object>
   <menu id="main-menu">
     <submenu>

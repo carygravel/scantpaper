@@ -25,6 +25,11 @@
   an interrupted save is reported as cancelled rather than as an error. A
   failed embedding aborts the save with a message naming the layer and the
   `djvused` error instead of silently omitting the layer.
+* The image-view and thumbnail right-click menus are now standard GTK4 menu
+  popovers instead of panels of buttons. Commands are grouped into sections,
+  the active tool is shown as a checked radio item, keyboard mnemonics and
+  shortcuts are displayed, and each item follows the availability of its
+  action. The menus still open at the pointer and stay on screen.
 
 
 ## 4.1.0 (2026-12-05)

@@ -155,6 +155,191 @@ def test_view_menu_exposes_clear_image_selection(ui_builder: Gtk.Builder) -> Non
     assert "win.clear-image-selection" in _menu_action_names(view_menu)
 
 
+def _menu_items(model: Gio.MenuModel) -> list[tuple[str, str, str | None]]:
+    """Return (label, action, target) for every item, recursively."""
+    items: list[tuple[str, str, str | None]] = []
+    for i in range(model.get_n_items()):
+        label = model.get_item_attribute_value(i, Gio.MENU_ATTRIBUTE_LABEL, None)
+        action = model.get_item_attribute_value(i, Gio.MENU_ATTRIBUTE_ACTION, None)
+        target = model.get_item_attribute_value(i, "target", None)
+        if action is not None:
+            items.append(
+                (
+                    cast("str", label.get_string()) if label is not None else "",
+                    cast("str", action.get_string()),
+                    cast("str", target.get_string()) if target is not None else None,
+                )
+            )
+        for link in (Gio.MENU_LINK_SECTION, Gio.MENU_LINK_SUBMENU):
+            submenu = model.get_item_link(i, link)
+            if submenu is not None:
+                items.extend(_menu_items(submenu))
+    return items
+
+
+def test_context_menus_are_arrowless_popover_menus(
+    ui_builder: Gtk.Builder,
+) -> None:
+    """Both context menus use a model-driven popover menu with no arrow."""
+    for name in ("detail_popup", "thumb_popup"):
+        popup = ui_builder.get_object(name)
+        assert isinstance(popup, Gtk.PopoverMenu)
+        assert popup.get_menu_model() is not None
+        assert not popup.get_has_arrow()
+        assert popup.get_halign() == Gtk.Align.START
+        assert popup.get_position() == Gtk.PositionType.BOTTOM
+
+
+def test_context_menus_expose_the_menu_role(ui_builder: Gtk.Builder) -> None:
+    """Both context menus expose the accessible menu role."""
+    for name in ("detail_popup", "thumb_popup"):
+        popup = ui_builder.get_object(name)
+        assert popup.get_accessible_role() == Gtk.AccessibleRole.MENU
+
+
+def _label_texts(widget: Gtk.Widget) -> list[str]:
+    """Return every label text below widget, in tree order."""
+    texts = [cast("str", widget.get_text())] if isinstance(widget, Gtk.Label) else []
+    child = widget.get_first_child()
+    while child is not None:
+        texts.extend(_label_texts(child))
+        child = child.get_next_sibling()
+    return texts
+
+
+def _menu_button_labels(popover: Gtk.Widget) -> dict[str, Gtk.Widget]:
+    """Return the generated menu-item widgets keyed by their label text."""
+    buttons: dict[str, Gtk.Widget] = {}
+
+    def visit(widget: Gtk.Widget) -> None:
+        if (
+            isinstance(widget, Gtk.Accessible)
+            and widget.get_accessible_role() == Gtk.AccessibleRole.MENU_ITEM
+        ):
+            buttons[next(iter(_label_texts(widget)), "")] = widget
+        child = widget.get_first_child()
+        while child is not None:
+            visit(child)
+            child = child.get_next_sibling()
+
+    visit(popover)
+    return buttons
+
+
+def test_context_menu_sensitivity_follows_actions(
+    ui_builder: Gtk.Builder,
+) -> None:
+    """A menu item is insensitive while its action is disabled."""
+    _require_display(Gdk.Display.get_default())
+
+    group = Gio.SimpleActionGroup()
+    tooltype = Gio.SimpleAction.new_stateful(
+        "tooltype", GLib.VariantType("s"), GLib.Variant("s", "selector")
+    )
+    group.add_action(tooltype)
+    for name in (
+        "zoom-100",
+        "zoom-to-fit",
+        "zoom-in",
+        "zoom-out",
+        "rotate-90",
+        "rotate-180",
+        "rotate-270",
+        "crop-selection",
+        "cut",
+        "copy",
+        "delete",
+        "properties",
+    ):
+        group.add_action(Gio.SimpleAction.new(name, None))
+    paste = Gio.SimpleAction.new("paste", None)
+    paste.set_enabled(False)
+    group.add_action(paste)
+
+    window = Gtk.Window(title="context-menu-sensitivity")
+    window.insert_action_group("win", group)
+    popup = ui_builder.get_object("detail_popup")
+    popup.set_parent(window)
+    window.present()
+    popup.popup()
+    assert _pump_until(popup.get_mapped), "menu is shown"
+
+    buttons = _menu_button_labels(popup)
+    assert not buttons["Paste"].get_sensitive()
+    assert buttons["Paste"].get_visible()
+    assert buttons["Copy"].get_sensitive()
+
+    paste.set_enabled(True)
+    _pump_gtk()
+    assert buttons["Paste"].get_sensitive()
+
+    popup.popdown()
+    window.set_visible(False)
+    _pump_gtk()
+
+
+def test_detail_context_menu_actions_and_tool_targets(
+    ui_builder: Gtk.Builder,
+) -> None:
+    """The image-view menu keeps its commands and its tool radio group."""
+    popup = cast("Gtk.PopoverMenu", ui_builder.get_object("detail_popup"))
+    model = popup.get_menu_model()
+    assert model is not None
+
+    assert [(action, target) for _, action, target in _menu_items(model)] == [
+        ("win.tooltype", "dragger"),
+        ("win.tooltype", "selector"),
+        ("win.tooltype", "selectordragger"),
+        ("win.zoom-100", None),
+        ("win.zoom-to-fit", None),
+        ("win.zoom-in", None),
+        ("win.zoom-out", None),
+        ("win.rotate-90", None),
+        ("win.rotate-180", None),
+        ("win.rotate-270", None),
+        ("win.crop-selection", None),
+        ("win.cut", None),
+        ("win.copy", None),
+        ("win.paste", None),
+        ("win.delete", None),
+        ("win.properties", None),
+    ]
+
+
+def test_thumb_context_menu_actions(ui_builder: Gtk.Builder) -> None:
+    """The thumbnail menu keeps its commands in the existing order."""
+    popup = cast("Gtk.PopoverMenu", ui_builder.get_object("thumb_popup"))
+    model = popup.get_menu_model()
+    assert model is not None
+
+    items = _menu_items(model)
+    assert [action for _, action, _ in items] == [
+        "win.save",
+        "win.email",
+        "win.print",
+        "win.select-all",
+        "win.select-odd",
+        "win.select-even",
+        "win.select-invert",
+        "win.rotate-90",
+        "win.rotate-180",
+        "win.rotate-270",
+        "win.crop-selection",
+        "win.cut",
+        "win.copy",
+        "win.paste",
+        "win.delete",
+        "win.clear-ocr",
+        "win.properties",
+    ]
+    assert [label for label, _, _ in items][3:7] == [
+        "Select _All",
+        "Select _Odd",
+        "Select E_ven",
+        "_Invert selection",
+    ]
+
+
 def test_toolbar_exposes_clear_image_selection(ui_builder: Gtk.Builder) -> None:
     """The clear action sits next to the selection tools on the toolbar."""
     button = cast("Gtk.Button", ui_builder.get_object("toolbutton_clear_selection"))
@@ -259,6 +444,32 @@ def test_context_menu_skips_without_a_display() -> None:
         _require_display(None)
 
 
+def _offset_after_show(
+    stub: _MenuAnchorStub,
+    view: Gtk.Widget,
+    popup: Gtk.Popover,
+    x: int,
+    y: int,
+) -> tuple[float, float]:
+    """Show a popover through the real anchor helper and return its offset."""
+    assert not popup.get_has_arrow()
+    stub._show_popover_at_pointer(  # ty: ignore[invalid-argument-type]
+        popup, view, float(x), float(y)
+    )
+    captured: list[tuple[float, float] | None] = [None]
+
+    def mapped() -> bool:
+        captured[0] = _popover_offset(popup)
+        return captured[0] is not None
+
+    assert _pump_until(mapped), "context popover is shown and mapped"
+    offset = captured[0]
+    assert offset is not None
+    popup.popdown()
+    _pump_gtk()
+    return offset
+
+
 def test_context_menu_anchors_at_the_pointer(ui_builder: Gtk.Builder) -> None:
     """The right-click popover opens at the pointer, not the window corner.
 
@@ -279,13 +490,14 @@ def test_context_menu_anchors_at_the_pointer(ui_builder: Gtk.Builder) -> None:
     stub.detail_popup = ui_builder.get_object("detail_popup")
     stub._thumb_popup = ui_builder.get_object("thumb_popup")
     # Production parents the popovers to the window once at startup
-    # (_connect_popover_signals) before any right-click can show them.
+    # (_parent_context_popovers) before any right-click can show them.
     stub.detail_popup.set_parent(window)
     stub._thumb_popup.set_parent(window)
     # Before any right-click the popover is unmapped; this exercises the
     # not-yet-shown branch of the offset helper.
     detail = stub.detail_popup
     assert detail is not None
+    assert not detail.get_has_arrow()
     assert _popover_offset(detail) is None
     # The stub is deliberately not an ApplicationWindow (it only needs the
     # two bound methods), so the receiver type does not match.
@@ -332,6 +544,13 @@ def test_context_menu_anchors_at_the_pointer(ui_builder: Gtk.Builder) -> None:
     # staying pinned to the window's top-left corner.
     assert second[0] > first[0] + 50, "menu moves right with the pointer"
     assert second[1] > first[1] + 50, "menu moves down with the pointer"
+
+    thumb = stub._thumb_popup
+    assert thumb is not None
+    thumb_first = _offset_after_show(stub, view, thumb, 200, 150)
+    thumb_second = _offset_after_show(stub, view, thumb, 420, 280)
+    assert thumb_second[0] > thumb_first[0] + 50, "thumb menu moves with the click"
+    assert thumb_second[1] > thumb_first[1] + 50, "thumb menu moves down with the click"
 
     # Hiding (rather than destroying) the window avoids a GTK crash that a
     # later window construction in the same process hits when the parent is

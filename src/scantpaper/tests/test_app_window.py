@@ -645,15 +645,35 @@ def menubar_action_names() -> list[str]:
     return _menu_action_names(model)
 
 
+@pytest.fixture(scope="module")
+def context_menu_action_names() -> list[str]:
+    """Return the actions in both of app.ui's context menu models.
+
+    Module-scoped for the same reason as ``menubar_action_names``: it loads the
+    real app.ui before the function-scoped Gtk.Builder patch.
+    """
+    builder = Gtk.Builder()
+    builder.add_from_file(str(pathlib.Path(__file__).parent.parent / "app.ui"))
+    names: list[str] = []
+    for object_name in ("detail_popup", "thumb_popup"):
+        model = builder.get_object(object_name).get_menu_model()
+        assert model is not None
+        names.extend(_menu_action_names(model))
+    return names
+
+
 def test_menu_model_actions_are_registered(
-    app_window: ApplicationWindow, menubar_action_names: list[str]
+    app_window: ApplicationWindow,
+    menubar_action_names: list[str],
+    context_menu_action_names: list[str],
 ) -> None:
-    """Every action referenced by app.ui's menu model is registered."""
+    """Every action referenced by app.ui's menu models is registered."""
     registered = set(app_window.list_actions())
+    action_names = set(menubar_action_names + context_menu_action_names)
 
     missing = sorted(
         name
-        for name in menubar_action_names
+        for name in action_names
         if name.startswith("win.") and name.removeprefix("win.") not in registered
     )
     assert missing == [], f"menu actions not registered on the window: {missing}"
@@ -2679,33 +2699,6 @@ def test_startup_tabbed_hides_bar_on_image_page(
         assert win._actions["editmode"].get_state().get_string() == "text"
         assert not win._text_editor.controls.get_visible()
         assert not win._ann_editor.controls.get_visible()
-    finally:
-        win.destroy()
-        app.quit()
-
-
-def test_labelled_buttons_honour_a_translated_mnemonic(
-    mocker: pytest.MockerFixture,
-    tmp_path: pathlib.Path,
-) -> None:
-    """Every label app.ui puts on a button can carry a translated mnemonic.
-
-    GTK4 defaults a button's use-underline to false, so a mnemonic marker a
-    translation supplies was drawn as a literal underscore instead of being
-    turned into an accelerator.
-    """
-    app, win = _real_layout_window(mocker, tmp_path, "tabbed")
-    try:
-        labelled = [
-            obj
-            for obj in win.builder.get_objects()
-            if isinstance(obj, Gtk.Button) and obj.get_label()
-        ]
-        assert labelled, "app.ui should define labelled buttons"
-        ignored = [
-            obj.get_buildable_id() for obj in labelled if not obj.get_use_underline()
-        ]
-        assert not ignored, f"buttons draw their mnemonic marker: {ignored}"
     finally:
         win.destroy()
         app.quit()

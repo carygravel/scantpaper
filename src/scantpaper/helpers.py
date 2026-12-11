@@ -121,17 +121,6 @@ def strip_mnemonic_markers(label: str) -> str:
     return "".join(visible)
 
 
-def enable_mnemonics(builder: Gtk.Builder) -> None:
-    """Let every labelled button loaded by builder honour a mnemonic.
-
-    GTK4 defaults a button's use-underline to false, so a translated
-    marker would otherwise be drawn as a literal underscore.
-    """
-    for obj in builder.get_objects():
-        if isinstance(obj, Gtk.Button) and obj.get_label():
-            obj.set_use_underline(True)
-
-
 def icon_button(icon_name: str, tooltip: str) -> Gtk.Button:
     """Build an icon-only button with a tooltip and an accessible name."""
     button = Gtk.Button()

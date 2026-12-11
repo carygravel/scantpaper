@@ -35,7 +35,6 @@ from scantpaper.document import Document
 from scantpaper.edit_menu_mixins import EditMenuMixins
 from scantpaper.file_menu_mixins import FileMenuMixins
 from scantpaper.helpers import (
-    enable_mnemonics,
     pack_box,
     recursive_slurp,
     run_dialog,
@@ -96,13 +95,12 @@ _ZOOM_ACTIONS: dict[int, str] = {
 
 
 def _load_builder() -> Gtk.Builder:
-    """Load app.ui, letting labelled buttons honour a translated mnemonic."""
+    """Load app.ui."""
     base_path = pathlib.Path(pathlib.Path(__file__).parent).resolve()
     builder = Gtk.Builder()
     # Ensure Gtk.Builder uses the same gettext domain as the application
     builder.set_translation_domain(PROG_NAME)
     builder.add_from_file(str(base_path / "app.ui"))
-    enable_mnemonics(builder)
     return builder
 
 
@@ -569,7 +567,7 @@ class ApplicationWindow(
 
     def _populate_main_window(self) -> None:
         """Populate the main window with various UI components and set up necessary callbacks."""
-        self._connect_popover_signals()
+        self._parent_context_popovers()
         self._create_temp_directory()
 
         # Set up an SimpleList for the thumbnail view
@@ -866,46 +864,10 @@ class ApplicationWindow(
         pane.set_start_child(self.view)
         pane.set_end_child(self._active_canvas())
 
-    def _connect_popover_signals(self) -> None:
-        detail = {
-            "detail_zoom_100": self._on_zoom_100,
-            "detail_zoom_to_fit": self._on_zoom_to_fit,
-            "detail_zoom_in": self._on_zoom_in,
-            "detail_zoom_out": self._on_zoom_out,
-            "detail_rotate_90": self._on_rotate_90,
-            "detail_rotate_180": self._on_rotate_180,
-            "detail_rotate_270": self._on_rotate_270,
-            "detail_crop": self._on_crop,
-            "detail_cut": self._on_cut,
-            "detail_copy": self._on_copy,
-            "detail_paste": self._on_paste,
-            "detail_delete": self._on_delete,
-            "detail_properties": self._on_properties,
-        }
-        thumb = {
-            "thumb_save": self._on_save,
-            "thumb_email": self._on_email,
-            "thumb_print": self._on_print,
-            "thumb_select_all": self._on_select_all,
-            "thumb_select_odd": self._on_select_odd,
-            "thumb_select_even": self._on_select_even,
-            "thumb_invert_selection": self._on_invert_selection,
-            "thumb_rotate_90": self._on_rotate_90,
-            "thumb_rotate_180": self._on_rotate_180,
-            "thumb_rotate_270": self._on_rotate_270,
-            "thumb_crop": self._on_crop,
-            "thumb_cut": self._on_cut,
-            "thumb_copy": self._on_copy,
-            "thumb_paste": self._on_paste,
-            "thumb_delete": self._on_delete,
-            "thumb_clear_ocr": self._on_clear_ocr,
-            "thumb_properties": self._on_properties,
-        }
+    def _parent_context_popovers(self) -> None:
+        """Parent the model-driven context menus to the window once."""
         self.detail_popup.set_parent(self)
         self._thumb_popup.set_parent(self)
-        for mapping in (detail, thumb):
-            for object_id, handler in mapping.items():
-                self.builder.get_object(object_id).connect("clicked", handler)
 
     def _add_secondary_click_controller(self, widget: Gtk.Widget) -> None:
         """Attach the right-click popup handler to a widget (GTK4 gestures)."""
@@ -1245,7 +1207,6 @@ class ApplicationWindow(
         for action_name in action_names:
             if action_name in self._actions:
                 self._actions[action_name].set_enabled(enabled)
-        self.detail_popup.set_sensitive(enabled)
 
         # Ghost unpaper item if unpaper not available
         if not self._dependencies["unpaper"] and "unpaper" in self._actions:

@@ -461,13 +461,13 @@ def test_label_and_tooltip_pair_is_not_reported(tmp_path: Path) -> None:
 # report a clean result over a set missing 83 user-interface strings.
 _UI_ONLY_MSGIDS = (
     "Attach as PDF to a new email",
-    "Clear OCR",
+    "Clea_r OCR",
     "Clears all pages",
     "Copy selection",
     "Crop selection",
     "Cut selection",
     "Edit annotations",
-    "Invert selection",
+    "_Invert selection",
     "Open images",
     "Paste selection",
     "Prefere_nces",
@@ -646,10 +646,10 @@ def test_a_shared_msgid_keeps_every_source_reference(tmp_path: Path) -> None:
     assert result.returncode == 0, result.stdout + result.stderr
     generated = polib.pofile(str(tmp_path / "scantpaper.pot"))
     entry = next(
-        (e for e in generated if e.msgid == "Delete"),
+        (e for e in generated if e.msgid == "Save"),
         None,
     )
-    assert entry is not None, "Delete missing from the generated template"
+    assert entry is not None, "Save missing from the generated template"
     suffixes = {Path(name).suffix for name, _line in entry.occurrences}
     assert ".py" in suffixes, entry.occurrences
     assert ".ui" in suffixes, entry.occurrences
