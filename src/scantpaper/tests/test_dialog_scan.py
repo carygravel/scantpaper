@@ -10,12 +10,27 @@ from unittest.mock import MagicMock, patch
 
 import gi
 
-from scantpaper.const import A4_HEIGHT_MM, A4_WIDTH_MM
+from scantpaper.const import A4_HEIGHT_MM, A4_WIDTH_MM, DIALOG_ROW_SPACING
 from scantpaper.dialog.sane import SaneScanDialog
-from scantpaper.dialog.scan import Scan, _build_profile_table, _coerce_option_value
+from scantpaper.dialog.scan import (
+    PROFILE_VALUE_MAX_WIDTH_CHARS,
+    Scan,
+    _backend_title,
+    _build_profile_table,
+    _coerce_option_value,
+    _format_backend_value,
+    _format_frontend_value,
+    _format_number_value,
+    _format_scalar_value,
+    _frontend_label,
+    _unit_label,
+)
 from scantpaper.frontend import enums
+from scantpaper.helpers import decimal_separator, format_number_precise
+from scantpaper.i18n import _, d_sane
 from scantpaper.scanner.options import Option, Options
 from scantpaper.scanner.profile import Profile
+from scantpaper.tests.environment import DE_LOCALE, requires_locale
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -28,6 +43,7 @@ gi.require_version("Gtk", "4.0")
 from gi.repository import (  # noqa: E402
     GLib,
     Gtk,
+    Pango,
 )
 
 
@@ -283,6 +299,143 @@ def test_edit_paper_apply(mocker: pytest.MockerFixture) -> None:
     mock_window.destroy.assert_called_once()
 
 
+def _profile_option(
+    name: str,
+    otype: int,
+    unit: object = enums.UNIT_NONE,
+    title: str | None = None,
+) -> Option:
+    """Build a real scan Option for formatter and layout tests."""
+    return Option(
+        index=0,
+        name=name,
+        title=name if title is None else title,
+        desc="",
+        type=otype,
+        unit=cast("str", unit),
+        size=1,
+        cap=0,
+        constraint=None,
+    )
+
+
+def _frame(vbox: Gtk.Box, label: str) -> Gtk.Frame:
+    """Return the named frame in the profile editor."""
+    return next(
+        cast("Gtk.Frame", child)
+        for child in vbox.observe_children()
+        if isinstance(child, Gtk.Frame) and child.get_label() == label
+    )
+
+
+def test_unit_label() -> None:
+    """Unit labels are translated and unknown units have no label."""
+    assert _unit_label(cast("str", enums.UNIT_MM)) == _("mm")
+    assert _unit_label(cast("str", enums.UNIT_DPI)) == _("ppi")
+    assert _unit_label(cast("str", enums.UNIT_PIXEL)) == _("pel")
+    assert _unit_label(cast("str", enums.UNIT_BIT)) == _("bit")
+    assert _unit_label(cast("str", enums.UNIT_PERCENT)) == _("%")
+    assert _unit_label(cast("str", enums.UNIT_MICROSECOND)) == _("μs")
+    assert _unit_label(cast("str", enums.UNIT_NONE)) is None
+    assert _unit_label("unknown") is None
+
+
+def test_format_number_value() -> None:
+    """Whole numbers lose the decimal part and fractions keep precision."""
+    assert _format_number_value(300) == "300"
+    assert _format_number_value(174.0) == "174"
+    assert _format_number_value(1.07818603515625) == format_number_precise(
+        1.07818603515625
+    )
+    assert _format_number_value("300") == "300"
+
+
+@requires_locale(DE_LOCALE)
+def test_format_number_value_comma_locale(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A comma locale renders a fractional value with a comma."""
+    monkeypatch.setenv("LC_ALL", DE_LOCALE)
+    monkeypatch.setenv("LANG", DE_LOCALE)
+    decimal_separator.cache_clear()
+    try:
+        assert _format_number_value(215.9) == "215,9"
+    finally:
+        decimal_separator.cache_clear()
+
+
+def test_backend_title() -> None:
+    """The title falls back to the stored name."""
+    assert _backend_title(None, "gone") == "gone"
+    assert (
+        _backend_title(_profile_option("mode", enums.TYPE_STRING, title=""), "mode")
+        == "mode"
+    )
+    assert (
+        _backend_title(
+            _profile_option("mode", enums.TYPE_STRING, title="Scan mode"), "mode"
+        )
+        == "Scan mode"
+    )
+
+
+def test_format_backend_value() -> None:
+    """Backend values are formatted for their option type."""
+    on, off = True, False
+    assert _format_backend_value(_profile_option("duplex", enums.TYPE_BOOL), on) == _(
+        "On"
+    )
+    assert _format_backend_value(_profile_option("duplex", enums.TYPE_BOOL), off) == _(
+        "Off"
+    )
+    assert (
+        _format_backend_value(
+            _profile_option("resolution", enums.TYPE_INT, enums.UNIT_DPI), 300
+        )
+        == f"300 {_('ppi')}"
+    )
+    assert (
+        _format_backend_value(
+            _profile_option("br-x", enums.TYPE_FIXED, enums.UNIT_MM), 174.0
+        )
+        == f"174 {_('mm')}"
+    )
+    assert _format_backend_value(
+        _profile_option("mode", enums.TYPE_STRING), "Color"
+    ) == d_sane("Color")
+    assert (
+        _format_backend_value(
+            _profile_option("resolution", enums.TYPE_INT, enums.UNIT_DPI), [150, 300]
+        )
+        == f"150, 300 {_('ppi')}"
+    )
+    assert (
+        _format_backend_value(_profile_option("calibrate", enums.TYPE_BUTTON), None)
+        == ""
+    )
+    assert _format_backend_value(None, "old") == "old"
+    assert _format_backend_value(None, 300) == "300"
+    assert _format_backend_value(None, on) == _("On")
+    assert _format_backend_value(None, None) == ""
+    assert _format_scalar_value(None) == ""
+    assert (
+        _format_backend_value(_profile_option("calibrate", enums.TYPE_BUTTON), 1) == ""
+    )
+
+
+def test_frontend_labels_and_values() -> None:
+    """Frontend options use readable labels and named values."""
+    assert _frontend_label("paper") == _("Paper size")
+    assert _frontend_label("num_pages") == _("Number of pages")
+    assert _frontend_label("scan_mode") == "Scan mode"
+
+    assert _format_frontend_value("paper", "A4") == "A4"
+    assert _format_frontend_value("paper", None) == _("Manual")
+    assert _format_frontend_value("paper", "") == _("Manual")
+    assert _format_frontend_value("num_pages", 1) == "1"
+    assert _format_frontend_value("num_pages", 0) == _("Scan all pages")
+    assert _format_frontend_value("scan_mode", "Color") == "Color"
+    assert _format_frontend_value("scan_mode", None) == ""
+
+
 def test_delete_profile_frontend_item(mocker: pytest.MockerFixture) -> None:
     """Test deleting a frontend item from the profile editor."""
     # Setup
@@ -294,30 +447,18 @@ def test_delete_profile_frontend_item(mocker: pytest.MockerFixture) -> None:
     # Call the function
     _build_profile_table(profile, options, vbox)
 
-    # Find the delete button
-    # vbox children: frameb, framef
-    children = list(vbox.observe_children())
-    framef = None
-    for child in children:
-        if isinstance(child, Gtk.Frame) and child.get_label() == "Frontend options":
-            framef = child
-            break
+    framef = _frame(vbox, "Frontend options")
+    grid = framef.get_child()
+    assert isinstance(grid, Gtk.Grid)
 
-    assert framef is not None, "Frontend options frame not found"
-
-    listbox = framef.get_child()
-    rows = list(listbox.observe_children())
-    assert len(rows) == 1, "Should have 1 row"
-
-    hbox = rows[0].get_child()
-    hbox_children = list(hbox.observe_children())
-    button = None
-    for child in hbox_children:
-        if isinstance(child, Gtk.Button):
-            button = child
-            break
-
-    assert button is not None, "Delete button not found"
+    title = grid.get_child_at(0, 0)
+    value = grid.get_child_at(1, 0)
+    button = grid.get_child_at(2, 0)
+    assert isinstance(title, Gtk.Label)
+    assert title.get_text() == "Test option"
+    assert isinstance(value, Gtk.Label)
+    assert value.get_text() == "value"
+    assert isinstance(button, Gtk.Button)
 
     # Mock logger to verify debug message
     mock_logger = mocker.patch("scantpaper.dialog.scan.logger")
@@ -333,17 +474,11 @@ def test_delete_profile_frontend_item(mocker: pytest.MockerFixture) -> None:
         "removing option '%s' from profile", "test_option"
     )
 
-    # Verify UI updated (listbox should be empty)
-    children = list(vbox.observe_children())
-    framef_new = None
-    for child in children:
-        if isinstance(child, Gtk.Frame) and child.get_label() == "Frontend options":
-            framef_new = child
-            break
-
-    listbox_new = framef_new.get_child()
-    rows_new = list(listbox_new.observe_children())
-    assert len(rows_new) == 0, "Should have 0 rows after deletion"
+    # Verify UI updated (the rebuilt grid is empty)
+    framef_new = _frame(vbox, "Frontend options")
+    grid_new = framef_new.get_child()
+    assert isinstance(grid_new, Gtk.Grid)
+    assert list(grid_new.observe_children()) == []
 
 
 def test_delete_profile_backend_item(mocker: pytest.MockerFixture) -> None:
@@ -351,41 +486,28 @@ def test_delete_profile_backend_item(mocker: pytest.MockerFixture) -> None:
     # Setup
     profile = Profile(backend=[("mode", "Color")])
 
-    # Mock options.by_name to return something valid
-    mock_opt = mocker.Mock()
-    mock_opt.title = "Scan Mode"
     options = mocker.Mock()
-    options.by_name.return_value = mock_opt
+    options.by_name.return_value = _profile_option(
+        "mode", enums.TYPE_STRING, title="Scan Mode"
+    )
 
     vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
 
     # Call the function
     _build_profile_table(profile, options, vbox)
 
-    # Find the delete button
-    # vbox children: frameb, framef
-    children = list(vbox.observe_children())
-    frameb = None
-    for child in children:
-        if isinstance(child, Gtk.Frame) and child.get_label() == "Backend options":
-            frameb = child
-            break
+    frameb = _frame(vbox, "Backend options")
+    grid = frameb.get_child()
+    assert isinstance(grid, Gtk.Grid)
 
-    assert frameb is not None, "Backend options frame not found"
-
-    listbox = frameb.get_child()
-    rows = list(listbox.observe_children())
-    assert len(rows) == 1, "Should have 1 row"
-
-    hbox = rows[0].get_child()
-    hbox_children = list(hbox.observe_children())
-    button = None
-    for child in hbox_children:
-        if isinstance(child, Gtk.Button):
-            button = child
-            break
-
-    assert button is not None, "Delete button not found"
+    title = grid.get_child_at(0, 0)
+    value = grid.get_child_at(1, 0)
+    button = grid.get_child_at(2, 0)
+    assert isinstance(title, Gtk.Label)
+    assert title.get_text() == "Scan Mode"
+    assert isinstance(value, Gtk.Label)
+    assert value.get_text() == d_sane("Color")
+    assert isinstance(button, Gtk.Button)
 
     # Mock logger to verify debug message
     mock_logger = mocker.patch("scantpaper.dialog.scan.logger")
@@ -394,25 +516,116 @@ def test_delete_profile_backend_item(mocker: pytest.MockerFixture) -> None:
     button.emit("clicked")
 
     # Verify option removed
-    # profile.backend is a list of tuples or dicts, depending on init
-    # In this case it should be a list of tuples: [('mode', 'Color')]
-    # After deletion it should be empty
     assert len(profile.backend) == 0
 
     # Verify logging
     mock_logger.debug.assert_called_with("removing option '%s' from profile", "mode")
 
-    # Verify UI updated (listbox should be empty)
-    children = list(vbox.observe_children())
-    frameb_new = None
-    for child in children:
-        if isinstance(child, Gtk.Frame) and child.get_label() == "Backend options":
-            frameb_new = child
-            break
+    # Verify UI updated (the rebuilt grid is empty)
+    frameb_new = _frame(vbox, "Backend options")
+    grid_new = frameb_new.get_child()
+    assert isinstance(grid_new, Gtk.Grid)
+    assert list(grid_new.observe_children()) == []
 
-    listbox_new = frameb_new.get_child()
-    rows_new = list(listbox_new.observe_children())
-    assert len(rows_new) == 0, "Should have 0 rows after deletion"
+
+def test_build_profile_table_unknown_backend_option(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """An option missing from the device still renders and can be removed."""
+    profile = Profile(backend=[("gone", "old")])
+    options = mocker.Mock()
+    options.by_name.return_value = None
+    vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+
+    _build_profile_table(profile, options, vbox)
+
+    grid = _frame(vbox, "Backend options").get_child()
+    assert isinstance(grid, Gtk.Grid)
+
+    title = grid.get_child_at(0, 0)
+    value = grid.get_child_at(1, 0)
+    button = grid.get_child_at(2, 0)
+    assert isinstance(title, Gtk.Label)
+    assert title.get_text() == "gone"
+    assert isinstance(value, Gtk.Label)
+    assert value.get_text() == "old"
+    assert isinstance(button, Gtk.Button)
+
+    button.emit("clicked")
+    assert len(profile.backend) == 0
+
+
+def test_profile_table_aligns_columns(mocker: pytest.MockerFixture) -> None:
+    """The title, value and remove control share aligned columns."""
+    profile = Profile(backend=[("resolution", 300)])
+    options = mocker.Mock()
+    options.by_name.return_value = _profile_option(
+        "resolution", enums.TYPE_INT, enums.UNIT_DPI
+    )
+    vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+
+    _build_profile_table(profile, options, vbox)
+
+    grid = _frame(vbox, "Backend options").get_child()
+    assert isinstance(grid, Gtk.Grid)
+    assert grid.get_column_spacing() == DIALOG_ROW_SPACING
+    assert grid.get_row_spacing() == DIALOG_ROW_SPACING
+    assert grid.get_valign() == Gtk.Align.START
+
+    title = grid.get_child_at(0, 0)
+    value = grid.get_child_at(1, 0)
+    button = grid.get_child_at(2, 0)
+    assert isinstance(title, Gtk.Label)
+    assert title.get_xalign() == 0.0
+    assert isinstance(value, Gtk.Label)
+    assert value.get_xalign() == 0.0
+    assert value.get_hexpand() is True
+    assert isinstance(button, Gtk.Button)
+    assert button.get_halign() == Gtk.Align.END
+
+
+def test_profile_value_is_read_only_and_ellipsized(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """Long values ellipsize with a tooltip and are not editable."""
+    long_value = "Very long value " * 10
+    profile = Profile(backend=[("mode", long_value)])
+    options = mocker.Mock()
+    options.by_name.return_value = _profile_option("mode", enums.TYPE_STRING)
+    vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+
+    _build_profile_table(profile, options, vbox)
+
+    grid = _frame(vbox, "Backend options").get_child()
+    assert isinstance(grid, Gtk.Grid)
+    value = grid.get_child_at(1, 0)
+    assert isinstance(value, Gtk.Label)
+    assert value.get_ellipsize() == Pango.EllipsizeMode.END
+    assert value.get_max_width_chars() == PROFILE_VALUE_MAX_WIDTH_CHARS
+    assert value.get_tooltip_text() == long_value
+    for child in grid.observe_children():
+        assert not isinstance(
+            child, (Gtk.Entry, Gtk.SpinButton, Gtk.DropDown, Gtk.Switch)
+        )
+
+
+def test_profile_row_without_value_has_no_tooltip(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """A valueless option leaves the value cell empty without a tooltip."""
+    profile = Profile(backend=[("calibrate", None)])
+    options = mocker.Mock()
+    options.by_name.return_value = _profile_option("calibrate", enums.TYPE_BUTTON)
+    vbox = Gtk.Box(orientation=Gtk.Orientation.VERTICAL)
+
+    _build_profile_table(profile, options, vbox)
+
+    grid = _frame(vbox, "Backend options").get_child()
+    assert isinstance(grid, Gtk.Grid)
+    value = grid.get_child_at(1, 0)
+    assert isinstance(value, Gtk.Label)
+    assert value.get_text() == ""
+    assert value.get_tooltip_text() is None
 
 
 def test_rescan_hides_widgets(mocker: pytest.MockerFixture) -> None:
@@ -514,7 +727,7 @@ def test_scan_activations_coalesce_while_busy(
     dialog.connect("clicked-scan-button", on_scan)
     dialog._begin_busy()
 
-    for _ in range(3):
+    for _iteration in range(3):
         dialog._do_scan()
 
     assert activations == 3, "every accepted activation still emits the signal"

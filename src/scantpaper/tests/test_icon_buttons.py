@@ -12,6 +12,7 @@ from scantpaper.dialog import Dialog
 from scantpaper.dialog.preferences import PreferencesDialog
 from scantpaper.dialog.save import Save
 from scantpaper.dialog.scan import _build_profile_table
+from scantpaper.frontend import enums
 from scantpaper.helpers import icon_button, labelled_icon_button
 from scantpaper.i18n import _
 from scantpaper.scanner.profile import Profile
@@ -151,6 +152,9 @@ def test_profile_row_delete_buttons_have_tooltips(
 
     class _Option:
         title = "Resolution"
+        name = "resolution"
+        type = enums.TYPE_INT
+        unit = enums.UNIT_NONE
 
     class _Options:
         def by_name(self, _name: str) -> _Option:
@@ -167,7 +171,7 @@ def test_profile_row_delete_buttons_have_tooltips(
 
     expected = [
         _("Remove %(option)s from the profile") % {"option": "Resolution"},
-        _("Remove %(option)s from the profile") % {"option": "paper"},
+        _("Remove %(option)s from the profile") % {"option": "Paper size"},
     ]
     buttons = _icon_buttons(vbox)
     assert [button.get_tooltip_text() for button in buttons] == expected

@@ -40,6 +40,15 @@
   best-matching previously used value is filled in and selected: Enter or
   leaving the field keeps it, Escape removes it, and typing replaces it. A
   value the dialog loads from the configuration is left alone.
+* The scan profile editor now shows each saved option with its current value.
+  Backend values are formatted for the option type: On/Off for booleans,
+  locale-aware numbers with their unit, translated driver strings, and
+  comma-separated lists. Frontend options use readable labels such as
+  **Paper size** and **Number of pages**, and their named values such as
+  **Manual** and **Scan all pages**. The values are read-only, and options can
+  still be removed. Rows are aligned in columns with the remove control at the
+  trailing edge, and a profile that refers to an option the current scanner no
+  longer offers now opens instead of failing.
 
 
 ## 4.1.0 (2026-12-05)

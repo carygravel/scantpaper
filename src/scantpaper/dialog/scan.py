@@ -8,7 +8,7 @@ import weakref
 from copy import copy
 from typing import TYPE_CHECKING, Any, ClassVar, cast
 
-from gi.repository import Gdk, GLib, GObject, Gtk
+from gi.repository import Gdk, GLib, GObject, Gtk, Pango
 from typing_extensions import override
 
 from scantpaper.comboboxtext import ComboBoxText
@@ -51,6 +51,7 @@ NO_INDEX = -1
 MAX_REVERTED_OPTION_COUNT = 2
 MULTI_VALUE_OPTION_SIZE = 2
 FIXED_PAPER_SIZES = 2
+PROFILE_VALUE_MAX_WIDTH_CHARS = 40
 
 logger = logging.getLogger(__name__)
 
@@ -765,15 +766,7 @@ class Scan(PageControls):
 
     def _unit_text(self, unit: str) -> str | None:
         """Return the translated label for the given unit."""
-        labels = {
-            enums.UNIT_PIXEL: _("pel"),
-            enums.UNIT_BIT: _("bit"),
-            enums.UNIT_MM: _("mm"),
-            enums.UNIT_DPI: _("ppi"),
-            enums.UNIT_PERCENT: PERCENT,
-            enums.UNIT_MICROSECOND: _("μs"),
-        }
-        return labels.get(unit)
+        return _unit_label(unit)
 
     def _can_create_paper_widget(self, options: Options, hboxp: Gtk.Box | None) -> bool:
         """Return True once the geometry widgets are ready for the paper list."""
@@ -1812,6 +1805,127 @@ def _edit_profile_callback(_widget: Gtk.Button, parent: Scan) -> None:
     dialog.destroy()
 
 
+def _unit_label(unit: str) -> str | None:
+    """Return the translated label for the given unit."""
+    labels = {
+        enums.UNIT_PIXEL: _("pel"),
+        enums.UNIT_BIT: _("bit"),
+        enums.UNIT_MM: _("mm"),
+        enums.UNIT_DPI: _("ppi"),
+        enums.UNIT_PERCENT: PERCENT,
+        enums.UNIT_MICROSECOND: _("μs"),
+    }
+    return labels.get(unit)
+
+
+def _backend_title(opt: Option | None, name: str) -> str:
+    """Return the display title for a backend profile option."""
+    if opt is None:
+        return name
+    title = opt.title
+    if not title:
+        title = opt.name
+    return d_sane(title)
+
+
+def _format_number_value(value: object) -> str:
+    """Return a locale-formatted number without a superfluous decimal part."""
+    if isinstance(value, int):
+        return str(value)
+    if isinstance(value, float):
+        return str(int(value)) if value.is_integer() else format_number_precise(value)
+    return str(value)
+
+
+def _format_scalar_value(value: object) -> str:
+    """Return a single stored value formatted for display."""
+    if value is None:
+        return ""
+    if isinstance(value, bool):
+        return _("On") if value else _("Off")
+    if isinstance(value, (int, float)):
+        return _format_number_value(value)
+    return d_sane(str(value))
+
+
+def _format_backend_value(opt: Option | None, value: object) -> str:
+    """Return the display value for a backend profile option."""
+    if value is None:
+        return ""
+    if isinstance(value, (list, tuple)):
+        text = ", ".join(_format_scalar_value(item) for item in value)
+        unit = _unit_label(opt.unit) if opt is not None else None
+        return f"{text} {unit}" if unit is not None else text
+    if opt is not None and opt.type == enums.TYPE_BOOL:
+        return _("On") if value else _("Off")
+    if opt is not None and opt.type == enums.TYPE_BUTTON:
+        return ""
+    if opt is not None and opt.type in (enums.TYPE_INT, enums.TYPE_FIXED):
+        text = _format_number_value(value)
+        unit = _unit_label(opt.unit)
+        return f"{text} {unit}" if unit is not None else text
+    return _format_scalar_value(value)
+
+
+def _frontend_label(name: str) -> str:
+    """Return a translated label for a frontend profile option."""
+    labels = {
+        "paper": _("Paper size"),
+        "num_pages": _("Number of pages"),
+    }
+    if name in labels:
+        return labels[name]
+    label = name.replace("_", " ").strip()
+    return label[:1].upper() + label[1:]
+
+
+def _format_frontend_value(name: str, value: object) -> str:
+    """Return the display value for a frontend profile option."""
+    if name == "paper":
+        return _("Manual") if value in (None, "") else str(value)
+    if value is None:
+        return ""
+    if name == "num_pages":
+        return _("Scan all pages") if value == 0 else str(value)
+    return str(value)
+
+
+def _new_profile_grid() -> Gtk.Grid:
+    """Return a grid that aligns the profile option columns."""
+    grid = Gtk.Grid()
+    grid.set_column_spacing(DIALOG_ROW_SPACING)
+    grid.set_row_spacing(DIALOG_ROW_SPACING)
+    grid.set_hexpand(True)
+    grid.set_valign(Gtk.Align.START)
+    return grid
+
+
+def _attach_profile_row(
+    grid: Gtk.Grid,
+    row: int,
+    title: str,
+    value: str,
+    button: Gtk.Button,
+) -> None:
+    """Attach one option title, value and remove button to the grid."""
+    label = Gtk.Label(label=title)
+    label.set_xalign(0)
+    grid.attach(label, 0, row, 1, 1)
+
+    value_label = Gtk.Label(label=value)
+    value_label.set_xalign(0)
+    value_label.set_hexpand(True)
+    value_label.set_ellipsize(Pango.EllipsizeMode.END)
+    value_label.set_max_width_chars(PROFILE_VALUE_MAX_WIDTH_CHARS)
+    if value:
+        value_label.set_tooltip_text(value)
+    grid.attach(value_label, 1, row, 1, 1)
+
+    button.set_halign(Gtk.Align.END)
+    button.set_valign(Gtk.Align.CENTER)
+    grid.attach(button, 2, row, 1, 1)
+
+
 def do_delete_profile_backend_item(_widget: Gtk.Button, data: list[object]) -> None:
     """Handle a delete profile button click."""
     profile, options, vbox, frameb, framef, name, i = data
@@ -1826,59 +1940,47 @@ def _build_profile_table(profile: Profile, options: Options, vbox: Gtk.Box) -> N
 
     frameb = Gtk.Frame(label=_("Backend options"))
     framef = Gtk.Frame(label=_("Frontend options"))
-    pack_box(vbox, frameb, expand=True)
-    pack_box(vbox, framef, expand=True)
+    pack_box(vbox, frameb)
+    pack_box(vbox, framef)
 
-    # listbox to align widgets
-    listbox = Gtk.ListBox()
-    listbox.set_selection_mode(Gtk.SelectionMode.NONE)
-    frameb.set_child(listbox)
-    for i in profile.each_backend_option():
-        name, _val = profile.get_backend_option_by_index(i)
+    grid = _new_profile_grid()
+    frameb.set_child(grid)
+    for row, i in enumerate(profile.each_backend_option()):
+        name, val = profile.get_backend_option_by_index(i)
         opt = options.by_name(name)
-        row = Gtk.ListBoxRow()
-        hbox = Gtk.Box(spacing=DIALOG_ROW_SPACING)
-        label = Gtk.Label(label=d_sane(opt.title))
-        hbox.append(label)
+        title = _backend_title(opt, name)
         button = icon_button(
             "edit-delete-symbolic",
-            _("Remove %(option)s from the profile") % {"option": d_sane(opt.title)},
+            _("Remove %(option)s from the profile") % {"option": title},
         )
-        hbox.append(button)
-
         button.connect(
             "clicked",
             do_delete_profile_backend_item,
             [profile, options, vbox, frameb, framef, name, i],
         )
-        row.set_child(hbox)
-        listbox.append(row)
+        _attach_profile_row(grid, row, title, _format_backend_value(opt, val), button)
 
-    listbox = Gtk.ListBox()
-    listbox.set_selection_mode(Gtk.SelectionMode.NONE)
-    framef.set_child(listbox)
+    grid = _new_profile_grid()
+    framef.set_child(grid)
 
-    for name in profile.each_frontend_option():
-        row = Gtk.ListBoxRow()
-        hbox = Gtk.Box(spacing=DIALOG_ROW_SPACING)
-        label = Gtk.Label(label=name)
-        hbox.append(label)
+    def do_delete_profile_frontend_item(_widget: Gtk.Button, _name: str) -> None:
+        logger.debug("removing option '%s' from profile", _name)
+        profile.remove_frontend_option(_name)
+        frameb.unparent()
+        framef.unparent()
+        _build_profile_table(profile, options, vbox)
+
+    for row, name in enumerate(profile.each_frontend_option()):
+        title = _frontend_label(name)
         button = icon_button(
             "edit-delete-symbolic",
-            _("Remove %(option)s from the profile") % {"option": name},
+            _("Remove %(option)s from the profile") % {"option": title},
         )
-        hbox.append(button)
-
-        def do_delete_profile_frontend_item(_widget: Gtk.Button, _name: str) -> None:
-            logger.debug("removing option '%s' from profile", _name)
-            profile.remove_frontend_option(_name)
-            frameb.unparent()
-            framef.unparent()
-            _build_profile_table(profile, options, vbox)
-
         button.connect("clicked", do_delete_profile_frontend_item, name)
-        row.set_child(hbox)
-        listbox.append(row)
+        value = profile.get_frontend_option(name)
+        _attach_profile_row(
+            grid, row, title, _format_frontend_value(name, value), button
+        )
 
     vbox.set_visible(True)
 
