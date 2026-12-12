@@ -219,7 +219,9 @@ next time scantpaper starts.
   `0,9` are shown exactly as typed.
 - **Save:** Save selected/all pages in multiple formats. Supports metadata. The
   Title, Author, Subject, and Keywords fields offer autocompletion, suggesting
-  values from imported documents and values you have entered before. When saving
+  values from imported documents and values you have entered before. The rest
+  of the best match is filled in and selected as you type; Enter or leaving the
+  field keeps it, Escape removes it, and typing replaces it. When saving
   as PDF, the progress bar tracks each page as it is written and reports the PDF
   conversion step. Imported images are stored in a compact format (JPEG for
   scanned pages, the original bytes for imported JPEG/PNG files, lossless PNG

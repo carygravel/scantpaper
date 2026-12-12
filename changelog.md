@@ -30,6 +30,16 @@
   the active tool is shown as a checked radio item, keyboard mnemonics and
   shortcuts are displayed, and each item follows the availability of its
   action. The menus still open at the pointer and stay on screen.
+* Autocompletion in the save dialog's Title, Author, Subject and Keywords
+  fields shows its suggestion popup again. The popup was gated on the entry
+  itself having focus, but GTK 4 gives a `Gtk.Entry`'s keyboard focus to an
+  internal child, so the list was never presented. The popup no longer takes
+  the keyboard focus, so typing continues while it is open. Saved suggestions
+  that are empty strings are also dropped instead of appearing as blank rows.
+* The same metadata fields complete inline again. As you type, the rest of the
+  best-matching previously used value is filled in and selected: Enter or
+  leaving the field keeps it, Escape removes it, and typing replaces it. A
+  value the dialog loads from the configuration is left alone.
 
 
 ## 4.1.0 (2026-12-05)

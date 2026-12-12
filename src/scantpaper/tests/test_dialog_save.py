@@ -17,9 +17,19 @@ if TYPE_CHECKING:
     import pytest
 
 gi.require_version("Gtk", "4.0")
-from gi.repository import Gdk, Gtk  # noqa: E402
+from gi.repository import Gdk, GLib, Gtk  # noqa: E402
 
 _LOCAL_TZ = dt.datetime.now().astimezone().tzinfo
+
+
+def _pump_until(predicate: Callable[[], bool], iterations: int = 2000) -> bool:
+    """Iterate the main context until *predicate* holds or the cap is hit."""
+    context = GLib.MainContext.default()
+    for _ in range(iterations):
+        context.iteration(may_block=False)
+        if predicate():
+            return True
+    return False
 
 
 def test_filter_table() -> None:
@@ -368,6 +378,48 @@ def test_update_config_dict_adds_typed_metadata_to_suggestions() -> None:
     assert "New typed title" in config["title-suggestions"]
     assert config["author"] == "New typed author"
     assert "New typed author" in config["author-suggestions"]
+
+
+def test_update_config_dict_drops_empty_saved_suggestions() -> None:
+    """A stored empty suggestion is not written back to the config."""
+    dialog = Save(meta_author_suggestions=["", "Dejo", ""])
+
+    config = {}
+    dialog.update_config_dict(config)
+    assert config["author-suggestions"] == ["Dejo"]
+
+
+def test_save_dialog_does_not_preview_loaded_metadata() -> None:
+    """A value loaded from the configuration is not inline-completed."""
+    dialog = Save(meta_author="Jo", meta_author_suggestions=["John Smith"])
+    entry = dialog._meta_author_widget
+    assert entry.get_text() == "Jo"
+    assert entry._preview_suffix == ""
+
+
+def test_escape_discards_the_metadata_preview_and_keeps_the_dialog() -> None:
+    """One Escape removes the preview without closing the save dialog."""
+    dialog = Save(meta_author_suggestions=["John Smith"])
+    dialog.present()
+    entry = dialog._meta_author_widget
+    try:
+        assert _pump_until(dialog.is_active), "dialog is active"
+        assert entry.grab_focus(), "the author field takes focus"
+        assert _pump_until(lambda: entry.get_focus_child() is not None), (
+            "the field delegates focus"
+        )
+        entry.insert_text("Jo", 0)
+        assert _pump_until(lambda: entry._preview_suffix == "hn Smith"), (
+            "the deferred preview is applied"
+        )
+        assert entry.get_text() == "John Smith"
+        assert entry._on_key_pressed(None, Gdk.KEY_Escape, 0, Gdk.ModifierType(0))
+        assert dialog.get_visible(), "the dialog is still open"
+        assert entry.get_text() == "Jo"
+        assert entry._preview_suffix == ""
+    finally:
+        dialog.destroy()
+        _pump_until(lambda: False, iterations=10)
 
 
 def _date_entry_box(dialog: Save) -> Gtk.Box:
