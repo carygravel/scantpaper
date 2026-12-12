@@ -63,73 +63,73 @@ msgstr "결과 문서는 PDF, DjVu, 여러 페이지 TIFF 파일 또는 단일 �
 msgid "A GUI to aid the scan-to-PDF process"
 msgstr "PDF로 스캔하는 과정을 돕는 GUI"
 
-#: app_window.py:758
+#: app_window.py:757
 msgid "Warning: missing packages"
 msgstr "경고: 누락된 패키지"
 
-#: app_window.py:834
+#: app_window.py:833
 msgid "Image"
 msgstr "이미지"
 
-#: app_window.py:835 layer.py:197
+#: app_window.py:834 layer.py:197
 msgid "Text layer"
 msgstr "텍스트 레이어"
 
-#: app_window.py:837
+#: app_window.py:836
 msgid "Annotations"
 msgstr "주석"
 
-#: app_window.py:1302
+#: app_window.py:1262
 #, python-format
 msgid "%(mb)dMb free in %(name)s."
 msgid_plural "%(mb)dMb free in %(name)s."
 msgstr[0] "%(name)s에 %(mb)dMb 여유 공간이 있습니다."
 
-#: app_window.py:1330 helpers.py:531
+#: app_window.py:1290 helpers.py:531
 msgid "Messages"
 msgstr "메시지"
 
-#: app_window.py:1413
+#: app_window.py:1373
 msgid "Error opening the last device used."
 msgstr "마지막으로 사용한 장치를 여는 중 오류가 발생했습니다."
 
-#: app_window.py:1415
+#: app_window.py:1375
 msgid "There was an error opening the last device used."
 msgstr "마지막으로 사용한 장치를 여는 중 오류가 발생했습니다."
 
-#: app_window.py:1418
+#: app_window.py:1378
 msgid "Whoops! I forgot to turn it on. Try again now."
 msgstr "앗! 켜는 걸 깜빡했어요. 지금 다시 시도해 보세요."
 
-#: app_window.py:1424 dialog/scan.py:534
+#: app_window.py:1384 dialog/scan.py:535
 msgid "Rescan for devices"
 msgstr "장치 다시 검색"
 
-#: app_window.py:1427
+#: app_window.py:1387
 msgid "Restart scantpaper."
 msgstr "scantpaper를 다시 시작하세요."
 
-#: app_window.py:1431
+#: app_window.py:1391
 msgid "Just ignore the error. I don't need the scanner yet."
 msgstr "그냥 오류를 무시하세요. 아직 스캐너는 필요 없습니다."
 
-#: app_window.py:1435 dialog/preferences.py:189
+#: app_window.py:1395 dialog/preferences.py:189
 msgid "Cache device list"
 msgstr "캐시 장치 목록"
 
-#: app_window.py:1438 dialog/__init__.py:214 session_mixins.py:524
+#: app_window.py:1398 dialog/__init__.py:275 session_mixins.py:525
 msgid "Don't show this message again"
 msgstr "이 메시지를 다시 보이지 않습니다"
 
-#: basedocument.py:47
+#: basedocument.py:48
 msgid "Thumbnails"
 msgstr "썸네일"
 
-#: basedocument.py:876
+#: basedocument.py:924
 msgid "No pages to process"
 msgstr "처리할 페이지가 없습니다"
 
-#: basedocument.py:880
+#: basedocument.py:928
 msgid "No pages selected"
 msgstr "선택된 페이지 없음"
 
@@ -176,7 +176,7 @@ msgstr ""
 "설정 파일 %(filename)s을(를) 읽을 수 없으므로 모든 설정이 기본값으로 재설정되었습니다. 원본 파일의 백업본이 "
 "%(backup)s(으)로 저장되었습니다."
 
-#: dependencies.py:166 tests/test_app_window.py:936
+#: dependencies.py:166 tests/test_app_window.py:956
 msgid "Save image and Save as PDF both require imagemagick"
 msgstr "이미지 저장과 PDF로 저장은 모두 imagemagick이 필요합니다"
 
@@ -185,7 +185,7 @@ msgstr "이미지 저장과 PDF로 저장은 모두 imagemagick이 필요합니�
 msgid "Save image requires libtiff"
 msgstr "이미지 저장에는 libtiff가 필요합니다"
 
-#: dependencies.py:178 tests/test_app_window.py:937
+#: dependencies.py:178 tests/test_app_window.py:957
 msgid "Save as DjVu requires djvulibre-bin"
 msgstr "DjVu로 저장하려면 djvulibre-bin이 필요합니다"
 
@@ -194,73 +194,73 @@ msgstr "DjVu로 저장하려면 djvulibre-bin이 필요합니다"
 msgid "Email as PDF requires xdg-email"
 msgstr "PDF로 이메일 보내기에는 xdg-email이 필요합니다"
 
-#: dependencies.py:189 tests/test_app_window.py:938
+#: dependencies.py:189 tests/test_app_window.py:958
 msgid "unpaper missing"
 msgstr "unpaper 없음"
 
-#: dependencies.py:191 tests/test_app_window.py:939
+#: dependencies.py:191 tests/test_app_window.py:959
 msgid "OCR requires tesseract"
 msgstr "OCR에는 tesseract가 필요합니다"
 
-#: dependencies.py:196 tests/test_app_window.py:940
+#: dependencies.py:196 tests/test_app_window.py:960
 #, fuzzy
 msgid "PDF encryption requires qpdf"
 msgstr "PDF 암호화에는 qpdf가 필요합니다"
 
-#: dependencies.py:202 tests/test_app_window.py:941
+#: dependencies.py:202 tests/test_app_window.py:961
 msgid "JBIG2 PDF compression requires jbig2"
-msgstr ""
+msgstr "JBIG2 PDF 압축에는 jbig2가 필요합니다"
 
-#: dialog/__init__.py:134
+#: dialog/__init__.py:195
 msgid "Page Range"
 msgstr "페이지 범위"
 
-#: dialog/__init__.py:174
+#: dialog/__init__.py:235
 msgid "Error"
 msgstr "오류"
 
-#: dialog/__init__.py:175
+#: dialog/__init__.py:236
 msgid "Warning"
 msgstr "경고"
 
-#: dialog/__init__.py:176
+#: dialog/__init__.py:237
 msgid "Info"
 msgstr "정보"
 
-#: dialog/__init__.py:199
+#: dialog/__init__.py:260
 msgid "Page"
 msgstr "페이지"
 
-#: dialog/__init__.py:200
+#: dialog/__init__.py:261
 msgid "Process"
 msgstr "프로세스"
 
-#: dialog/__init__.py:201
+#: dialog/__init__.py:262
 msgid "Message type"
 msgstr "메시지 유형"
 
-#: dialog/__init__.py:203
+#: dialog/__init__.py:264
 msgid "Message"
 msgstr "메시지"
 
-#: dialog/__init__.py:206
+#: dialog/__init__.py:267
 msgid "Hide"
 msgstr "숨기기"
 
-#: dialog/__init__.py:223 dialog/scan.py:503 dialog/tesseractparams.py:96
+#: dialog/__init__.py:284 dialog/scan.py:503 dialog/tesseractparams.py:90
 msgid "_Close"
 msgstr "_닫기"
 
-#: dialog/__init__.py:295
+#: dialog/__init__.py:356
 msgid "Don't show these messages again"
 msgstr "이 메시지를 다시 표시하지 않음"
 
-#: dialog/__init__.py:409
+#: dialog/__init__.py:470
 msgid ""
 "This error is normally due to ImageMagick exceeding its resource limits."
 msgstr "이 오류는 일반적으로 ImageMagick이 리소스 제한을 초과했기 때문에 발생합니다."
 
-#: dialog/__init__.py:413
+#: dialog/__init__.py:474
 msgid ""
 "These can be extended by editing its policy file, which on my system is "
 "found at /etc/ImageMagick-6/policy.xml"
@@ -268,7 +268,7 @@ msgstr ""
 "이 항목들은 정책 파일을 편집하여 확장할 수 있으며, 제 시스템에서는 해당 파일이 /etc/ImageMagick-6/policy.xml에"
 " 있습니다."
 
-#: dialog/__init__.py:418
+#: dialog/__init__.py:479
 #, python-format
 msgid ""
 "Please see the ImageMagick resource documentation for more information: "
@@ -291,7 +291,7 @@ msgstr "예"
 msgid "The y-position of the top edge of the crop."
 msgstr "자르기 영역 상단 가장자리의 y 위치."
 
-#: dialog/crop.py:25 dialog/paperlist.py:22
+#: dialog/crop.py:25 dialog/paperlist.py:24
 msgid "Width"
 msgstr "폭"
 
@@ -299,7 +299,7 @@ msgstr "폭"
 msgid "The width of the crop."
 msgstr "자르기 너비입니다."
 
-#: dialog/crop.py:30 dialog/paperlist.py:23
+#: dialog/crop.py:30 dialog/paperlist.py:25
 msgid "Height"
 msgstr "높이"
 
@@ -307,11 +307,11 @@ msgstr "높이"
 msgid "The height of the crop."
 msgstr "자르기 영역의 높이입니다."
 
-#: dialog/crop.py:121 app.ui:76 app.ui:179
+#: dialog/crop.py:121
 msgid "Crop"
 msgstr "자르기"
 
-#: dialog/crop.py:161 tools_menu_mixins.py:353
+#: dialog/crop.py:161 tools_menu_mixins.py:362
 msgid "pixels"
 msgstr "픽셀"
 
@@ -328,21 +328,21 @@ msgstr "찾아보기"
 msgid "Pages are matched to the hOCR pages in order."
 msgstr "페이지가 순서대로 hOCR 페이지에 매칭됩니다."
 
-#: dialog/importhocr.py:62 dialog/preferences.py:84 dialog/save.py:869
-#: edit_menu_mixins.py:123 layer.py:256 scan_menu_item_mixins.py:455
-#: tests/test_dialog_buttons.py:53 tools_menu_mixins.py:717
-#: tools_menu_mixins.py:788 tools_menu_mixins.py:891 tools_menu_mixins.py:1057
+#: dialog/importhocr.py:62 dialog/preferences.py:84 dialog/save.py:888
+#: edit_menu_mixins.py:124 layer.py:256 scan_menu_item_mixins.py:455
+#: tests/test_dialog_buttons.py:53 tools_menu_mixins.py:726
+#: tools_menu_mixins.py:797 tools_menu_mixins.py:900 tools_menu_mixins.py:1066
 msgid "_OK"
 msgstr "확인(_O)"
 
-#: dialog/importhocr.py:62 dialog/preferences.py:84 dialog/save.py:870
-#: edit_menu_mixins.py:123 file_menu_mixins.py:410 layer.py:259 progress.py:43
-#: scan_menu_item_mixins.py:456 session_mixins.py:173
-#: tests/test_dialog_buttons.py:53 tools_menu_mixins.py:158
-#: tools_menu_mixins.py:224 tools_menu_mixins.py:294 tools_menu_mixins.py:332
-#: tools_menu_mixins.py:435 tools_menu_mixins.py:477 tools_menu_mixins.py:610
-#: tools_menu_mixins.py:717 tools_menu_mixins.py:788 tools_menu_mixins.py:891
-#: tools_menu_mixins.py:1057
+#: dialog/importhocr.py:62 dialog/preferences.py:84 dialog/save.py:889
+#: edit_menu_mixins.py:124 file_menu_mixins.py:410 layer.py:259 progress.py:43
+#: scan_menu_item_mixins.py:456 session_mixins.py:174
+#: tests/test_dialog_buttons.py:53 tools_menu_mixins.py:167
+#: tools_menu_mixins.py:233 tools_menu_mixins.py:303 tools_menu_mixins.py:341
+#: tools_menu_mixins.py:444 tools_menu_mixins.py:486 tools_menu_mixins.py:619
+#: tools_menu_mixins.py:726 tools_menu_mixins.py:797 tools_menu_mixins.py:900
+#: tools_menu_mixins.py:1066
 msgid "_Cancel"
 msgstr "취소(_C)"
 
@@ -350,8 +350,8 @@ msgstr "취소(_C)"
 msgid "Open hOCR file"
 msgstr "hOCR 파일 열기"
 
-#: dialog/importhocr.py:74 dialog/preferences.py:284 dialog/scan.py:1197
-#: dialog/scan.py:1701 dialog/scan.py:1728 dialog/scan.py:1769
+#: dialog/importhocr.py:74 dialog/preferences.py:284 dialog/scan.py:1202
+#: dialog/scan.py:1706 dialog/scan.py:1733 dialog/scan.py:1774
 #: file_menu_mixins.py:117 file_menu_mixins.py:172 file_menu_mixins.py:504
 #: file_menu_mixins.py:826 postprocess_controls.py:715
 msgid "Cancel"
@@ -451,23 +451,23 @@ msgstr "역방향"
 msgid "Sets which side of a double-sided document is scanned"
 msgstr "양면 문서에서 어느 면을 스캔할지 설정한다"
 
-#: dialog/paperlist.py:21 dialog/tesseractparams.py:69
+#: dialog/paperlist.py:23 dialog/tesseractparams.py:66
 msgid "Name"
 msgstr "이름"
 
-#: dialog/paperlist.py:24 unpaper.py:153 unpaper.py:181
+#: dialog/paperlist.py:26 unpaper.py:154 unpaper.py:182
 msgid "Left"
 msgstr "왼쪽"
 
-#: dialog/paperlist.py:25 unpaper.py:158 unpaper.py:186
+#: dialog/paperlist.py:27 unpaper.py:159 unpaper.py:187
 msgid "Top"
 msgstr "위"
 
-#: dialog/paperlist.py:26
+#: dialog/paperlist.py:28
 msgid "Units"
 msgstr "단위"
 
-#: dialog/paperlist.py:73 dialog/paperlist.py:115
+#: dialog/paperlist.py:84 dialog/paperlist.py:126
 msgid "Cannot delete all paper sizes"
 msgstr "모든 용지 크기를 삭제할 수 없습니다"
 
@@ -639,8 +639,8 @@ msgstr "임시 디렉터리"
 msgid "Select temporary directory"
 msgstr "임시 디렉터리 선택"
 
-#: dialog/preferences.py:286 dialog/scan.py:1701 dialog/scan.py:1726
-#: dialog/scan.py:1769 file_menu_mixins.py:170 file_menu_mixins.py:506
+#: dialog/preferences.py:286 dialog/scan.py:1706 dialog/scan.py:1731
+#: dialog/scan.py:1774 file_menu_mixins.py:170 file_menu_mixins.py:506
 #: postprocess_controls.py:717
 msgid "OK"
 msgstr "확인"
@@ -720,7 +720,7 @@ msgstr "그룹 4"
 msgid "Compress bilevel images with CCITT Group 4 encoding."
 msgstr "이진 레벨 이미지를 CCITT Group 4 인코딩으로 압축합니다."
 
-#: dialog/preferences.py:391 dialog/save.py:71
+#: dialog/preferences.py:391 dialog/save.py:73
 msgid "JBIG2"
 msgstr "JBIG2"
 
@@ -743,7 +743,8 @@ msgstr ""
 "사용 가능한 다른 변수는 다음과 같습니다:\n"
 "%%r 해상도"
 
-#: dialog/preferences.py:424 layer.py:267 app.ui:295 menu.ui:69
+#: dialog/preferences.py:424 layer.py:267 app.ui:74 app.ui:152 app.ui:254
+#: menu.ui:69
 msgid "_Delete"
 msgstr "지우기(_D)"
 
@@ -760,35 +761,35 @@ msgstr "명령이 설치되어 있고 PATH에 있는지 확인해 주세요."
 msgid "User-defined tool not found"
 msgstr "사용자 정의 도구를 찾을 수 없습니다"
 
-#: dialog/sane.py:89
+#: dialog/sane.py:90
 msgid "Fetching list of devices"
 msgstr "장치 목록을 가져오는 중"
 
-#: dialog/sane.py:108 scan_menu_item_mixins.py:93
+#: dialog/sane.py:109 scan_menu_item_mixins.py:93
 msgid "No devices found"
 msgstr "장치를 찾을 수 없습니다"
 
-#: dialog/sane.py:152
+#: dialog/sane.py:153
 msgid "Opening device"
 msgstr "장치를 여는 중"
 
-#: dialog/sane.py:166
+#: dialog/sane.py:167
 msgid "Error opening device: "
 msgstr "장치를 여는 중 오류:"
 
-#: dialog/sane.py:175 dialog/sane.py:539
+#: dialog/sane.py:176 dialog/sane.py:540
 msgid "Retrieving options"
 msgstr "옵션을 불러오는 중"
 
-#: dialog/sane.py:195 dialog/sane.py:553
+#: dialog/sane.py:196 dialog/sane.py:554
 msgid "Error retrieving scanner options: "
 msgstr "스캐너 옵션을 가져오는 중 오류가 발생했습니다:"
 
-#: dialog/sane.py:245
+#: dialog/sane.py:246
 msgid "Scan Options"
 msgstr "스캔 옵션"
 
-#: dialog/sane.py:329
+#: dialog/sane.py:330
 #, python-format
 msgid ""
 "Ignoring scan option '%(name)s', minimum range (%(minimum)s) > maximum "
@@ -796,346 +797,346 @@ msgid ""
 msgstr ""
 "스캔 옵션 '%(name)s'을(를) 무시합니다. 최소 범위(%(minimum)s)가 최대(%(maximum)s)보다 큽니다."
 
-#: dialog/sane.py:493
+#: dialog/sane.py:494
 #, python-format
 msgid "Setting option %s"
 msgstr "설정 옵션 %s"
 
-#: dialog/sane.py:512
+#: dialog/sane.py:513
 msgid "Error setting option: "
 msgstr "옵션 설정 오류:"
 
-#: dialog/sane.py:591
+#: dialog/sane.py:592
 msgid "Must scan facing pages first"
 msgstr "마주 보는 페이지를 먼저 스캔해야 합니다"
 
-#: dialog/sane.py:639 tests/test_0610_dialog_scan_sane.py:1913
-#: tests/test_0610_dialog_scan_sane.py:1978
+#: dialog/sane.py:640 tests/test_0610_dialog_scan_sane.py:1914
+#: tests/test_0610_dialog_scan_sane.py:1979
 msgid ""
 "Scanner did not deliver the requested 1-bit output; the page has been "
 "converted to black-and-white"
 msgstr "스캐너가 요청된 1비트 출력을 제공하지 않았습니다. 페이지가 흑백으로 변환되었습니다."
 
-#: dialog/sane.py:752
+#: dialog/sane.py:753
 msgid ""
 "The scanner did not respond to cancel. Reconnect the scanner or choose "
 "another device."
 msgstr "스캐너가 취소 요청에 응답하지 않았습니다. 스캐너를 다시 연결하거나 다른 장치를 선택하세요."
 
-#: dialog/save.py:32
+#: dialog/save.py:34
 msgid "PDF"
 msgstr "PDF"
 
-#: dialog/save.py:32
+#: dialog/save.py:34
 msgid "Portable Document Format"
 msgstr "Portable Document Format"
 
-#: dialog/save.py:33
+#: dialog/save.py:35
 msgid "GIF"
 msgstr "GIF"
 
-#: dialog/save.py:33
+#: dialog/save.py:35
 msgid "CompuServe graphics interchange format"
 msgstr "CompuServe 그래픽 교환 형식"
 
-#: dialog/save.py:34 dialog/save.py:54 dialog/save.py:100
+#: dialog/save.py:36 dialog/save.py:56 dialog/save.py:102
 msgid "JPEG"
 msgstr "JPEG"
 
-#: dialog/save.py:34
+#: dialog/save.py:36
 msgid "Joint Photographic Experts Group JFIF format"
 msgstr "공동 사진 전문가 그룹 JFIF 형식"
 
-#: dialog/save.py:35
+#: dialog/save.py:37
 msgid "PNG"
 msgstr "PNG"
 
-#: dialog/save.py:35
+#: dialog/save.py:37
 msgid "Portable Network Graphics"
 msgstr "휴대용 네트워크 그래픽"
 
-#: dialog/save.py:36
+#: dialog/save.py:38
 msgid "PNM"
 msgstr "PNM"
 
-#: dialog/save.py:36
+#: dialog/save.py:38
 msgid "Portable anymap"
 msgstr "포터블 애니맵"
 
-#: dialog/save.py:37
+#: dialog/save.py:39
 msgid "PS"
 msgstr "PS"
 
-#: dialog/save.py:37
+#: dialog/save.py:39
 msgid "Postscript"
 msgstr "Postscript"
 
-#: dialog/save.py:38
+#: dialog/save.py:40
 msgid "TIFF"
 msgstr "TIFF"
 
-#: dialog/save.py:38
+#: dialog/save.py:40
 msgid "Tagged Image File Format"
 msgstr "태그된 이미지 파일 형식"
 
-#: dialog/save.py:39
+#: dialog/save.py:41
 msgid "Text"
 msgstr "텍스트"
 
-#: dialog/save.py:39
+#: dialog/save.py:41
 msgid "Plain text"
 msgstr "일반 텍스트"
 
-#: dialog/save.py:40
+#: dialog/save.py:42
 msgid "hOCR"
 msgstr "hOCR"
 
-#: dialog/save.py:40
+#: dialog/save.py:42
 msgid "hOCR markup language"
 msgstr "hOCR 마크업 언어"
 
-#: dialog/save.py:41 session_mixins.py:182
+#: dialog/save.py:43 session_mixins.py:183
 msgid "Session"
 msgstr "세션"
 
-#: dialog/save.py:41
+#: dialog/save.py:43
 msgid "scantpaper session database"
 msgstr "scantpaper 세션 데이터베이스"
 
-#: dialog/save.py:42
+#: dialog/save.py:44
 msgid "Prepend to PDF"
 msgstr "PDF 앞에 추가"
 
-#: dialog/save.py:42
+#: dialog/save.py:44
 msgid "Prepend to an existing PDF"
 msgstr "기존 PDF 앞에 추가"
 
-#: dialog/save.py:43
+#: dialog/save.py:45
 msgid "Append to PDF"
 msgstr "PDF에 추가"
 
-#: dialog/save.py:43
+#: dialog/save.py:45
 msgid "Append to an existing PDF"
 msgstr "기존 PDF에 추가"
 
-#: dialog/save.py:44
+#: dialog/save.py:46
 msgid "DjVu"
 msgstr "DjVu"
 
-#: dialog/save.py:44
+#: dialog/save.py:46
 msgid "Deja Vu"
 msgstr "데자뷔"
 
-#: dialog/save.py:49 tesseract.py:197
+#: dialog/save.py:51 tesseract.py:197
 msgid "Automatic"
 msgstr "자동"
 
-#: dialog/save.py:50
+#: dialog/save.py:52
 msgid "Let scantpaper which type of compression to use."
 msgstr "scantpaper가 사용할 압축 유형을 선택하게 하십시오."
 
-#: dialog/save.py:52 dialog/save.py:103
+#: dialog/save.py:54 dialog/save.py:105
 msgid "G4"
 msgstr "G4"
 
-#: dialog/save.py:52 dialog/save.py:103
+#: dialog/save.py:54 dialog/save.py:105
 msgid "Compress output with CCITT Group 4 encoding."
 msgstr "CCITT Group 4 인코딩으로 출력을 압축합니다."
 
-#: dialog/save.py:53
+#: dialog/save.py:55
 msgid "Flate"
 msgstr "Flate"
 
-#: dialog/save.py:53
+#: dialog/save.py:55
 msgid "Compress output with flate encoding."
 msgstr "flate 인코딩으로 출력을 압축합니다."
 
-#: dialog/save.py:54
+#: dialog/save.py:56
 msgid "Compress output with JPEG (DCT) encoding."
 msgstr "JPEG (DCT) 인코딩으로 출력 압축"
 
-#: dialog/save.py:55
+#: dialog/save.py:57
 msgid "JPEG 2000"
 msgstr "JPEG 2000"
 
-#: dialog/save.py:55
+#: dialog/save.py:57
 msgid "Compress output with JPEG 2000 encoding."
 msgstr "JPEG 2000 인코딩으로 출력을 압축합니다."
 
-#: dialog/save.py:71
+#: dialog/save.py:73
 msgid "Compress output with JBIG2 encoding."
 msgstr "JBIG2 인코딩으로 출력을 압축합니다."
 
-#: dialog/save.py:79
+#: dialog/save.py:81
 msgid "LibTIFF"
 msgstr "LibTIFF"
 
-#: dialog/save.py:80
+#: dialog/save.py:82
 #, fuzzy
 msgid "Use LibTIFF (tiff2ps) to create Postscript files from TIFF."
 msgstr "LibTIFF(tiff2ps)를 사용하여 TIFF에서 Postscript 파일을 만듭니다."
 
-#: dialog/save.py:84
+#: dialog/save.py:86
 msgid "Ghostscript"
 msgstr "Ghostscript"
 
-#: dialog/save.py:85
+#: dialog/save.py:87
 #, fuzzy
 msgid "Use Ghostscript (pdf2ps) to create Postscript files from PDF."
 msgstr "Ghostscript(pdf2ps)를 사용하여 PDF에서 Postscript 파일을 만듭니다."
 
-#: dialog/save.py:89
+#: dialog/save.py:91
 msgid "Poppler"
 msgstr "Poppler"
 
-#: dialog/save.py:90
+#: dialog/save.py:92
 #, fuzzy
 msgid "Use Poppler (pdftops) to create Postscript files from PDF."
 msgstr "Poppler(pdftops)를 사용하여 PDF에서 Postscript 파일을 만듭니다."
 
-#: dialog/save.py:94
+#: dialog/save.py:96
 msgid "LZW"
 msgstr "LZW"
 
-#: dialog/save.py:94
+#: dialog/save.py:96
 msgid "Compress output with Lempel-Ziv & Welch encoding."
 msgstr "Lempel-Ziv & Welch 인코딩으로 출력을 압축합니다."
 
-#: dialog/save.py:97
+#: dialog/save.py:99
 msgid "Zip"
 msgstr "Zip"
 
-#: dialog/save.py:98
+#: dialog/save.py:100
 msgid "Compress output with deflate encoding."
 msgstr "출력을 deflate 인코딩으로 압축합니다."
 
-#: dialog/save.py:100
+#: dialog/save.py:102
 msgid "Compress output with JPEG encoding."
 msgstr "출력을 JPEG 인코딩으로 압축"
 
-#: dialog/save.py:101
+#: dialog/save.py:103
 msgid "Packbits"
 msgstr "Packbits"
 
-#: dialog/save.py:101
+#: dialog/save.py:103
 msgid "Compress output with Packbits encoding."
 msgstr "Packbits 인코딩으로 출력을 압축합니다."
 
-#: dialog/save.py:102
+#: dialog/save.py:104
 msgid "G3"
 msgstr "G3"
 
-#: dialog/save.py:102
+#: dialog/save.py:104
 msgid "Compress output with CCITT Group 3 encoding."
 msgstr "CCITT Group 3 인코딩으로 출력을 압축합니다."
 
-#: dialog/save.py:104 postprocess_controls.py:644 postprocess_controls.py:906
+#: dialog/save.py:106 postprocess_controls.py:644 postprocess_controls.py:906
 msgid "None"
 msgstr "없음"
 
-#: dialog/save.py:104
+#: dialog/save.py:106
 msgid "Use no compression algorithm on output."
 msgstr "출력에 압축 알고리즘 사용하지 않음"
 
-#: dialog/save.py:374
+#: dialog/save.py:376
 msgid "Document Metadata"
 msgstr "문서 메타데이터"
 
-#: dialog/save.py:385
+#: dialog/save.py:387
 msgid "Date/Time"
 msgstr "날짜/시간"
 
-#: dialog/save.py:397 dialog/save.py:591
+#: dialog/save.py:399 dialog/save.py:610
 msgid "Now"
 msgstr "지금"
 
-#: dialog/save.py:398 dialog/save.py:592
+#: dialog/save.py:400 dialog/save.py:611
 msgid "Use current date and time"
 msgstr "현재 날짜 및 시간 사용"
 
-#: dialog/save.py:405
+#: dialog/save.py:407
 msgid "Specify"
 msgstr "지정"
 
-#: dialog/save.py:407
+#: dialog/save.py:409
 msgid "Specify date and time"
 msgstr "날짜 및 시간 지정"
 
-#: dialog/save.py:415
+#: dialog/save.py:417
 msgid "Year-Month-Day"
 msgstr "년-월-일"
 
-#: dialog/save.py:422 tests/test_icon_buttons.py:209
+#: dialog/save.py:429 tests/test_icon_buttons.py:209
 #: tests/test_icon_buttons.py:210
 msgid "Select date with calendar"
 msgstr "달력으로 날짜 선택"
 
-#: dialog/save.py:467
+#: dialog/save.py:474
 msgid "Select Date"
 msgstr "날짜 선택"
 
-#: dialog/save.py:509 dialog/save.py:598
+#: dialog/save.py:516 dialog/save.py:617
 msgid "Today"
 msgstr "오늘"
 
-#: dialog/save.py:565
+#: dialog/save.py:584
 msgid "Title"
 msgstr "제목"
 
-#: dialog/save.py:566
+#: dialog/save.py:585
 msgid "Author"
 msgstr "작성자"
 
-#: dialog/save.py:567
+#: dialog/save.py:586
 msgid "Subject"
 msgstr "주제"
 
-#: dialog/save.py:568
+#: dialog/save.py:587
 msgid "Keywords"
 msgstr "주제어"
 
-#: dialog/save.py:599
+#: dialog/save.py:618
 msgid "Use today's date"
 msgstr "오늘 날짜 사용"
 
-#: dialog/save.py:609
+#: dialog/save.py:628
 msgid "Document type"
 msgstr "문서 유형"
 
-#: dialog/save.py:618
+#: dialog/save.py:637
 msgid "Postscript backend"
 msgstr "포스트스크립트 백엔드"
 
-#: dialog/save.py:635 dialog/save.py:776
+#: dialog/save.py:654 dialog/save.py:795
 msgid "Compression"
 msgstr "압축"
 
-#: dialog/save.py:754
+#: dialog/save.py:773
 msgid "Quality"
 msgstr "품질"
 
-#: dialog/save.py:791
+#: dialog/save.py:810
 msgid "Encrypt PDF"
 msgstr "PDF 암호화"
 
-#: dialog/save.py:808
+#: dialog/save.py:827
 msgid "Downsample to"
 msgstr "다운샘플링 대상"
 
-#: dialog/save.py:812 dialog/scan.py:770
+#: dialog/save.py:831 dialog/scan.py:772
 msgid "ppi"
 msgstr "ppi"
 
-#: dialog/save.py:841
+#: dialog/save.py:860
 msgid "Set password"
 msgstr "비밀번호 설정"
 
-#: dialog/save.py:850
+#: dialog/save.py:869
 msgid "User password"
 msgstr "사용자 비밀번호"
 
-#: dialog/scan.py:246 dialog/scan.py:673 dialog/scan.py:799 dialog/scan.py:819
-#: dialog/scan.py:1047
+#: dialog/scan.py:246 dialog/scan.py:675 dialog/scan.py:801 dialog/scan.py:821
+#: dialog/scan.py:1052
 msgid "Manual"
 msgstr "설명서"
 
@@ -1144,16 +1145,16 @@ msgid "Scan profiles"
 msgstr "스캔 프로필"
 
 #: dialog/scan.py:481 file_menu_mixins.py:344 file_menu_mixins.py:828
-#: tests/test_icon_buttons.py:117 app.ui:120 app.ui:250 app.ui:544
+#: tests/test_icon_buttons.py:117 app.ui:88 app.ui:209 app.ui:503
 msgid "Save"
 msgstr "저장"
 
-#: dialog/scan.py:488 dialog/scan.py:800 dialog/scan.py:817
+#: dialog/scan.py:488 dialog/scan.py:802 dialog/scan.py:819
 #: tests/test_icon_buttons.py:118
 msgid "Edit"
 msgstr "편집"
 
-#: dialog/scan.py:495 tests/test_icon_buttons.py:119 app.ui:99 app.ui:202
+#: dialog/scan.py:495 tests/test_icon_buttons.py:119
 msgid "Delete"
 msgstr "삭제"
 
@@ -1161,52 +1162,52 @@ msgstr "삭제"
 msgid "Scan"
 msgstr "스캔"
 
-#: dialog/scan.py:531
+#: dialog/scan.py:532
 msgid "Device"
 msgstr "장치"
 
-#: dialog/scan.py:559
+#: dialog/scan.py:560
 msgid "Sets the device to be used for the scan"
 msgstr "스캔할 때 사용할 장치 설정"
 
-#: dialog/scan.py:562
+#: dialog/scan.py:563
 msgid "Blacklist this device"
 msgstr "이 기기를 블랙리스트에 추가"
 
-#: dialog/scan.py:564
+#: dialog/scan.py:565
 msgid "Hide the selected device from the device list"
 msgstr "선택한 장치를 장치 목록에서 숨기기"
 
-#: dialog/scan.py:705
+#: dialog/scan.py:707
 #, python-format
 msgid "Error: unknown device: %s"
 msgstr "오류: 알 수 없는 장치: %s"
 
-#: dialog/scan.py:767
+#: dialog/scan.py:769
 msgid "pel"
 msgstr "pel"
 
-#: dialog/scan.py:768
+#: dialog/scan.py:770
 msgid "bit"
 msgstr "비트"
 
-#: dialog/scan.py:769
+#: dialog/scan.py:771
 msgid "mm"
 msgstr "mm"
 
-#: dialog/scan.py:772
+#: dialog/scan.py:774
 msgid "μs"
 msgstr "μs"
 
-#: dialog/scan.py:796
+#: dialog/scan.py:798
 msgid "Paper size"
 msgstr "용지 크기"
 
-#: dialog/scan.py:801
+#: dialog/scan.py:803
 msgid "Selects or edits the paper size"
 msgstr "용지 크기를 선택하거나 편집합니다."
 
-#: dialog/scan.py:880
+#: dialog/scan.py:882
 #, python-format
 msgid ""
 "Reload recursion limit (%(limit)d) exceeded: %(reloads)d reloads for "
@@ -1216,137 +1217,137 @@ msgstr ""
 "재로드 재귀 한도(%(limit)d)를 초과했습니다: %(options)d개 스캔 옵션에 대해 %(reloads)d회 재로드했습니다. "
 "문제를 재현하는 로그 파일을 첨부하여 버그를 보고해 주세요."
 
-#: dialog/scan.py:1138
+#: dialog/scan.py:1143
 msgid "Edit paper size"
 msgstr "용지 크기 편집"
 
-#: dialog/scan.py:1148 tests/test_icon_buttons.py:141
+#: dialog/scan.py:1153 tests/test_icon_buttons.py:141
 msgid "Add a paper size"
 msgstr "용지 크기 추가"
 
-#: dialog/scan.py:1152 tests/test_icon_buttons.py:141
+#: dialog/scan.py:1157 tests/test_icon_buttons.py:141
 msgid "Remove the selected paper size"
 msgstr "선택한 용지 크기 제거"
 
-#: dialog/scan.py:1167
+#: dialog/scan.py:1172
 msgid "Apply"
 msgstr "적용"
 
-#: dialog/scan.py:1185
+#: dialog/scan.py:1190
 msgid ""
 "The following paper sizes are too big to be scanned by the selected device:"
 msgstr "다음 용지 크기는 선택한 장치에서 스캔하기에는 너무 큽니다:"
 
-#: dialog/scan.py:1696 dialog/scan.py:1706 tests/test_06099_dialog_scan.py:677
+#: dialog/scan.py:1701 dialog/scan.py:1711 tests/test_06099_dialog_scan.py:677
 #: tests/test_06099_dialog_scan.py:708
 #: tests/test_0621_dialog_scan_edit_save.py:119
 msgid "Name of scan profile"
 msgstr "스캔 프로필 이름"
 
-#: dialog/scan.py:1719 tests/test_0621_dialog_scan_edit_save.py:120
+#: dialog/scan.py:1724 tests/test_0621_dialog_scan_edit_save.py:120
 #, python-format
 msgid "Profile '%s' exists. Overwrite?"
 msgstr "프로필 '%s'이(가) 이미 있습니다. 덮어쓰시겠습니까?"
 
-#: dialog/scan.py:1756
+#: dialog/scan.py:1761
 msgid "Editing current scan options"
 msgstr "현재 스캔 옵션 편집 중"
 
-#: dialog/scan.py:1760
+#: dialog/scan.py:1765
 #, python-format
 msgid "Editing scan profile \"%s\""
 msgstr "스캔 프로필 \"%s\" 편집 중"
 
-#: dialog/scan.py:1822
+#: dialog/scan.py:1827
 msgid "Backend options"
 msgstr "백엔드 옵션"
 
-#: dialog/scan.py:1823
+#: dialog/scan.py:1828
 msgid "Frontend options"
 msgstr "프론트엔드 옵션"
 
-#: dialog/scan.py:1840 dialog/scan.py:1863 tests/test_icon_buttons.py:169
+#: dialog/scan.py:1845 dialog/scan.py:1868 tests/test_icon_buttons.py:169
 #: tests/test_icon_buttons.py:170
 #, python-format
 msgid "Remove %(option)s from the profile"
 msgstr "프로필에서 %(option)s 제거"
 
-#: dialog/scan.py:1890
+#: dialog/scan.py:1895
 #, python-format
 msgid "Scanning page %(current)d of %(total)d"
 msgstr "페이지 %(current)d/%(total)d 스캔 중"
 
-#: dialog/scan.py:1894
+#: dialog/scan.py:1899
 #, python-format
 msgid "Scanning page %(current)d"
 msgstr "%(current)d페이지 스캔 중"
 
-#: dialog/tesseractparams.py:45
+#: dialog/tesseractparams.py:42
 msgid "Tesseract parameters"
 msgstr "Tesseract 매개변수"
 
-#: dialog/tesseractparams.py:56
+#: dialog/tesseractparams.py:53
 msgid "Filter parameters"
 msgstr "필터 매개변수"
 
-#: dialog/tesseractparams.py:70 postprocess_controls.py:697 tesseract.py:213
+#: dialog/tesseractparams.py:67 postprocess_controls.py:697 tesseract.py:213
 msgid "Default"
 msgstr "기본값"
 
-#: dialog/tesseractparams.py:71
+#: dialog/tesseractparams.py:68
 msgid "Description"
 msgstr "설명"
 
-#: dialog/tesseractparams.py:96
+#: dialog/tesseractparams.py:90
 msgid "_Insert"
 msgstr "_삽입"
 
-#: dialog/tesseractparams.py:110
+#: dialog/tesseractparams.py:104
 msgid ""
 "The Tesseract parameter list is unavailable. OCR can still run with the "
 "parameters already entered."
 msgstr "Tesseract 매개변수 목록을 사용할 수 없습니다. 이미 입력된 매개변수로 OCR을 계속 실행할 수 있습니다."
 
-#: dialog/tesseractparams.py:127
+#: dialog/tesseractparams.py:121
 #, python-format
 msgid "Set by the %(control)s control"
 msgstr "%(control)s 컨트롤에 의해 설정됨"
 
-#: dialog/tesseractparams.py:147
+#: dialog/tesseractparams.py:141
 msgid "No parameters match"
 msgstr "일치하는 매개변수가 없습니다"
 
-#: docthread.py:1285
+#: docthread.py:1296
 #, python-format
 msgid "Error reading hOCR file %(path)s: %(error)s"
 msgstr "hOCR 파일 %(path)s을(를) 읽는 중 오류가 발생했습니다: %(error)s"
 
-#: docthread.py:1293
+#: docthread.py:1304
 #, python-format
 msgid "Error parsing hOCR file %(path)s: %(error)s"
 msgstr "hOCR 파일 %(path)s 구문 분석 오류: %(error)s"
 
-#: docthread.py:1299
+#: docthread.py:1310
 msgid "The file contains no hOCR pages."
 msgstr "파일에 hOCR 페이지가 없습니다."
 
-#: docthread.py:1312
+#: docthread.py:1323
 #, python-format
 msgid ""
 "The hOCR file contains %(found)i pages, but %(expected)i pages are selected."
 msgstr "hOCR 파일에는 %(found)i 페이지가 포함되어 있지만, %(expected)i 페이지가 선택되어 있습니다."
 
-#: docthread.py:1322
+#: docthread.py:1333
 #, python-format
 msgid "Checking hOCR page %(current)i of %(total)i"
 msgstr "hOCR 페이지 %(current)i/%(total)i 확인 중"
 
-#: docthread.py:1330
+#: docthread.py:1341
 #, python-format
 msgid "The hOCR page for page %(page)i has no page box."
 msgstr "페이지 %(page)i의 hOCR 페이지에는 페이지 상자가 없습니다."
 
-#: docthread.py:1342
+#: docthread.py:1353
 #, python-format
 msgid ""
 "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the"
@@ -1355,30 +1356,30 @@ msgstr ""
 "%(page)i 페이지의 hOCR 페이지는 %(found_width)ix%(found_height)i이지만, 실제 페이지는 "
 "%(width)ix%(height)i입니다."
 
-#: docthread.py:1366
+#: docthread.py:1377
 msgid "No pages selected for hOCR import."
 msgstr "hOCR 가져오기에 선택된 페이지가 없습니다."
 
-#: docthread.py:1385
+#: docthread.py:1396
 #, python-format
 msgid "Importing hOCR page %(current)i of %(total)i"
 msgstr "hOCR 페이지 %(current)i/%(total)i 가져오는 중"
 
-#: docthread.py:1526
+#: docthread.py:1537
 #, python-format
 msgid "Analysing page %(current)i of %(total)i"
 msgstr "%(total)i페이지 중 %(current)i페이지 분석 중"
 
-#: docthread.py:1837
+#: docthread.py:1848
 msgid "No tesseract language specified"
 msgstr "tesseract 언어가 지정되지 않았습니다"
 
-#: docthread.py:1869
+#: docthread.py:1880
 #, python-format
 msgid "Failed to initialise OCR with the %(mode)s engine mode: %(error)s"
 msgstr "%(mode)s 엔진 모드로 OCR을 초기화하지 못했습니다: %(error)s"
 
-#: docthread.py:1881 postprocess_controls.py:605
+#: docthread.py:1892 postprocess_controls.py:605
 #, python-format
 msgid "Unknown Tesseract option: %(variable)s"
 msgstr "알 수 없는 Tesseract 옵션: %(variable)s"
@@ -1391,23 +1392,23 @@ msgstr "오류: 다른 파일과 동시에 세션 파일을 열 수 없습니다
 msgid "Error: importing a multipage file at the same time as another file."
 msgstr "오류: 다른 파일과 동시에 다중 페이지 파일을 가져올 수 없습니다."
 
-#: edit_menu_mixins.py:60 app.ui:107 app.ui:218
+#: edit_menu_mixins.py:61 app.ui:80
 msgid "Properties"
 msgstr "속성"
 
-#: edit_menu_mixins.py:72 edit_menu_mixins.py:82
+#: edit_menu_mixins.py:73 edit_menu_mixins.py:83
 msgid "dpi"
 msgstr "dpi"
 
-#: edit_menu_mixins.py:377
+#: edit_menu_mixins.py:378
 msgid "Invalid regex. Try without special characters such as '*'"
 msgstr "잘못된 정규식입니다. '*'와 같은 특수 문자 없이 시도해 보세요."
 
-#: edit_menu_mixins.py:409
+#: edit_menu_mixins.py:410
 msgid "Changes will only take effect after restarting scantpaper."
 msgstr "변경 사항은 scantpaper를 다시 시작한 후에만 적용됩니다."
 
-#: edit_menu_mixins.py:411
+#: edit_menu_mixins.py:412
 msgid "Restart scantpaper now?"
 msgstr "지금 scantpaper를 다시 시작하시겠습니까?"
 
@@ -1668,7 +1669,7 @@ msgstr "수정 사항 수락"
 msgid "Cancel corrections"
 msgstr "정정 취소"
 
-#: layer.py:264 app.ui:287 menu.ui:61
+#: layer.py:264 app.ui:246 menu.ui:61
 msgid "_Copy"
 msgstr "복사하기(_C)"
 
@@ -1793,7 +1794,7 @@ msgstr ""
 "OCR을 수행하기 전에 이미지에 임계값을 적용합니다. 이는 OCR 엔진에 전달되는 이미지에만 영향을 미치며 저장된 이미지에는 영향을 "
 "미치지 않습니다."
 
-#: postprocess_controls.py:520 tools_menu_mixins.py:123
+#: postprocess_controls.py:520 tools_menu_mixins.py:132
 msgid ""
 "Pixels that differ from the paper colour by more than this percentage are "
 "rendered black. Higher values only keep stronger marks."
@@ -1908,65 +1909,80 @@ msgstr "%(total)i개 중 %(current)i번째 프로세스 (%(process)s)"
 msgid "Process %(current)i of %(total)i"
 msgstr "%(total)i개 중 %(current)i개 처리 중"
 
-#: savethread.py:213
+#: savethread.py:216
 msgid "Processing PDF"
 msgstr "PDF 처리 중"
 
-#: savethread.py:286
+#: savethread.py:289
 msgid "Embedding text layer"
 msgstr "텍스트 레이어 임베드"
 
-#: savethread.py:344
+#: savethread.py:347
 msgid "Setting up PDF"
 msgstr "PDF 설정 중"
 
-#: savethread.py:412 tests/test_savethread.py:1836
+#: savethread.py:415 tests/test_savethread.py:2101
 msgid "Converting to JBIG2"
 msgstr "JBIG2로 변환 중"
 
-#: savethread.py:450 savethread.py:627
+#: savethread.py:453 savethread.py:630
 #, python-format
 msgid "Writing page %(current)i of %(total)i"
 msgstr "%(total)i페이지 중 %(current)i페이지 작성 중"
 
-#: savethread.py:510
+#: savethread.py:513
 #, python-format
 msgid ""
 "The estimated PDF size (%.1f GiB) exceeds 2 GiB. Please save fewer pages."
 msgstr "예상 PDF 크기(%.1f GiB)가 2 GiB를 초과합니다.  페이지 수를 줄여 저장하세요."
 
-#: savethread.py:533 tests/test_savethread.py:1613
+#: savethread.py:536 tests/test_savethread.py:1878
 msgid "Writing PDF"
 msgstr "PDF 쓰기"
 
-#: savethread.py:583
+#: savethread.py:586
 msgid "Converting to PS"
 msgstr "PS로 변환 중"
 
-#: savethread.py:596
+#: savethread.py:599
 #, python-format
 msgid "Error converting PDF to PS: %s"
 msgstr "PDF를 PS로 변환하는 중 오류: %s"
 
-#: savethread.py:640
+#: savethread.py:644
 msgid "Merging DjVu"
 msgstr "DjVu 병합 중"
 
-#: savethread.py:647
+#: savethread.py:651
 #, python-format
 msgid "Error merging DjVu: %s"
 msgstr "DjVu 병합 오류: %s"
 
+#: savethread.py:670
+#, python-format
+msgid "Error adding the text layer to the DjVu: %(detail)s"
+msgstr "DjVu에 텍스트 레이어를 추가하는 중 오류가 발생했습니다: %(detail)s"
+
+#: savethread.py:677
+#, python-format
+msgid "Error adding the annotation layer to the DjVu: %(detail)s"
+msgstr "DjVu에 주석 레이어를 추가하는 중 오류: %(detail)s"
+
 #: savethread.py:741
+#, python-format
+msgid "Error adding the metadata to the DjVu: %(detail)s"
+msgstr "DjVu에 메타데이터를 추가하는 중 오류가 발생했습니다: %(detail)s"
+
+#: savethread.py:786
 #, python-format
 msgid "Error converting TIFF to PS: %s"
 msgstr "TIFF를 PS로 변환하는 중 오류: %s"
 
-#: savethread.py:889
+#: savethread.py:934
 msgid "Error copying page"
 msgstr "페이지 복사 오류"
 
-#: savethread.py:960 tools_menu_mixins.py:907
+#: savethread.py:1005 tools_menu_mixins.py:916
 #, python-format
 msgid ""
 "Batch mode cannot be used with '%(tool)s' because it uses %(variable)s. Run "
@@ -1975,37 +1991,37 @@ msgstr ""
 "'%(tool)s'이(가) %(variable)s을(를) 사용하므로 일괄 모드와 함께 사용할 수 없습니다. 대신 한 번에 한 페이지씩 "
 "실행하세요."
 
-#: savethread.py:1021
+#: savethread.py:1066
 msgid ""
 "No pages were modified. If the tool was already running (for example GIMP), "
 "it may have opened the images in the existing instance."
 msgstr "수정된 페이지가 없습니다. 도구가 이미 실행 중이었다면(예: GIMP), 기존 인스턴스에서 이미지를 열었을 수 있습니다."
 
-#: savethread.py:1030
+#: savethread.py:1075
 #, python-format
 msgid "'%(tool)s' failed with status %(status)s."
 msgstr "'%(tool)s'이(가) 상태 %(status)s(으)로 실패했습니다."
 
-#: savethread.py:1036
+#: savethread.py:1081
 #, python-format
 msgid "Error running '%(tool)s': %(error)s."
 msgstr "'%(tool)s' 실행 중 오류: %(error)s."
 
-#: savethread.py:1316
+#: savethread.py:1379
 #, python-format
 msgid "Error prepending PDF: %s"
 msgstr "PDF를 앞에 추가하는 중 오류: %s"
 
-#: savethread.py:1324
+#: savethread.py:1387
 #, python-format
 msgid "Error appending PDF: %s"
 msgstr "PDF 추가 중 오류: %s"
 
-#: savethread.py:1333
+#: savethread.py:1396
 msgid "Error creating backup of PDF"
 msgstr "PDF 백업 생성 중 오류"
 
-#: savethread.py:1407
+#: savethread.py:1470
 #, python-format
 msgid "Error encrypting PDF: %s"
 msgstr "PDF 암호화 오류: %s"
@@ -2076,7 +2092,7 @@ msgstr "사용자 정의 도구로 처리"
 msgid "Process scanned images with user-defined tool"
 msgstr "사용자 정의 도구로 스캔한 이미지 처리"
 
-#: session_mixins.py:84
+#: session_mixins.py:85
 #, python-format
 msgid ""
 "Warning: unable to use %(configured)s for temporary storage. Defaulting to "
@@ -2084,27 +2100,27 @@ msgid ""
 msgstr ""
 "경고: 임시 저장소로 %(configured)s을(를) 사용할 수 없습니다. 대신 %(default)s을(를) 기본값으로 사용합니다."
 
-#: session_mixins.py:163
+#: session_mixins.py:164
 msgid "No crashed sessions found."
 msgstr "크래시된 세션을 찾을 수 없습니다."
 
-#: session_mixins.py:169
+#: session_mixins.py:170
 msgid "Crashed sessions"
 msgstr "충돌한 세션"
 
-#: session_mixins.py:174
+#: session_mixins.py:175
 msgid "_Discard"
 msgstr "버리기(_D)"
 
-#: session_mixins.py:175
+#: session_mixins.py:176
 msgid "_Restore"
 msgstr "_복원"
 
-#: session_mixins.py:178
+#: session_mixins.py:179
 msgid "Restore or discard a crashed session"
 msgstr "충돌한 세션 복원 또는 삭제"
 
-#: session_mixins.py:207
+#: session_mixins.py:208
 msgid ""
 "Some pages have not been saved.\n"
 "Do you really want to restore a crashed session?"
@@ -2112,47 +2128,47 @@ msgstr ""
 "일부 페이지가 저장되지 않았습니다.\n"
 "비정상 종료된 세션을 정말로 복원하시겠습니까?"
 
-#: session_mixins.py:242
+#: session_mixins.py:243
 msgid "Restore file"
 msgstr "파일 복원"
 
-#: session_mixins.py:258
+#: session_mixins.py:259
 #, python-format
 msgid "Discard %(count)d crashed session?"
 msgid_plural "Discard %(count)d crashed sessions?"
 msgstr[0] "충돌한 세션 %(count)d개를 버리시겠습니까?"
 
-#: session_mixins.py:280
+#: session_mixins.py:281
 #, python-format
 msgid "Could not remove %(count)d crashed session."
 msgid_plural "Could not remove %(count)d crashed sessions."
 msgstr[0] "충돌한 세션 %(count)d개를 제거할 수 없습니다."
 
-#: session_mixins.py:301
+#: session_mixins.py:302
 msgid "GraphicsMagick is being used in ImageMagick compatibility mode."
 msgstr "GraphicsMagick이 ImageMagick 호환 모드에서 사용되고 있습니다."
 
-#: session_mixins.py:303
+#: session_mixins.py:304
 msgid "Whilst this might work, it is not currently supported."
 msgstr "이 방법은 작동할 수도 있지만 현재 지원되지 않습니다."
 
-#: session_mixins.py:305
+#: session_mixins.py:306
 msgid "Please switch to ImageMagick in case of problems."
 msgstr "문제가 발생하면 ImageMagick으로 전환하십시오."
 
-#: session_mixins.py:318
+#: session_mixins.py:319
 msgid "Tesseract"
 msgstr "Tesseract"
 
-#: session_mixins.py:318
+#: session_mixins.py:319
 msgid "Process image with Tesseract."
 msgstr "Tesseract를 이용하여 이미지 처리"
 
-#: session_mixins.py:330
+#: session_mixins.py:331
 msgid "Finished scanning facing pages. Scan reverse pages?"
 msgstr "마주 보는 페이지 스캔을 완료했습니다. 반대쪽 페이지를 스캔하시겠습니까?"
 
-#: session_mixins.py:333
+#: session_mixins.py:334
 #, fuzzy
 msgid "Finished scanning reverse pages. Scan facing pages?"
 msgstr "뒷면 페이지 스캔이 완료되었습니다. 앞면 페이지를 스캔하시겠습니까?"
@@ -2323,33 +2339,33 @@ msgstr "%s에 대한 tesseract 패키지가 없습니다"
 msgid "If this is in error, please contact the scantpaper developers."
 msgstr "이것이 오류라면 scantpaper 개발자에게 문의해 주세요."
 
-#: tests/test_savethread.py:1603
+#: tests/test_savethread.py:1868
 msgid "Writing page"
 msgstr "글쓰기 페이지"
 
-#: tools_menu_mixins.py:106 tools_menu_mixins.py:365
+#: tools_menu_mixins.py:115 tools_menu_mixins.py:374
 msgid "Threshold"
 msgstr "임계값"
 
-#: tools_menu_mixins.py:116
+#: tools_menu_mixins.py:125
 msgid "Ink strength"
 msgstr "잉크 강도"
 
-#: tools_menu_mixins.py:157 tools_menu_mixins.py:223 tools_menu_mixins.py:293
-#: tools_menu_mixins.py:332 tools_menu_mixins.py:435 tools_menu_mixins.py:477
-#: tools_menu_mixins.py:600
+#: tools_menu_mixins.py:166 tools_menu_mixins.py:232 tools_menu_mixins.py:302
+#: tools_menu_mixins.py:341 tools_menu_mixins.py:444 tools_menu_mixins.py:486
+#: tools_menu_mixins.py:609
 msgid "_Apply"
 msgstr "_적용"
 
-#: tools_menu_mixins.py:169
+#: tools_menu_mixins.py:178
 msgid "Reduce Colours"
 msgstr "색상 줄이기"
 
-#: tools_menu_mixins.py:177
+#: tools_menu_mixins.py:186
 msgid "Colours"
 msgstr "색상"
 
-#: tools_menu_mixins.py:183
+#: tools_menu_mixins.py:192
 msgid ""
 "Reduce each page to at most this many colours. Fewer colours make smaller "
 "PDFs; 2, 4 and 16 colours are the most efficient choices."
@@ -2357,238 +2373,238 @@ msgstr ""
 "각 페이지를 이 색상 수 이하로 줄입니다.\n"
 "색상 수가 적을수록 PDF 크기가 작아지며, 2, 4, 16색이 가장 효율적인 선택입니다."
 
-#: tools_menu_mixins.py:235
+#: tools_menu_mixins.py:244
 msgid "Brightness / Contrast"
 msgstr "밝기 / 대비"
 
-#: tools_menu_mixins.py:246
+#: tools_menu_mixins.py:255
 msgid "Brightness"
 msgstr "밝기"
 
-#: tools_menu_mixins.py:257
+#: tools_menu_mixins.py:266
 msgid "Contrast"
 msgstr "대비"
 
-#: tools_menu_mixins.py:303
+#: tools_menu_mixins.py:312
 msgid "Negate"
 msgstr "부정"
 
-#: tools_menu_mixins.py:340
+#: tools_menu_mixins.py:349
 msgid "Unsharp mask"
 msgstr "언샤프 마스크"
 
-#: tools_menu_mixins.py:351
+#: tools_menu_mixins.py:360
 msgid "Radius"
 msgstr "반지름"
 
-#: tools_menu_mixins.py:355
+#: tools_menu_mixins.py:364
 msgid "Blur Radius."
 msgstr "블러 반경."
 
-#: tools_menu_mixins.py:358
+#: tools_menu_mixins.py:367
 msgid "Percentage"
 msgstr "백분율"
 
-#: tools_menu_mixins.py:362
+#: tools_menu_mixins.py:371
 msgid "Unsharp strength, in percent."
 msgstr "언샵 강도, 퍼센트 단위."
 
-#: tools_menu_mixins.py:370
+#: tools_menu_mixins.py:379
 msgid ""
 "Threshold controls the minimum brightness change that will be sharpened."
 msgstr "임계값은 선명하게 처리될 최소 밝기 변화를 제어합니다."
 
-#: tools_menu_mixins.py:526
+#: tools_menu_mixins.py:535
 msgid "Split"
 msgstr "분할"
 
-#: tools_menu_mixins.py:535
+#: tools_menu_mixins.py:544
 msgid "Direction"
 msgstr "방향"
 
-#: tools_menu_mixins.py:540
+#: tools_menu_mixins.py:549
 msgid "Vertically"
 msgstr "수직으로"
 
-#: tools_menu_mixins.py:541
+#: tools_menu_mixins.py:550
 msgid "Split the page vertically into left and right pages."
 msgstr "페이지를 세로로 분할하여 왼쪽 페이지와 오른쪽 페이지로 나눕니다."
 
-#: tools_menu_mixins.py:545
+#: tools_menu_mixins.py:554
 msgid "Horizontally"
 msgstr "가로로"
 
-#: tools_menu_mixins.py:546
+#: tools_menu_mixins.py:555
 msgid "Split the page horizontally into top and bottom pages."
 msgstr "페이지를 가로로 분할하여 상단 페이지와 하단 페이지로 나눕니다."
 
-#: tools_menu_mixins.py:569
+#: tools_menu_mixins.py:578
 msgid "Position"
 msgstr "위치"
 
-#: tools_menu_mixins.py:672
+#: tools_menu_mixins.py:681
 msgid "unpaper"
 msgstr "unpaper"
 
-#: tools_menu_mixins.py:731
+#: tools_menu_mixins.py:740
 msgid "OCR"
 msgstr "OCR"
 
-#: tools_menu_mixins.py:844
+#: tools_menu_mixins.py:853
 msgid "User-defined tools"
 msgstr "사용자 정의 도구"
 
-#: tools_menu_mixins.py:853
+#: tools_menu_mixins.py:862
 msgid "Selected tool"
 msgstr "선택된 도구"
 
-#: tools_menu_mixins.py:857
+#: tools_menu_mixins.py:866
 msgid "Process selected pages at once"
 msgstr "선택한 페이지를 한 번에 처리"
 
-#: tools_menu_mixins.py:958 app.ui:125
+#: tools_menu_mixins.py:967
 msgid "Email as PDF"
 msgstr "PDF로 이메일 보내기"
 
-#: tools_menu_mixins.py:1037
+#: tools_menu_mixins.py:1046
 msgid "Error creating email"
 msgstr "이메일 생성 오류"
 
-#: tools_menu_mixins.py:1093
+#: tools_menu_mixins.py:1102
 msgid "To aid the scan-to-PDF process"
 msgstr "스캔-PDF 변환 과정을 돕기 위해"
 
-#: tools_menu_mixins.py:1094
+#: tools_menu_mixins.py:1103
 msgid "Copyright 2006--2026 Jeffrey Ratcliffe"
 msgstr "저작권 2006--2026 Jeffrey Ratcliffe"
 
-#: unpaper.py:40
+#: unpaper.py:41
 msgid "Layout"
 msgstr "레이아웃"
 
-#: unpaper.py:43
+#: unpaper.py:44
 msgid "Single"
 msgstr "싱글"
 
-#: unpaper.py:45
+#: unpaper.py:46
 msgid "One page per sheet, oriented upwards without rotation."
 msgstr "회전 없이 바로 선 한 장의 용지에 한 페이지"
 
-#: unpaper.py:49
+#: unpaper.py:50
 msgid "Double"
 msgstr "더블"
 
-#: unpaper.py:51
+#: unpaper.py:52
 msgid ""
 "Two pages per sheet, landscape orientation (one page on the left half, one "
 "page on the right half)."
 msgstr "가로 방향의 한 장의 용지에 두 페이지 (한 페이지는 왼쪽 반, 한 페이지는 오른쪽 반)"
 
-#: unpaper.py:60
+#: unpaper.py:61
 msgid "# Output pages"
 msgstr "# 출력 페이지"
 
-#: unpaper.py:61
+#: unpaper.py:62
 msgid "Number of pages to output."
 msgstr "출력할 페이지의 수"
 
-#: unpaper.py:69
+#: unpaper.py:70
 msgid "Writing system"
 msgstr "문자 체계"
 
-#: unpaper.py:72
+#: unpaper.py:73
 msgid "Left-to-right"
 msgstr "왼쪽에서 오른쪽으로"
 
-#: unpaper.py:74
+#: unpaper.py:75
 msgid "Most writings systems, e.g. Latin, Greek, Cyrillic."
 msgstr "대부분의 문자 체계, 예: 라틴 문자, 그리스 문자, 키릴 문자."
 
-#: unpaper.py:78
+#: unpaper.py:79
 msgid "Right-to-left"
 msgstr "오른쪽에서 왼쪽으로"
 
-#: unpaper.py:79
+#: unpaper.py:80
 msgid "Scripts like Arabic or Hebrew."
 msgstr "아랍어 또는 히브리어와 같은 문자."
 
-#: unpaper.py:87
+#: unpaper.py:88
 msgid "No deskew"
 msgstr "기울기 보정 안 함"
 
-#: unpaper.py:88
+#: unpaper.py:89
 msgid "Disable deskewing."
 msgstr "기울기 보정을 비활성화합니다."
 
-#: unpaper.py:93
+#: unpaper.py:94
 msgid "No mask scan"
 msgstr "마스크 스캔 없음"
 
-#: unpaper.py:94
+#: unpaper.py:95
 msgid "Disable mask detection."
 msgstr "마스크 감지 비활성화."
 
-#: unpaper.py:99
+#: unpaper.py:100
 msgid "No mask centering"
 msgstr "마스크 중앙 정렬 없음"
 
-#: unpaper.py:100
+#: unpaper.py:101
 msgid "Disable mask centering."
 msgstr "마스크 중앙 정렬 비활성화"
 
-#: unpaper.py:105
+#: unpaper.py:106
 msgid "No black filter"
 msgstr "검정 필터 없음"
 
-#: unpaper.py:106
+#: unpaper.py:107
 msgid "Disable black area scan."
 msgstr "검은 영역을 스캔하지 않음"
 
-#: unpaper.py:111
+#: unpaper.py:112
 msgid "No gray filter"
 msgstr "회색 필터 없음"
 
-#: unpaper.py:112
+#: unpaper.py:113
 msgid "Disable gray area scan."
 msgstr "회색 영역 스캔을 비활성화합니다."
 
-#: unpaper.py:117
+#: unpaper.py:118
 msgid "No noise filter"
 msgstr "노이즈 필터 없음"
 
-#: unpaper.py:118
+#: unpaper.py:119
 msgid "Disable noise filter."
 msgstr "노이즈 필터 비활성화."
 
-#: unpaper.py:123
+#: unpaper.py:124
 msgid "No blur filter"
 msgstr "블러 필터 없음"
 
-#: unpaper.py:124
+#: unpaper.py:125
 msgid "Disable blur filter."
 msgstr "블러 필터 비활성화."
 
-#: unpaper.py:129
+#: unpaper.py:130
 msgid "No border scan"
 msgstr "테두리 없는 스캔"
 
-#: unpaper.py:130
+#: unpaper.py:131
 msgid "Disable border scanning."
 msgstr "테두리 스캔을 비활성화합니다."
 
-#: unpaper.py:135
+#: unpaper.py:136
 msgid "No border align"
 msgstr "테두리 없이 정렬"
 
-#: unpaper.py:137
+#: unpaper.py:138
 msgid "Disable aligning of the area detected by border scanning."
 msgstr "테두리 스캔으로 감지된 영역의 정렬을 비활성화합니다."
 
-#: unpaper.py:143
+#: unpaper.py:144
 msgid "Deskew to edge"
 msgstr "가장자리로 기울기 보정"
 
-#: unpaper.py:145
+#: unpaper.py:146
 msgid ""
 "Edges from which to scan for rotation. Each edge of a mask can be used to "
 "detect the mask's rotation. If multiple edges are specified, the average "
@@ -2598,89 +2614,89 @@ msgstr ""
 "회전을 스캔할 가장자리입니다. 마스크의 각 가장자리는 마스크의 회전을 감지하는 데 사용할 수 있습니다. 여러 가장자리를 지정하면 통계적 "
 "편차가 --deskew-scan-deviation을 초과하지 않는 한 평균값이 사용됩니다."
 
-#: unpaper.py:154
+#: unpaper.py:155
 msgid "Use 'left' for scanning from the left edge."
 msgstr "왼쪽 가장자리에서 스캔하려면 'left'를 사용하세요."
 
-#: unpaper.py:159
+#: unpaper.py:160
 msgid "Use 'top' for scanning from the top edge."
 msgstr "위쪽 가장자리에서 스캔하려면 'top'을 사용하세요."
 
-#: unpaper.py:163 unpaper.py:191
+#: unpaper.py:164 unpaper.py:192
 msgid "Right"
 msgstr "오른쪽"
 
-#: unpaper.py:164
+#: unpaper.py:165
 msgid "Use 'right' for scanning from the right edge."
 msgstr "오른쪽 가장자리에서 스캔하려면 'right'를 사용하세요."
 
-#: unpaper.py:168 unpaper.py:196
+#: unpaper.py:169 unpaper.py:197
 msgid "Bottom"
 msgstr "아래"
 
-#: unpaper.py:169
+#: unpaper.py:170
 msgid "Use 'bottom' for scanning from the bottom."
 msgstr "아래에서 스캔하려면 'bottom'을 사용하세요."
 
-#: unpaper.py:176
+#: unpaper.py:177
 msgid "Align to edge"
 msgstr "가장자리에 맞추기"
 
-#: unpaper.py:177
+#: unpaper.py:178
 msgid "Edge to which to align the page."
 msgstr "페이지를 정렬할 가장자리"
 
-#: unpaper.py:182
+#: unpaper.py:183
 msgid "Use 'left' to align to the left edge."
 msgstr "왼쪽 가장자리에 정렬하려면 'left'를 사용하세요."
 
-#: unpaper.py:187
+#: unpaper.py:188
 msgid "Use 'top' to align to the top edge."
 msgstr "위쪽 가장자리에 정렬하려면 'top'을 사용하십시오."
 
-#: unpaper.py:192
+#: unpaper.py:193
 msgid "Use 'right' to align to the right edge."
 msgstr "오른쪽 가장자리에 정렬하려면 'right'를 사용하세요."
 
-#: unpaper.py:197
+#: unpaper.py:198
 msgid "Use 'bottom' to align to the bottom."
 msgstr "'bottom'을 사용하여 하단에 정렬하세요."
 
-#: unpaper.py:203
+#: unpaper.py:204
 msgid "Border margin"
 msgstr "테두리 여백"
 
-#: unpaper.py:207
+#: unpaper.py:208
 msgid "Vertical margin"
 msgstr "세로 여백"
 
-#: unpaper.py:209
+#: unpaper.py:210
 msgid ""
 "Vertical distance to keep from the sheet edge when aligning a border area."
 msgstr "테두리 영역을 정렬할 때 시트 가장자리에서 유지할 세로 거리."
 
-#: unpaper.py:219
+#: unpaper.py:220
 msgid "Horizontal margin"
 msgstr "가로 여백"
 
-#: unpaper.py:221
+#: unpaper.py:222
 msgid ""
 "Horizontal distance to keep from the sheet edge when aligning a border area."
 msgstr "테두리 영역을 정렬할 때 시트 가장자리에서 유지할 가로 거리입니다."
 
-#: unpaper.py:233
+#: unpaper.py:234
 msgid "White threshold"
 msgstr "흰색 임계값"
 
-#: unpaper.py:235
+#: unpaper.py:236
 msgid "Brightness ratio above which a pixel is considered white."
 msgstr "이 밝기 비율을 초과하면 픽셀이 흰색으로 간주됩니다."
 
-#: unpaper.py:245
+#: unpaper.py:246
 msgid "Black threshold"
 msgstr "검정 임계값"
 
-#: unpaper.py:247
+#: unpaper.py:248
 msgid ""
 "Brightness ratio below which a pixel is considered black (non-gray). This is"
 " used by the gray-filter. This value is also used when converting a "
@@ -2689,373 +2705,402 @@ msgstr ""
 "이 밝기 비율 미만이면 픽셀이 검정(비회색)으로 간주됩니다. 이 값은 회색 필터에서 사용됩니다. 이 값은 그레이스케일 이미지를 흑백 "
 "모드로 변환할 때도 사용됩니다."
 
-#: unpaper.py:373
+#: unpaper.py:374
 msgid "Deskew"
 msgstr "기울기 보정"
 
-#: unpaper.py:377
+#: unpaper.py:378
 msgid "Border"
 msgstr "테두리"
 
-#: unpaper.py:388
+#: unpaper.py:389
 msgid "Filters"
 msgstr "필터"
 
-#: app.ui:11
-msgid "Pan"
-msgstr "이동"
-
-#: app.ui:18
-msgid "Select"
-msgstr "선택"
-
-#: app.ui:25
-msgid "Select & pan"
-msgstr "선택 & 이동"
-
-#: app.ui:35
-msgid "Zoom 100%"
-msgstr "확대/축소 100%"
-
-#: app.ui:40 app.ui:712
-msgid "Zoom to fit"
-msgstr "화면에 맞추기"
-
-#: app.ui:45 app.ui:722
-msgid "Zoom in"
-msgstr "확대"
-
-#: app.ui:50 app.ui:732
-msgid "Zoom out"
-msgstr "축소"
-
-#: app.ui:58 app.ui:161 app.ui:427 app.ui:765 menu.ui:143
-msgid "Rotate 90° clockwise"
-msgstr "시계방향으로 90도 회전"
-
-#: app.ui:63 app.ui:166 app.ui:431 app.ui:755 menu.ui:147
-msgid "Rotate 180°"
-msgstr "180도 회전"
-
-#: app.ui:68 app.ui:171 app.ui:435 app.ui:745 menu.ui:151
-msgid "Rotate 90° anticlockwise"
-msgstr "반시계방향으로 90도 회전"
-
-#: app.ui:84 app.ui:187
-msgid "Cut"
-msgstr "잘라내기"
-
-#: app.ui:89 app.ui:192
-msgid "Copy"
-msgstr "복사"
-
-#: app.ui:94 app.ui:197
-msgid "Paste"
-msgstr "붙여넣기"
-
-#: app.ui:130 app.ui:564
-msgid "Print"
-msgstr "인쇄"
-
-#: app.ui:138
-msgid "Select All"
-msgstr "전체 선택"
-
-#: app.ui:143
-msgid "Select Odd"
-msgstr "홀수 선택"
-
-#: app.ui:148
-msgid "Select Even"
-msgstr "짝수 선택"
-
-#: app.ui:153
-msgid "Invert selection"
-msgstr "선택 반전"
-
-#: app.ui:210
-msgid "Clear OCR"
-msgstr "OCR 지우기"
-
-#: app.ui:226 menu.ui:6
-msgid "_File"
-msgstr "파일(_F)"
-
-#: app.ui:230 menu.ui:9
-msgid "_New"
-msgstr "새로 만들기(_N)"
-
-#: app.ui:234 menu.ui:14
-msgid "_Open"
-msgstr "열기(_O)"
-
-#: app.ui:238
-msgid "Open c_rashed session"
-msgstr "충돌된 세션 열기(_R)"
-
-#: app.ui:242
-msgid "Import _hOCR…"
-msgstr "가져오기 _hOCR…"
-
-#: app.ui:246 menu.ui:19
-msgid "S_can"
-msgstr "스캔"
-
-#: app.ui:254 menu.ui:29
-msgid "_Email as PDF"
-msgstr "PDF로 이메일 보내기(_E)"
-
-#: app.ui:258 menu.ui:34
-msgid "_Print"
-msgstr "인쇄(_P)"
-
-#: app.ui:264 menu.ui:39
-msgid "_Quit"
-msgstr "끝내기(_Q)"
-
-#: app.ui:269 menu.ui:46
-msgid "_Edit"
-msgstr "편집(_E)"
-
-#: app.ui:273 menu.ui:49
-msgid "_Undo"
-msgstr "되돌리기(_U)"
-
-#: app.ui:277 menu.ui:53
-msgid "_Redo"
-msgstr "다시 실행(_R)"
-
-#: app.ui:283 menu.ui:57
-msgid "Cu_t"
-msgstr "잘라내기(_t)"
-
-#: app.ui:291 menu.ui:65
-msgid "_Paste"
-msgstr "붙여넣기(_P)"
-
-#: app.ui:299 app.ui:361 menu.ui:73
-msgid "_Select"
-msgstr "선택(_S)"
-
-#: app.ui:302 menu.ui:76
-msgid "_All"
-msgstr "모두(_A)"
-
-#: app.ui:306 menu.ui:80
-msgid "_Odd"
-msgstr "홀수(_O)"
-
-#: app.ui:310 menu.ui:84
-msgid "_Even"
-msgstr "짝수 (_E)"
-
-#: app.ui:314 menu.ui:88
-msgid "_Invert"
-msgstr "반전(I)"
-
-#: app.ui:318 menu.ui:92
-msgid "_Blank"
-msgstr "비우기(_B)"
-
-#: app.ui:322 menu.ui:96
-msgid "_Dark"
-msgstr "_어둡게"
-
-#: app.ui:326 menu.ui:100
-msgid "_Modified"
-msgstr "_수정됨"
-
-#: app.ui:330 menu.ui:104
-msgid "_No OCR"
-msgstr "_OCR 없음"
-
-#: app.ui:336 menu.ui:108
-msgid "_Clear OCR"
-msgstr "_OCR 지우기"
-
-#: app.ui:342 menu.ui:114
-msgid "Propert_ies"
-msgstr "속성 (_i)"
-
-#: app.ui:348 menu.ui:118
-msgid "Prefere_nces"
-msgstr "환경설정(_N)"
-
-#: app.ui:353 menu.ui:124
-msgid "_View"
-msgstr "보기(_V)"
-
-#: app.ui:356
+#: app.ui:7 app.ui:315
 msgid "_Pan"
 msgstr "_패닝"
 
-#: app.ui:366
-msgid "_Select & pan"
-msgstr "_선택 및 이동"
+#: app.ui:12 app.ui:258 app.ui:320 menu.ui:73
+msgid "_Select"
+msgstr "선택(_S)"
 
-#: app.ui:374
-msgid "_Clear image selection"
-msgstr "_이미지 선택 해제"
+#: app.ui:17
+msgid "Select & p_an"
+msgstr "선택 및 패_닝"
 
-#: app.ui:379
-msgid "_Tabbed"
-msgstr "_탭 형식"
-
-#: app.ui:384
-msgid "_Split horizontally"
-msgstr "_가로로 분할"
-
-#: app.ui:389
-msgid "_Split vertically"
-msgstr "_세로로 분할"
-
-#: app.ui:396
-msgid "Edit text layer"
-msgstr "텍스트 레이어 편집"
-
-#: app.ui:401
-msgid "Edit annotations"
-msgstr "주석 편집"
-
-#: app.ui:409 menu.ui:127
+#: app.ui:24 app.ui:368 menu.ui:127
 msgid "Zoom _100%"
 msgstr "크기 _100%"
 
-#: app.ui:413 menu.ui:131
+#: app.ui:28 app.ui:372 menu.ui:131
 msgid "Zoom to _fit"
 msgstr "화면에 맞게 확대(_F)"
 
-#: app.ui:417 menu.ui:135
+#: app.ui:32 app.ui:376 menu.ui:135
 msgid "Zoom _in"
 msgstr "확대(_i)"
 
-#: app.ui:421 menu.ui:139
+#: app.ui:36 app.ui:380 menu.ui:139
 msgid "Zoom _out"
 msgstr "축소(_o)"
 
-#: app.ui:440 menu.ui:157
-msgid "_Tools"
-msgstr "도구(_T)"
+#: app.ui:42 app.ui:120 app.ui:386 app.ui:724 menu.ui:143
+msgid "Rotate 90° clockwise"
+msgstr "시계방향으로 90도 회전"
 
-#: app.ui:444 menu.ui:160
-msgid "_Threshold"
-msgstr "임계(_Threshold):"
+#: app.ui:46 app.ui:124 app.ui:390 app.ui:714 menu.ui:147
+msgid "Rotate 180°"
+msgstr "180도 회전"
 
-#: app.ui:448
-msgid "_Reduce Colours"
-msgstr "_색상 줄이기"
+#: app.ui:50 app.ui:128 app.ui:394 app.ui:704 menu.ui:151
+msgid "Rotate 90° anticlockwise"
+msgstr "반시계방향으로 90도 회전"
 
-#: app.ui:452 menu.ui:164
-msgid "_Brightness / Contrast"
-msgstr "_밝기 / 대비"
-
-#: app.ui:456 menu.ui:168
-msgid "_Negate"
-msgstr "_부정"
-
-#: app.ui:460 menu.ui:172
-msgid "_Unsharp Mask"
-msgstr "_언샤프 마스크"
-
-#: app.ui:464 menu.ui:176
+#: app.ui:56 app.ui:134 app.ui:423 menu.ui:176
 msgid "_Crop"
 msgstr "잘라내기(_C)"
 
-#: app.ui:470 menu.ui:180
+#: app.ui:62 app.ui:140
+msgid "C_ut"
+msgstr "잘라내기(_U)"
+
+#: app.ui:66 app.ui:144
+msgid "Cop_y"
+msgstr "복사(_y)"
+
+#: app.ui:70 app.ui:148
+#| msgid "Select Even"
+msgid "Pas_te"
+msgstr "붙여넣기(_T)"
+
+#: app.ui:92 app.ui:213 menu.ui:29
+msgid "_Email as PDF"
+msgstr "PDF로 이메일 보내기(_E)"
+
+#: app.ui:96 app.ui:217 menu.ui:34
+msgid "_Print"
+msgstr "인쇄(_P)"
+
+#: app.ui:102
+msgid "Select _All"
+msgstr "모두 선택(_A)"
+
+#: app.ui:106
+msgid "Select _Odd"
+msgstr "홀수 선택 _O"
+
+#: app.ui:110
+msgid "Select E_ven"
+msgstr "짝수 선택(_V)"
+
+#: app.ui:114
+msgid "_Invert selection"
+msgstr "_선택 반전"
+
+#: app.ui:158
+msgid "Clea_r OCR"
+msgstr "OCR 지우기(_R)"
+
+#: app.ui:164
+msgid "Propertie_s"
+msgstr "속성(_s)"
+
+#: app.ui:185 menu.ui:6
+msgid "_File"
+msgstr "파일(_F)"
+
+#: app.ui:189 menu.ui:9
+msgid "_New"
+msgstr "새로 만들기(_N)"
+
+#: app.ui:193 menu.ui:14
+msgid "_Open"
+msgstr "열기(_O)"
+
+#: app.ui:197
+msgid "Open c_rashed session"
+msgstr "충돌된 세션 열기(_R)"
+
+#: app.ui:201
+msgid "Import _hOCR…"
+msgstr "가져오기 _hOCR…"
+
+#: app.ui:205 menu.ui:19
+msgid "S_can"
+msgstr "스캔"
+
+#: app.ui:223 menu.ui:39
+msgid "_Quit"
+msgstr "끝내기(_Q)"
+
+#: app.ui:228 menu.ui:46
+msgid "_Edit"
+msgstr "편집(_E)"
+
+#: app.ui:232 menu.ui:49
+msgid "_Undo"
+msgstr "되돌리기(_U)"
+
+#: app.ui:236 menu.ui:53
+msgid "_Redo"
+msgstr "다시 실행(_R)"
+
+#: app.ui:242 menu.ui:57
+msgid "Cu_t"
+msgstr "잘라내기(_t)"
+
+#: app.ui:250 menu.ui:65
+msgid "_Paste"
+msgstr "붙여넣기(_P)"
+
+#: app.ui:261 menu.ui:76
+msgid "_All"
+msgstr "모두(_A)"
+
+#: app.ui:265 menu.ui:80
+msgid "_Odd"
+msgstr "홀수(_O)"
+
+#: app.ui:269 menu.ui:84
+msgid "_Even"
+msgstr "짝수 (_E)"
+
+#: app.ui:273 menu.ui:88
+msgid "_Invert"
+msgstr "반전(I)"
+
+#: app.ui:277 menu.ui:92
+msgid "_Blank"
+msgstr "비우기(_B)"
+
+#: app.ui:281 menu.ui:96
+msgid "_Dark"
+msgstr "_어둡게"
+
+#: app.ui:285 menu.ui:100
+msgid "_Modified"
+msgstr "_수정됨"
+
+#: app.ui:289 menu.ui:104
+msgid "_No OCR"
+msgstr "_OCR 없음"
+
+#: app.ui:295 menu.ui:108
+msgid "_Clear OCR"
+msgstr "_OCR 지우기"
+
+#: app.ui:301 menu.ui:114
+msgid "Propert_ies"
+msgstr "속성 (_i)"
+
+#: app.ui:307 menu.ui:118
+msgid "Prefere_nces"
+msgstr "환경설정(_N)"
+
+#: app.ui:312 menu.ui:124
+msgid "_View"
+msgstr "보기(_V)"
+
+#: app.ui:325
+msgid "_Select & pan"
+msgstr "_선택 및 이동"
+
+#: app.ui:333
+msgid "_Clear image selection"
+msgstr "_이미지 선택 해제"
+
+#: app.ui:338
+msgid "_Tabbed"
+msgstr "_탭 형식"
+
+#: app.ui:343
+msgid "_Split horizontally"
+msgstr "_가로로 분할"
+
+#: app.ui:348
+msgid "_Split vertically"
+msgstr "_세로로 분할"
+
+#: app.ui:355
+msgid "Edit text layer"
+msgstr "텍스트 레이어 편집"
+
+#: app.ui:360
+msgid "Edit annotations"
+msgstr "주석 편집"
+
+#: app.ui:399 menu.ui:157
+msgid "_Tools"
+msgstr "도구(_T)"
+
+#: app.ui:403 menu.ui:160
+msgid "_Threshold"
+msgstr "임계(_Threshold):"
+
+#: app.ui:407
+msgid "_Reduce Colours"
+msgstr "_색상 줄이기"
+
+#: app.ui:411 menu.ui:164
+msgid "_Brightness / Contrast"
+msgstr "_밝기 / 대비"
+
+#: app.ui:415 menu.ui:168
+msgid "_Negate"
+msgstr "_부정"
+
+#: app.ui:419 menu.ui:172
+msgid "_Unsharp Mask"
+msgstr "_언샤프 마스크"
+
+#: app.ui:429 menu.ui:180
 msgid "_Clean up"
 msgstr "정리(_C)"
 
-#: app.ui:474 menu.ui:184
+#: app.ui:433 menu.ui:184
 msgid "_Split"
 msgstr "분할(_S)"
 
-#: app.ui:478 menu.ui:188
+#: app.ui:437 menu.ui:188
 msgid "_OCR"
 msgstr "_OCR"
 
-#: app.ui:484 menu.ui:192
+#: app.ui:443 menu.ui:192
 msgid "U_ser-defined"
 msgstr "사_용자 정의"
 
-#: app.ui:489 app.ui:492 menu.ui:198 menu.ui:201
+#: app.ui:448 app.ui:451 menu.ui:198 menu.ui:201
 msgid "_Help"
 msgstr "도움말(_H)"
 
-#: app.ui:496 menu.ui:205
+#: app.ui:455 menu.ui:205
 msgid "_About"
 msgstr "정보(_A)"
 
-#: app.ui:514
+#: app.ui:473
 msgid "Clears all pages"
 msgstr "모든 페이지 지우기"
 
-#: app.ui:524
+#: app.ui:483
 msgid "Open images"
 msgstr "이미지 열기"
 
-#: app.ui:534
+#: app.ui:493
 msgid "Scan document"
 msgstr "문서 스캔"
 
-#: app.ui:554
+#: app.ui:513
 msgid "Attach as PDF to a new email"
 msgstr "새 이메일에 PDF 첨부"
 
-#: app.ui:577
+#: app.ui:523
+msgid "Print"
+msgstr "인쇄"
+
+#: app.ui:536
 msgid "Undo"
 msgstr "되돌리기"
 
-#: app.ui:587
+#: app.ui:546
 msgid "Redo"
 msgstr "다시 실행"
 
-#: app.ui:600
+#: app.ui:559
 msgid "Cut selection"
 msgstr "선택 잘라내기"
 
-#: app.ui:610
+#: app.ui:569
 msgid "Copy selection"
 msgstr "선택 복사하기"
 
-#: app.ui:620
+#: app.ui:579
 msgid "Paste selection"
 msgstr "선택 붙여넣기"
 
-#: app.ui:630
+#: app.ui:589
 msgid "Delete selected pages"
 msgstr "선택한 페이지 지우기"
 
-#: app.ui:643
+#: app.ui:602
 msgid "Select all pages"
 msgstr "모든 페이지 선택하기"
 
-#: app.ui:656
+#: app.ui:615
 msgid "Use the pan tool"
 msgstr "이동 도구 사용"
 
-#: app.ui:667
+#: app.ui:626
 msgid "Use the rectangular selection tool"
 msgstr "직사각형 선택 도구 사용"
 
-#: app.ui:678
+#: app.ui:637
 msgid "Use the combined select and pan tool"
 msgstr "결합된 선택 및 화면 이동 도구 사용"
 
-#: app.ui:689
+#: app.ui:648
 msgid "Clear image selection"
 msgstr "이미지 선택 해제"
 
-#: app.ui:702
+#: app.ui:661
 msgid "Zoom to 100%"
 msgstr "100%로 확대"
 
-#: app.ui:778
+#: app.ui:671
+msgid "Zoom to fit"
+msgstr "화면에 맞추기"
+
+#: app.ui:681
+msgid "Zoom in"
+msgstr "확대"
+
+#: app.ui:691
+msgid "Zoom out"
+msgstr "축소"
+
+#: app.ui:737
 msgid "Crop selection"
 msgstr "선택 영역 자르기"
 
-#: app.ui:791
+#: app.ui:750
 msgid "Quit"
 msgstr "끝내기"
+
+#~ msgid "Pan"
+#~ msgstr "이동"
+
+#~ msgid "Select"
+#~ msgstr "선택"
+
+#~ msgid "Select & pan"
+#~ msgstr "선택 & 이동"
+
+#~ msgid "Zoom 100%"
+#~ msgstr "확대/축소 100%"
+
+#~ msgid "Cut"
+#~ msgstr "잘라내기"
+
+#~ msgid "Copy"
+#~ msgstr "복사"
+
+#~ msgid "Paste"
+#~ msgstr "붙여넣기"
+
+#~ msgid "Select All"
+#~ msgstr "전체 선택"
+
+#~ msgid "Select Odd"
+#~ msgstr "홀수 선택"
+
+#~ msgid "Select Even"
+#~ msgstr "짝수 선택"
+
+#~ msgid "Invert selection"
+#~ msgstr "선택 반전"
+
+#~ msgid "Clear OCR"
+#~ msgstr "OCR 지우기"
 
 #, fuzzy, python-format
 #~ msgid "%dMb free in %s."

@@ -69,74 +69,74 @@ msgstr ""
 msgid "A GUI to aid the scan-to-PDF process"
 msgstr "ממשק גרפי לסיוע בתהליך הסריקה ל-PDF"
 
-#: app_window.py:758
+#: app_window.py:757
 msgid "Warning: missing packages"
 msgstr "אזהרה: חבילות חסרות"
 
-#: app_window.py:834
+#: app_window.py:833
 msgid "Image"
 msgstr "תמונה"
 
-#: app_window.py:835 layer.py:197
+#: app_window.py:834 layer.py:197
 msgid "Text layer"
 msgstr "שכבת טקסט"
 
-#: app_window.py:837
+#: app_window.py:836
 msgid "Annotations"
 msgstr "הערות"
 
-#: app_window.py:1302
+#: app_window.py:1262
 #, python-format
 msgid "%(mb)dMb free in %(name)s."
 msgid_plural "%(mb)dMb free in %(name)s."
 msgstr[0] "%(mb)dMb פנוי ב%(name)s."
 msgstr[1] "%(mb)dMb פנויים ב%(name)s."
 
-#: app_window.py:1330 helpers.py:531
+#: app_window.py:1290 helpers.py:531
 msgid "Messages"
 msgstr "הודעות"
 
-#: app_window.py:1413
+#: app_window.py:1373
 msgid "Error opening the last device used."
 msgstr "שגיאה בפתיחת ההתקן האחרון שבו נעשה שימוש."
 
-#: app_window.py:1415
+#: app_window.py:1375
 msgid "There was an error opening the last device used."
 msgstr "אירעה שגיאה בפתיחת ההתקן האחרון שבו נעשה שימוש."
 
-#: app_window.py:1418
+#: app_window.py:1378
 msgid "Whoops! I forgot to turn it on. Try again now."
 msgstr "אופס! שכחתי להפעיל את זה. נסה שוב עכשיו."
 
-#: app_window.py:1424 dialog/scan.py:534
+#: app_window.py:1384 dialog/scan.py:535
 msgid "Rescan for devices"
 msgstr "סרוק מחדש לאיתור מכשירים"
 
-#: app_window.py:1427
+#: app_window.py:1387
 msgid "Restart scantpaper."
 msgstr "הפעל מחדש את scantpaper."
 
-#: app_window.py:1431
+#: app_window.py:1391
 msgid "Just ignore the error. I don't need the scanner yet."
 msgstr "פשוט התעלם מהשגיאה. אני עדיין לא צריך את הסורק."
 
-#: app_window.py:1435 dialog/preferences.py:189
+#: app_window.py:1395 dialog/preferences.py:189
 msgid "Cache device list"
 msgstr "שמור את רשימת ההתקנים במטמון"
 
-#: app_window.py:1438 dialog/__init__.py:214 session_mixins.py:524
+#: app_window.py:1398 dialog/__init__.py:275 session_mixins.py:525
 msgid "Don't show this message again"
 msgstr "אל תציג הודעה זו שוב"
 
-#: basedocument.py:47
+#: basedocument.py:48
 msgid "Thumbnails"
 msgstr "תמונות ממוזערות"
 
-#: basedocument.py:876
+#: basedocument.py:924
 msgid "No pages to process"
 msgstr "אין דפים לעיבוד"
 
-#: basedocument.py:880
+#: basedocument.py:928
 msgid "No pages selected"
 msgstr "לא נבחרו עמודים"
 
@@ -186,7 +186,7 @@ msgstr ""
 "לא ניתן היה לקרוא את קובץ ההגדרות %(filename)s, ולכן כל ההגדרות אופסו "
 "לברירות המחדל שלהן. גיבוי של הקובץ המקורי נשמר בשם %(backup)s."
 
-#: dependencies.py:166 tests/test_app_window.py:936
+#: dependencies.py:166 tests/test_app_window.py:956
 msgid "Save image and Save as PDF both require imagemagick"
 msgstr "שמירת תמונה ושמירה כ-PDF שתיהן דורשות את imagemagick"
 
@@ -194,7 +194,7 @@ msgstr "שמירת תמונה ושמירה כ-PDF שתיהן דורשות את i
 msgid "Save image requires libtiff"
 msgstr "שמירת תמונה דורשת libtiff"
 
-#: dependencies.py:178 tests/test_app_window.py:937
+#: dependencies.py:178 tests/test_app_window.py:957
 msgid "Save as DjVu requires djvulibre-bin"
 msgstr "שמירה כ-DjVu דורשת את djvulibre-bin"
 
@@ -202,72 +202,72 @@ msgstr "שמירה כ-DjVu דורשת את djvulibre-bin"
 msgid "Email as PDF requires xdg-email"
 msgstr "דוא״ל כ-PDF דורש xdg-email"
 
-#: dependencies.py:189 tests/test_app_window.py:938
+#: dependencies.py:189 tests/test_app_window.py:958
 msgid "unpaper missing"
 msgstr "unpaper חסר"
 
-#: dependencies.py:191 tests/test_app_window.py:939
+#: dependencies.py:191 tests/test_app_window.py:959
 msgid "OCR requires tesseract"
 msgstr "OCR דורש tesseract"
 
-#: dependencies.py:196 tests/test_app_window.py:940
+#: dependencies.py:196 tests/test_app_window.py:960
 msgid "PDF encryption requires qpdf"
 msgstr "הצפנת PDF דורשת את qpdf"
 
-#: dependencies.py:202 tests/test_app_window.py:941
+#: dependencies.py:202 tests/test_app_window.py:961
 msgid "JBIG2 PDF compression requires jbig2"
 msgstr "דחיסת PDF ב-JBIG2 דורשת jbig2"
 
-#: dialog/__init__.py:134
+#: dialog/__init__.py:195
 msgid "Page Range"
 msgstr "טווח עמודים"
 
-#: dialog/__init__.py:174
+#: dialog/__init__.py:235
 msgid "Error"
 msgstr "שגיאה"
 
-#: dialog/__init__.py:175
+#: dialog/__init__.py:236
 msgid "Warning"
 msgstr "אזהרה"
 
-#: dialog/__init__.py:176
+#: dialog/__init__.py:237
 msgid "Info"
 msgstr "מידע"
 
-#: dialog/__init__.py:199
+#: dialog/__init__.py:260
 msgid "Page"
 msgstr "עמוד"
 
-#: dialog/__init__.py:200
+#: dialog/__init__.py:261
 msgid "Process"
 msgstr "תהליך"
 
-#: dialog/__init__.py:201
+#: dialog/__init__.py:262
 msgid "Message type"
 msgstr "סוג הודעה"
 
-#: dialog/__init__.py:203
+#: dialog/__init__.py:264
 msgid "Message"
 msgstr "הודעה"
 
-#: dialog/__init__.py:206
+#: dialog/__init__.py:267
 msgid "Hide"
 msgstr "הסתר"
 
-#: dialog/__init__.py:223 dialog/scan.py:503 dialog/tesseractparams.py:96
+#: dialog/__init__.py:284 dialog/scan.py:503 dialog/tesseractparams.py:90
 msgid "_Close"
 msgstr "_סגור"
 
-#: dialog/__init__.py:295
+#: dialog/__init__.py:356
 msgid "Don't show these messages again"
 msgstr "אל תציג הודעות אלה שוב"
 
-#: dialog/__init__.py:409
+#: dialog/__init__.py:470
 msgid ""
 "This error is normally due to ImageMagick exceeding its resource limits."
 msgstr "שגיאה זו נגרמת בדרך כלל מכך ש-ImageMagick חורג ממגבלות המשאבים שלו."
 
-#: dialog/__init__.py:413
+#: dialog/__init__.py:474
 msgid ""
 "These can be extended by editing its policy file, which on my system is "
 "found at /etc/ImageMagick-6/policy.xml"
@@ -275,7 +275,7 @@ msgstr ""
 "ניתן להרחיב אותם על ידי עריכת קובץ המדיניות שלו, אשר במערכת שלי נמצא בכתובת "
 "/etc/ImageMagick-6/policy.xml"
 
-#: dialog/__init__.py:418
+#: dialog/__init__.py:479
 #, python-format
 msgid ""
 "Please see the ImageMagick resource documentation for more information: "
@@ -298,7 +298,7 @@ msgstr "y"
 msgid "The y-position of the top edge of the crop."
 msgstr "מיקום ה-Y של הקצה העליון של החיתוך."
 
-#: dialog/crop.py:25 dialog/paperlist.py:22
+#: dialog/crop.py:25 dialog/paperlist.py:24
 msgid "Width"
 msgstr "רוחב"
 
@@ -306,7 +306,7 @@ msgstr "רוחב"
 msgid "The width of the crop."
 msgstr "רוחב החיתוך."
 
-#: dialog/crop.py:30 dialog/paperlist.py:23
+#: dialog/crop.py:30 dialog/paperlist.py:25
 msgid "Height"
 msgstr "גובה"
 
@@ -314,11 +314,11 @@ msgstr "גובה"
 msgid "The height of the crop."
 msgstr "גובה היבול."
 
-#: dialog/crop.py:121 app.ui:76 app.ui:179
+#: dialog/crop.py:121
 msgid "Crop"
 msgstr "חיתוך"
 
-#: dialog/crop.py:161 tools_menu_mixins.py:353
+#: dialog/crop.py:161 tools_menu_mixins.py:362
 msgid "pixels"
 msgstr "פיקסלים"
 
@@ -335,21 +335,21 @@ msgstr "עיון"
 msgid "Pages are matched to the hOCR pages in order."
 msgstr "הדפים מותאמים לדפי ה-hOCR לפי הסדר."
 
-#: dialog/importhocr.py:62 dialog/preferences.py:84 dialog/save.py:869
-#: edit_menu_mixins.py:123 layer.py:256 scan_menu_item_mixins.py:455
-#: tests/test_dialog_buttons.py:53 tools_menu_mixins.py:717
-#: tools_menu_mixins.py:788 tools_menu_mixins.py:891 tools_menu_mixins.py:1057
+#: dialog/importhocr.py:62 dialog/preferences.py:84 dialog/save.py:888
+#: edit_menu_mixins.py:124 layer.py:256 scan_menu_item_mixins.py:455
+#: tests/test_dialog_buttons.py:53 tools_menu_mixins.py:726
+#: tools_menu_mixins.py:797 tools_menu_mixins.py:900 tools_menu_mixins.py:1066
 msgid "_OK"
 msgstr "_אישור"
 
-#: dialog/importhocr.py:62 dialog/preferences.py:84 dialog/save.py:870
-#: edit_menu_mixins.py:123 file_menu_mixins.py:410 layer.py:259 progress.py:43
-#: scan_menu_item_mixins.py:456 session_mixins.py:173
-#: tests/test_dialog_buttons.py:53 tools_menu_mixins.py:158
-#: tools_menu_mixins.py:224 tools_menu_mixins.py:294 tools_menu_mixins.py:332
-#: tools_menu_mixins.py:435 tools_menu_mixins.py:477 tools_menu_mixins.py:610
-#: tools_menu_mixins.py:717 tools_menu_mixins.py:788 tools_menu_mixins.py:891
-#: tools_menu_mixins.py:1057
+#: dialog/importhocr.py:62 dialog/preferences.py:84 dialog/save.py:889
+#: edit_menu_mixins.py:124 file_menu_mixins.py:410 layer.py:259 progress.py:43
+#: scan_menu_item_mixins.py:456 session_mixins.py:174
+#: tests/test_dialog_buttons.py:53 tools_menu_mixins.py:167
+#: tools_menu_mixins.py:233 tools_menu_mixins.py:303 tools_menu_mixins.py:341
+#: tools_menu_mixins.py:444 tools_menu_mixins.py:486 tools_menu_mixins.py:619
+#: tools_menu_mixins.py:726 tools_menu_mixins.py:797 tools_menu_mixins.py:900
+#: tools_menu_mixins.py:1066
 msgid "_Cancel"
 msgstr "_ביטול"
 
@@ -357,8 +357,8 @@ msgstr "_ביטול"
 msgid "Open hOCR file"
 msgstr "פתח קובץ hOCR"
 
-#: dialog/importhocr.py:74 dialog/preferences.py:284 dialog/scan.py:1197
-#: dialog/scan.py:1701 dialog/scan.py:1728 dialog/scan.py:1769
+#: dialog/importhocr.py:74 dialog/preferences.py:284 dialog/scan.py:1202
+#: dialog/scan.py:1706 dialog/scan.py:1733 dialog/scan.py:1774
 #: file_menu_mixins.py:117 file_menu_mixins.py:172 file_menu_mixins.py:504
 #: file_menu_mixins.py:826 postprocess_controls.py:715
 msgid "Cancel"
@@ -458,23 +458,23 @@ msgstr "הפוך"
 msgid "Sets which side of a double-sided document is scanned"
 msgstr "קובע איזה צד של מסמך דו-צדדי נסרק"
 
-#: dialog/paperlist.py:21 dialog/tesseractparams.py:69
+#: dialog/paperlist.py:23 dialog/tesseractparams.py:66
 msgid "Name"
 msgstr "שם"
 
-#: dialog/paperlist.py:24 unpaper.py:153 unpaper.py:181
+#: dialog/paperlist.py:26 unpaper.py:154 unpaper.py:182
 msgid "Left"
 msgstr "שמאלה"
 
-#: dialog/paperlist.py:25 unpaper.py:158 unpaper.py:186
+#: dialog/paperlist.py:27 unpaper.py:159 unpaper.py:187
 msgid "Top"
 msgstr "למעלה"
 
-#: dialog/paperlist.py:26
+#: dialog/paperlist.py:28
 msgid "Units"
 msgstr "יחידות"
 
-#: dialog/paperlist.py:73 dialog/paperlist.py:115
+#: dialog/paperlist.py:84 dialog/paperlist.py:126
 msgid "Cannot delete all paper sizes"
 msgstr "לא ניתן למחוק את כל גדלי הנייר"
 
@@ -641,8 +641,8 @@ msgstr "תיקייה זמנית"
 msgid "Select temporary directory"
 msgstr "בחר תיקייה זמנית"
 
-#: dialog/preferences.py:286 dialog/scan.py:1701 dialog/scan.py:1726
-#: dialog/scan.py:1769 file_menu_mixins.py:170 file_menu_mixins.py:506
+#: dialog/preferences.py:286 dialog/scan.py:1706 dialog/scan.py:1731
+#: dialog/scan.py:1774 file_menu_mixins.py:170 file_menu_mixins.py:506
 #: postprocess_controls.py:717
 msgid "OK"
 msgstr "אישור"
@@ -722,7 +722,7 @@ msgstr "קבוצה 4"
 msgid "Compress bilevel images with CCITT Group 4 encoding."
 msgstr "דחוס תמונות דו-רמתיות בקידוד CCITT Group 4."
 
-#: dialog/preferences.py:391 dialog/save.py:71
+#: dialog/preferences.py:391 dialog/save.py:73
 msgid "JBIG2"
 msgstr "JBIG2"
 
@@ -745,7 +745,8 @@ msgstr ""
 "המשתנה הנוסף הזמין הוא:\n"
 "%%r רזולוציה"
 
-#: dialog/preferences.py:424 layer.py:267 app.ui:295 menu.ui:69
+#: dialog/preferences.py:424 layer.py:267 app.ui:74 app.ui:152 app.ui:254
+#: menu.ui:69
 msgid "_Delete"
 msgstr "_מחק"
 
@@ -761,35 +762,35 @@ msgstr "אנא בדוק שהפקודה מותקנת ונמצאת ב-PATH שלך.
 msgid "User-defined tool not found"
 msgstr "כלי שהוגדר על ידי המשתמש לא נמצא"
 
-#: dialog/sane.py:89
+#: dialog/sane.py:90
 msgid "Fetching list of devices"
 msgstr "טוען רשימת מכשירים"
 
-#: dialog/sane.py:108 scan_menu_item_mixins.py:93
+#: dialog/sane.py:109 scan_menu_item_mixins.py:93
 msgid "No devices found"
 msgstr "לא נמצאו מכשירים"
 
-#: dialog/sane.py:152
+#: dialog/sane.py:153
 msgid "Opening device"
 msgstr "פתיחת התקן"
 
-#: dialog/sane.py:166
+#: dialog/sane.py:167
 msgid "Error opening device: "
 msgstr "שגיאה בפתיחת ההתקן:"
 
-#: dialog/sane.py:175 dialog/sane.py:539
+#: dialog/sane.py:176 dialog/sane.py:540
 msgid "Retrieving options"
 msgstr "מאחזר אפשרויות"
 
-#: dialog/sane.py:195 dialog/sane.py:553
+#: dialog/sane.py:196 dialog/sane.py:554
 msgid "Error retrieving scanner options: "
 msgstr "שגיאה באחזור אפשרויות הסורק:"
 
-#: dialog/sane.py:245
+#: dialog/sane.py:246
 msgid "Scan Options"
 msgstr "אפשרויות סריקה"
 
-#: dialog/sane.py:329
+#: dialog/sane.py:330
 #, python-format
 msgid ""
 "Ignoring scan option '%(name)s', minimum range (%(minimum)s) > maximum "
@@ -798,343 +799,343 @@ msgstr ""
 "מתעלם מאפשרות הסריקה '%(name)s', טווח מינימלי (%(minimum)s) > מקסימלי "
 "(%(maximum)s)"
 
-#: dialog/sane.py:493
+#: dialog/sane.py:494
 #, python-format
 msgid "Setting option %s"
 msgstr "הגדרת אפשרות %s"
 
-#: dialog/sane.py:512
+#: dialog/sane.py:513
 msgid "Error setting option: "
 msgstr "שגיאה בהגדרת האפשרות:"
 
-#: dialog/sane.py:591
+#: dialog/sane.py:592
 msgid "Must scan facing pages first"
 msgstr "יש לסרוק תחילה עמודים ממול"
 
-#: dialog/sane.py:639 tests/test_0610_dialog_scan_sane.py:1913
-#: tests/test_0610_dialog_scan_sane.py:1978
+#: dialog/sane.py:640 tests/test_0610_dialog_scan_sane.py:1914
+#: tests/test_0610_dialog_scan_sane.py:1979
 msgid ""
 "Scanner did not deliver the requested 1-bit output; the page has been "
 "converted to black-and-white"
 msgstr "הסורק לא סיפק את פלט 1-bit המבוקש; הדף הומר לשחור-לבן"
 
-#: dialog/sane.py:752
+#: dialog/sane.py:753
 msgid ""
 "The scanner did not respond to cancel. Reconnect the scanner or choose "
 "another device."
 msgstr "הסורק לא הגיב לביטול. חבר מחדש את הסורק או בחר התקן אחר."
 
-#: dialog/save.py:32
+#: dialog/save.py:34
 msgid "PDF"
 msgstr "PDF"
 
-#: dialog/save.py:32
+#: dialog/save.py:34
 msgid "Portable Document Format"
 msgstr "פורמט מסמך נייד"
 
-#: dialog/save.py:33
+#: dialog/save.py:35
 msgid "GIF"
 msgstr "GIF"
 
-#: dialog/save.py:33
+#: dialog/save.py:35
 msgid "CompuServe graphics interchange format"
 msgstr "פורמט החלפת גרפיקה של CompuServe"
 
-#: dialog/save.py:34 dialog/save.py:54 dialog/save.py:100
+#: dialog/save.py:36 dialog/save.py:56 dialog/save.py:102
 msgid "JPEG"
 msgstr "JPEG"
 
-#: dialog/save.py:34
+#: dialog/save.py:36
 msgid "Joint Photographic Experts Group JFIF format"
 msgstr "פורמט JFIF של קבוצת המומחים המשותפת לצילום"
 
-#: dialog/save.py:35
+#: dialog/save.py:37
 msgid "PNG"
 msgstr "PNG"
 
-#: dialog/save.py:35
+#: dialog/save.py:37
 msgid "Portable Network Graphics"
 msgstr "גרפיקת רשת ניידת"
 
-#: dialog/save.py:36
+#: dialog/save.py:38
 msgid "PNM"
 msgstr "PNM"
 
-#: dialog/save.py:36
+#: dialog/save.py:38
 msgid "Portable anymap"
 msgstr "anymap נייד"
 
-#: dialog/save.py:37
+#: dialog/save.py:39
 msgid "PS"
 msgstr "PS"
 
-#: dialog/save.py:37
+#: dialog/save.py:39
 msgid "Postscript"
 msgstr "Postscript"
 
-#: dialog/save.py:38
+#: dialog/save.py:40
 msgid "TIFF"
 msgstr "TIFF"
 
-#: dialog/save.py:38
+#: dialog/save.py:40
 msgid "Tagged Image File Format"
 msgstr "פורמט קובץ תמונה מתויגת"
 
-#: dialog/save.py:39
+#: dialog/save.py:41
 msgid "Text"
 msgstr "טקסט"
 
-#: dialog/save.py:39
+#: dialog/save.py:41
 msgid "Plain text"
 msgstr "טקסט פשוט"
 
-#: dialog/save.py:40
+#: dialog/save.py:42
 msgid "hOCR"
 msgstr "hOCR"
 
-#: dialog/save.py:40
+#: dialog/save.py:42
 msgid "hOCR markup language"
 msgstr "שפת סימון hOCR"
 
-#: dialog/save.py:41 session_mixins.py:182
+#: dialog/save.py:43 session_mixins.py:183
 msgid "Session"
 msgstr "הפעלה"
 
-#: dialog/save.py:41
+#: dialog/save.py:43
 msgid "scantpaper session database"
 msgstr "מסד נתוני הפעלה של scantpaper"
 
-#: dialog/save.py:42
+#: dialog/save.py:44
 msgid "Prepend to PDF"
 msgstr "הוסף לתחילת PDF"
 
-#: dialog/save.py:42
+#: dialog/save.py:44
 msgid "Prepend to an existing PDF"
 msgstr "הוסף בתחילת PDF קיים"
 
-#: dialog/save.py:43
+#: dialog/save.py:45
 msgid "Append to PDF"
 msgstr "הוסף ל-PDF"
 
-#: dialog/save.py:43
+#: dialog/save.py:45
 msgid "Append to an existing PDF"
 msgstr "הוסף ל-PDF קיים"
 
-#: dialog/save.py:44
+#: dialog/save.py:46
 msgid "DjVu"
 msgstr "DjVu"
 
-#: dialog/save.py:44
+#: dialog/save.py:46
 msgid "Deja Vu"
 msgstr "דה ז'ה וו"
 
-#: dialog/save.py:49 tesseract.py:197
+#: dialog/save.py:51 tesseract.py:197
 msgid "Automatic"
 msgstr "אוטומטי"
 
-#: dialog/save.py:50
+#: dialog/save.py:52
 msgid "Let scantpaper which type of compression to use."
 msgstr "אפשר ל-scantpaper לבחור באיזה סוג דחיסה להשתמש."
 
-#: dialog/save.py:52 dialog/save.py:103
+#: dialog/save.py:54 dialog/save.py:105
 msgid "G4"
 msgstr "G4"
 
-#: dialog/save.py:52 dialog/save.py:103
+#: dialog/save.py:54 dialog/save.py:105
 msgid "Compress output with CCITT Group 4 encoding."
 msgstr "דחוס את הפלט בקידוד CCITT Group 4."
 
-#: dialog/save.py:53
+#: dialog/save.py:55
 msgid "Flate"
 msgstr "פלייט"
 
-#: dialog/save.py:53
+#: dialog/save.py:55
 msgid "Compress output with flate encoding."
 msgstr "דחוס את הפלט באמצעות קידוד flate."
 
-#: dialog/save.py:54
+#: dialog/save.py:56
 msgid "Compress output with JPEG (DCT) encoding."
 msgstr "דחיסת פלט בקידוד JPEG (DCT)."
 
-#: dialog/save.py:55
+#: dialog/save.py:57
 msgid "JPEG 2000"
 msgstr "JPEG 2000"
 
-#: dialog/save.py:55
+#: dialog/save.py:57
 msgid "Compress output with JPEG 2000 encoding."
 msgstr "דחוס את הפלט בקידוד JPEG 2000."
 
-#: dialog/save.py:71
+#: dialog/save.py:73
 msgid "Compress output with JBIG2 encoding."
 msgstr "דחוס את הפלט בקידוד JBIG2."
 
-#: dialog/save.py:79
+#: dialog/save.py:81
 msgid "LibTIFF"
 msgstr "LibTIFF"
 
-#: dialog/save.py:80
+#: dialog/save.py:82
 msgid "Use LibTIFF (tiff2ps) to create Postscript files from TIFF."
 msgstr "השתמש ב-LibTIFF (tiff2ps) ליצירת קבצי Postscript מ-TIFF."
 
-#: dialog/save.py:84
+#: dialog/save.py:86
 msgid "Ghostscript"
 msgstr "Ghostscript"
 
-#: dialog/save.py:85
+#: dialog/save.py:87
 msgid "Use Ghostscript (pdf2ps) to create Postscript files from PDF."
 msgstr "השתמש ב-Ghostscript (pdf2ps) כדי ליצור קובצי Postscript מ-PDF."
 
-#: dialog/save.py:89
+#: dialog/save.py:91
 msgid "Poppler"
 msgstr "Poppler"
 
-#: dialog/save.py:90
+#: dialog/save.py:92
 msgid "Use Poppler (pdftops) to create Postscript files from PDF."
 msgstr "השתמש ב־Poppler (pdftops) כדי ליצור קובצי PostScript מ־PDF."
 
-#: dialog/save.py:94
+#: dialog/save.py:96
 msgid "LZW"
 msgstr "LZW"
 
-#: dialog/save.py:94
+#: dialog/save.py:96
 msgid "Compress output with Lempel-Ziv & Welch encoding."
 msgstr "דחס פלט באמצעות קידוד Lempel-Ziv & Welch"
 
-#: dialog/save.py:97
+#: dialog/save.py:99
 msgid "Zip"
 msgstr "Zip"
 
-#: dialog/save.py:98
+#: dialog/save.py:100
 msgid "Compress output with deflate encoding."
 msgstr "דחוס את הפלט באמצעות קידוד deflate."
 
-#: dialog/save.py:100
+#: dialog/save.py:102
 msgid "Compress output with JPEG encoding."
 msgstr "דחוס את הפלט בקידוד JPEG."
 
-#: dialog/save.py:101
+#: dialog/save.py:103
 msgid "Packbits"
 msgstr "Packbits"
 
-#: dialog/save.py:101
+#: dialog/save.py:103
 msgid "Compress output with Packbits encoding."
 msgstr "דחוס את הפלט בקידוד Packbits."
 
-#: dialog/save.py:102
+#: dialog/save.py:104
 msgid "G3"
 msgstr "G3"
 
-#: dialog/save.py:102
+#: dialog/save.py:104
 msgid "Compress output with CCITT Group 3 encoding."
 msgstr "כווץ את הפלט באמצעות קידוד CCITT Group 3."
 
-#: dialog/save.py:104 postprocess_controls.py:644 postprocess_controls.py:906
+#: dialog/save.py:106 postprocess_controls.py:644 postprocess_controls.py:906
 msgid "None"
 msgstr "ללא"
 
-#: dialog/save.py:104
+#: dialog/save.py:106
 msgid "Use no compression algorithm on output."
 msgstr "אל תשתמש באלגוריתם דחיסה על הפלט."
 
-#: dialog/save.py:374
+#: dialog/save.py:376
 msgid "Document Metadata"
 msgstr "מטא-נתוני מסמך"
 
-#: dialog/save.py:385
+#: dialog/save.py:387
 msgid "Date/Time"
 msgstr "תאריך/שעה"
 
-#: dialog/save.py:397 dialog/save.py:591
+#: dialog/save.py:399 dialog/save.py:610
 msgid "Now"
 msgstr "עכשיו"
 
-#: dialog/save.py:398 dialog/save.py:592
+#: dialog/save.py:400 dialog/save.py:611
 msgid "Use current date and time"
 msgstr "השתמש בתאריך ובשעה הנוכחיים"
 
-#: dialog/save.py:405
+#: dialog/save.py:407
 msgid "Specify"
 msgstr "ציין"
 
-#: dialog/save.py:407
+#: dialog/save.py:409
 msgid "Specify date and time"
 msgstr "ציין תאריך ושעה"
 
-#: dialog/save.py:415
+#: dialog/save.py:417
 msgid "Year-Month-Day"
 msgstr "שנה-חודש-יום"
 
-#: dialog/save.py:422 tests/test_icon_buttons.py:209
+#: dialog/save.py:429 tests/test_icon_buttons.py:209
 #: tests/test_icon_buttons.py:210
 msgid "Select date with calendar"
 msgstr "בחר תאריך בלוח השנה"
 
-#: dialog/save.py:467
+#: dialog/save.py:474
 msgid "Select Date"
 msgstr "בחר תאריך"
 
-#: dialog/save.py:509 dialog/save.py:598
+#: dialog/save.py:516 dialog/save.py:617
 msgid "Today"
 msgstr "היום"
 
-#: dialog/save.py:565
+#: dialog/save.py:584
 msgid "Title"
 msgstr "כותרת"
 
-#: dialog/save.py:566
+#: dialog/save.py:585
 msgid "Author"
 msgstr "מחבר"
 
-#: dialog/save.py:567
+#: dialog/save.py:586
 msgid "Subject"
 msgstr "נושא"
 
-#: dialog/save.py:568
+#: dialog/save.py:587
 msgid "Keywords"
 msgstr "מילות מפתח"
 
-#: dialog/save.py:599
+#: dialog/save.py:618
 msgid "Use today's date"
 msgstr "השתמש בתאריך של היום"
 
-#: dialog/save.py:609
+#: dialog/save.py:628
 msgid "Document type"
 msgstr "סוג מסמך"
 
-#: dialog/save.py:618
+#: dialog/save.py:637
 msgid "Postscript backend"
 msgstr "Backend של PostScript"
 
-#: dialog/save.py:635 dialog/save.py:776
+#: dialog/save.py:654 dialog/save.py:795
 msgid "Compression"
 msgstr "דחיסה"
 
-#: dialog/save.py:754
+#: dialog/save.py:773
 msgid "Quality"
 msgstr "איכות"
 
-#: dialog/save.py:791
+#: dialog/save.py:810
 msgid "Encrypt PDF"
 msgstr "הצפן PDF"
 
-#: dialog/save.py:808
+#: dialog/save.py:827
 msgid "Downsample to"
 msgstr "דגימה מטה ל־"
 
-#: dialog/save.py:812 dialog/scan.py:770
+#: dialog/save.py:831 dialog/scan.py:772
 msgid "ppi"
 msgstr "ppi"
 
-#: dialog/save.py:841
+#: dialog/save.py:860
 msgid "Set password"
 msgstr "הגדר סיסמה"
 
-#: dialog/save.py:850
+#: dialog/save.py:869
 msgid "User password"
 msgstr "סיסמת משתמש"
 
-#: dialog/scan.py:246 dialog/scan.py:673 dialog/scan.py:799 dialog/scan.py:819
-#: dialog/scan.py:1047
+#: dialog/scan.py:246 dialog/scan.py:675 dialog/scan.py:801 dialog/scan.py:821
+#: dialog/scan.py:1052
 msgid "Manual"
 msgstr "מדריך"
 
@@ -1143,16 +1144,16 @@ msgid "Scan profiles"
 msgstr "פרופילי סריקה"
 
 #: dialog/scan.py:481 file_menu_mixins.py:344 file_menu_mixins.py:828
-#: tests/test_icon_buttons.py:117 app.ui:120 app.ui:250 app.ui:544
+#: tests/test_icon_buttons.py:117 app.ui:88 app.ui:209 app.ui:503
 msgid "Save"
 msgstr "שמור"
 
-#: dialog/scan.py:488 dialog/scan.py:800 dialog/scan.py:817
+#: dialog/scan.py:488 dialog/scan.py:802 dialog/scan.py:819
 #: tests/test_icon_buttons.py:118
 msgid "Edit"
 msgstr "עריכה"
 
-#: dialog/scan.py:495 tests/test_icon_buttons.py:119 app.ui:99 app.ui:202
+#: dialog/scan.py:495 tests/test_icon_buttons.py:119
 msgid "Delete"
 msgstr "מחק"
 
@@ -1160,52 +1161,52 @@ msgstr "מחק"
 msgid "Scan"
 msgstr "סרוק"
 
-#: dialog/scan.py:531
+#: dialog/scan.py:532
 msgid "Device"
 msgstr "התקן"
 
-#: dialog/scan.py:559
+#: dialog/scan.py:560
 msgid "Sets the device to be used for the scan"
 msgstr "מגדיר את ההתקן שישמש לסריקה"
 
-#: dialog/scan.py:562
+#: dialog/scan.py:563
 msgid "Blacklist this device"
 msgstr "הוסף מכשיר זה לרשימה השחורה"
 
-#: dialog/scan.py:564
+#: dialog/scan.py:565
 msgid "Hide the selected device from the device list"
 msgstr "הסתר את ההתקן הנבחר מרשימת ההתקנים"
 
-#: dialog/scan.py:705
+#: dialog/scan.py:707
 #, python-format
 msgid "Error: unknown device: %s"
 msgstr "שגיאה: התקן לא ידוע: %s"
 
-#: dialog/scan.py:767
+#: dialog/scan.py:769
 msgid "pel"
 msgstr "pel"
 
-#: dialog/scan.py:768
+#: dialog/scan.py:770
 msgid "bit"
 msgstr "ביט"
 
-#: dialog/scan.py:769
+#: dialog/scan.py:771
 msgid "mm"
 msgstr "מ״מ"
 
-#: dialog/scan.py:772
+#: dialog/scan.py:774
 msgid "μs"
 msgstr "μs"
 
-#: dialog/scan.py:796
+#: dialog/scan.py:798
 msgid "Paper size"
 msgstr "גודל נייר"
 
-#: dialog/scan.py:801
+#: dialog/scan.py:803
 msgid "Selects or edits the paper size"
 msgstr "בוחר או עורך את גודל הנייר"
 
-#: dialog/scan.py:880
+#: dialog/scan.py:882
 #, python-format
 msgid ""
 "Reload recursion limit (%(limit)d) exceeded: %(reloads)d reloads for "
@@ -1216,92 +1217,92 @@ msgstr ""
 "%(options)d אפשרויות סריקה. נא לדווח על באג, בצירוף קובץ יומן המשחזר את "
 "הבעיה."
 
-#: dialog/scan.py:1138
+#: dialog/scan.py:1143
 msgid "Edit paper size"
 msgstr "עריכת גודל נייר"
 
-#: dialog/scan.py:1148 tests/test_icon_buttons.py:141
+#: dialog/scan.py:1153 tests/test_icon_buttons.py:141
 msgid "Add a paper size"
 msgstr "הוסף גודל נייר"
 
-#: dialog/scan.py:1152 tests/test_icon_buttons.py:141
+#: dialog/scan.py:1157 tests/test_icon_buttons.py:141
 msgid "Remove the selected paper size"
 msgstr "הסר את גודל הנייר הנבחר"
 
-#: dialog/scan.py:1167
+#: dialog/scan.py:1172
 msgid "Apply"
 msgstr "החל"
 
-#: dialog/scan.py:1185
+#: dialog/scan.py:1190
 msgid ""
 "The following paper sizes are too big to be scanned by the selected device:"
 msgstr "גדלי הנייר הבאים גדולים מדי לסריקה במכשיר שנבחר:"
 
-#: dialog/scan.py:1696 dialog/scan.py:1706 tests/test_06099_dialog_scan.py:677
+#: dialog/scan.py:1701 dialog/scan.py:1711 tests/test_06099_dialog_scan.py:677
 #: tests/test_06099_dialog_scan.py:708
 #: tests/test_0621_dialog_scan_edit_save.py:119
 msgid "Name of scan profile"
 msgstr "שם פרופיל הסריקה"
 
-#: dialog/scan.py:1719 tests/test_0621_dialog_scan_edit_save.py:120
+#: dialog/scan.py:1724 tests/test_0621_dialog_scan_edit_save.py:120
 #, python-format
 msgid "Profile '%s' exists. Overwrite?"
 msgstr "הפרופיל '%s' קיים. לדרוס?"
 
-#: dialog/scan.py:1756
+#: dialog/scan.py:1761
 msgid "Editing current scan options"
 msgstr "עריכת אפשרויות הסריקה הנוכחיות"
 
-#: dialog/scan.py:1760
+#: dialog/scan.py:1765
 #, python-format
 msgid "Editing scan profile \"%s\""
 msgstr "עריכת פרופיל סריקה \"%s\""
 
-#: dialog/scan.py:1822
+#: dialog/scan.py:1827
 msgid "Backend options"
 msgstr "אפשרויות צד שרת"
 
-#: dialog/scan.py:1823
+#: dialog/scan.py:1828
 msgid "Frontend options"
 msgstr "אפשרויות ממשק המשתמש"
 
-#: dialog/scan.py:1840 dialog/scan.py:1863 tests/test_icon_buttons.py:169
+#: dialog/scan.py:1845 dialog/scan.py:1868 tests/test_icon_buttons.py:169
 #: tests/test_icon_buttons.py:170
 #, python-format
 msgid "Remove %(option)s from the profile"
 msgstr "הסר את %(option)s מהפרופיל"
 
-#: dialog/scan.py:1890
+#: dialog/scan.py:1895
 #, python-format
 msgid "Scanning page %(current)d of %(total)d"
 msgstr "סורק עמוד %(current)d מתוך %(total)d"
 
-#: dialog/scan.py:1894
+#: dialog/scan.py:1899
 #, python-format
 msgid "Scanning page %(current)d"
 msgstr "סורק עמוד %(current)d"
 
-#: dialog/tesseractparams.py:45
+#: dialog/tesseractparams.py:42
 msgid "Tesseract parameters"
 msgstr "פרמטרים של Tesseract"
 
-#: dialog/tesseractparams.py:56
+#: dialog/tesseractparams.py:53
 msgid "Filter parameters"
 msgstr "פרמטרי סינון"
 
-#: dialog/tesseractparams.py:70 postprocess_controls.py:697 tesseract.py:213
+#: dialog/tesseractparams.py:67 postprocess_controls.py:697 tesseract.py:213
 msgid "Default"
 msgstr "ברירת מחדל"
 
-#: dialog/tesseractparams.py:71
+#: dialog/tesseractparams.py:68
 msgid "Description"
 msgstr "תיאור"
 
-#: dialog/tesseractparams.py:96
+#: dialog/tesseractparams.py:90
 msgid "_Insert"
 msgstr "_הוסף"
 
-#: dialog/tesseractparams.py:110
+#: dialog/tesseractparams.py:104
 msgid ""
 "The Tesseract parameter list is unavailable. OCR can still run with the "
 "parameters already entered."
@@ -1309,46 +1310,46 @@ msgstr ""
 "רשימת הפרמטרים של Tesseract אינה זמינה. ניתן עדיין להריץ OCR עם הפרמטרים "
 "שכבר הוזנו."
 
-#: dialog/tesseractparams.py:127
+#: dialog/tesseractparams.py:121
 #, python-format
 msgid "Set by the %(control)s control"
 msgstr "נקבע על ידי פקד ה%(control)s"
 
-#: dialog/tesseractparams.py:147
+#: dialog/tesseractparams.py:141
 msgid "No parameters match"
 msgstr "אין פרמטרים תואמים"
 
-#: docthread.py:1285
+#: docthread.py:1296
 #, python-format
 msgid "Error reading hOCR file %(path)s: %(error)s"
 msgstr "שגיאה בקריאת קובץ hOCR %(path)s: %(error)s"
 
-#: docthread.py:1293
+#: docthread.py:1304
 #, python-format
 msgid "Error parsing hOCR file %(path)s: %(error)s"
 msgstr "שגיאה בפענוח קובץ hOCR %(path)s: %(error)s"
 
-#: docthread.py:1299
+#: docthread.py:1310
 msgid "The file contains no hOCR pages."
 msgstr "הקובץ אינו מכיל דפי hOCR."
 
-#: docthread.py:1312
+#: docthread.py:1323
 #, python-format
 msgid ""
 "The hOCR file contains %(found)i pages, but %(expected)i pages are selected."
 msgstr "קובץ ה-hOCR מכיל %(found)i עמודים, אך %(expected)i עמודים נבחרו."
 
-#: docthread.py:1322
+#: docthread.py:1333
 #, python-format
 msgid "Checking hOCR page %(current)i of %(total)i"
 msgstr "בודק עמוד hOCR %(current)i מתוך %(total)i"
 
-#: docthread.py:1330
+#: docthread.py:1341
 #, python-format
 msgid "The hOCR page for page %(page)i has no page box."
 msgstr "לדף ה-hOCR של עמוד %(page)i אין תיבת עמוד."
 
-#: docthread.py:1342
+#: docthread.py:1353
 #, python-format
 msgid ""
 "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the"
@@ -1357,30 +1358,30 @@ msgstr ""
 "דף ה-hOCR עבור עמוד %(page)i הוא %(found_width)ix%(found_height)i, אך העמוד "
 "הוא %(width)ix%(height)i."
 
-#: docthread.py:1366
+#: docthread.py:1377
 msgid "No pages selected for hOCR import."
 msgstr "לא נבחרו עמודים לייבוא hOCR."
 
-#: docthread.py:1385
+#: docthread.py:1396
 #, python-format
 msgid "Importing hOCR page %(current)i of %(total)i"
 msgstr "מייבא דף hOCR %(current)i מתוך %(total)i"
 
-#: docthread.py:1526
+#: docthread.py:1537
 #, python-format
 msgid "Analysing page %(current)i of %(total)i"
 msgstr "מנתח עמוד %(current)i מתוך %(total)i"
 
-#: docthread.py:1837
+#: docthread.py:1848
 msgid "No tesseract language specified"
 msgstr "לא צוינה שפת Tesseract"
 
-#: docthread.py:1869
+#: docthread.py:1880
 #, python-format
 msgid "Failed to initialise OCR with the %(mode)s engine mode: %(error)s"
 msgstr "נכשל באתחול OCR עם מצב מנוע %(mode)s: %(error)s"
 
-#: docthread.py:1881 postprocess_controls.py:605
+#: docthread.py:1892 postprocess_controls.py:605
 #, python-format
 msgid "Unknown Tesseract option: %(variable)s"
 msgstr "אפשרות Tesseract לא ידועה: %(variable)s"
@@ -1393,23 +1394,23 @@ msgstr "שגיאה: לא ניתן לפתוח קובץ סשן בו-זמנית ע�
 msgid "Error: importing a multipage file at the same time as another file."
 msgstr "שגיאה: ייבוא קובץ רב-עמודי בו-זמנית עם קובץ אחר."
 
-#: edit_menu_mixins.py:60 app.ui:107 app.ui:218
+#: edit_menu_mixins.py:61 app.ui:80
 msgid "Properties"
 msgstr "מאפיינים"
 
-#: edit_menu_mixins.py:72 edit_menu_mixins.py:82
+#: edit_menu_mixins.py:73 edit_menu_mixins.py:83
 msgid "dpi"
 msgstr "dpi"
 
-#: edit_menu_mixins.py:377
+#: edit_menu_mixins.py:378
 msgid "Invalid regex. Try without special characters such as '*'"
 msgstr "ביטוי רגולרי לא תקין. נסה ללא תווים מיוחדים כגון '*'"
 
-#: edit_menu_mixins.py:409
+#: edit_menu_mixins.py:410
 msgid "Changes will only take effect after restarting scantpaper."
 msgstr "השינויים ייכנסו לתוקף רק לאחר הפעלה מחדש של scantpaper."
 
-#: edit_menu_mixins.py:411
+#: edit_menu_mixins.py:412
 msgid "Restart scantpaper now?"
 msgstr "להפעיל מחדש את scantpaper כעת?"
 
@@ -1670,7 +1671,7 @@ msgstr "קבל תיקונים"
 msgid "Cancel corrections"
 msgstr "ביטול תיקונים"
 
-#: layer.py:264 app.ui:287 menu.ui:61
+#: layer.py:264 app.ui:246 menu.ui:61
 msgid "_Copy"
 msgstr "הע_תק"
 
@@ -1795,7 +1796,7 @@ msgstr ""
 "החל סף על התמונה לפני ביצוע OCR. זה משפיע רק על התמונה המועברת למנוע ה-OCR, "
 "ולא על התמונה המאוחסנת."
 
-#: postprocess_controls.py:520 tools_menu_mixins.py:123
+#: postprocess_controls.py:520 tools_menu_mixins.py:132
 msgid ""
 "Pixels that differ from the paper colour by more than this percentage are "
 "rendered black. Higher values only keep stronger marks."
@@ -1916,66 +1917,81 @@ msgstr "תהליך %(current)i מתוך %(total)i (%(process)s)"
 msgid "Process %(current)i of %(total)i"
 msgstr "תהליך %(current)i מתוך %(total)i"
 
-#: savethread.py:213
+#: savethread.py:216
 msgid "Processing PDF"
 msgstr "מעבד PDF"
 
-#: savethread.py:286
+#: savethread.py:289
 msgid "Embedding text layer"
 msgstr "הטמעת שכבת טקסט"
 
-#: savethread.py:344
+#: savethread.py:347
 msgid "Setting up PDF"
 msgstr "מגדיר PDF"
 
-#: savethread.py:412 tests/test_savethread.py:1836
+#: savethread.py:415 tests/test_savethread.py:2101
 msgid "Converting to JBIG2"
 msgstr "ממיר ל-JBIG2"
 
-#: savethread.py:450 savethread.py:627
+#: savethread.py:453 savethread.py:630
 #, python-format
 msgid "Writing page %(current)i of %(total)i"
 msgstr "כותב עמוד %(current)i מתוך %(total)i"
 
-#: savethread.py:510
+#: savethread.py:513
 #, python-format
 msgid ""
 "The estimated PDF size (%.1f GiB) exceeds 2 GiB. Please save fewer pages."
 msgstr ""
 "הגודל המשוער של ה-PDF (%.1f GiB) עולה על 2 GiB.  אנא שמור פחות עמודים."
 
-#: savethread.py:533 tests/test_savethread.py:1613
+#: savethread.py:536 tests/test_savethread.py:1878
 msgid "Writing PDF"
 msgstr "כותב PDF"
 
-#: savethread.py:583
+#: savethread.py:586
 msgid "Converting to PS"
 msgstr "ממיר ל-PS"
 
-#: savethread.py:596
+#: savethread.py:599
 #, python-format
 msgid "Error converting PDF to PS: %s"
 msgstr "שגיאה בהמרת PDF ל-PS: %s"
 
-#: savethread.py:640
+#: savethread.py:644
 msgid "Merging DjVu"
 msgstr "מיזוג DjVu"
 
-#: savethread.py:647
+#: savethread.py:651
 #, python-format
 msgid "Error merging DjVu: %s"
 msgstr "שגיאה במיזוג DjVu: %s"
 
+#: savethread.py:670
+#, python-format
+msgid "Error adding the text layer to the DjVu: %(detail)s"
+msgstr "שגיאה בהוספת שכבת הטקסט ל-DjVu: %(detail)s"
+
+#: savethread.py:677
+#, python-format
+msgid "Error adding the annotation layer to the DjVu: %(detail)s"
+msgstr "שגיאה בהוספת שכבת ההערות ל-DjVu: %(detail)s"
+
 #: savethread.py:741
+#, python-format
+msgid "Error adding the metadata to the DjVu: %(detail)s"
+msgstr "שגיאה בהוספת המטא-נתונים ל-DjVu: %(detail)s"
+
+#: savethread.py:786
 #, python-format
 msgid "Error converting TIFF to PS: %s"
 msgstr "שגיאה בהמרת TIFF ל-PS: %s"
 
-#: savethread.py:889
+#: savethread.py:934
 msgid "Error copying page"
 msgstr "שגיאה בהעתקת תמונה"
 
-#: savethread.py:960 tools_menu_mixins.py:907
+#: savethread.py:1005 tools_menu_mixins.py:916
 #, python-format
 msgid ""
 "Batch mode cannot be used with '%(tool)s' because it uses %(variable)s. Run "
@@ -1984,7 +2000,7 @@ msgstr ""
 "לא ניתן להשתמש במצב אצווה עם '%(tool)s' מכיוון שהוא משתמש ב-%(variable)s. "
 "הפעל אותו דף אחד בכל פעם במקום זאת."
 
-#: savethread.py:1021
+#: savethread.py:1066
 msgid ""
 "No pages were modified. If the tool was already running (for example GIMP), "
 "it may have opened the images in the existing instance."
@@ -1992,31 +2008,31 @@ msgstr ""
 "לא בוצעו שינויים בדפים. אם הכלי כבר היה פועל (לדוגמה GIMP), ייתכן שהוא פתח "
 "את התמונות במופע הקיים."
 
-#: savethread.py:1030
+#: savethread.py:1075
 #, python-format
 msgid "'%(tool)s' failed with status %(status)s."
 msgstr "'%(tool)s' נכשל עם סטטוס %(status)s."
 
-#: savethread.py:1036
+#: savethread.py:1081
 #, python-format
 msgid "Error running '%(tool)s': %(error)s."
 msgstr "שגיאה בהרצת '%(tool)s': %(error)s."
 
-#: savethread.py:1316
+#: savethread.py:1379
 #, python-format
 msgid "Error prepending PDF: %s"
 msgstr "שגיאה בהוספת PDF בראש: %s"
 
-#: savethread.py:1324
+#: savethread.py:1387
 #, python-format
 msgid "Error appending PDF: %s"
 msgstr "שגיאה בהוספת PDF: %s"
 
-#: savethread.py:1333
+#: savethread.py:1396
 msgid "Error creating backup of PDF"
 msgstr "שגיאה ביצירת גיבוי של PDF"
 
-#: savethread.py:1407
+#: savethread.py:1470
 #, python-format
 msgid "Error encrypting PDF: %s"
 msgstr "שגיאה בהצפנת PDF: %s"
@@ -2088,7 +2104,7 @@ msgstr "עיבוד בכלי שהוגדר על ידי המשתמש"
 msgid "Process scanned images with user-defined tool"
 msgstr "עבד תמונות סרוקות באמצעות כלי שהוגדר על ידי המשתמש"
 
-#: session_mixins.py:84
+#: session_mixins.py:85
 #, python-format
 msgid ""
 "Warning: unable to use %(configured)s for temporary storage. Defaulting to "
@@ -2097,27 +2113,27 @@ msgstr ""
 "אזהרה: לא ניתן להשתמש ב-%(configured)s לאחסון זמני. עובר לברירת מחדל "
 "%(default)s במקום."
 
-#: session_mixins.py:163
+#: session_mixins.py:164
 msgid "No crashed sessions found."
 msgstr "לא נמצאו הפעלות שקרסו."
 
-#: session_mixins.py:169
+#: session_mixins.py:170
 msgid "Crashed sessions"
 msgstr "הפעלות שקרסו"
 
-#: session_mixins.py:174
+#: session_mixins.py:175
 msgid "_Discard"
 msgstr "_השלך"
 
-#: session_mixins.py:175
+#: session_mixins.py:176
 msgid "_Restore"
 msgstr "_שחזר"
 
-#: session_mixins.py:178
+#: session_mixins.py:179
 msgid "Restore or discard a crashed session"
 msgstr "שחזר או השלך הפעלה שקרסה"
 
-#: session_mixins.py:207
+#: session_mixins.py:208
 msgid ""
 "Some pages have not been saved.\n"
 "Do you really want to restore a crashed session?"
@@ -2125,49 +2141,49 @@ msgstr ""
 "חלק מהדפים לא נשמרו.\n"
 "האם אתה באמת רוצה לשחזר הפעלה שקרסה?"
 
-#: session_mixins.py:242
+#: session_mixins.py:243
 msgid "Restore file"
 msgstr "שחזר קובץ"
 
-#: session_mixins.py:258
+#: session_mixins.py:259
 #, python-format
 msgid "Discard %(count)d crashed session?"
 msgid_plural "Discard %(count)d crashed sessions?"
 msgstr[0] "לבטל %(count)d הפעלה שקרסה?"
 msgstr[1] "לבטל %(count)d הפעלות שקרסו?"
 
-#: session_mixins.py:280
+#: session_mixins.py:281
 #, python-format
 msgid "Could not remove %(count)d crashed session."
 msgid_plural "Could not remove %(count)d crashed sessions."
 msgstr[0] "לא ניתן להסיר %(count)d הפעלה שקרסה."
 msgstr[1] "לא ניתן להסיר %(count)d הפעלות שקרסו."
 
-#: session_mixins.py:301
+#: session_mixins.py:302
 msgid "GraphicsMagick is being used in ImageMagick compatibility mode."
 msgstr "נעשה שימוש ב-GraphicsMagick במצב תאימות של ImageMagick."
 
-#: session_mixins.py:303
+#: session_mixins.py:304
 msgid "Whilst this might work, it is not currently supported."
 msgstr "למרות שזה עשוי לעבוד, זה לא נתמך כרגע."
 
-#: session_mixins.py:305
+#: session_mixins.py:306
 msgid "Please switch to ImageMagick in case of problems."
 msgstr "אנא עבור ל-ImageMagick במקרה של בעיות."
 
-#: session_mixins.py:318
+#: session_mixins.py:319
 msgid "Tesseract"
 msgstr "טסרקט"
 
-#: session_mixins.py:318
+#: session_mixins.py:319
 msgid "Process image with Tesseract."
 msgstr "עבד תמונה עם Tesseract."
 
-#: session_mixins.py:330
+#: session_mixins.py:331
 msgid "Finished scanning facing pages. Scan reverse pages?"
 msgstr "סיימת לסרוק עמודים ממול. לסרוק עמודים בצד השני?"
 
-#: session_mixins.py:333
+#: session_mixins.py:334
 msgid "Finished scanning reverse pages. Scan facing pages?"
 msgstr "הושלמה סריקת העמודים ההפוכים. לסרוק עמודים ממול?"
 
@@ -2340,33 +2356,33 @@ msgstr "אין חבילת tesseract עבור %s"
 msgid "If this is in error, please contact the scantpaper developers."
 msgstr "אם זו טעות, אנא צרו קשר עם מפתחי scantpaper."
 
-#: tests/test_savethread.py:1603
+#: tests/test_savethread.py:1868
 msgid "Writing page"
 msgstr "דף כתיבה"
 
-#: tools_menu_mixins.py:106 tools_menu_mixins.py:365
+#: tools_menu_mixins.py:115 tools_menu_mixins.py:374
 msgid "Threshold"
 msgstr "רמת סף"
 
-#: tools_menu_mixins.py:116
+#: tools_menu_mixins.py:125
 msgid "Ink strength"
 msgstr "עוצמת דיו"
 
-#: tools_menu_mixins.py:157 tools_menu_mixins.py:223 tools_menu_mixins.py:293
-#: tools_menu_mixins.py:332 tools_menu_mixins.py:435 tools_menu_mixins.py:477
-#: tools_menu_mixins.py:600
+#: tools_menu_mixins.py:166 tools_menu_mixins.py:232 tools_menu_mixins.py:302
+#: tools_menu_mixins.py:341 tools_menu_mixins.py:444 tools_menu_mixins.py:486
+#: tools_menu_mixins.py:609
 msgid "_Apply"
 msgstr "_החל"
 
-#: tools_menu_mixins.py:169
+#: tools_menu_mixins.py:178
 msgid "Reduce Colours"
 msgstr "הפחתת צבעים"
 
-#: tools_menu_mixins.py:177
+#: tools_menu_mixins.py:186
 msgid "Colours"
 msgstr "צבעים"
 
-#: tools_menu_mixins.py:183
+#: tools_menu_mixins.py:192
 msgid ""
 "Reduce each page to at most this many colours. Fewer colours make smaller "
 "PDFs; 2, 4 and 16 colours are the most efficient choices."
@@ -2374,238 +2390,238 @@ msgstr ""
 "צמצם כל עמוד למספר צבעים מרבי זה.\n"
 "פחות צבעים יוצרים קבצי PDF קטנים יותר; 2, 4 ו-16 צבעים הם הבחירות היעילות ביותר."
 
-#: tools_menu_mixins.py:235
+#: tools_menu_mixins.py:244
 msgid "Brightness / Contrast"
 msgstr "בהירות / ניגודיות"
 
-#: tools_menu_mixins.py:246
+#: tools_menu_mixins.py:255
 msgid "Brightness"
 msgstr "בהירות"
 
-#: tools_menu_mixins.py:257
+#: tools_menu_mixins.py:266
 msgid "Contrast"
 msgstr "ניגודיות"
 
-#: tools_menu_mixins.py:303
+#: tools_menu_mixins.py:312
 msgid "Negate"
 msgstr "שלול"
 
-#: tools_menu_mixins.py:340
+#: tools_menu_mixins.py:349
 msgid "Unsharp mask"
 msgstr "מסכת חידוד"
 
-#: tools_menu_mixins.py:351
+#: tools_menu_mixins.py:360
 msgid "Radius"
 msgstr "רדיוס"
 
-#: tools_menu_mixins.py:355
+#: tools_menu_mixins.py:364
 msgid "Blur Radius."
 msgstr "רדיוס טשטוש."
 
-#: tools_menu_mixins.py:358
+#: tools_menu_mixins.py:367
 msgid "Percentage"
 msgstr "אחוז"
 
-#: tools_menu_mixins.py:362
+#: tools_menu_mixins.py:371
 msgid "Unsharp strength, in percent."
 msgstr "עוצמת חידוד, באחוזים."
 
-#: tools_menu_mixins.py:370
+#: tools_menu_mixins.py:379
 msgid ""
 "Threshold controls the minimum brightness change that will be sharpened."
 msgstr "הסף שולט בשינוי הבהירות המינימלי שיוחדד."
 
-#: tools_menu_mixins.py:526
+#: tools_menu_mixins.py:535
 msgid "Split"
 msgstr "פצל"
 
-#: tools_menu_mixins.py:535
+#: tools_menu_mixins.py:544
 msgid "Direction"
 msgstr "כיוון"
 
-#: tools_menu_mixins.py:540
+#: tools_menu_mixins.py:549
 msgid "Vertically"
 msgstr "אנכית"
 
-#: tools_menu_mixins.py:541
+#: tools_menu_mixins.py:550
 msgid "Split the page vertically into left and right pages."
 msgstr "פצל את הדף אנכית לדפים שמאליים וימניים."
 
-#: tools_menu_mixins.py:545
+#: tools_menu_mixins.py:554
 msgid "Horizontally"
 msgstr "אופקית"
 
-#: tools_menu_mixins.py:546
+#: tools_menu_mixins.py:555
 msgid "Split the page horizontally into top and bottom pages."
 msgstr "פצל את הדף אופקית לדפים עליון ותחתון."
 
-#: tools_menu_mixins.py:569
+#: tools_menu_mixins.py:578
 msgid "Position"
 msgstr "מיקום"
 
-#: tools_menu_mixins.py:672
+#: tools_menu_mixins.py:681
 msgid "unpaper"
 msgstr "unpaper"
 
-#: tools_menu_mixins.py:731
+#: tools_menu_mixins.py:740
 msgid "OCR"
 msgstr "זיהוי תווים אופטי"
 
-#: tools_menu_mixins.py:844
+#: tools_menu_mixins.py:853
 msgid "User-defined tools"
 msgstr "כלים המוגדרים על ידי המשתמש"
 
-#: tools_menu_mixins.py:853
+#: tools_menu_mixins.py:862
 msgid "Selected tool"
 msgstr "כלי נבחר"
 
-#: tools_menu_mixins.py:857
+#: tools_menu_mixins.py:866
 msgid "Process selected pages at once"
 msgstr "עבד את העמודים הנבחרים בבת אחת"
 
-#: tools_menu_mixins.py:958 app.ui:125
+#: tools_menu_mixins.py:967
 msgid "Email as PDF"
 msgstr "שלח באימייל כ- PDF"
 
-#: tools_menu_mixins.py:1037
+#: tools_menu_mixins.py:1046
 msgid "Error creating email"
 msgstr "שגיאה ביצירת אימייל"
 
-#: tools_menu_mixins.py:1093
+#: tools_menu_mixins.py:1102
 msgid "To aid the scan-to-PDF process"
 msgstr "כדי לסייע בתהליך הסריקה ל-PDF"
 
-#: tools_menu_mixins.py:1094
+#: tools_menu_mixins.py:1103
 msgid "Copyright 2006--2026 Jeffrey Ratcliffe"
 msgstr "זכויות יוצרים 2006--2026 ג'פרי רטקליף"
 
-#: unpaper.py:40
+#: unpaper.py:41
 msgid "Layout"
 msgstr "עימוד"
 
-#: unpaper.py:43
+#: unpaper.py:44
 msgid "Single"
 msgstr "יחיד"
 
-#: unpaper.py:45
+#: unpaper.py:46
 msgid "One page per sheet, oriented upwards without rotation."
 msgstr "דף אחד לגליון, מכוון מעלה ללא סיבוב"
 
-#: unpaper.py:49
+#: unpaper.py:50
 msgid "Double"
 msgstr "כפול"
 
-#: unpaper.py:51
+#: unpaper.py:52
 msgid ""
 "Two pages per sheet, landscape orientation (one page on the left half, one "
 "page on the right half)."
 msgstr "שני דפים לגליון, הגליון לרוחב (דף אחד בחצי הימני, דף שני בחצי השמאלי)"
 
-#: unpaper.py:60
+#: unpaper.py:61
 msgid "# Output pages"
 msgstr "מספר עמודי פלט"
 
-#: unpaper.py:61
+#: unpaper.py:62
 msgid "Number of pages to output."
 msgstr "מספר העמודים לייצר"
 
-#: unpaper.py:69
+#: unpaper.py:70
 msgid "Writing system"
 msgstr "מערכת כתיבה"
 
-#: unpaper.py:72
+#: unpaper.py:73
 msgid "Left-to-right"
 msgstr "משמאל לימין"
 
-#: unpaper.py:74
+#: unpaper.py:75
 msgid "Most writings systems, e.g. Latin, Greek, Cyrillic."
 msgstr "רוב מערכות הכתיבה, למשל לטינית, יוונית, קירילית."
 
-#: unpaper.py:78
+#: unpaper.py:79
 msgid "Right-to-left"
 msgstr "מימין לשמאל"
 
-#: unpaper.py:79
+#: unpaper.py:80
 msgid "Scripts like Arabic or Hebrew."
 msgstr "כתבים כמו ערבית או עברית."
 
-#: unpaper.py:87
+#: unpaper.py:88
 msgid "No deskew"
 msgstr "ללא deskew"
 
-#: unpaper.py:88
+#: unpaper.py:89
 msgid "Disable deskewing."
 msgstr "ביטול deskewing"
 
-#: unpaper.py:93
+#: unpaper.py:94
 msgid "No mask scan"
 msgstr "ללא סריקת מסכה"
 
-#: unpaper.py:94
+#: unpaper.py:95
 msgid "Disable mask detection."
 msgstr "בטל את זיהוי המסכה"
 
-#: unpaper.py:99
+#: unpaper.py:100
 msgid "No mask centering"
 msgstr "ללא מרכוז מסכה"
 
-#: unpaper.py:100
+#: unpaper.py:101
 msgid "Disable mask centering."
 msgstr "השבת מרכוז מסכה."
 
-#: unpaper.py:105
+#: unpaper.py:106
 msgid "No black filter"
 msgstr "ללא פילטר שחור"
 
-#: unpaper.py:106
+#: unpaper.py:107
 msgid "Disable black area scan."
 msgstr "בטל סריקת איזור שחור"
 
-#: unpaper.py:111
+#: unpaper.py:112
 msgid "No gray filter"
 msgstr "ללא פילטר אפור"
 
-#: unpaper.py:112
+#: unpaper.py:113
 msgid "Disable gray area scan."
 msgstr "בטל סריקת איזור אפור"
 
-#: unpaper.py:117
+#: unpaper.py:118
 msgid "No noise filter"
 msgstr "ללא פילטר רעש"
 
-#: unpaper.py:118
+#: unpaper.py:119
 msgid "Disable noise filter."
 msgstr "בטל פילטר רעש"
 
-#: unpaper.py:123
+#: unpaper.py:124
 msgid "No blur filter"
 msgstr "ללא פילטר טשטוש"
 
-#: unpaper.py:124
+#: unpaper.py:125
 msgid "Disable blur filter."
 msgstr "בטל פילטר טשטוש (blur)"
 
-#: unpaper.py:129
+#: unpaper.py:130
 msgid "No border scan"
 msgstr "ללא סריקת מסגרת"
 
-#: unpaper.py:130
+#: unpaper.py:131
 msgid "Disable border scanning."
 msgstr "בטל סריקת מסגרת"
 
-#: unpaper.py:135
+#: unpaper.py:136
 msgid "No border align"
 msgstr "ללא יישור מסגרת"
 
-#: unpaper.py:137
+#: unpaper.py:138
 msgid "Disable aligning of the area detected by border scanning."
 msgstr "בטל את יישור האיזור שזוהה בסריקת המסגרת"
 
-#: unpaper.py:143
+#: unpaper.py:144
 msgid "Deskew to edge"
 msgstr "יישר לקצה"
 
-#: unpaper.py:145
+#: unpaper.py:146
 msgid ""
 "Edges from which to scan for rotation. Each edge of a mask can be used to "
 "detect the mask's rotation. If multiple edges are specified, the average "
@@ -2616,89 +2632,89 @@ msgstr ""
 "מספר קצוות הממוצע ילקח, אלא אם סטיית התקן עוברת את הערך שצוין על ידי האפשרות"
 " --deskew-scan-deviation."
 
-#: unpaper.py:154
+#: unpaper.py:155
 msgid "Use 'left' for scanning from the left edge."
 msgstr "בחר 'שמאלה' לסריקה מן הקצה השמאלי"
 
-#: unpaper.py:159
+#: unpaper.py:160
 msgid "Use 'top' for scanning from the top edge."
 msgstr "בחר 'למעלה' לסריקה מן הקצה העליון"
 
-#: unpaper.py:163 unpaper.py:191
+#: unpaper.py:164 unpaper.py:192
 msgid "Right"
 msgstr "ימינה"
 
-#: unpaper.py:164
+#: unpaper.py:165
 msgid "Use 'right' for scanning from the right edge."
 msgstr "בחר 'ימינה' לסריקה מן הקצה הימני"
 
-#: unpaper.py:168 unpaper.py:196
+#: unpaper.py:169 unpaper.py:197
 msgid "Bottom"
 msgstr "למטה"
 
-#: unpaper.py:169
+#: unpaper.py:170
 msgid "Use 'bottom' for scanning from the bottom."
 msgstr "בחר 'למטה' לסריקה מן הקצה התחתון"
 
-#: unpaper.py:176
+#: unpaper.py:177
 msgid "Align to edge"
 msgstr "ישר לקצה"
 
-#: unpaper.py:177
+#: unpaper.py:178
 msgid "Edge to which to align the page."
 msgstr "קצה על פיו ייושר העמוד"
 
-#: unpaper.py:182
+#: unpaper.py:183
 msgid "Use 'left' to align to the left edge."
 msgstr "בחר 'שמאלה' לישור לקצה השמאלי"
 
-#: unpaper.py:187
+#: unpaper.py:188
 msgid "Use 'top' to align to the top edge."
 msgstr "בחר 'למעלה' לישור לקצה העליון"
 
-#: unpaper.py:192
+#: unpaper.py:193
 msgid "Use 'right' to align to the right edge."
 msgstr "בחר 'ימינה' לישור לקצה הימני"
 
-#: unpaper.py:197
+#: unpaper.py:198
 msgid "Use 'bottom' to align to the bottom."
 msgstr "בחר 'למטה' לישור לקצה התחתון"
 
-#: unpaper.py:203
+#: unpaper.py:204
 msgid "Border margin"
 msgstr "שולי גבול"
 
-#: unpaper.py:207
+#: unpaper.py:208
 msgid "Vertical margin"
 msgstr "שוליים אנכיים"
 
-#: unpaper.py:209
+#: unpaper.py:210
 msgid ""
 "Vertical distance to keep from the sheet edge when aligning a border area."
 msgstr "מרחק בטחון אנכי מקצה הדף בעת סיבוב שטח הגבול"
 
-#: unpaper.py:219
+#: unpaper.py:220
 msgid "Horizontal margin"
 msgstr "שוליים אופקיים"
 
-#: unpaper.py:221
+#: unpaper.py:222
 msgid ""
 "Horizontal distance to keep from the sheet edge when aligning a border area."
 msgstr "מרחק בטחון אופקי מקצה הדף בעת סיבוב שטח הגבול"
 
-#: unpaper.py:233
+#: unpaper.py:234
 msgid "White threshold"
 msgstr "רמת סף לבן"
 
-#: unpaper.py:235
+#: unpaper.py:236
 msgid "Brightness ratio above which a pixel is considered white."
 msgstr "מעל יחס בהירות זה הפיקסל יחשב לבן"
 
-#: unpaper.py:245
+#: unpaper.py:246
 msgid "Black threshold"
 msgstr "רמת סף שחור"
 
-#: unpaper.py:247
+#: unpaper.py:248
 msgid ""
 "Brightness ratio below which a pixel is considered black (non-gray). This is"
 " used by the gray-filter. This value is also used when converting a "
@@ -2707,373 +2723,402 @@ msgstr ""
 "מתחת יחס בהירות זה הפיקסל יחשב שחור (לא-אפור). פרמטר זה בשימוש על ידי פילטר-"
 "אפור, וכאשר מתבצעת המרה בין תמונת גווני-אפור למצב שחור-לבן."
 
-#: unpaper.py:373
+#: unpaper.py:374
 msgid "Deskew"
 msgstr "יישור הטיה"
 
-#: unpaper.py:377
+#: unpaper.py:378
 msgid "Border"
 msgstr "גבול"
 
-#: unpaper.py:388
+#: unpaper.py:389
 msgid "Filters"
 msgstr "מסננים"
 
-#: app.ui:11
-msgid "Pan"
-msgstr "מחבת"
-
-#: app.ui:18
-msgid "Select"
-msgstr "בחר"
-
-#: app.ui:25
-msgid "Select & pan"
-msgstr "בחר והזז"
-
-#: app.ui:35
-msgid "Zoom 100%"
-msgstr "זום 100%"
-
-#: app.ui:40 app.ui:712
-msgid "Zoom to fit"
-msgstr "קבע זום אוטומטי"
-
-#: app.ui:45 app.ui:722
-msgid "Zoom in"
-msgstr "התקרב"
-
-#: app.ui:50 app.ui:732
-msgid "Zoom out"
-msgstr "התרחק"
-
-#: app.ui:58 app.ui:161 app.ui:427 app.ui:765 menu.ui:143
-msgid "Rotate 90° clockwise"
-msgstr "סובב 90° עם כיוון השעון"
-
-#: app.ui:63 app.ui:166 app.ui:431 app.ui:755 menu.ui:147
-msgid "Rotate 180°"
-msgstr "סובב 180°"
-
-#: app.ui:68 app.ui:171 app.ui:435 app.ui:745 menu.ui:151
-msgid "Rotate 90° anticlockwise"
-msgstr "סובב 90° נגד כיוון השעון"
-
-#: app.ui:84 app.ui:187
-msgid "Cut"
-msgstr "גזור"
-
-#: app.ui:89 app.ui:192
-msgid "Copy"
-msgstr "העתק"
-
-#: app.ui:94 app.ui:197
-msgid "Paste"
-msgstr "הדבק"
-
-#: app.ui:130 app.ui:564
-msgid "Print"
-msgstr "הדפס"
-
-#: app.ui:138
-msgid "Select All"
-msgstr "בחר הכל"
-
-#: app.ui:143
-msgid "Select Odd"
-msgstr "בחר אי-זוגי"
-
-#: app.ui:148
-msgid "Select Even"
-msgstr "בחר זוגי"
-
-#: app.ui:153
-msgid "Invert selection"
-msgstr "הפוך בחירה"
-
-#: app.ui:210
-msgid "Clear OCR"
-msgstr "נקה OCR"
-
-#: app.ui:226 menu.ui:6
-msgid "_File"
-msgstr "_קובץ"
-
-#: app.ui:230 menu.ui:9
-msgid "_New"
-msgstr "_חדש"
-
-#: app.ui:234 menu.ui:14
-msgid "_Open"
-msgstr "_פתח"
-
-#: app.ui:238
-msgid "Open c_rashed session"
-msgstr "פתח הפעלה שק_רסה"
-
-#: app.ui:242
-msgid "Import _hOCR…"
-msgstr "ייבוא _hOCR…"
-
-#: app.ui:246 menu.ui:19
-msgid "S_can"
-msgstr "_סרוק"
-
-#: app.ui:254 menu.ui:29
-msgid "_Email as PDF"
-msgstr "_שלח כקובץ PDF"
-
-#: app.ui:258 menu.ui:34
-msgid "_Print"
-msgstr "_הדפס"
-
-#: app.ui:264 menu.ui:39
-msgid "_Quit"
-msgstr "_יציאה"
-
-#: app.ui:269 menu.ui:46
-msgid "_Edit"
-msgstr "_ערוך"
-
-#: app.ui:273 menu.ui:49
-msgid "_Undo"
-msgstr "_בטל"
-
-#: app.ui:277 menu.ui:53
-msgid "_Redo"
-msgstr "ב_צע שוב"
-
-#: app.ui:283 menu.ui:57
-msgid "Cu_t"
-msgstr "גזו_ר"
-
-#: app.ui:291 menu.ui:65
-msgid "_Paste"
-msgstr "ה_דבק"
-
-#: app.ui:299 app.ui:361 menu.ui:73
-msgid "_Select"
-msgstr "_בחר"
-
-#: app.ui:302 menu.ui:76
-msgid "_All"
-msgstr "_הכל"
-
-#: app.ui:306 menu.ui:80
-msgid "_Odd"
-msgstr "אי-זוגי_ים"
-
-#: app.ui:310 menu.ui:84
-msgid "_Even"
-msgstr "_זוגיים"
-
-#: app.ui:314 menu.ui:88
-msgid "_Invert"
-msgstr "_היפוך"
-
-#: app.ui:318 menu.ui:92
-msgid "_Blank"
-msgstr "רי_ק"
-
-#: app.ui:322 menu.ui:96
-msgid "_Dark"
-msgstr "כה_ה"
-
-#: app.ui:326 menu.ui:100
-msgid "_Modified"
-msgstr "_שונה"
-
-#: app.ui:330 menu.ui:104
-msgid "_No OCR"
-msgstr "_ללא OCR"
-
-#: app.ui:336 menu.ui:108
-msgid "_Clear OCR"
-msgstr "_נקה OCR"
-
-#: app.ui:342 menu.ui:114
-msgid "Propert_ies"
-msgstr "מאפיי_נים"
-
-#: app.ui:348 menu.ui:118
-msgid "Prefere_nces"
-msgstr "העד_פות"
-
-#: app.ui:353 menu.ui:124
-msgid "_View"
-msgstr "_תצוגה"
-
-#: app.ui:356
+#: app.ui:7 app.ui:315
 msgid "_Pan"
 msgstr "_הזז"
 
-#: app.ui:366
-msgid "_Select & pan"
-msgstr "_בחר & הזז"
+#: app.ui:12 app.ui:258 app.ui:320 menu.ui:73
+msgid "_Select"
+msgstr "_בחר"
 
-#: app.ui:374
-msgid "_Clear image selection"
-msgstr "_נקה בחירת תמונה"
+#: app.ui:17
+msgid "Select & p_an"
+msgstr "בחר וה_זז"
 
-#: app.ui:379
-msgid "_Tabbed"
-msgstr "_לשוניות"
-
-#: app.ui:384
-msgid "_Split horizontally"
-msgstr "_פצל אופקית"
-
-#: app.ui:389
-msgid "_Split vertically"
-msgstr "_פצל אנכית"
-
-#: app.ui:396
-msgid "Edit text layer"
-msgstr "ערוך שכבת טקסט"
-
-#: app.ui:401
-msgid "Edit annotations"
-msgstr "ערוך הערות"
-
-#: app.ui:409 menu.ui:127
+#: app.ui:24 app.ui:368 menu.ui:127
 msgid "Zoom _100%"
 msgstr "ז_ום 100%"
 
-#: app.ui:413 menu.ui:131
+#: app.ui:28 app.ui:372 menu.ui:131
 msgid "Zoom to _fit"
 msgstr "קבע זום או_טומטי"
 
-#: app.ui:417 menu.ui:135
+#: app.ui:32 app.ui:376 menu.ui:135
 msgid "Zoom _in"
 msgstr "הת_קרב"
 
-#: app.ui:421 menu.ui:139
+#: app.ui:36 app.ui:380 menu.ui:139
 msgid "Zoom _out"
 msgstr "התרח_ק"
 
-#: app.ui:440 menu.ui:157
-msgid "_Tools"
-msgstr "כ_לים"
+#: app.ui:42 app.ui:120 app.ui:386 app.ui:724 menu.ui:143
+msgid "Rotate 90° clockwise"
+msgstr "סובב 90° עם כיוון השעון"
 
-#: app.ui:444 menu.ui:160
-msgid "_Threshold"
-msgstr "רמת _סף"
+#: app.ui:46 app.ui:124 app.ui:390 app.ui:714 menu.ui:147
+msgid "Rotate 180°"
+msgstr "סובב 180°"
 
-#: app.ui:448
-msgid "_Reduce Colours"
-msgstr "_הפחת צבעים"
+#: app.ui:50 app.ui:128 app.ui:394 app.ui:704 menu.ui:151
+msgid "Rotate 90° anticlockwise"
+msgstr "סובב 90° נגד כיוון השעון"
 
-#: app.ui:452 menu.ui:164
-msgid "_Brightness / Contrast"
-msgstr "_בהירות / ניגודיות"
-
-#: app.ui:456 menu.ui:168
-msgid "_Negate"
-msgstr "הפוך _ערכים"
-
-#: app.ui:460 menu.ui:172
-msgid "_Unsharp Mask"
-msgstr "מסיכת ט_שטוש"
-
-#: app.ui:464 menu.ui:176
+#: app.ui:56 app.ui:134 app.ui:423 menu.ui:176
 msgid "_Crop"
 msgstr "ג_זור"
 
-#: app.ui:470 menu.ui:180
+#: app.ui:62 app.ui:140
+msgid "C_ut"
+msgstr "ג_זור"
+
+#: app.ui:66 app.ui:144
+msgid "Cop_y"
+msgstr "העת_ק"
+
+#: app.ui:70 app.ui:148
+#| msgid "Select Even"
+msgid "Pas_te"
+msgstr "ה_דבק"
+
+#: app.ui:92 app.ui:213 menu.ui:29
+msgid "_Email as PDF"
+msgstr "_שלח כקובץ PDF"
+
+#: app.ui:96 app.ui:217 menu.ui:34
+msgid "_Print"
+msgstr "_הדפס"
+
+#: app.ui:102
+msgid "Select _All"
+msgstr "בחר _הכל"
+
+#: app.ui:106
+msgid "Select _Odd"
+msgstr "בחר _אי-זוגי"
+
+#: app.ui:110
+msgid "Select E_ven"
+msgstr "בחר ז_וגי"
+
+#: app.ui:114
+msgid "_Invert selection"
+msgstr "_הפוך בחירה"
+
+#: app.ui:158
+msgid "Clea_r OCR"
+msgstr "_נקה OCR"
+
+#: app.ui:164
+msgid "Propertie_s"
+msgstr "_מאפיינים"
+
+#: app.ui:185 menu.ui:6
+msgid "_File"
+msgstr "_קובץ"
+
+#: app.ui:189 menu.ui:9
+msgid "_New"
+msgstr "_חדש"
+
+#: app.ui:193 menu.ui:14
+msgid "_Open"
+msgstr "_פתח"
+
+#: app.ui:197
+msgid "Open c_rashed session"
+msgstr "פתח הפעלה שק_רסה"
+
+#: app.ui:201
+msgid "Import _hOCR…"
+msgstr "ייבוא _hOCR…"
+
+#: app.ui:205 menu.ui:19
+msgid "S_can"
+msgstr "_סרוק"
+
+#: app.ui:223 menu.ui:39
+msgid "_Quit"
+msgstr "_יציאה"
+
+#: app.ui:228 menu.ui:46
+msgid "_Edit"
+msgstr "_ערוך"
+
+#: app.ui:232 menu.ui:49
+msgid "_Undo"
+msgstr "_בטל"
+
+#: app.ui:236 menu.ui:53
+msgid "_Redo"
+msgstr "ב_צע שוב"
+
+#: app.ui:242 menu.ui:57
+msgid "Cu_t"
+msgstr "גזו_ר"
+
+#: app.ui:250 menu.ui:65
+msgid "_Paste"
+msgstr "ה_דבק"
+
+#: app.ui:261 menu.ui:76
+msgid "_All"
+msgstr "_הכל"
+
+#: app.ui:265 menu.ui:80
+msgid "_Odd"
+msgstr "אי-זוגי_ים"
+
+#: app.ui:269 menu.ui:84
+msgid "_Even"
+msgstr "_זוגיים"
+
+#: app.ui:273 menu.ui:88
+msgid "_Invert"
+msgstr "_היפוך"
+
+#: app.ui:277 menu.ui:92
+msgid "_Blank"
+msgstr "רי_ק"
+
+#: app.ui:281 menu.ui:96
+msgid "_Dark"
+msgstr "כה_ה"
+
+#: app.ui:285 menu.ui:100
+msgid "_Modified"
+msgstr "_שונה"
+
+#: app.ui:289 menu.ui:104
+msgid "_No OCR"
+msgstr "_ללא OCR"
+
+#: app.ui:295 menu.ui:108
+msgid "_Clear OCR"
+msgstr "_נקה OCR"
+
+#: app.ui:301 menu.ui:114
+msgid "Propert_ies"
+msgstr "מאפיי_נים"
+
+#: app.ui:307 menu.ui:118
+msgid "Prefere_nces"
+msgstr "העד_פות"
+
+#: app.ui:312 menu.ui:124
+msgid "_View"
+msgstr "_תצוגה"
+
+#: app.ui:325
+msgid "_Select & pan"
+msgstr "_בחר & הזז"
+
+#: app.ui:333
+msgid "_Clear image selection"
+msgstr "_נקה בחירת תמונה"
+
+#: app.ui:338
+msgid "_Tabbed"
+msgstr "_לשוניות"
+
+#: app.ui:343
+msgid "_Split horizontally"
+msgstr "_פצל אופקית"
+
+#: app.ui:348
+msgid "_Split vertically"
+msgstr "_פצל אנכית"
+
+#: app.ui:355
+msgid "Edit text layer"
+msgstr "ערוך שכבת טקסט"
+
+#: app.ui:360
+msgid "Edit annotations"
+msgstr "ערוך הערות"
+
+#: app.ui:399 menu.ui:157
+msgid "_Tools"
+msgstr "כ_לים"
+
+#: app.ui:403 menu.ui:160
+msgid "_Threshold"
+msgstr "רמת _סף"
+
+#: app.ui:407
+msgid "_Reduce Colours"
+msgstr "_הפחת צבעים"
+
+#: app.ui:411 menu.ui:164
+msgid "_Brightness / Contrast"
+msgstr "_בהירות / ניגודיות"
+
+#: app.ui:415 menu.ui:168
+msgid "_Negate"
+msgstr "הפוך _ערכים"
+
+#: app.ui:419 menu.ui:172
+msgid "_Unsharp Mask"
+msgstr "מסיכת ט_שטוש"
+
+#: app.ui:429 menu.ui:180
 msgid "_Clean up"
 msgstr "נק_ה"
 
-#: app.ui:474 menu.ui:184
+#: app.ui:433 menu.ui:184
 msgid "_Split"
 msgstr "_פצל"
 
-#: app.ui:478 menu.ui:188
+#: app.ui:437 menu.ui:188
 msgid "_OCR"
 msgstr "זיה_וי טקסט"
 
-#: app.ui:484 menu.ui:192
+#: app.ui:443 menu.ui:192
 msgid "U_ser-defined"
 msgstr "מוגד_ר על ידי המשתמש"
 
-#: app.ui:489 app.ui:492 menu.ui:198 menu.ui:201
+#: app.ui:448 app.ui:451 menu.ui:198 menu.ui:201
 msgid "_Help"
 msgstr "_עזרה"
 
-#: app.ui:496 menu.ui:205
+#: app.ui:455 menu.ui:205
 msgid "_About"
 msgstr "_אודות"
 
-#: app.ui:514
+#: app.ui:473
 msgid "Clears all pages"
 msgstr "מוחק כל העמודים"
 
-#: app.ui:524
+#: app.ui:483
 msgid "Open images"
 msgstr "פתח תמונות"
 
-#: app.ui:534
+#: app.ui:493
 msgid "Scan document"
 msgstr "סרוק מסמך"
 
-#: app.ui:554
+#: app.ui:513
 msgid "Attach as PDF to a new email"
 msgstr "צרף כמסמך PDF להודעת דואל חדשה"
 
-#: app.ui:577
+#: app.ui:523
+msgid "Print"
+msgstr "הדפס"
+
+#: app.ui:536
 msgid "Undo"
 msgstr "בטל את הפעולה האחרונה"
 
-#: app.ui:587
+#: app.ui:546
 msgid "Redo"
 msgstr "בצע שוב"
 
-#: app.ui:600
+#: app.ui:559
 msgid "Cut selection"
 msgstr "גזור בחירה"
 
-#: app.ui:610
+#: app.ui:569
 msgid "Copy selection"
 msgstr "העתק בחירה"
 
-#: app.ui:620
+#: app.ui:579
 msgid "Paste selection"
 msgstr "הדבק בחירה"
 
-#: app.ui:630
+#: app.ui:589
 msgid "Delete selected pages"
 msgstr "מחק דפים מסומנים"
 
-#: app.ui:643
+#: app.ui:602
 msgid "Select all pages"
 msgstr "בחר את כל הדפים"
 
-#: app.ui:656
+#: app.ui:615
 msgid "Use the pan tool"
 msgstr "השתמש בכלי ההזזה"
 
-#: app.ui:667
+#: app.ui:626
 msgid "Use the rectangular selection tool"
 msgstr "השתמש בכלי בחירה המרובע"
 
-#: app.ui:678
+#: app.ui:637
 msgid "Use the combined select and pan tool"
 msgstr "השתמש בכלי המשולב של בחירה והזזה"
 
-#: app.ui:689
+#: app.ui:648
 msgid "Clear image selection"
 msgstr "נקה בחירת תמונה"
 
-#: app.ui:702
+#: app.ui:661
 msgid "Zoom to 100%"
 msgstr "קבע זום ל- 100%"
 
-#: app.ui:778
+#: app.ui:671
+msgid "Zoom to fit"
+msgstr "קבע זום אוטומטי"
+
+#: app.ui:681
+msgid "Zoom in"
+msgstr "התקרב"
+
+#: app.ui:691
+msgid "Zoom out"
+msgstr "התרחק"
+
+#: app.ui:737
 msgid "Crop selection"
 msgstr "בחירת חיתוך"
 
-#: app.ui:791
+#: app.ui:750
 msgid "Quit"
 msgstr "יציאה"
+
+#~ msgid "Pan"
+#~ msgstr "מחבת"
+
+#~ msgid "Select"
+#~ msgstr "בחר"
+
+#~ msgid "Select & pan"
+#~ msgstr "בחר והזז"
+
+#~ msgid "Zoom 100%"
+#~ msgstr "זום 100%"
+
+#~ msgid "Cut"
+#~ msgstr "גזור"
+
+#~ msgid "Copy"
+#~ msgstr "העתק"
+
+#~ msgid "Paste"
+#~ msgstr "הדבק"
+
+#~ msgid "Select All"
+#~ msgstr "בחר הכל"
+
+#~ msgid "Select Odd"
+#~ msgstr "בחר אי-זוגי"
+
+#~ msgid "Select Even"
+#~ msgstr "בחר זוגי"
+
+#~ msgid "Invert selection"
+#~ msgstr "הפוך בחירה"
+
+#~ msgid "Clear OCR"
+#~ msgstr "נקה OCR"
 
 #, fuzzy, python-format
 #~ msgid "%dMb free in %s."

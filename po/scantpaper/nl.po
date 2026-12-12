@@ -70,75 +70,75 @@ msgstr ""
 msgid "A GUI to aid the scan-to-PDF process"
 msgstr "Een GUI om het scan-naar-PDF-proces te ondersteunen"
 
-#: app_window.py:758
+#: app_window.py:757
 msgid "Warning: missing packages"
 msgstr "Opgelet: missende paketten"
 
-#: app_window.py:834
+#: app_window.py:833
 msgid "Image"
 msgstr "Afbeelding"
 
-#: app_window.py:835 layer.py:197
+#: app_window.py:834 layer.py:197
 msgid "Text layer"
 msgstr "Tekstlaag"
 
-#: app_window.py:837
+#: app_window.py:836
 msgid "Annotations"
 msgstr "Annotaties"
 
-#: app_window.py:1302
+#: app_window.py:1262
 #, python-format
 msgid "%(mb)dMb free in %(name)s."
 msgid_plural "%(mb)dMb free in %(name)s."
 msgstr[0] "%(mb)dMb vrij in %(name)s."
 msgstr[1] "%(mb)dMb vrij in %(name)s."
 
-#: app_window.py:1330 helpers.py:531
+#: app_window.py:1290 helpers.py:531
 msgid "Messages"
 msgstr "Berichten"
 
-#: app_window.py:1413
+#: app_window.py:1373
 msgid "Error opening the last device used."
 msgstr "Fout bij het openen van het laatst gebruikte apparaat."
 
-#: app_window.py:1415
+#: app_window.py:1375
 msgid "There was an error opening the last device used."
 msgstr ""
 "Er is een fout opgetreden bij het openen van het laatst gebruikte apparaat."
 
-#: app_window.py:1418
+#: app_window.py:1378
 msgid "Whoops! I forgot to turn it on. Try again now."
 msgstr "Oeps! Ik ben vergeten het aan te zetten. Probeer het nu opnieuw."
 
-#: app_window.py:1424 dialog/scan.py:534
+#: app_window.py:1384 dialog/scan.py:535
 msgid "Rescan for devices"
 msgstr "Zoek opnieuw naar apparaten"
 
-#: app_window.py:1427
+#: app_window.py:1387
 msgid "Restart scantpaper."
 msgstr "Herstart scantpaper."
 
-#: app_window.py:1431
+#: app_window.py:1391
 msgid "Just ignore the error. I don't need the scanner yet."
 msgstr "Negeer de fout gewoon. Ik heb de scanner nog niet nodig."
 
-#: app_window.py:1435 dialog/preferences.py:189
+#: app_window.py:1395 dialog/preferences.py:189
 msgid "Cache device list"
 msgstr "Apparatenlijst cachen"
 
-#: app_window.py:1438 dialog/__init__.py:214 session_mixins.py:524
+#: app_window.py:1398 dialog/__init__.py:275 session_mixins.py:525
 msgid "Don't show this message again"
 msgstr "Dit bericht niet meer tonen"
 
-#: basedocument.py:47
+#: basedocument.py:48
 msgid "Thumbnails"
 msgstr "Miniaturen"
 
-#: basedocument.py:876
+#: basedocument.py:924
 msgid "No pages to process"
 msgstr "Geen pagina's om te verwerken"
 
-#: basedocument.py:880
+#: basedocument.py:928
 msgid "No pages selected"
 msgstr "Geen pagina's geselecteerd"
 
@@ -189,7 +189,7 @@ msgstr ""
 "instellingen zijn teruggezet naar hun standaardwaarden. Een back-up van het "
 "oorspronkelijke bestand is opgeslagen als %(backup)s."
 
-#: dependencies.py:166 tests/test_app_window.py:936
+#: dependencies.py:166 tests/test_app_window.py:956
 msgid "Save image and Save as PDF both require imagemagick"
 msgstr "Afbeelding opslaan en Opslaan als PDF vereisen beide imagemagick"
 
@@ -197,7 +197,7 @@ msgstr "Afbeelding opslaan en Opslaan als PDF vereisen beide imagemagick"
 msgid "Save image requires libtiff"
 msgstr "Afbeelding opslaan vereist libtiff"
 
-#: dependencies.py:178 tests/test_app_window.py:937
+#: dependencies.py:178 tests/test_app_window.py:957
 msgid "Save as DjVu requires djvulibre-bin"
 msgstr "Opslaan als DjVu vereist djvulibre-bin"
 
@@ -205,74 +205,74 @@ msgstr "Opslaan als DjVu vereist djvulibre-bin"
 msgid "Email as PDF requires xdg-email"
 msgstr "E-mailen als PDF vereist xdg-email"
 
-#: dependencies.py:189 tests/test_app_window.py:938
+#: dependencies.py:189 tests/test_app_window.py:958
 msgid "unpaper missing"
 msgstr "unpaper ontbreekt"
 
-#: dependencies.py:191 tests/test_app_window.py:939
+#: dependencies.py:191 tests/test_app_window.py:959
 msgid "OCR requires tesseract"
 msgstr "OCR vereist tesseract"
 
-#: dependencies.py:196 tests/test_app_window.py:940
+#: dependencies.py:196 tests/test_app_window.py:960
 msgid "PDF encryption requires qpdf"
 msgstr "PDF-versleuteling vereist qpdf"
 
-#: dependencies.py:202 tests/test_app_window.py:941
+#: dependencies.py:202 tests/test_app_window.py:961
 msgid "JBIG2 PDF compression requires jbig2"
 msgstr "JBIG2 PDF-compressie vereist jbig2"
 
-#: dialog/__init__.py:134
+#: dialog/__init__.py:195
 msgid "Page Range"
 msgstr "Paginabereik"
 
-#: dialog/__init__.py:174
+#: dialog/__init__.py:235
 msgid "Error"
 msgstr "Fout"
 
-#: dialog/__init__.py:175
+#: dialog/__init__.py:236
 msgid "Warning"
 msgstr "Waarschuwing"
 
-#: dialog/__init__.py:176
+#: dialog/__init__.py:237
 msgid "Info"
 msgstr "Info"
 
-#: dialog/__init__.py:199
+#: dialog/__init__.py:260
 msgid "Page"
 msgstr "Pagina"
 
-#: dialog/__init__.py:200
+#: dialog/__init__.py:261
 msgid "Process"
 msgstr "Proces"
 
-#: dialog/__init__.py:201
+#: dialog/__init__.py:262
 msgid "Message type"
 msgstr "Berichttype"
 
-#: dialog/__init__.py:203
+#: dialog/__init__.py:264
 msgid "Message"
 msgstr "Bericht"
 
-#: dialog/__init__.py:206
+#: dialog/__init__.py:267
 msgid "Hide"
 msgstr "Verbergen"
 
-#: dialog/__init__.py:223 dialog/scan.py:503 dialog/tesseractparams.py:96
+#: dialog/__init__.py:284 dialog/scan.py:503 dialog/tesseractparams.py:90
 msgid "_Close"
 msgstr "_Sluiten"
 
-#: dialog/__init__.py:295
+#: dialog/__init__.py:356
 msgid "Don't show these messages again"
 msgstr "Deze berichten niet meer weergeven"
 
-#: dialog/__init__.py:409
+#: dialog/__init__.py:470
 msgid ""
 "This error is normally due to ImageMagick exceeding its resource limits."
 msgstr ""
 "Deze fout wordt normaal gesproken veroorzaakt doordat ImageMagick de "
 "resource-limieten overschrijdt."
 
-#: dialog/__init__.py:413
+#: dialog/__init__.py:474
 msgid ""
 "These can be extended by editing its policy file, which on my system is "
 "found at /etc/ImageMagick-6/policy.xml"
@@ -280,7 +280,7 @@ msgstr ""
 "Deze kunnen worden uitgebreid door het beleidsbestand ervan te bewerken, dat"
 " op mijn systeem te vinden is op /etc/ImageMagick-6/policy.xml"
 
-#: dialog/__init__.py:418
+#: dialog/__init__.py:479
 #, python-format
 msgid ""
 "Please see the ImageMagick resource documentation for more information: "
@@ -305,7 +305,7 @@ msgstr "y"
 msgid "The y-position of the top edge of the crop."
 msgstr "De y-positie van de bovenkant van het uitsnijgebied"
 
-#: dialog/crop.py:25 dialog/paperlist.py:22
+#: dialog/crop.py:25 dialog/paperlist.py:24
 msgid "Width"
 msgstr "Breedte"
 
@@ -313,7 +313,7 @@ msgstr "Breedte"
 msgid "The width of the crop."
 msgstr "De breedte van het uitsnijgebied"
 
-#: dialog/crop.py:30 dialog/paperlist.py:23
+#: dialog/crop.py:30 dialog/paperlist.py:25
 msgid "Height"
 msgstr "Hoogte"
 
@@ -321,11 +321,11 @@ msgstr "Hoogte"
 msgid "The height of the crop."
 msgstr "De hoogte van het uitsnijgebied"
 
-#: dialog/crop.py:121 app.ui:76 app.ui:179
+#: dialog/crop.py:121
 msgid "Crop"
 msgstr "Uitknippen"
 
-#: dialog/crop.py:161 tools_menu_mixins.py:353
+#: dialog/crop.py:161 tools_menu_mixins.py:362
 msgid "pixels"
 msgstr "beeldpunten"
 
@@ -342,21 +342,21 @@ msgstr "Bladeren"
 msgid "Pages are matched to the hOCR pages in order."
 msgstr "Pagina's worden in volgorde gekoppeld aan de hOCR-pagina's."
 
-#: dialog/importhocr.py:62 dialog/preferences.py:84 dialog/save.py:869
-#: edit_menu_mixins.py:123 layer.py:256 scan_menu_item_mixins.py:455
-#: tests/test_dialog_buttons.py:53 tools_menu_mixins.py:717
-#: tools_menu_mixins.py:788 tools_menu_mixins.py:891 tools_menu_mixins.py:1057
+#: dialog/importhocr.py:62 dialog/preferences.py:84 dialog/save.py:888
+#: edit_menu_mixins.py:124 layer.py:256 scan_menu_item_mixins.py:455
+#: tests/test_dialog_buttons.py:53 tools_menu_mixins.py:726
+#: tools_menu_mixins.py:797 tools_menu_mixins.py:900 tools_menu_mixins.py:1066
 msgid "_OK"
 msgstr "_OK"
 
-#: dialog/importhocr.py:62 dialog/preferences.py:84 dialog/save.py:870
-#: edit_menu_mixins.py:123 file_menu_mixins.py:410 layer.py:259 progress.py:43
-#: scan_menu_item_mixins.py:456 session_mixins.py:173
-#: tests/test_dialog_buttons.py:53 tools_menu_mixins.py:158
-#: tools_menu_mixins.py:224 tools_menu_mixins.py:294 tools_menu_mixins.py:332
-#: tools_menu_mixins.py:435 tools_menu_mixins.py:477 tools_menu_mixins.py:610
-#: tools_menu_mixins.py:717 tools_menu_mixins.py:788 tools_menu_mixins.py:891
-#: tools_menu_mixins.py:1057
+#: dialog/importhocr.py:62 dialog/preferences.py:84 dialog/save.py:889
+#: edit_menu_mixins.py:124 file_menu_mixins.py:410 layer.py:259 progress.py:43
+#: scan_menu_item_mixins.py:456 session_mixins.py:174
+#: tests/test_dialog_buttons.py:53 tools_menu_mixins.py:167
+#: tools_menu_mixins.py:233 tools_menu_mixins.py:303 tools_menu_mixins.py:341
+#: tools_menu_mixins.py:444 tools_menu_mixins.py:486 tools_menu_mixins.py:619
+#: tools_menu_mixins.py:726 tools_menu_mixins.py:797 tools_menu_mixins.py:900
+#: tools_menu_mixins.py:1066
 msgid "_Cancel"
 msgstr "_Annuleren"
 
@@ -364,8 +364,8 @@ msgstr "_Annuleren"
 msgid "Open hOCR file"
 msgstr "Open hOCR-bestand"
 
-#: dialog/importhocr.py:74 dialog/preferences.py:284 dialog/scan.py:1197
-#: dialog/scan.py:1701 dialog/scan.py:1728 dialog/scan.py:1769
+#: dialog/importhocr.py:74 dialog/preferences.py:284 dialog/scan.py:1202
+#: dialog/scan.py:1706 dialog/scan.py:1733 dialog/scan.py:1774
 #: file_menu_mixins.py:117 file_menu_mixins.py:172 file_menu_mixins.py:504
 #: file_menu_mixins.py:826 postprocess_controls.py:715
 msgid "Cancel"
@@ -467,23 +467,23 @@ msgstr "Achterzijde"
 msgid "Sets which side of a double-sided document is scanned"
 msgstr "Bepaalt welke zijde van een dubbelzijdig document gescand wordt"
 
-#: dialog/paperlist.py:21 dialog/tesseractparams.py:69
+#: dialog/paperlist.py:23 dialog/tesseractparams.py:66
 msgid "Name"
 msgstr "Naam"
 
-#: dialog/paperlist.py:24 unpaper.py:153 unpaper.py:181
+#: dialog/paperlist.py:26 unpaper.py:154 unpaper.py:182
 msgid "Left"
 msgstr "links"
 
-#: dialog/paperlist.py:25 unpaper.py:158 unpaper.py:186
+#: dialog/paperlist.py:27 unpaper.py:159 unpaper.py:187
 msgid "Top"
 msgstr "Bovenzijde"
 
-#: dialog/paperlist.py:26
+#: dialog/paperlist.py:28
 msgid "Units"
 msgstr "Eenheden"
 
-#: dialog/paperlist.py:73 dialog/paperlist.py:115
+#: dialog/paperlist.py:84 dialog/paperlist.py:126
 msgid "Cannot delete all paper sizes"
 msgstr "Kan niet alle papierformaten verwijderen"
 
@@ -672,8 +672,8 @@ msgstr "Tijdelijke map"
 msgid "Select temporary directory"
 msgstr "Tijdelijke map selecteren"
 
-#: dialog/preferences.py:286 dialog/scan.py:1701 dialog/scan.py:1726
-#: dialog/scan.py:1769 file_menu_mixins.py:170 file_menu_mixins.py:506
+#: dialog/preferences.py:286 dialog/scan.py:1706 dialog/scan.py:1731
+#: dialog/scan.py:1774 file_menu_mixins.py:170 file_menu_mixins.py:506
 #: postprocess_controls.py:717
 msgid "OK"
 msgstr "OK"
@@ -756,7 +756,7 @@ msgstr "Groep 4"
 msgid "Compress bilevel images with CCITT Group 4 encoding."
 msgstr "Comprimeer bilevel-afbeeldingen met CCITT Group 4-codering."
 
-#: dialog/preferences.py:391 dialog/save.py:71
+#: dialog/preferences.py:391 dialog/save.py:73
 msgid "JBIG2"
 msgstr "JBIG2"
 
@@ -779,7 +779,8 @@ msgstr ""
 "De andere beschikbare variabele is:\n"
 "%%r resolutie"
 
-#: dialog/preferences.py:424 layer.py:267 app.ui:295 menu.ui:69
+#: dialog/preferences.py:424 layer.py:267 app.ui:74 app.ui:152 app.ui:254
+#: menu.ui:69
 msgid "_Delete"
 msgstr "Verwij_deren"
 
@@ -798,35 +799,35 @@ msgstr "Controleer of het commando is geïnstalleerd en in uw PATH staat."
 msgid "User-defined tool not found"
 msgstr "Gebruikersgedefinieerd gereedschap niet gevonden"
 
-#: dialog/sane.py:89
+#: dialog/sane.py:90
 msgid "Fetching list of devices"
 msgstr "Haalt lijst van toestellen op"
 
-#: dialog/sane.py:108 scan_menu_item_mixins.py:93
+#: dialog/sane.py:109 scan_menu_item_mixins.py:93
 msgid "No devices found"
 msgstr "Geen apparaten gevonden"
 
-#: dialog/sane.py:152
+#: dialog/sane.py:153
 msgid "Opening device"
 msgstr "Apparaat benaderen"
 
-#: dialog/sane.py:166
+#: dialog/sane.py:167
 msgid "Error opening device: "
 msgstr "Fout bij het openen van apparaat:"
 
-#: dialog/sane.py:175 dialog/sane.py:539
+#: dialog/sane.py:176 dialog/sane.py:540
 msgid "Retrieving options"
 msgstr "Opties ophalen"
 
-#: dialog/sane.py:195 dialog/sane.py:553
+#: dialog/sane.py:196 dialog/sane.py:554
 msgid "Error retrieving scanner options: "
 msgstr "Fout bij het ophalen van scanneropties:"
 
-#: dialog/sane.py:245
+#: dialog/sane.py:246
 msgid "Scan Options"
 msgstr "Scan Opties"
 
-#: dialog/sane.py:329
+#: dialog/sane.py:330
 #, python-format
 msgid ""
 "Ignoring scan option '%(name)s', minimum range (%(minimum)s) > maximum "
@@ -835,21 +836,21 @@ msgstr ""
 "Scanoptie '%(name)s' wordt genegeerd, minimumbereik (%(minimum)s) > maximum "
 "(%(maximum)s)"
 
-#: dialog/sane.py:493
+#: dialog/sane.py:494
 #, python-format
 msgid "Setting option %s"
 msgstr "Optie %s instellen"
 
-#: dialog/sane.py:512
+#: dialog/sane.py:513
 msgid "Error setting option: "
 msgstr "Fout bij het instellen van optie:"
 
-#: dialog/sane.py:591
+#: dialog/sane.py:592
 msgid "Must scan facing pages first"
 msgstr "Moet eerst voorzijden scannen"
 
-#: dialog/sane.py:639 tests/test_0610_dialog_scan_sane.py:1913
-#: tests/test_0610_dialog_scan_sane.py:1978
+#: dialog/sane.py:640 tests/test_0610_dialog_scan_sane.py:1914
+#: tests/test_0610_dialog_scan_sane.py:1979
 msgid ""
 "Scanner did not deliver the requested 1-bit output; the page has been "
 "converted to black-and-white"
@@ -857,7 +858,7 @@ msgstr ""
 "De scanner heeft de gevraagde 1-bitsuitvoer niet geleverd; de pagina is naar"
 " zwart-wit omgezet."
 
-#: dialog/sane.py:752
+#: dialog/sane.py:753
 msgid ""
 "The scanner did not respond to cancel. Reconnect the scanner or choose "
 "another device."
@@ -865,318 +866,318 @@ msgstr ""
 "De scanner reageerde niet op annuleren. Sluit de scanner opnieuw aan of kies"
 " een ander apparaat."
 
-#: dialog/save.py:32
+#: dialog/save.py:34
 msgid "PDF"
 msgstr "PDF"
 
-#: dialog/save.py:32
+#: dialog/save.py:34
 msgid "Portable Document Format"
 msgstr "Portable Document Format"
 
-#: dialog/save.py:33
+#: dialog/save.py:35
 msgid "GIF"
 msgstr "GIF"
 
-#: dialog/save.py:33
+#: dialog/save.py:35
 msgid "CompuServe graphics interchange format"
 msgstr "CompuServe graphics interchange format"
 
-#: dialog/save.py:34 dialog/save.py:54 dialog/save.py:100
+#: dialog/save.py:36 dialog/save.py:56 dialog/save.py:102
 msgid "JPEG"
 msgstr "JPEG"
 
-#: dialog/save.py:34
+#: dialog/save.py:36
 msgid "Joint Photographic Experts Group JFIF format"
 msgstr "Joint Photographic Experts Group JFIF formaat"
 
-#: dialog/save.py:35
+#: dialog/save.py:37
 msgid "PNG"
 msgstr "PNG"
 
-#: dialog/save.py:35
+#: dialog/save.py:37
 msgid "Portable Network Graphics"
 msgstr "Portable Network Graphics"
 
-#: dialog/save.py:36
+#: dialog/save.py:38
 msgid "PNM"
 msgstr "PNM"
 
-#: dialog/save.py:36
+#: dialog/save.py:38
 msgid "Portable anymap"
 msgstr "Portable anymap"
 
-#: dialog/save.py:37
+#: dialog/save.py:39
 msgid "PS"
 msgstr "PS"
 
-#: dialog/save.py:37
+#: dialog/save.py:39
 msgid "Postscript"
 msgstr "Postscript"
 
-#: dialog/save.py:38
+#: dialog/save.py:40
 msgid "TIFF"
 msgstr "TIFF"
 
-#: dialog/save.py:38
+#: dialog/save.py:40
 msgid "Tagged Image File Format"
 msgstr "Tagged Image File Format (TIFF)"
 
-#: dialog/save.py:39
+#: dialog/save.py:41
 msgid "Text"
 msgstr "Tekst"
 
-#: dialog/save.py:39
+#: dialog/save.py:41
 msgid "Plain text"
 msgstr "Platte tekst"
 
-#: dialog/save.py:40
+#: dialog/save.py:42
 msgid "hOCR"
 msgstr "hOCR"
 
-#: dialog/save.py:40
+#: dialog/save.py:42
 msgid "hOCR markup language"
 msgstr "hOCR-opmaaktaal"
 
-#: dialog/save.py:41 session_mixins.py:182
+#: dialog/save.py:43 session_mixins.py:183
 msgid "Session"
 msgstr "Sessie"
 
-#: dialog/save.py:41
+#: dialog/save.py:43
 msgid "scantpaper session database"
 msgstr "scantpaper-sessiedatabase"
 
-#: dialog/save.py:42
+#: dialog/save.py:44
 msgid "Prepend to PDF"
 msgstr "Voorvoegen aan PDF"
 
-#: dialog/save.py:42
+#: dialog/save.py:44
 msgid "Prepend to an existing PDF"
 msgstr "Toevoegen aan het begin van een bestaande PDF"
 
-#: dialog/save.py:43
+#: dialog/save.py:45
 msgid "Append to PDF"
 msgstr "Toevoegen aan PDF"
 
-#: dialog/save.py:43
+#: dialog/save.py:45
 msgid "Append to an existing PDF"
 msgstr "Toevoegen aan een bestaande PDF"
 
-#: dialog/save.py:44
+#: dialog/save.py:46
 msgid "DjVu"
 msgstr "DjVu"
 
-#: dialog/save.py:44
+#: dialog/save.py:46
 msgid "Deja Vu"
 msgstr "Deja Vu"
 
-#: dialog/save.py:49 tesseract.py:197
+#: dialog/save.py:51 tesseract.py:197
 msgid "Automatic"
 msgstr "Automatisch"
 
-#: dialog/save.py:50
+#: dialog/save.py:52
 msgid "Let scantpaper which type of compression to use."
 msgstr "Laat scantpaper bepalen welke compressie er gebruikt wordt."
 
-#: dialog/save.py:52 dialog/save.py:103
+#: dialog/save.py:54 dialog/save.py:105
 msgid "G4"
 msgstr "G4"
 
-#: dialog/save.py:52 dialog/save.py:103
+#: dialog/save.py:54 dialog/save.py:105
 msgid "Compress output with CCITT Group 4 encoding."
 msgstr "Comprimeer uitvoer met CCITT Group 4 encoding."
 
-#: dialog/save.py:53
+#: dialog/save.py:55
 msgid "Flate"
 msgstr "Flate"
 
-#: dialog/save.py:53
+#: dialog/save.py:55
 msgid "Compress output with flate encoding."
 msgstr "Comprimeer uitvoer met flate-codering."
 
-#: dialog/save.py:54
+#: dialog/save.py:56
 msgid "Compress output with JPEG (DCT) encoding."
 msgstr "Uitvoer comprimeren met JPEG (DCT)-codering."
 
-#: dialog/save.py:55
+#: dialog/save.py:57
 msgid "JPEG 2000"
 msgstr "JPEG 2000"
 
-#: dialog/save.py:55
+#: dialog/save.py:57
 msgid "Compress output with JPEG 2000 encoding."
 msgstr "Comprimeer uitvoer met JPEG 2000-codering."
 
-#: dialog/save.py:71
+#: dialog/save.py:73
 msgid "Compress output with JBIG2 encoding."
 msgstr "Comprimeer uitvoer met JBIG2-codering."
 
-#: dialog/save.py:79
+#: dialog/save.py:81
 msgid "LibTIFF"
 msgstr "LibTIFF"
 
-#: dialog/save.py:80
+#: dialog/save.py:82
 msgid "Use LibTIFF (tiff2ps) to create Postscript files from TIFF."
 msgstr "Gebruik LibTIFF (tiff2ps) om Postscript-bestanden van TIFF te maken."
 
-#: dialog/save.py:84
+#: dialog/save.py:86
 msgid "Ghostscript"
 msgstr "Ghostscript"
 
-#: dialog/save.py:85
+#: dialog/save.py:87
 msgid "Use Ghostscript (pdf2ps) to create Postscript files from PDF."
 msgstr ""
 "Gebruik Ghostscript (pdf2ps) om Postscript-bestanden van PDF te maken."
 
-#: dialog/save.py:89
+#: dialog/save.py:91
 msgid "Poppler"
 msgstr "Poppler"
 
-#: dialog/save.py:90
+#: dialog/save.py:92
 msgid "Use Poppler (pdftops) to create Postscript files from PDF."
 msgstr "Gebruik Poppler (pdftops) om Postscript-bestanden van PDF's te maken."
 
-#: dialog/save.py:94
+#: dialog/save.py:96
 msgid "LZW"
 msgstr "LZW"
 
-#: dialog/save.py:94
+#: dialog/save.py:96
 msgid "Compress output with Lempel-Ziv & Welch encoding."
 msgstr "Comprimeer uitvoer met Lempel-Ziv & Welch encoding."
 
-#: dialog/save.py:97
+#: dialog/save.py:99
 msgid "Zip"
 msgstr "Zip"
 
-#: dialog/save.py:98
+#: dialog/save.py:100
 msgid "Compress output with deflate encoding."
 msgstr "Comprimeer uitvoer met deflate encoding."
 
-#: dialog/save.py:100
+#: dialog/save.py:102
 msgid "Compress output with JPEG encoding."
 msgstr "Comprimeer output met JPEG encoding."
 
-#: dialog/save.py:101
+#: dialog/save.py:103
 msgid "Packbits"
 msgstr "Packbits"
 
-#: dialog/save.py:101
+#: dialog/save.py:103
 msgid "Compress output with Packbits encoding."
 msgstr "Comprimeer uitvoer met Packbits encoding."
 
-#: dialog/save.py:102
+#: dialog/save.py:104
 msgid "G3"
 msgstr "G3"
 
-#: dialog/save.py:102
+#: dialog/save.py:104
 msgid "Compress output with CCITT Group 3 encoding."
 msgstr "Comprimeer uitvoer met CCITT Group 3 encoding."
 
-#: dialog/save.py:104 postprocess_controls.py:644 postprocess_controls.py:906
+#: dialog/save.py:106 postprocess_controls.py:644 postprocess_controls.py:906
 msgid "None"
 msgstr "Geen"
 
-#: dialog/save.py:104
+#: dialog/save.py:106
 msgid "Use no compression algorithm on output."
 msgstr "Gebruik geen compressie algoritme op de output."
 
-#: dialog/save.py:374
+#: dialog/save.py:376
 msgid "Document Metadata"
 msgstr "Documentmetadata"
 
-#: dialog/save.py:385
+#: dialog/save.py:387
 msgid "Date/Time"
 msgstr "Datum/Tijd"
 
-#: dialog/save.py:397 dialog/save.py:591
+#: dialog/save.py:399 dialog/save.py:610
 msgid "Now"
 msgstr "Nu"
 
-#: dialog/save.py:398 dialog/save.py:592
+#: dialog/save.py:400 dialog/save.py:611
 msgid "Use current date and time"
 msgstr "Huidige datum en tijd gebruiken"
 
-#: dialog/save.py:405
+#: dialog/save.py:407
 msgid "Specify"
 msgstr "Specificeren"
 
-#: dialog/save.py:407
+#: dialog/save.py:409
 msgid "Specify date and time"
 msgstr "Geef datum en tijd op"
 
-#: dialog/save.py:415
+#: dialog/save.py:417
 msgid "Year-Month-Day"
 msgstr "Jaar-Maand-Dag"
 
-#: dialog/save.py:422 tests/test_icon_buttons.py:209
+#: dialog/save.py:429 tests/test_icon_buttons.py:209
 #: tests/test_icon_buttons.py:210
 msgid "Select date with calendar"
 msgstr "Selecteer datum met kalender"
 
-#: dialog/save.py:467
+#: dialog/save.py:474
 msgid "Select Date"
 msgstr "Selecteer datum"
 
-#: dialog/save.py:509 dialog/save.py:598
+#: dialog/save.py:516 dialog/save.py:617
 msgid "Today"
 msgstr "Vandaag"
 
-#: dialog/save.py:565
+#: dialog/save.py:584
 msgid "Title"
 msgstr "Titel"
 
-#: dialog/save.py:566
+#: dialog/save.py:585
 msgid "Author"
 msgstr "Auteur"
 
-#: dialog/save.py:567
+#: dialog/save.py:586
 msgid "Subject"
 msgstr "Onderwerp"
 
-#: dialog/save.py:568
+#: dialog/save.py:587
 msgid "Keywords"
 msgstr "Trefwoorden"
 
-#: dialog/save.py:599
+#: dialog/save.py:618
 msgid "Use today's date"
 msgstr "Gebruik de datum van vandaag"
 
-#: dialog/save.py:609
+#: dialog/save.py:628
 msgid "Document type"
 msgstr "Documenttype"
 
-#: dialog/save.py:618
+#: dialog/save.py:637
 msgid "Postscript backend"
 msgstr "Postscript-backend"
 
-#: dialog/save.py:635 dialog/save.py:776
+#: dialog/save.py:654 dialog/save.py:795
 msgid "Compression"
 msgstr "Compressie"
 
-#: dialog/save.py:754
+#: dialog/save.py:773
 msgid "Quality"
 msgstr "Kwaliteit"
 
-#: dialog/save.py:791
+#: dialog/save.py:810
 msgid "Encrypt PDF"
 msgstr "PDF versleutelen"
 
-#: dialog/save.py:808
+#: dialog/save.py:827
 msgid "Downsample to"
 msgstr "Verkleinen naar"
 
-#: dialog/save.py:812 dialog/scan.py:770
+#: dialog/save.py:831 dialog/scan.py:772
 msgid "ppi"
 msgstr "ppi"
 
-#: dialog/save.py:841
+#: dialog/save.py:860
 msgid "Set password"
 msgstr "Wachtwoord instellen"
 
-#: dialog/save.py:850
+#: dialog/save.py:869
 msgid "User password"
 msgstr "Gebruikerswachtwoord"
 
-#: dialog/scan.py:246 dialog/scan.py:673 dialog/scan.py:799 dialog/scan.py:819
-#: dialog/scan.py:1047
+#: dialog/scan.py:246 dialog/scan.py:675 dialog/scan.py:801 dialog/scan.py:821
+#: dialog/scan.py:1052
 msgid "Manual"
 msgstr "Handmatig"
 
@@ -1185,16 +1186,16 @@ msgid "Scan profiles"
 msgstr "Scan profielen"
 
 #: dialog/scan.py:481 file_menu_mixins.py:344 file_menu_mixins.py:828
-#: tests/test_icon_buttons.py:117 app.ui:120 app.ui:250 app.ui:544
+#: tests/test_icon_buttons.py:117 app.ui:88 app.ui:209 app.ui:503
 msgid "Save"
 msgstr "Opslaan"
 
-#: dialog/scan.py:488 dialog/scan.py:800 dialog/scan.py:817
+#: dialog/scan.py:488 dialog/scan.py:802 dialog/scan.py:819
 #: tests/test_icon_buttons.py:118
 msgid "Edit"
 msgstr "Bewerk"
 
-#: dialog/scan.py:495 tests/test_icon_buttons.py:119 app.ui:99 app.ui:202
+#: dialog/scan.py:495 tests/test_icon_buttons.py:119
 msgid "Delete"
 msgstr "Verwijderen"
 
@@ -1202,52 +1203,52 @@ msgstr "Verwijderen"
 msgid "Scan"
 msgstr "Scan"
 
-#: dialog/scan.py:531
+#: dialog/scan.py:532
 msgid "Device"
 msgstr "Apparaat"
 
-#: dialog/scan.py:559
+#: dialog/scan.py:560
 msgid "Sets the device to be used for the scan"
 msgstr "Selecteert het voor de scan te gebruiken apparaat"
 
-#: dialog/scan.py:562
+#: dialog/scan.py:563
 msgid "Blacklist this device"
 msgstr "Dit apparaat op de zwarte lijst zetten"
 
-#: dialog/scan.py:564
+#: dialog/scan.py:565
 msgid "Hide the selected device from the device list"
 msgstr "Verberg het geselecteerde apparaat in de apparatenlijst"
 
-#: dialog/scan.py:705
+#: dialog/scan.py:707
 #, python-format
 msgid "Error: unknown device: %s"
 msgstr "Fout: onbekend apparaat: %s"
 
-#: dialog/scan.py:767
+#: dialog/scan.py:769
 msgid "pel"
 msgstr "pel"
 
-#: dialog/scan.py:768
+#: dialog/scan.py:770
 msgid "bit"
 msgstr "bit"
 
-#: dialog/scan.py:769
+#: dialog/scan.py:771
 msgid "mm"
 msgstr "mm"
 
-#: dialog/scan.py:772
+#: dialog/scan.py:774
 msgid "μs"
 msgstr "μs"
 
-#: dialog/scan.py:796
+#: dialog/scan.py:798
 msgid "Paper size"
 msgstr "Papierformaat"
 
-#: dialog/scan.py:801
+#: dialog/scan.py:803
 msgid "Selects or edits the paper size"
 msgstr "Kies of bewerk de paginagrootte"
 
-#: dialog/scan.py:880
+#: dialog/scan.py:882
 #, python-format
 msgid ""
 "Reload recursion limit (%(limit)d) exceeded: %(reloads)d reloads for "
@@ -1258,92 +1259,92 @@ msgstr ""
 "herladingen voor %(options)d scanopties. Dien een bugrapport in en voeg een "
 "logbestand bij waarmee het probleem gereproduceerd kan worden."
 
-#: dialog/scan.py:1138
+#: dialog/scan.py:1143
 msgid "Edit paper size"
 msgstr "Bewerk papierformaat"
 
-#: dialog/scan.py:1148 tests/test_icon_buttons.py:141
+#: dialog/scan.py:1153 tests/test_icon_buttons.py:141
 msgid "Add a paper size"
 msgstr "Een papierformaat toevoegen"
 
-#: dialog/scan.py:1152 tests/test_icon_buttons.py:141
+#: dialog/scan.py:1157 tests/test_icon_buttons.py:141
 msgid "Remove the selected paper size"
 msgstr "Verwijder het geselecteerde papierformaat"
 
-#: dialog/scan.py:1167
+#: dialog/scan.py:1172
 msgid "Apply"
 msgstr "Toepassen"
 
-#: dialog/scan.py:1185
+#: dialog/scan.py:1190
 msgid ""
 "The following paper sizes are too big to be scanned by the selected device:"
 msgstr "De volgende papierformaten zijn te groot voor deze scanner:"
 
-#: dialog/scan.py:1696 dialog/scan.py:1706 tests/test_06099_dialog_scan.py:677
+#: dialog/scan.py:1701 dialog/scan.py:1711 tests/test_06099_dialog_scan.py:677
 #: tests/test_06099_dialog_scan.py:708
 #: tests/test_0621_dialog_scan_edit_save.py:119
 msgid "Name of scan profile"
 msgstr "Naam voor scan profiel"
 
-#: dialog/scan.py:1719 tests/test_0621_dialog_scan_edit_save.py:120
+#: dialog/scan.py:1724 tests/test_0621_dialog_scan_edit_save.py:120
 #, python-format
 msgid "Profile '%s' exists. Overwrite?"
 msgstr "Profiel '%s' bestaat al. Overschrijven?"
 
-#: dialog/scan.py:1756
+#: dialog/scan.py:1761
 msgid "Editing current scan options"
 msgstr "Huidige scanopties bewerken"
 
-#: dialog/scan.py:1760
+#: dialog/scan.py:1765
 #, python-format
 msgid "Editing scan profile \"%s\""
 msgstr "Scanprofiel \"%s\" bewerken"
 
-#: dialog/scan.py:1822
+#: dialog/scan.py:1827
 msgid "Backend options"
 msgstr "Backend-opties"
 
-#: dialog/scan.py:1823
+#: dialog/scan.py:1828
 msgid "Frontend options"
 msgstr "Frontend-opties"
 
-#: dialog/scan.py:1840 dialog/scan.py:1863 tests/test_icon_buttons.py:169
+#: dialog/scan.py:1845 dialog/scan.py:1868 tests/test_icon_buttons.py:169
 #: tests/test_icon_buttons.py:170
 #, python-format
 msgid "Remove %(option)s from the profile"
 msgstr "Verwijder %(option)s uit het profiel"
 
-#: dialog/scan.py:1890
+#: dialog/scan.py:1895
 #, python-format
 msgid "Scanning page %(current)d of %(total)d"
 msgstr "Pagina %(current)d van %(total)d wordt gescand"
 
-#: dialog/scan.py:1894
+#: dialog/scan.py:1899
 #, python-format
 msgid "Scanning page %(current)d"
 msgstr "Pagina %(current)d scannen"
 
-#: dialog/tesseractparams.py:45
+#: dialog/tesseractparams.py:42
 msgid "Tesseract parameters"
 msgstr "Tesseract-parameters"
 
-#: dialog/tesseractparams.py:56
+#: dialog/tesseractparams.py:53
 msgid "Filter parameters"
 msgstr "Filterparameters"
 
-#: dialog/tesseractparams.py:70 postprocess_controls.py:697 tesseract.py:213
+#: dialog/tesseractparams.py:67 postprocess_controls.py:697 tesseract.py:213
 msgid "Default"
 msgstr "Standaard"
 
-#: dialog/tesseractparams.py:71
+#: dialog/tesseractparams.py:68
 msgid "Description"
 msgstr "Beschrijving"
 
-#: dialog/tesseractparams.py:96
+#: dialog/tesseractparams.py:90
 msgid "_Insert"
 msgstr "_Invoegen"
 
-#: dialog/tesseractparams.py:110
+#: dialog/tesseractparams.py:104
 msgid ""
 "The Tesseract parameter list is unavailable. OCR can still run with the "
 "parameters already entered."
@@ -1351,30 +1352,30 @@ msgstr ""
 "De Tesseract-parameterlijst is niet beschikbaar. OCR kan nog steeds worden "
 "uitgevoerd met de al ingevoerde parameters."
 
-#: dialog/tesseractparams.py:127
+#: dialog/tesseractparams.py:121
 #, python-format
 msgid "Set by the %(control)s control"
 msgstr "Ingesteld door het besturingselement %(control)s"
 
-#: dialog/tesseractparams.py:147
+#: dialog/tesseractparams.py:141
 msgid "No parameters match"
 msgstr "Er komen geen parameters overeen"
 
-#: docthread.py:1285
+#: docthread.py:1296
 #, python-format
 msgid "Error reading hOCR file %(path)s: %(error)s"
 msgstr "Fout bij het lezen van hOCR-bestand %(path)s: %(error)s"
 
-#: docthread.py:1293
+#: docthread.py:1304
 #, python-format
 msgid "Error parsing hOCR file %(path)s: %(error)s"
 msgstr "Fout bij het parseren van hOCR-bestand %(path)s: %(error)s"
 
-#: docthread.py:1299
+#: docthread.py:1310
 msgid "The file contains no hOCR pages."
 msgstr "Het bestand bevat geen hOCR-pagina's."
 
-#: docthread.py:1312
+#: docthread.py:1323
 #, python-format
 msgid ""
 "The hOCR file contains %(found)i pages, but %(expected)i pages are selected."
@@ -1382,17 +1383,17 @@ msgstr ""
 "Het hOCR-bestand bevat %(found)i pagina's, maar %(expected)i pagina's zijn "
 "geselecteerd."
 
-#: docthread.py:1322
+#: docthread.py:1333
 #, python-format
 msgid "Checking hOCR page %(current)i of %(total)i"
 msgstr "hOCR-pagina %(current)i van %(total)i controleren"
 
-#: docthread.py:1330
+#: docthread.py:1341
 #, python-format
 msgid "The hOCR page for page %(page)i has no page box."
 msgstr "De hOCR-pagina voor pagina %(page)i heeft geen paginavak."
 
-#: docthread.py:1342
+#: docthread.py:1353
 #, python-format
 msgid ""
 "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the"
@@ -1401,30 +1402,30 @@ msgstr ""
 "De hOCR-pagina voor pagina %(page)i is %(found_width)ix%(found_height)i, "
 "maar de pagina is %(width)ix%(height)i."
 
-#: docthread.py:1366
+#: docthread.py:1377
 msgid "No pages selected for hOCR import."
 msgstr "Geen pagina's geselecteerd voor hOCR-import."
 
-#: docthread.py:1385
+#: docthread.py:1396
 #, python-format
 msgid "Importing hOCR page %(current)i of %(total)i"
 msgstr "hOCR-pagina %(current)i van %(total)i importeren"
 
-#: docthread.py:1526
+#: docthread.py:1537
 #, python-format
 msgid "Analysing page %(current)i of %(total)i"
 msgstr "Pagina %(current)i van %(total)i wordt geanalyseerd"
 
-#: docthread.py:1837
+#: docthread.py:1848
 msgid "No tesseract language specified"
 msgstr "Geen tesseract-taal opgegeven"
 
-#: docthread.py:1869
+#: docthread.py:1880
 #, python-format
 msgid "Failed to initialise OCR with the %(mode)s engine mode: %(error)s"
 msgstr "OCR initialiseren met de engine-modus %(mode)s is mislukt: %(error)s"
 
-#: docthread.py:1881 postprocess_controls.py:605
+#: docthread.py:1892 postprocess_controls.py:605
 #, python-format
 msgid "Unknown Tesseract option: %(variable)s"
 msgstr "Onbekende Tesseract-optie: %(variable)s"
@@ -1440,23 +1441,23 @@ msgstr ""
 "Fout: een bestand met meerdere pagina's tegelijk met een ander bestand "
 "importeren."
 
-#: edit_menu_mixins.py:60 app.ui:107 app.ui:218
+#: edit_menu_mixins.py:61 app.ui:80
 msgid "Properties"
 msgstr "Eigenschappen"
 
-#: edit_menu_mixins.py:72 edit_menu_mixins.py:82
+#: edit_menu_mixins.py:73 edit_menu_mixins.py:83
 msgid "dpi"
 msgstr "dpi"
 
-#: edit_menu_mixins.py:377
+#: edit_menu_mixins.py:378
 msgid "Invalid regex. Try without special characters such as '*'"
 msgstr "Ongeldige regex. Probeer het zonder speciale tekens zoals '*'."
 
-#: edit_menu_mixins.py:409
+#: edit_menu_mixins.py:410
 msgid "Changes will only take effect after restarting scantpaper."
 msgstr "Wijzigingen worden pas van kracht na het herstarten van scantpaper."
 
-#: edit_menu_mixins.py:411
+#: edit_menu_mixins.py:412
 msgid "Restart scantpaper now?"
 msgstr "Scantpaper nu herstarten?"
 
@@ -1722,7 +1723,7 @@ msgstr "Correcties accepteren"
 msgid "Cancel corrections"
 msgstr "Correcties annuleren"
 
-#: layer.py:264 app.ui:287 menu.ui:61
+#: layer.py:264 app.ui:246 menu.ui:61
 msgid "_Copy"
 msgstr "_Kopiëren"
 
@@ -1848,7 +1849,7 @@ msgstr ""
 "alleen van invloed op de afbeelding die aan de OCR-engine wordt doorgegeven,"
 " en niet op de opgeslagen afbeelding."
 
-#: postprocess_controls.py:520 tools_menu_mixins.py:123
+#: postprocess_controls.py:520 tools_menu_mixins.py:132
 msgid ""
 "Pixels that differ from the paper colour by more than this percentage are "
 "rendered black. Higher values only keep stronger marks."
@@ -1976,28 +1977,28 @@ msgstr "Proces %(current)i van %(total)i (%(process)s)"
 msgid "Process %(current)i of %(total)i"
 msgstr "Proces %(current)i van %(total)i"
 
-#: savethread.py:213
+#: savethread.py:216
 msgid "Processing PDF"
 msgstr "PDF verwerken"
 
-#: savethread.py:286
+#: savethread.py:289
 msgid "Embedding text layer"
 msgstr "Tekstlaag insluiten"
 
-#: savethread.py:344
+#: savethread.py:347
 msgid "Setting up PDF"
 msgstr "PDF instellen"
 
-#: savethread.py:412 tests/test_savethread.py:1836
+#: savethread.py:415 tests/test_savethread.py:2101
 msgid "Converting to JBIG2"
 msgstr "Bezig met converteren naar JBIG2"
 
-#: savethread.py:450 savethread.py:627
+#: savethread.py:453 savethread.py:630
 #, python-format
 msgid "Writing page %(current)i of %(total)i"
 msgstr "Pagina %(current)i van %(total)i wordt geschreven"
 
-#: savethread.py:510
+#: savethread.py:513
 #, python-format
 msgid ""
 "The estimated PDF size (%.1f GiB) exceeds 2 GiB. Please save fewer pages."
@@ -2005,38 +2006,53 @@ msgstr ""
 "De geschatte PDF-grootte (%.1f GiB) overschrijdt 2 GiB.  Sla alstublieft "
 "minder pagina's op."
 
-#: savethread.py:533 tests/test_savethread.py:1613
+#: savethread.py:536 tests/test_savethread.py:1878
 msgid "Writing PDF"
 msgstr "PDF schrijven"
 
-#: savethread.py:583
+#: savethread.py:586
 msgid "Converting to PS"
 msgstr "Bezig met converteren naar PS"
 
-#: savethread.py:596
+#: savethread.py:599
 #, python-format
 msgid "Error converting PDF to PS: %s"
 msgstr "Fout bij het converteren van PDF naar PS: %s"
 
-#: savethread.py:640
+#: savethread.py:644
 msgid "Merging DjVu"
 msgstr "DjVu samenvoegen"
 
-#: savethread.py:647
+#: savethread.py:651
 #, python-format
 msgid "Error merging DjVu: %s"
 msgstr "Fout bij het samenvoegen van DjVu: %s"
 
+#: savethread.py:670
+#, python-format
+msgid "Error adding the text layer to the DjVu: %(detail)s"
+msgstr "Fout bij het toevoegen van de tekstlaag aan de DjVu: %(detail)s"
+
+#: savethread.py:677
+#, python-format
+msgid "Error adding the annotation layer to the DjVu: %(detail)s"
+msgstr "Fout bij het toevoegen van de annotatielaag aan de DjVu: %(detail)s"
+
 #: savethread.py:741
+#, python-format
+msgid "Error adding the metadata to the DjVu: %(detail)s"
+msgstr "Fout bij het toevoegen van de metadata aan de DjVu: %(detail)s"
+
+#: savethread.py:786
 #, python-format
 msgid "Error converting TIFF to PS: %s"
 msgstr "Fout bij het converteren van TIFF naar PS: %s"
 
-#: savethread.py:889
+#: savethread.py:934
 msgid "Error copying page"
 msgstr "Fout bij kopieren pagina"
 
-#: savethread.py:960 tools_menu_mixins.py:907
+#: savethread.py:1005 tools_menu_mixins.py:916
 #, python-format
 msgid ""
 "Batch mode cannot be used with '%(tool)s' because it uses %(variable)s. Run "
@@ -2045,7 +2061,7 @@ msgstr ""
 "De batchmodus kan niet worden gebruikt met '%(tool)s' omdat het %(variable)s"
 " gebruikt. Voer het in plaats daarvan één pagina tegelijk uit."
 
-#: savethread.py:1021
+#: savethread.py:1066
 msgid ""
 "No pages were modified. If the tool was already running (for example GIMP), "
 "it may have opened the images in the existing instance."
@@ -2054,31 +2070,31 @@ msgstr ""
 "(bijvoorbeeld GIMP), heeft het de afbeeldingen mogelijk in de bestaande "
 "instantie geopend."
 
-#: savethread.py:1030
+#: savethread.py:1075
 #, python-format
 msgid "'%(tool)s' failed with status %(status)s."
 msgstr "'%(tool)s' is mislukt met status %(status)s."
 
-#: savethread.py:1036
+#: savethread.py:1081
 #, python-format
 msgid "Error running '%(tool)s': %(error)s."
 msgstr "Fout bij het uitvoeren van '%(tool)s': %(error)s."
 
-#: savethread.py:1316
+#: savethread.py:1379
 #, python-format
 msgid "Error prepending PDF: %s"
 msgstr "Fout bij het voorvoegen van PDF: %s"
 
-#: savethread.py:1324
+#: savethread.py:1387
 #, python-format
 msgid "Error appending PDF: %s"
 msgstr "Fout bij het toevoegen van PDF: %s"
 
-#: savethread.py:1333
+#: savethread.py:1396
 msgid "Error creating backup of PDF"
 msgstr "Fout bij het maken van een back-up van PDF"
 
-#: savethread.py:1407
+#: savethread.py:1470
 #, python-format
 msgid "Error encrypting PDF: %s"
 msgstr "Fout bij versleutelen van PDF: %s"
@@ -2152,7 +2168,7 @@ msgid "Process scanned images with user-defined tool"
 msgstr ""
 "Verwerk gescande afbeeldingen met door de gebruiker gedefinieerde tool"
 
-#: session_mixins.py:84
+#: session_mixins.py:85
 #, python-format
 msgid ""
 "Warning: unable to use %(configured)s for temporary storage. Defaulting to "
@@ -2161,27 +2177,27 @@ msgstr ""
 "Waarschuwing: %(configured)s kan niet voor tijdelijke opslag worden "
 "gebruikt. In plaats daarvan wordt standaard %(default)s gebruikt."
 
-#: session_mixins.py:163
+#: session_mixins.py:164
 msgid "No crashed sessions found."
 msgstr "Geen gecrashte sessies gevonden."
 
-#: session_mixins.py:169
+#: session_mixins.py:170
 msgid "Crashed sessions"
 msgstr "Gecrashte sessies"
 
-#: session_mixins.py:174
+#: session_mixins.py:175
 msgid "_Discard"
 msgstr "_Verwerpen"
 
-#: session_mixins.py:175
+#: session_mixins.py:176
 msgid "_Restore"
 msgstr "_Herstellen"
 
-#: session_mixins.py:178
+#: session_mixins.py:179
 msgid "Restore or discard a crashed session"
 msgstr "Herstellen of verwerpen van een gecrashte sessie"
 
-#: session_mixins.py:207
+#: session_mixins.py:208
 msgid ""
 "Some pages have not been saved.\n"
 "Do you really want to restore a crashed session?"
@@ -2189,51 +2205,51 @@ msgstr ""
 "Sommige pagina's zijn niet opgeslagen.\n"
 "Wilt u echt een gecrashte sessie herstellen?"
 
-#: session_mixins.py:242
+#: session_mixins.py:243
 msgid "Restore file"
 msgstr "Bestand herstellen"
 
-#: session_mixins.py:258
+#: session_mixins.py:259
 #, python-format
 msgid "Discard %(count)d crashed session?"
 msgid_plural "Discard %(count)d crashed sessions?"
 msgstr[0] "Verwijder %(count)d gecrashte sessie?"
 msgstr[1] "Verwijder %(count)d gecrashte sessies?"
 
-#: session_mixins.py:280
+#: session_mixins.py:281
 #, python-format
 msgid "Could not remove %(count)d crashed session."
 msgid_plural "Could not remove %(count)d crashed sessions."
 msgstr[0] "Kon %(count)d gecrashte sessie niet verwijderen."
 msgstr[1] "Kon %(count)d gecrashte sessies niet verwijderen."
 
-#: session_mixins.py:301
+#: session_mixins.py:302
 msgid "GraphicsMagick is being used in ImageMagick compatibility mode."
 msgstr ""
 "GraphicsMagick wordt gebruikt in de ImageMagick-compatibiliteitsmodus."
 
-#: session_mixins.py:303
+#: session_mixins.py:304
 msgid "Whilst this might work, it is not currently supported."
 msgstr "Hoewel dit zou kunnen werken, wordt het momenteel niet ondersteund."
 
-#: session_mixins.py:305
+#: session_mixins.py:306
 msgid "Please switch to ImageMagick in case of problems."
 msgstr "Schakel over naar ImageMagick in geval van problemen."
 
-#: session_mixins.py:318
+#: session_mixins.py:319
 msgid "Tesseract"
 msgstr "Tesseract"
 
-#: session_mixins.py:318
+#: session_mixins.py:319
 msgid "Process image with Tesseract."
 msgstr "Afbeelding verwerken met Tesseract."
 
-#: session_mixins.py:330
+#: session_mixins.py:331
 msgid "Finished scanning facing pages. Scan reverse pages?"
 msgstr ""
 "Klaar met scannen van tegenoverliggende pagina's. Achterzijden scannen?"
 
-#: session_mixins.py:333
+#: session_mixins.py:334
 #, fuzzy
 msgid "Finished scanning reverse pages. Scan facing pages?"
 msgstr "Klaar met het scannen van de achterkanten. De voorkanten scannen?"
@@ -2414,33 +2430,33 @@ msgid "If this is in error, please contact the scantpaper developers."
 msgstr ""
 "Als dit onjuist is, neem dan contact op met de scantpaper-ontwikkelaars."
 
-#: tests/test_savethread.py:1603
+#: tests/test_savethread.py:1868
 msgid "Writing page"
 msgstr "Schrijfpagina"
 
-#: tools_menu_mixins.py:106 tools_menu_mixins.py:365
+#: tools_menu_mixins.py:115 tools_menu_mixins.py:374
 msgid "Threshold"
 msgstr "Drempel"
 
-#: tools_menu_mixins.py:116
+#: tools_menu_mixins.py:125
 msgid "Ink strength"
 msgstr "Inktsterkte"
 
-#: tools_menu_mixins.py:157 tools_menu_mixins.py:223 tools_menu_mixins.py:293
-#: tools_menu_mixins.py:332 tools_menu_mixins.py:435 tools_menu_mixins.py:477
-#: tools_menu_mixins.py:600
+#: tools_menu_mixins.py:166 tools_menu_mixins.py:232 tools_menu_mixins.py:302
+#: tools_menu_mixins.py:341 tools_menu_mixins.py:444 tools_menu_mixins.py:486
+#: tools_menu_mixins.py:609
 msgid "_Apply"
 msgstr "_Toepassen"
 
-#: tools_menu_mixins.py:169
+#: tools_menu_mixins.py:178
 msgid "Reduce Colours"
 msgstr "Kleuren verminderen"
 
-#: tools_menu_mixins.py:177
+#: tools_menu_mixins.py:186
 msgid "Colours"
 msgstr "Kleuren"
 
-#: tools_menu_mixins.py:183
+#: tools_menu_mixins.py:192
 msgid ""
 "Reduce each page to at most this many colours. Fewer colours make smaller "
 "PDFs; 2, 4 and 16 colours are the most efficient choices."
@@ -2448,129 +2464,129 @@ msgstr ""
 "Beperk elke pagina tot maximaal dit aantal kleuren. Minder kleuren maken "
 "kleinere PDF's; 2, 4 en 16 kleuren zijn de meest efficiënte keuzes."
 
-#: tools_menu_mixins.py:235
+#: tools_menu_mixins.py:244
 msgid "Brightness / Contrast"
 msgstr "Helderheid / Contrast"
 
-#: tools_menu_mixins.py:246
+#: tools_menu_mixins.py:255
 msgid "Brightness"
 msgstr "Helderheid"
 
-#: tools_menu_mixins.py:257
+#: tools_menu_mixins.py:266
 msgid "Contrast"
 msgstr "Contrast"
 
-#: tools_menu_mixins.py:303
+#: tools_menu_mixins.py:312
 msgid "Negate"
 msgstr "Negatief"
 
-#: tools_menu_mixins.py:340
+#: tools_menu_mixins.py:349
 msgid "Unsharp mask"
 msgstr "Onscherp masker"
 
-#: tools_menu_mixins.py:351
+#: tools_menu_mixins.py:360
 msgid "Radius"
 msgstr "Radius"
 
-#: tools_menu_mixins.py:355
+#: tools_menu_mixins.py:364
 msgid "Blur Radius."
 msgstr "Vervagingsradius"
 
-#: tools_menu_mixins.py:358
+#: tools_menu_mixins.py:367
 msgid "Percentage"
 msgstr "Percentage"
 
-#: tools_menu_mixins.py:362
+#: tools_menu_mixins.py:371
 msgid "Unsharp strength, in percent."
 msgstr "Onscherptesterkte, in procent."
 
-#: tools_menu_mixins.py:370
+#: tools_menu_mixins.py:379
 msgid ""
 "Threshold controls the minimum brightness change that will be sharpened."
 msgstr ""
 "Drempel bepaalt de minimale helderheidsverandering die wordt verscherpt."
 
-#: tools_menu_mixins.py:526
+#: tools_menu_mixins.py:535
 msgid "Split"
 msgstr "Splitsen"
 
-#: tools_menu_mixins.py:535
+#: tools_menu_mixins.py:544
 msgid "Direction"
 msgstr "Richting"
 
-#: tools_menu_mixins.py:540
+#: tools_menu_mixins.py:549
 msgid "Vertically"
 msgstr "Verticaal"
 
-#: tools_menu_mixins.py:541
+#: tools_menu_mixins.py:550
 msgid "Split the page vertically into left and right pages."
 msgstr "Splits de pagina verticaal in linker- en rechterpagina's."
 
-#: tools_menu_mixins.py:545
+#: tools_menu_mixins.py:554
 msgid "Horizontally"
 msgstr "Horizontaal"
 
-#: tools_menu_mixins.py:546
+#: tools_menu_mixins.py:555
 msgid "Split the page horizontally into top and bottom pages."
 msgstr "Splits de pagina horizontaal in boven- en onderpagina's."
 
-#: tools_menu_mixins.py:569
+#: tools_menu_mixins.py:578
 msgid "Position"
 msgstr "Positie"
 
-#: tools_menu_mixins.py:672
+#: tools_menu_mixins.py:681
 msgid "unpaper"
 msgstr "unpaper"
 
-#: tools_menu_mixins.py:731
+#: tools_menu_mixins.py:740
 msgid "OCR"
 msgstr "Tekstherkenning (OCR)"
 
-#: tools_menu_mixins.py:844
+#: tools_menu_mixins.py:853
 msgid "User-defined tools"
 msgstr "Door gebruiker aangemaakte hulpmiddelen"
 
-#: tools_menu_mixins.py:853
+#: tools_menu_mixins.py:862
 msgid "Selected tool"
 msgstr "Geselecteerd gereedschap"
 
-#: tools_menu_mixins.py:857
+#: tools_menu_mixins.py:866
 msgid "Process selected pages at once"
 msgstr "Verwerk geselecteerde pagina's in één keer"
 
-#: tools_menu_mixins.py:958 app.ui:125
+#: tools_menu_mixins.py:967
 msgid "Email as PDF"
 msgstr "Email als PDF"
 
-#: tools_menu_mixins.py:1037
+#: tools_menu_mixins.py:1046
 msgid "Error creating email"
 msgstr "Fout bij het aanmaken van e-mail"
 
-#: tools_menu_mixins.py:1093
+#: tools_menu_mixins.py:1102
 msgid "To aid the scan-to-PDF process"
 msgstr "Ten behoeve van het scan-naar-PDF proces"
 
-#: tools_menu_mixins.py:1094
+#: tools_menu_mixins.py:1103
 msgid "Copyright 2006--2026 Jeffrey Ratcliffe"
 msgstr "Auteursrecht 2006--2026 Jeffrey Ratcliffe"
 
-#: unpaper.py:40
+#: unpaper.py:41
 msgid "Layout"
 msgstr "Vormgeving"
 
-#: unpaper.py:43
+#: unpaper.py:44
 msgid "Single"
 msgstr "Enkel"
 
-#: unpaper.py:45
+#: unpaper.py:46
 msgid "One page per sheet, oriented upwards without rotation."
 msgstr "1 Pagina per blad, naar de bovenkant georienteerd zonder rotatie."
 
-#: unpaper.py:49
+#: unpaper.py:50
 msgid "Double"
 msgstr "Dubbel"
 
-#: unpaper.py:51
+#: unpaper.py:52
 msgid ""
 "Two pages per sheet, landscape orientation (one page on the left half, one "
 "page on the right half)."
@@ -2578,113 +2594,113 @@ msgstr ""
 "2 Pagina's per blad, liggend georienteerd (1 Pagina op de linkerkant en 1 "
 "Pagina op de rechterkant)"
 
-#: unpaper.py:60
+#: unpaper.py:61
 msgid "# Output pages"
 msgstr "# Aantal pagina's"
 
-#: unpaper.py:61
+#: unpaper.py:62
 msgid "Number of pages to output."
 msgstr "Aantal te exporteren pagina's"
 
-#: unpaper.py:69
+#: unpaper.py:70
 msgid "Writing system"
 msgstr "Schriftsysteem"
 
-#: unpaper.py:72
+#: unpaper.py:73
 msgid "Left-to-right"
 msgstr "Van links naar rechts"
 
-#: unpaper.py:74
+#: unpaper.py:75
 msgid "Most writings systems, e.g. Latin, Greek, Cyrillic."
 msgstr "De meeste schrijfsystemen, bijv. Latijns, Grieks, Cyrillisch."
 
-#: unpaper.py:78
+#: unpaper.py:79
 msgid "Right-to-left"
 msgstr "Van rechts naar links"
 
-#: unpaper.py:79
+#: unpaper.py:80
 msgid "Scripts like Arabic or Hebrew."
 msgstr "Schriften zoals Arabisch of Hebreeuws."
 
-#: unpaper.py:87
+#: unpaper.py:88
 msgid "No deskew"
 msgstr "Niet rechtzetten"
 
-#: unpaper.py:88
+#: unpaper.py:89
 msgid "Disable deskewing."
 msgstr "rechtzetten uitschakelen"
 
-#: unpaper.py:93
+#: unpaper.py:94
 msgid "No mask scan"
 msgstr "Geen scan masker"
 
-#: unpaper.py:94
+#: unpaper.py:95
 msgid "Disable mask detection."
 msgstr "Maskerdetectie uitschakelen"
 
-#: unpaper.py:99
+#: unpaper.py:100
 msgid "No mask centering"
 msgstr "Geen maskercentrering"
 
-#: unpaper.py:100
+#: unpaper.py:101
 msgid "Disable mask centering."
 msgstr "Schakel maskercentrering uit."
 
-#: unpaper.py:105
+#: unpaper.py:106
 msgid "No black filter"
 msgstr "Geen zwart filter"
 
-#: unpaper.py:106
+#: unpaper.py:107
 msgid "Disable black area scan."
 msgstr "Zwartgebied scan uitschakelen"
 
-#: unpaper.py:111
+#: unpaper.py:112
 msgid "No gray filter"
 msgstr "Geen grijsfilter"
 
-#: unpaper.py:112
+#: unpaper.py:113
 msgid "Disable gray area scan."
 msgstr "Grijsgebied scan uitschakelen"
 
-#: unpaper.py:117
+#: unpaper.py:118
 msgid "No noise filter"
 msgstr "Geen ruisfilter"
 
-#: unpaper.py:118
+#: unpaper.py:119
 msgid "Disable noise filter."
 msgstr "Ruisfilter uitschakelen"
 
-#: unpaper.py:123
+#: unpaper.py:124
 msgid "No blur filter"
 msgstr "Geen blurfilter"
 
-#: unpaper.py:124
+#: unpaper.py:125
 msgid "Disable blur filter."
 msgstr "Blurfilter uitschakelen"
 
-#: unpaper.py:129
+#: unpaper.py:130
 msgid "No border scan"
 msgstr "Scannen zonder kantlijn"
 
-#: unpaper.py:130
+#: unpaper.py:131
 msgid "Disable border scanning."
 msgstr "Scannen van rand uitschakelen"
 
-#: unpaper.py:135
+#: unpaper.py:136
 msgid "No border align"
 msgstr "Geen kantlijn uitlijning"
 
-#: unpaper.py:137
+#: unpaper.py:138
 msgid "Disable aligning of the area detected by border scanning."
 msgstr ""
 "Uitlijning van het gebied welke door de kantlijnscanning is gedetecteerd "
 "uitschakelen"
 
-#: unpaper.py:143
+#: unpaper.py:144
 msgid "Deskew to edge"
 msgstr "Rechtzetten aan rand"
 
-#: unpaper.py:145
+#: unpaper.py:146
 msgid ""
 "Edges from which to scan for rotation. Each edge of a mask can be used to "
 "detect the mask's rotation. If multiple edges are specified, the average "
@@ -2696,93 +2712,93 @@ msgstr ""
 "randen zijn aangegeven, zal de gemiddelde waarde gebruikt worden, tenzij de "
 "statistische deviatie de --deskew-scan-deviation overschrijdt."
 
-#: unpaper.py:154
+#: unpaper.py:155
 msgid "Use 'left' for scanning from the left edge."
 msgstr "Gebruik 'Links' om te scannen vanaf de linkerzijde"
 
-#: unpaper.py:159
+#: unpaper.py:160
 msgid "Use 'top' for scanning from the top edge."
 msgstr "Gebruik 'Bovenzijde' om te scannen vanaf de bovenzijde"
 
-#: unpaper.py:163 unpaper.py:191
+#: unpaper.py:164 unpaper.py:192
 msgid "Right"
 msgstr "Rechts"
 
-#: unpaper.py:164
+#: unpaper.py:165
 msgid "Use 'right' for scanning from the right edge."
 msgstr "Gebruik 'Rechts' om te scannen vanaf de bovenzijde."
 
-#: unpaper.py:168 unpaper.py:196
+#: unpaper.py:169 unpaper.py:197
 msgid "Bottom"
 msgstr "Onderzijde"
 
-#: unpaper.py:169
+#: unpaper.py:170
 msgid "Use 'bottom' for scanning from the bottom."
 msgstr "Gebruik 'Onderzijde' om te scannen vanaf de bodemzijde."
 
-#: unpaper.py:176
+#: unpaper.py:177
 msgid "Align to edge"
 msgstr "Lijn uit tot rand"
 
-#: unpaper.py:177
+#: unpaper.py:178
 msgid "Edge to which to align the page."
 msgstr "Rand om de pagina uit te lijnen"
 
-#: unpaper.py:182
+#: unpaper.py:183
 msgid "Use 'left' to align to the left edge."
 msgstr "Gebruik 'Links' om vanaf de linkerzijde uit te lijnen."
 
-#: unpaper.py:187
+#: unpaper.py:188
 msgid "Use 'top' to align to the top edge."
 msgstr "Gebruik 'Bovenzijde' om vanaf de bovenzijde uit te lijnen."
 
-#: unpaper.py:192
+#: unpaper.py:193
 msgid "Use 'right' to align to the right edge."
 msgstr "Gebruik 'Rechts' om vanaf de rechterzijde uit te lijnen."
 
-#: unpaper.py:197
+#: unpaper.py:198
 msgid "Use 'bottom' to align to the bottom."
 msgstr "Gebruik 'Onderzijde' om vanaf de onderzijde uit te lijnen."
 
-#: unpaper.py:203
+#: unpaper.py:204
 msgid "Border margin"
 msgstr "Marge van de rand"
 
-#: unpaper.py:207
+#: unpaper.py:208
 msgid "Vertical margin"
 msgstr "Verticale marge"
 
-#: unpaper.py:209
+#: unpaper.py:210
 msgid ""
 "Vertical distance to keep from the sheet edge when aligning a border area."
 msgstr ""
 "De te behouden verticale afstand vanaf de bladrand, wanneer een randgebied "
 "wordt uitgelijnd."
 
-#: unpaper.py:219
+#: unpaper.py:220
 msgid "Horizontal margin"
 msgstr "Horizontale marge"
 
-#: unpaper.py:221
+#: unpaper.py:222
 msgid ""
 "Horizontal distance to keep from the sheet edge when aligning a border area."
 msgstr ""
 "De te behouden horizontale afstand vanaf de bladrand, wanneer een randgebied"
 " wordt uitgelijnd."
 
-#: unpaper.py:233
+#: unpaper.py:234
 msgid "White threshold"
 msgstr "Witdrempel"
 
-#: unpaper.py:235
+#: unpaper.py:236
 msgid "Brightness ratio above which a pixel is considered white."
 msgstr "Grenswaarde waarboven een beeldpunt als wit gezien zal worden."
 
-#: unpaper.py:245
+#: unpaper.py:246
 msgid "Black threshold"
 msgstr "Zwartdrempel"
 
-#: unpaper.py:247
+#: unpaper.py:248
 msgid ""
 "Brightness ratio below which a pixel is considered black (non-gray). This is"
 " used by the gray-filter. This value is also used when converting a "
@@ -2792,373 +2808,402 @@ msgstr ""
 "gebruikt door de grijs filter. Deze waarde wordt ook gebruikt om een grijs "
 "afbeelding naar zwart-wit om te zetten."
 
-#: unpaper.py:373
+#: unpaper.py:374
 msgid "Deskew"
 msgstr "Rechtzetten"
 
-#: unpaper.py:377
+#: unpaper.py:378
 msgid "Border"
 msgstr "Kader"
 
-#: unpaper.py:388
+#: unpaper.py:389
 msgid "Filters"
 msgstr "Filters"
 
-#: app.ui:11
-msgid "Pan"
-msgstr "Pan"
-
-#: app.ui:18
-msgid "Select"
-msgstr "Selecteren"
-
-#: app.ui:25
-msgid "Select & pan"
-msgstr "Selecteren & pannen"
-
-#: app.ui:35
-msgid "Zoom 100%"
-msgstr "Zoom 100%"
-
-#: app.ui:40 app.ui:712
-msgid "Zoom to fit"
-msgstr "Passend venster"
-
-#: app.ui:45 app.ui:722
-msgid "Zoom in"
-msgstr "Inzoomen"
-
-#: app.ui:50 app.ui:732
-msgid "Zoom out"
-msgstr "Uitzoomen"
-
-#: app.ui:58 app.ui:161 app.ui:427 app.ui:765 menu.ui:143
-msgid "Rotate 90° clockwise"
-msgstr "Roteren 90 klok mee"
-
-#: app.ui:63 app.ui:166 app.ui:431 app.ui:755 menu.ui:147
-msgid "Rotate 180°"
-msgstr "Roteren 180"
-
-#: app.ui:68 app.ui:171 app.ui:435 app.ui:745 menu.ui:151
-msgid "Rotate 90° anticlockwise"
-msgstr "Roteren 90 tegen klok in"
-
-#: app.ui:84 app.ui:187
-msgid "Cut"
-msgstr "Knippen"
-
-#: app.ui:89 app.ui:192
-msgid "Copy"
-msgstr "Kopiëren"
-
-#: app.ui:94 app.ui:197
-msgid "Paste"
-msgstr "Plakken"
-
-#: app.ui:130 app.ui:564
-msgid "Print"
-msgstr "Printen"
-
-#: app.ui:138
-msgid "Select All"
-msgstr "Alles selecteren"
-
-#: app.ui:143
-msgid "Select Odd"
-msgstr "Selecteer oneven"
-
-#: app.ui:148
-msgid "Select Even"
-msgstr "Selecteer even"
-
-#: app.ui:153
-msgid "Invert selection"
-msgstr "Selectie omkeren"
-
-#: app.ui:210
-msgid "Clear OCR"
-msgstr "OCR wissen"
-
-#: app.ui:226 menu.ui:6
-msgid "_File"
-msgstr "_Bestand"
-
-#: app.ui:230 menu.ui:9
-msgid "_New"
-msgstr "_Nieuw"
-
-#: app.ui:234 menu.ui:14
-msgid "_Open"
-msgstr "_Openen"
-
-#: app.ui:238
-msgid "Open c_rashed session"
-msgstr "Gec_rashte sessie openen"
-
-#: app.ui:242
-msgid "Import _hOCR…"
-msgstr "Importeren _hOCR…"
-
-#: app.ui:246 menu.ui:19
-msgid "S_can"
-msgstr "S_cannen"
-
-#: app.ui:254 menu.ui:29
-msgid "_Email as PDF"
-msgstr "_Email als PDF"
-
-#: app.ui:258 menu.ui:34
-msgid "_Print"
-msgstr "_Printen"
-
-#: app.ui:264 menu.ui:39
-msgid "_Quit"
-msgstr "_Afsluiten"
-
-#: app.ui:269 menu.ui:46
-msgid "_Edit"
-msgstr "_Bewerken"
-
-#: app.ui:273 menu.ui:49
-msgid "_Undo"
-msgstr "_Ongedaan maken"
-
-#: app.ui:277 menu.ui:53
-msgid "_Redo"
-msgstr "_Opnieuw doen"
-
-#: app.ui:283 menu.ui:57
-msgid "Cu_t"
-msgstr "K_nippen"
-
-#: app.ui:291 menu.ui:65
-msgid "_Paste"
-msgstr "_Plakken"
-
-#: app.ui:299 app.ui:361 menu.ui:73
-msgid "_Select"
-msgstr "_Selecteren"
-
-#: app.ui:302 menu.ui:76
-msgid "_All"
-msgstr "_Alle"
-
-#: app.ui:306 menu.ui:80
-msgid "_Odd"
-msgstr "_Oneven"
-
-#: app.ui:310 menu.ui:84
-msgid "_Even"
-msgstr "_Even"
-
-#: app.ui:314 menu.ui:88
-msgid "_Invert"
-msgstr "_Omkeren"
-
-#: app.ui:318 menu.ui:92
-msgid "_Blank"
-msgstr "_Leeg"
-
-#: app.ui:322 menu.ui:96
-msgid "_Dark"
-msgstr "_Donker"
-
-#: app.ui:326 menu.ui:100
-msgid "_Modified"
-msgstr "_Aangepast"
-
-#: app.ui:330 menu.ui:104
-msgid "_No OCR"
-msgstr "Gee_n OCR"
-
-#: app.ui:336 menu.ui:108
-msgid "_Clear OCR"
-msgstr "OCR _wissen"
-
-#: app.ui:342 menu.ui:114
-msgid "Propert_ies"
-msgstr "E_igenschappen"
-
-#: app.ui:348 menu.ui:118
-msgid "Prefere_nces"
-msgstr "Voorkeure_n"
-
-#: app.ui:353 menu.ui:124
-msgid "_View"
-msgstr "_Bekijken"
-
-#: app.ui:356
+#: app.ui:7 app.ui:315
 msgid "_Pan"
 msgstr "_Pan"
 
-#: app.ui:366
-msgid "_Select & pan"
-msgstr "_Selecteren & pannen"
+#: app.ui:12 app.ui:258 app.ui:320 menu.ui:73
+msgid "_Select"
+msgstr "_Selecteren"
 
-#: app.ui:374
-msgid "_Clear image selection"
-msgstr "_Afbeeldingsselectie wissen"
+#: app.ui:17
+msgid "Select & p_an"
+msgstr "Selecteer & p_an"
 
-#: app.ui:379
-msgid "_Tabbed"
-msgstr "_Tabbladen"
-
-#: app.ui:384
-msgid "_Split horizontally"
-msgstr "Horizontaal _splitsen"
-
-#: app.ui:389
-msgid "_Split vertically"
-msgstr "_Verticaal splitsen"
-
-#: app.ui:396
-msgid "Edit text layer"
-msgstr "Tekstlaag bewerken"
-
-#: app.ui:401
-msgid "Edit annotations"
-msgstr "Annotaties bewerken"
-
-#: app.ui:409 menu.ui:127
+#: app.ui:24 app.ui:368 menu.ui:127
 msgid "Zoom _100%"
 msgstr "_Originele grootte"
 
-#: app.ui:413 menu.ui:131
+#: app.ui:28 app.ui:372 menu.ui:131
 msgid "Zoom to _fit"
 msgstr "Passend _venster"
 
-#: app.ui:417 menu.ui:135
+#: app.ui:32 app.ui:376 menu.ui:135
 msgid "Zoom _in"
 msgstr "_Inzoomen"
 
-#: app.ui:421 menu.ui:139
+#: app.ui:36 app.ui:380 menu.ui:139
 msgid "Zoom _out"
 msgstr "Uitz_oomen"
 
-#: app.ui:440 menu.ui:157
-msgid "_Tools"
-msgstr "Ex_tra"
+#: app.ui:42 app.ui:120 app.ui:386 app.ui:724 menu.ui:143
+msgid "Rotate 90° clockwise"
+msgstr "Roteren 90 klok mee"
 
-#: app.ui:444 menu.ui:160
-msgid "_Threshold"
-msgstr "_Grenswaarde"
+#: app.ui:46 app.ui:124 app.ui:390 app.ui:714 menu.ui:147
+msgid "Rotate 180°"
+msgstr "Roteren 180"
 
-#: app.ui:448
-msgid "_Reduce Colours"
-msgstr "_Kleuren verminderen"
+#: app.ui:50 app.ui:128 app.ui:394 app.ui:704 menu.ui:151
+msgid "Rotate 90° anticlockwise"
+msgstr "Roteren 90 tegen klok in"
 
-#: app.ui:452 menu.ui:164
-msgid "_Brightness / Contrast"
-msgstr "_Helderheid / Contrast"
-
-#: app.ui:456 menu.ui:168
-msgid "_Negate"
-msgstr "Negatief"
-
-#: app.ui:460 menu.ui:172
-msgid "_Unsharp Mask"
-msgstr "_Onscherp masker"
-
-#: app.ui:464 menu.ui:176
+#: app.ui:56 app.ui:134 app.ui:423 menu.ui:176
 msgid "_Crop"
 msgstr "_Bijsnijden"
 
-#: app.ui:470 menu.ui:180
+#: app.ui:62 app.ui:140
+msgid "C_ut"
+msgstr "K_nippen"
+
+#: app.ui:66 app.ui:144
+msgid "Cop_y"
+msgstr "Kop_iëren"
+
+#: app.ui:70 app.ui:148
+#| msgid "Select Even"
+msgid "Pas_te"
+msgstr "Pla_kken"
+
+#: app.ui:92 app.ui:213 menu.ui:29
+msgid "_Email as PDF"
+msgstr "_Email als PDF"
+
+#: app.ui:96 app.ui:217 menu.ui:34
+msgid "_Print"
+msgstr "_Printen"
+
+#: app.ui:102
+msgid "Select _All"
+msgstr "_Alles selecteren"
+
+#: app.ui:106
+msgid "Select _Odd"
+msgstr "Selecteer _Oneven"
+
+#: app.ui:110
+msgid "Select E_ven"
+msgstr "Selecteer e_ven"
+
+#: app.ui:114
+msgid "_Invert selection"
+msgstr "_Selectie omkeren"
+
+#: app.ui:158
+msgid "Clea_r OCR"
+msgstr "OCR wisse_n"
+
+#: app.ui:164
+msgid "Propertie_s"
+msgstr "Eigen_schappen"
+
+#: app.ui:185 menu.ui:6
+msgid "_File"
+msgstr "_Bestand"
+
+#: app.ui:189 menu.ui:9
+msgid "_New"
+msgstr "_Nieuw"
+
+#: app.ui:193 menu.ui:14
+msgid "_Open"
+msgstr "_Openen"
+
+#: app.ui:197
+msgid "Open c_rashed session"
+msgstr "Gec_rashte sessie openen"
+
+#: app.ui:201
+msgid "Import _hOCR…"
+msgstr "Importeren _hOCR…"
+
+#: app.ui:205 menu.ui:19
+msgid "S_can"
+msgstr "S_cannen"
+
+#: app.ui:223 menu.ui:39
+msgid "_Quit"
+msgstr "_Afsluiten"
+
+#: app.ui:228 menu.ui:46
+msgid "_Edit"
+msgstr "_Bewerken"
+
+#: app.ui:232 menu.ui:49
+msgid "_Undo"
+msgstr "_Ongedaan maken"
+
+#: app.ui:236 menu.ui:53
+msgid "_Redo"
+msgstr "_Opnieuw doen"
+
+#: app.ui:242 menu.ui:57
+msgid "Cu_t"
+msgstr "K_nippen"
+
+#: app.ui:250 menu.ui:65
+msgid "_Paste"
+msgstr "_Plakken"
+
+#: app.ui:261 menu.ui:76
+msgid "_All"
+msgstr "_Alle"
+
+#: app.ui:265 menu.ui:80
+msgid "_Odd"
+msgstr "_Oneven"
+
+#: app.ui:269 menu.ui:84
+msgid "_Even"
+msgstr "_Even"
+
+#: app.ui:273 menu.ui:88
+msgid "_Invert"
+msgstr "_Omkeren"
+
+#: app.ui:277 menu.ui:92
+msgid "_Blank"
+msgstr "_Leeg"
+
+#: app.ui:281 menu.ui:96
+msgid "_Dark"
+msgstr "_Donker"
+
+#: app.ui:285 menu.ui:100
+msgid "_Modified"
+msgstr "_Aangepast"
+
+#: app.ui:289 menu.ui:104
+msgid "_No OCR"
+msgstr "Gee_n OCR"
+
+#: app.ui:295 menu.ui:108
+msgid "_Clear OCR"
+msgstr "OCR _wissen"
+
+#: app.ui:301 menu.ui:114
+msgid "Propert_ies"
+msgstr "E_igenschappen"
+
+#: app.ui:307 menu.ui:118
+msgid "Prefere_nces"
+msgstr "Voorkeure_n"
+
+#: app.ui:312 menu.ui:124
+msgid "_View"
+msgstr "_Bekijken"
+
+#: app.ui:325
+msgid "_Select & pan"
+msgstr "_Selecteren & pannen"
+
+#: app.ui:333
+msgid "_Clear image selection"
+msgstr "_Afbeeldingsselectie wissen"
+
+#: app.ui:338
+msgid "_Tabbed"
+msgstr "_Tabbladen"
+
+#: app.ui:343
+msgid "_Split horizontally"
+msgstr "Horizontaal _splitsen"
+
+#: app.ui:348
+msgid "_Split vertically"
+msgstr "_Verticaal splitsen"
+
+#: app.ui:355
+msgid "Edit text layer"
+msgstr "Tekstlaag bewerken"
+
+#: app.ui:360
+msgid "Edit annotations"
+msgstr "Annotaties bewerken"
+
+#: app.ui:399 menu.ui:157
+msgid "_Tools"
+msgstr "Ex_tra"
+
+#: app.ui:403 menu.ui:160
+msgid "_Threshold"
+msgstr "_Grenswaarde"
+
+#: app.ui:407
+msgid "_Reduce Colours"
+msgstr "_Kleuren verminderen"
+
+#: app.ui:411 menu.ui:164
+msgid "_Brightness / Contrast"
+msgstr "_Helderheid / Contrast"
+
+#: app.ui:415 menu.ui:168
+msgid "_Negate"
+msgstr "Negatief"
+
+#: app.ui:419 menu.ui:172
+msgid "_Unsharp Mask"
+msgstr "_Onscherp masker"
+
+#: app.ui:429 menu.ui:180
 msgid "_Clean up"
 msgstr "Ops_chonen"
 
-#: app.ui:474 menu.ui:184
+#: app.ui:433 menu.ui:184
 msgid "_Split"
 msgstr "_Splitsen"
 
-#: app.ui:478 menu.ui:188
+#: app.ui:437 menu.ui:188
 msgid "_OCR"
 msgstr "_OCR"
 
-#: app.ui:484 menu.ui:192
+#: app.ui:443 menu.ui:192
 msgid "U_ser-defined"
 msgstr "Door _gebruiker aangemaakt"
 
-#: app.ui:489 app.ui:492 menu.ui:198 menu.ui:201
+#: app.ui:448 app.ui:451 menu.ui:198 menu.ui:201
 msgid "_Help"
 msgstr "_Hulp"
 
-#: app.ui:496 menu.ui:205
+#: app.ui:455 menu.ui:205
 msgid "_About"
 msgstr "_Over"
 
-#: app.ui:514
+#: app.ui:473
 msgid "Clears all pages"
 msgstr "Wist alle paginas"
 
-#: app.ui:524
+#: app.ui:483
 msgid "Open images"
 msgstr "Afbeeldingen openen"
 
-#: app.ui:534
+#: app.ui:493
 msgid "Scan document"
 msgstr "Document scannen"
 
-#: app.ui:554
+#: app.ui:513
 msgid "Attach as PDF to a new email"
 msgstr "Voeg als PDF toe aan email"
 
-#: app.ui:577
+#: app.ui:523
+msgid "Print"
+msgstr "Printen"
+
+#: app.ui:536
 msgid "Undo"
 msgstr "Ongedaan maken"
 
-#: app.ui:587
+#: app.ui:546
 msgid "Redo"
 msgstr "Opnieuw doen"
 
-#: app.ui:600
+#: app.ui:559
 msgid "Cut selection"
 msgstr "Selectie knippen"
 
-#: app.ui:610
+#: app.ui:569
 msgid "Copy selection"
 msgstr "Selectie kopiëren"
 
-#: app.ui:620
+#: app.ui:579
 msgid "Paste selection"
 msgstr "Selectie plakken"
 
-#: app.ui:630
+#: app.ui:589
 msgid "Delete selected pages"
 msgstr "Geselecteerde paginas verwijderen"
 
-#: app.ui:643
+#: app.ui:602
 msgid "Select all pages"
 msgstr "Alle pagina's selecteren"
 
-#: app.ui:656
+#: app.ui:615
 msgid "Use the pan tool"
 msgstr "Gebruik het pan-gereedschap"
 
-#: app.ui:667
+#: app.ui:626
 msgid "Use the rectangular selection tool"
 msgstr "Gebruik het rechthoekig selectiegereedschap"
 
-#: app.ui:678
+#: app.ui:637
 msgid "Use the combined select and pan tool"
 msgstr "Gebruik de gecombineerde selectie- en pan-tool"
 
-#: app.ui:689
+#: app.ui:648
 msgid "Clear image selection"
 msgstr "Afbeeldingsselectie wissen"
 
-#: app.ui:702
+#: app.ui:661
 msgid "Zoom to 100%"
 msgstr "Zoom naar 100%"
 
-#: app.ui:778
+#: app.ui:671
+msgid "Zoom to fit"
+msgstr "Passend venster"
+
+#: app.ui:681
+msgid "Zoom in"
+msgstr "Inzoomen"
+
+#: app.ui:691
+msgid "Zoom out"
+msgstr "Uitzoomen"
+
+#: app.ui:737
 msgid "Crop selection"
 msgstr "Selectie bijsnijden"
 
-#: app.ui:791
+#: app.ui:750
 msgid "Quit"
 msgstr "Afsluiten"
+
+#~ msgid "Pan"
+#~ msgstr "Pan"
+
+#~ msgid "Select"
+#~ msgstr "Selecteren"
+
+#~ msgid "Select & pan"
+#~ msgstr "Selecteren & pannen"
+
+#~ msgid "Zoom 100%"
+#~ msgstr "Zoom 100%"
+
+#~ msgid "Cut"
+#~ msgstr "Knippen"
+
+#~ msgid "Copy"
+#~ msgstr "Kopiëren"
+
+#~ msgid "Paste"
+#~ msgstr "Plakken"
+
+#~ msgid "Select All"
+#~ msgstr "Alles selecteren"
+
+#~ msgid "Select Odd"
+#~ msgstr "Selecteer oneven"
+
+#~ msgid "Select Even"
+#~ msgstr "Selecteer even"
+
+#~ msgid "Invert selection"
+#~ msgstr "Selectie omkeren"
+
+#~ msgid "Clear OCR"
+#~ msgstr "OCR wissen"
 
 #, fuzzy, python-format
 #~ msgid "%dMb free in %s."

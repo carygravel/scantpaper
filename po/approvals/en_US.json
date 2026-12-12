@@ -11702,6 +11702,448 @@
       "deployment": "opencode/deepseek-v4.1-flash",
       "approval_date": "2026-12-05",
       "msgstr": "scantpaper can control regular or sheet-fed (ADF) scanners with SANE via libimage-sane-perl, scanimage or scanadf, and can scan multiple pages at once."
+    },
+    {
+      "language": "en_US",
+      "msgctxt": null,
+      "msgid": "C_ut",
+      "msgid_plural": null,
+      "translation_sha256": "f95f027e9b6e105ec4b95a37d22747029e4489e510725f16ce3bc475004c3a18",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "debian-inference/scaleway/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "debian-inference/scaleway/qwen3.8-27b",
+            "family": "qwen"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "qwen"
+          ]
+        },
+        "checks": {
+          "debian-inference/scaleway/deepseek-v4.1-flash": [],
+          "debian-inference/scaleway/qwen3.8-27b": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "ccbfea796376026670f2a4b6e75841d14b371a01abdb4dcbce1d3a38215290a5",
+      "model_release": "deepseek-flash/scaleway/deepseek-v4.1-flash@unknown-86906411",
+      "deployment": "debian-inference/scaleway/deepseek-v4.1-flash",
+      "approval_date": "2026-12-12",
+      "msgstr": "C_ut"
+    },
+    {
+      "language": "en_US",
+      "msgctxt": null,
+      "msgid": "Clea_r OCR",
+      "msgid_plural": null,
+      "translation_sha256": "cb7034428a38772069427269c01b3ffc1710fa37879a5426efe45b42ab6ba858",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "debian-inference/scaleway/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "debian-inference/scaleway/qwen3.8-27b",
+            "family": "qwen"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "qwen"
+          ]
+        },
+        "checks": {
+          "debian-inference/scaleway/deepseek-v4.1-flash": [],
+          "debian-inference/scaleway/qwen3.8-27b": []
+        },
+        "high_impact": true,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "a1a6abfbe42ccaa34699f64134fe7276f6eb0675316c9b8797cad86b20028808",
+      "model_release": "deepseek-flash/scaleway/deepseek-v4.1-flash@unknown-86906411",
+      "deployment": "debian-inference/scaleway/deepseek-v4.1-flash",
+      "approval_date": "2026-12-12",
+      "msgstr": "Clea_r OCR"
+    },
+    {
+      "language": "en_US",
+      "msgctxt": null,
+      "msgid": "Cop_y",
+      "msgid_plural": null,
+      "translation_sha256": "2a61b635427394c574e84d3c8f51c6828d80f95fb304d28663a04f34e104b128",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "debian-inference/scaleway/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "debian-inference/scaleway/qwen3.8-27b",
+            "family": "qwen"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "qwen"
+          ]
+        },
+        "checks": {
+          "debian-inference/scaleway/deepseek-v4.1-flash": [],
+          "debian-inference/scaleway/qwen3.8-27b": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "42fbeda9fbdd49b3a6399bac354653b3b7154d945154f5253297b666c5db577c",
+      "model_release": "deepseek-flash/scaleway/deepseek-v4.1-flash@unknown-86906411",
+      "deployment": "debian-inference/scaleway/deepseek-v4.1-flash",
+      "approval_date": "2026-12-12",
+      "msgstr": "Cop_y"
+    },
+    {
+      "language": "en_US",
+      "msgctxt": null,
+      "msgid": "Error adding the annotation layer to the DjVu: %(detail)s",
+      "msgid_plural": null,
+      "translation_sha256": "cc07d204b90d08e064fc8d0757e8e657ad99c7530eb4503c9de3aa62515ae96a",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "debian-inference/scaleway/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "debian-inference/scaleway/qwen3.8-27b",
+            "family": "qwen"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "qwen"
+          ]
+        },
+        "checks": {
+          "debian-inference/scaleway/deepseek-v4.1-flash": [],
+          "debian-inference/scaleway/qwen3.8-27b": []
+        },
+        "backtranslation": true,
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "b07a0015ef8286d4ff94b210bdea5d81af30f76c065b0ab56068e2f4a5ebc073",
+      "model_release": "deepseek-flash/scaleway/deepseek-v4.1-flash@unknown-86906411",
+      "deployment": "debian-inference/scaleway/deepseek-v4.1-flash",
+      "approval_date": "2026-12-12",
+      "msgstr": "Error adding the annotation layer to the DjVu: %(detail)s"
+    },
+    {
+      "language": "en_US",
+      "msgctxt": null,
+      "msgid": "Error adding the text layer to the DjVu: %(detail)s",
+      "msgid_plural": null,
+      "translation_sha256": "5b32dcd7908ddb7481720d84918b93ef4486e30b78d3ccc9ea8fc8335ae91f67",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "debian-inference/scaleway/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "debian-inference/scaleway/qwen3.8-27b",
+            "family": "qwen"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "qwen"
+          ]
+        },
+        "checks": {
+          "debian-inference/scaleway/deepseek-v4.1-flash": [],
+          "debian-inference/scaleway/qwen3.8-27b": []
+        },
+        "backtranslation": true,
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "72c8720b61f46fae76924db05d77e6136b628c6fad0e97bae8934d0e6c74c414",
+      "model_release": "deepseek-flash/scaleway/deepseek-v4.1-flash@unknown-86906411",
+      "deployment": "debian-inference/scaleway/deepseek-v4.1-flash",
+      "approval_date": "2026-12-12",
+      "msgstr": "Error adding the text layer to the DjVu: %(detail)s"
+    },
+    {
+      "language": "en_US",
+      "msgctxt": null,
+      "msgid": "Propertie_s",
+      "msgid_plural": null,
+      "translation_sha256": "17993df6e4230f78b4175afade8e7a4477cd89d19eb8f87087f8112c33fd9c54",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "debian-inference/scaleway/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "debian-inference/scaleway/qwen3.8-27b",
+            "family": "qwen"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "qwen"
+          ]
+        },
+        "checks": {
+          "debian-inference/scaleway/deepseek-v4.1-flash": [],
+          "debian-inference/scaleway/qwen3.8-27b": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "69faca16fd09962ca5cc19d3263132e48a88b86964bfb7379468fe3eee86541f",
+      "model_release": "deepseek-flash/scaleway/deepseek-v4.1-flash@unknown-86906411",
+      "deployment": "debian-inference/scaleway/deepseek-v4.1-flash",
+      "approval_date": "2026-12-12",
+      "msgstr": "Propertie_s"
+    },
+    {
+      "language": "en_US",
+      "msgctxt": null,
+      "msgid": "Select & p_an",
+      "msgid_plural": null,
+      "translation_sha256": "ff7edeba833404e00354f16751d0dac9cd6035dc48d04fc46e776bf66970f2c7",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "debian-inference/scaleway/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "debian-inference/scaleway/qwen3.8-27b",
+            "family": "qwen"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "qwen"
+          ]
+        },
+        "checks": {
+          "debian-inference/scaleway/deepseek-v4.1-flash": [],
+          "debian-inference/scaleway/qwen3.8-27b": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "7128fa22d0dfe51e319c3da5f25977cf45cdca9acecdbdfc5b9f33dc40d0fe11",
+      "model_release": "deepseek-flash/scaleway/deepseek-v4.1-flash@unknown-86906411",
+      "deployment": "debian-inference/scaleway/deepseek-v4.1-flash",
+      "approval_date": "2026-12-12",
+      "msgstr": "Select & p_an"
+    },
+    {
+      "language": "en_US",
+      "msgctxt": null,
+      "msgid": "Select E_ven",
+      "msgid_plural": null,
+      "translation_sha256": "9a04aff686747934e7b1f5f7d212af3742f4fe7a04f56e81276dc848caf5adf1",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "debian-inference/scaleway/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "debian-inference/scaleway/qwen3.8-27b",
+            "family": "qwen"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "qwen"
+          ]
+        },
+        "checks": {
+          "debian-inference/scaleway/deepseek-v4.1-flash": [],
+          "debian-inference/scaleway/qwen3.8-27b": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "259e793db11bb98e62c27506af75b643de060e473befee0c3ecb337afa3f843e",
+      "model_release": "deepseek-flash/scaleway/deepseek-v4.1-flash@unknown-86906411",
+      "deployment": "debian-inference/scaleway/deepseek-v4.1-flash",
+      "approval_date": "2026-12-12",
+      "msgstr": "Select E_ven"
+    },
+    {
+      "language": "en_US",
+      "msgctxt": null,
+      "msgid": "Select _All",
+      "msgid_plural": null,
+      "translation_sha256": "6f038f554374954fbe99c793c36154d6caa400aa375f80be099fd1facf796e5b",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "debian-inference/scaleway/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "debian-inference/scaleway/qwen3.8-27b",
+            "family": "qwen"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "qwen"
+          ]
+        },
+        "checks": {
+          "debian-inference/scaleway/deepseek-v4.1-flash": [],
+          "debian-inference/scaleway/qwen3.8-27b": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "82983320d719ef18426f425287b0d9ddc517a039383edda40c20966c0ad27639",
+      "model_release": "deepseek-flash/scaleway/deepseek-v4.1-flash@unknown-86906411",
+      "deployment": "debian-inference/scaleway/deepseek-v4.1-flash",
+      "approval_date": "2026-12-12",
+      "msgstr": "Select _All"
+    },
+    {
+      "language": "en_US",
+      "msgctxt": null,
+      "msgid": "Select _Odd",
+      "msgid_plural": null,
+      "translation_sha256": "cc3409d43f8d33d565b44189e82313cc88f23c48cee599f7a2764e7680e55370",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "debian-inference/scaleway/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "debian-inference/scaleway/qwen3.8-27b",
+            "family": "qwen"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "qwen"
+          ]
+        },
+        "checks": {
+          "debian-inference/scaleway/deepseek-v4.1-flash": [],
+          "debian-inference/scaleway/qwen3.8-27b": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "30309c755567b5ad9a3fe7bf6c72f2dfb63405ef01183fe5721e503070b614b7",
+      "model_release": "deepseek-flash/scaleway/deepseek-v4.1-flash@unknown-86906411",
+      "deployment": "debian-inference/scaleway/deepseek-v4.1-flash",
+      "approval_date": "2026-12-12",
+      "msgstr": "Select _Odd"
+    },
+    {
+      "language": "en_US",
+      "msgctxt": null,
+      "msgid": "_Invert selection",
+      "msgid_plural": null,
+      "translation_sha256": "4cf729d174af9b7be91d907c197cdeaeca023cb6cf89c71809c6fc7b0a686a96",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "debian-inference/scaleway/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "debian-inference/scaleway/qwen3.8-27b",
+            "family": "qwen"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "qwen"
+          ]
+        },
+        "checks": {
+          "debian-inference/scaleway/deepseek-v4.1-flash": [],
+          "debian-inference/scaleway/qwen3.8-27b": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "add1b01914afccd09cc49ce908237c6ce761167b6888f1a699ec0da7a755f3de",
+      "model_release": "deepseek-flash/scaleway/deepseek-v4.1-flash@unknown-86906411",
+      "deployment": "debian-inference/scaleway/deepseek-v4.1-flash",
+      "approval_date": "2026-12-12",
+      "msgstr": "_Invert selection"
     }
   ],
   "qualifications": [
@@ -11944,6 +12386,227 @@
       "total_cost_usd": 0.001861,
       "latency_ms": 7437.168,
       "evidence_sha256": "b96c36abb1d257a9c72c79562b667cde3ba635cacbe7b77af4abf87112b8452e"
+    },
+    {
+      "action": "gate",
+      "language": "en_US",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2026-12-12T07:32:42+00:00",
+      "winning_deployment": "debian-inference/scaleway/deepseek-v4.1-flash",
+      "winning_release": "deepseek-flash/scaleway/deepseek-v4.1-flash@unknown-86906411",
+      "proposers": [
+        "debian-inference/scaleway/deepseek-v4.1-flash",
+        "debian-inference/scaleway/qwen3.8-27b"
+      ],
+      "call_count": 2,
+      "total_cost_usd": 0.001465,
+      "latency_ms": 4409.907,
+      "evidence_sha256": "275549ca81e59fe4523873d094e73a92bf24e6f08662c13cb18a3615c309a740"
+    },
+    {
+      "action": "gate",
+      "language": "en_US",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2026-12-12T07:32:43+00:00",
+      "winning_deployment": "debian-inference/scaleway/deepseek-v4.1-flash",
+      "winning_release": "deepseek-flash/scaleway/deepseek-v4.1-flash@unknown-86906411",
+      "proposers": [
+        "debian-inference/scaleway/deepseek-v4.1-flash",
+        "debian-inference/scaleway/qwen3.8-27b"
+      ],
+      "call_count": 2,
+      "total_cost_usd": 0.001087,
+      "latency_ms": 2479.928,
+      "evidence_sha256": "e4d0597f6e349917e31587629418db2cbd5fb9a6b710542501022695248a3492"
+    },
+    {
+      "action": "gate",
+      "language": "en_US",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2026-12-12T07:32:45+00:00",
+      "winning_deployment": "debian-inference/scaleway/deepseek-v4.1-flash",
+      "winning_release": "deepseek-flash/scaleway/deepseek-v4.1-flash@unknown-86906411",
+      "proposers": [
+        "debian-inference/scaleway/deepseek-v4.1-flash",
+        "debian-inference/scaleway/qwen3.8-27b"
+      ],
+      "call_count": 2,
+      "total_cost_usd": 0.000992,
+      "latency_ms": 2453.686,
+      "evidence_sha256": "d6ed543cd8e30d9da6106aabdfc5de1ac327211dea3ba3f029961e9714ce7234"
+    },
+    {
+      "action": "gate",
+      "language": "en_US",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2026-12-12T07:32:47+00:00",
+      "winning_deployment": "debian-inference/scaleway/deepseek-v4.1-flash",
+      "winning_release": "deepseek-flash/scaleway/deepseek-v4.1-flash@unknown-86906411",
+      "proposers": [
+        "debian-inference/scaleway/deepseek-v4.1-flash",
+        "debian-inference/scaleway/qwen3.8-27b"
+      ],
+      "call_count": 3,
+      "total_cost_usd": 0.002193,
+      "latency_ms": 3113.989,
+      "evidence_sha256": "cc8741831f1b920eb56281729cf36a8f73fe48acde8e220b660a077cc0e66633"
+    },
+    {
+      "action": "gate",
+      "language": "en_US",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2026-12-12T07:32:53+00:00",
+      "winning_deployment": "debian-inference/scaleway/qwen3.8-27b",
+      "winning_release": "qwen/scaleway/qwen3.8-27b@unknown-97426fe9",
+      "proposers": [
+        "debian-inference/scaleway/deepseek-v4.1-flash",
+        "debian-inference/scaleway/qwen3.8-27b"
+      ],
+      "call_count": 4,
+      "total_cost_usd": 0.004191,
+      "latency_ms": 6198.473,
+      "evidence_sha256": "a6e78bda39c69bbcd7626999a81ba33e2d1a7c41b36c86129d98eb490f4cb0de"
+    },
+    {
+      "action": "gate",
+      "language": "en_US",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2026-12-12T07:33:02+00:00",
+      "winning_deployment": "debian-inference/scaleway/deepseek-v4.1-flash",
+      "winning_release": "deepseek-flash/scaleway/deepseek-v4.1-flash@unknown-86906411",
+      "proposers": [
+        "debian-inference/scaleway/deepseek-v4.1-flash",
+        "debian-inference/scaleway/qwen3.8-27b"
+      ],
+      "call_count": 3,
+      "total_cost_usd": 0.00191,
+      "latency_ms": 2864.052,
+      "evidence_sha256": "338f959030e1c47abcd7ad6f7e4c1b7de3c11942c9ced78298fd07427c1d482e"
+    },
+    {
+      "action": "gate",
+      "language": "en_US",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2026-12-12T07:33:11+00:00",
+      "winning_deployment": "debian-inference/scaleway/qwen3.8-27b",
+      "winning_release": "qwen/scaleway/qwen3.8-27b@unknown-97426fe9",
+      "proposers": [
+        "debian-inference/scaleway/deepseek-v4.1-flash",
+        "debian-inference/scaleway/qwen3.8-27b"
+      ],
+      "call_count": 3,
+      "total_cost_usd": 0.008985,
+      "latency_ms": 14352.692,
+      "evidence_sha256": "ce8fc7cff0f4020754e6800f03be1687522b24168b75c091ca637fc7da191960"
+    },
+    {
+      "action": "gate",
+      "language": "en_US",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2026-12-12T07:33:14+00:00",
+      "winning_deployment": "debian-inference/scaleway/deepseek-v4.1-flash",
+      "winning_release": "deepseek-flash/scaleway/deepseek-v4.1-flash@unknown-86906411",
+      "proposers": [
+        "debian-inference/scaleway/deepseek-v4.1-flash",
+        "debian-inference/scaleway/qwen3.8-27b"
+      ],
+      "call_count": 2,
+      "total_cost_usd": 0.001665,
+      "latency_ms": 4063.805,
+      "evidence_sha256": "73bfc356967bcefdb220de33976883122c89e54d6385b977bbef5a43e69c35ba"
+    },
+    {
+      "action": "gate",
+      "language": "en_US",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2026-12-12T07:33:16+00:00",
+      "winning_deployment": "debian-inference/scaleway/deepseek-v4.1-flash",
+      "winning_release": "deepseek-flash/scaleway/deepseek-v4.1-flash@unknown-86906411",
+      "proposers": [
+        "debian-inference/scaleway/deepseek-v4.1-flash",
+        "debian-inference/scaleway/qwen3.8-27b"
+      ],
+      "call_count": 2,
+      "total_cost_usd": 0.001802,
+      "latency_ms": 3968.099,
+      "evidence_sha256": "fb4861d5860a5167dea0661c12c170f1d3994602d047bb17da05ec3bef6699ba"
+    },
+    {
+      "action": "gate",
+      "language": "en_US",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2026-12-12T07:33:18+00:00",
+      "winning_deployment": "debian-inference/scaleway/deepseek-v4.1-flash",
+      "winning_release": "deepseek-flash/scaleway/deepseek-v4.1-flash@unknown-86906411",
+      "proposers": [
+        "debian-inference/scaleway/deepseek-v4.1-flash",
+        "debian-inference/scaleway/qwen3.8-27b"
+      ],
+      "call_count": 2,
+      "total_cost_usd": 0.001169,
+      "latency_ms": 3137.035,
+      "evidence_sha256": "979d7439ec7d8b1f0b94bae7d30098632d35670c3049be785da1e9d74ee1681d"
+    },
+    {
+      "action": "gate",
+      "language": "en_US",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2026-12-12T07:33:19+00:00",
+      "winning_deployment": "debian-inference/scaleway/deepseek-v4.1-flash",
+      "winning_release": "deepseek-flash/scaleway/deepseek-v4.1-flash@unknown-86906411",
+      "proposers": [
+        "debian-inference/scaleway/deepseek-v4.1-flash",
+        "debian-inference/scaleway/qwen3.8-27b"
+      ],
+      "call_count": 2,
+      "total_cost_usd": 0.000588,
+      "latency_ms": 1628.661,
+      "evidence_sha256": "a919eb1589e5cc1a8e7f4dcede5222308418be073f335e0068bc96e147983198"
+    },
+    {
+      "action": "gate",
+      "language": "en_US",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2026-12-12T07:33:21+00:00",
+      "winning_deployment": "debian-inference/scaleway/deepseek-v4.1-flash",
+      "winning_release": "deepseek-flash/scaleway/deepseek-v4.1-flash@unknown-86906411",
+      "proposers": [
+        "debian-inference/scaleway/deepseek-v4.1-flash",
+        "debian-inference/scaleway/qwen3.8-27b"
+      ],
+      "call_count": 2,
+      "total_cost_usd": 0.000605,
+      "latency_ms": 2439.055,
+      "evidence_sha256": "818c1e89ec0614dd21067509c83edea6747541dc7a22550ae8d22e957fa45b8e"
+    },
+    {
+      "action": "gate",
+      "language": "en_US",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2026-12-12T07:33:22+00:00",
+      "winning_deployment": "debian-inference/scaleway/deepseek-v4.1-flash",
+      "winning_release": "deepseek-flash/scaleway/deepseek-v4.1-flash@unknown-86906411",
+      "proposers": [
+        "debian-inference/scaleway/deepseek-v4.1-flash",
+        "debian-inference/scaleway/qwen3.8-27b"
+      ],
+      "call_count": 2,
+      "total_cost_usd": 0.000758,
+      "latency_ms": 2189.671,
+      "evidence_sha256": "7686b7872aed2e8f8f0d6bd128325afe559001cc3be26e55bf3a2201db32968d"
     }
   ]
 }

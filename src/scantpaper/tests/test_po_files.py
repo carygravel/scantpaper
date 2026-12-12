@@ -236,9 +236,9 @@ def test_bare_multifield_is_advisory(tmp_path: Path) -> None:
 
 def test_obsolete_growth_fails(tmp_path: Path) -> None:
     """Obsolete entries beyond a catalog's ceiling fail the build."""
-    # ru's ceiling is 143; emit 144 obsolete entries.
+    # ru's ceiling is 154; emit 155 obsolete entries.
     obsolete = "".join(
-        f'#~ msgid "gone {i}"\n#~ msgstr "weg {i}"\n\n' for i in range(144)
+        f'#~ msgid "gone {i}"\n#~ msgstr "weg {i}"\n\n' for i in range(155)
     )
     result = _run_check_po(tmp_path, obsolete, lang="ru")
     assert result.returncode != 0
