@@ -49,6 +49,10 @@
   still be removed. Rows are aligned in columns with the remove control at the
   trailing edge, and a profile that refers to an option the current scanner no
   longer offers now opens instead of failing.
+* The scan-profile selector now shows a **No profile** row and returns to it
+  when a scan option changes or the scanner options reload. Previously the
+  selector kept showing the old profile name after the profile had been
+  cleared, and choosing that same profile again could not re-apply it.
 
 
 ## 4.1.0 (2026-12-05)

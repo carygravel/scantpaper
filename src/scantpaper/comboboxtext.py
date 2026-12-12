@@ -19,6 +19,10 @@ class ComboBoxText(Gtk.DropDown):
     ``Gtk.DropDown`` always keeps a selection when its model is non-empty,
     so this wrapper tracks ``-1`` (no active item) itself and reports it
     through the same methods ``Gtk.ComboBoxText`` provided.
+
+    When *placeholder* is given, it is inserted as the first row and
+    represents "no selection". Selecting that row makes ``get_active()``
+    return ``-1`` and ``get_active_text()`` return ``None``.
     """
 
     __gsignals__: ClassVar[dict[str, tuple[object, ...]]] = {
@@ -47,12 +51,19 @@ class ComboBoxText(Gtk.DropDown):
     def __init__(self, *args: object, **kwargs: object) -> None:
         """Create a ComboBoxText from keyword arguments."""
         data = kwargs.pop("data", None)
+        placeholder = cast("str | None", kwargs.pop("placeholder", None))
         self._strings: Gtk.StringList = Gtk.StringList()
         self._active: int = -1
         self._updating: bool = False
+        self._placeholder_index: int = -1
+        self._data_offset: int = 0
         self.data = []
         super().__init__(*args, model=self._strings, **kwargs)
         self.set_enable_search(False)
+        if placeholder is not None:
+            self.append_text(placeholder)
+            self._placeholder_index = 0
+            self._data_offset = 1
         if data is not None:
             col = self.text_column
             rows = cast("list[list[object]]", data)
@@ -66,7 +77,10 @@ class ComboBoxText(Gtk.DropDown):
         if self._updating:
             return
         selected = cast("int", self.get_selected())
-        self._active = -1 if selected == Gtk.INVALID_LIST_POSITION else selected
+        if selected in (Gtk.INVALID_LIST_POSITION, self._placeholder_index):
+            self._active = -1
+        else:
+            self._active = selected
         self.emit("changed")
 
     def append_text(self, text: str) -> None:
@@ -78,11 +92,13 @@ class ComboBoxText(Gtk.DropDown):
             self._updating = False
 
     def prepend_text(self, text: str) -> None:
-        """Prepend an item."""
+        """Prepend an item, keeping any placeholder as the first row."""
         self.insert_text(0, text)
 
     def insert_text(self, position: int, text: str) -> None:
-        """Insert an item at *position*."""
+        """Insert an item at *position*, keeping any placeholder first."""
+        if self._placeholder_index == 0 and position <= 0:
+            position = 1
         self._updating = True
         try:
             self._strings.splice(position, 0, [text])
@@ -98,6 +114,9 @@ class ComboBoxText(Gtk.DropDown):
             self._strings.remove(position)
         finally:
             self._updating = False
+        if position == self._placeholder_index:
+            self._placeholder_index = -1
+            self._data_offset = 0
         if position < self._active:
             self._active -= 1
         elif position == self._active:
@@ -111,17 +130,23 @@ class ComboBoxText(Gtk.DropDown):
         finally:
             self._updating = False
         self._active = -1
+        self._placeholder_index = -1
+        self._data_offset = 0
 
     def get_active(self) -> int:
         """Return the active index, or -1 when nothing is active."""
+        if self._active == self._placeholder_index:
+            return -1
         if self._active >= cast("int", self._strings.get_n_items()):
             return -1
         return cast("int", self._active)
 
     def set_active(self, index_: int) -> None:
-        """Set the active item by index."""
-        previous = self._active
-        if 0 <= index_ < self._strings.get_n_items():
+        """Set the active item by index, with -1 meaning no selection."""
+        previous = self.get_active()
+        if index_ == self._placeholder_index:
+            index_ = -1
+        if 0 <= index_ < cast("int", self._strings.get_n_items()):
             self._active = index_
             self._updating = True
             try:
@@ -130,7 +155,13 @@ class ComboBoxText(Gtk.DropDown):
                 self._updating = False
         else:
             self._active = -1
-        if self._active != previous:
+            if self._placeholder_index >= 0:
+                self._updating = True
+                try:
+                    self.set_selected(self._placeholder_index)
+                finally:
+                    self._updating = False
+        if self.get_active() != previous:
             self.emit("changed")
 
     def get_active_text(self) -> str | None:
@@ -147,14 +178,17 @@ class ComboBoxText(Gtk.DropDown):
         col = self.index_column
         for i, row in enumerate(self.data):
             if row[col] is not None and row[col] == index:
-                self.set_active(i)
+                self.set_active(i + self._data_offset)
 
     def get_active_index(self) -> object | None:
         """Get the active item by index column."""
         i = self.get_active()
         if i == -1:
             return None
-        return self.data[i][self.index_column]
+        data_index = i - self._data_offset
+        if not 0 <= data_index < len(self.data):
+            return None
+        return self.data[data_index][self.index_column]
 
     def get_row_by_text(self, text: object) -> int:
         """Get the row number with *text*."""
@@ -166,9 +200,12 @@ class ComboBoxText(Gtk.DropDown):
         return -1
 
     def set_active_by_text(self, text: object) -> None:
-        """Set the active row by the item text."""
+        """Set the active row by the item text, or clear it for None."""
+        if text is None:
+            self.set_active(-1)
+            return
         index = self.get_row_by_text(text)
-        if index > -1 and text is not None:
+        if index > -1:
             self.set_active(index)
 
     def get_num_rows(self) -> int:

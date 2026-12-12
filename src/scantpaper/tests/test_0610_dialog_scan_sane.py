@@ -161,7 +161,9 @@ def test_2(
         assert profile == Profile(backend=[("resolution", 52), ("mode", "Color")]), (
             "new added-profile profile"
         )
-        assert dialog.combobsp.get_num_rows() == 1, "replaced entry in combobox"
+        assert dialog.combobsp.get_num_rows() == 2, (
+            "placeholder plus the replaced profile entry"
+        )
         nonlocal callbacks
         callbacks += 1
 
@@ -313,6 +315,51 @@ def test_4(
     dialog.connect("removed-profile", removed_profile_cb)
     dialog.remove_profile("my profile")
     assert callbacks == 4, "all callbacks executed"
+
+
+def test_profile_reselected_after_option_change(
+    sane_scan_dialog: SaneScanDialog,
+    mainloop_with_timeout: Callable[[], _MainLoopWrapper],
+    set_device_wait_reload: Callable[[SaneScanDialog, str], None],
+    set_option_in_mainloop: Callable[[SaneScanDialog, str, object], bool],
+) -> None:
+    """A cleared profile can be selected again from the selector."""
+    dialog = sane_scan_dialog
+    set_device_wait_reload(dialog, "test:0")
+    dialog._add_profile(
+        "my profile", Profile(backend=[("resolution", 52), ("mode", "Color")])
+    )
+
+    loop = mainloop_with_timeout()
+    signal = None
+
+    def changed_profile_cb(_widget: Gtk.Widget, profile: str) -> None:
+        dialog.disconnect(signal)
+        assert profile == "my profile"
+        loop.quit()
+
+    signal = dialog.connect("changed-profile", changed_profile_cb)
+    dialog.profile = "my profile"
+    loop.run()
+    assert dialog.combobsp.get_active_text() == "my profile"
+
+    assert set_option_in_mainloop(dialog, "resolution", 51)
+    assert dialog.profile is None
+    assert dialog.combobsp.get_active_text() is None
+
+    loop = mainloop_with_timeout()
+    signal = None
+
+    def changed_profile_cb2(_widget: Gtk.Widget, profile: str) -> None:
+        dialog.disconnect(signal)
+        assert profile == "my profile"
+        loop.quit()
+
+    signal = dialog.connect("changed-profile", changed_profile_cb2)
+    dialog.combobsp.set_active_by_text("my profile")
+    loop.run()
+    assert dialog.combobsp.get_active_text() == "my profile"
+    assert dialog.thread.device_handle.resolution == 52.0
 
 
 def test_5(
@@ -615,6 +662,8 @@ def test_profile_unset(
     loop.run()
 
     loop = mainloop_with_timeout()
+    changed_profile_spy = MagicMock()
+    dialog.connect("changed-profile", changed_profile_spy)
 
     def reloaded_scan_options_cb(_arg: object) -> None:
         nonlocal callbacks
@@ -626,6 +675,10 @@ def test_profile_unset(
     loop.run()
 
     assert dialog.profile is None, "reloading scan options unsets profile"
+    assert dialog.combobsp.get_active_text() is None, (
+        "reloading scan options shows the no-profile row"
+    )
+    changed_profile_spy.assert_not_called()
     assert callbacks == 3, "all callbacks executed"
 
 

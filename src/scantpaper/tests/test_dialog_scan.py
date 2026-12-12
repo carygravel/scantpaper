@@ -1219,6 +1219,47 @@ def test_init_with_profiles() -> None:
     assert isinstance(dialog.profiles["TestProfile"], Profile)
     # Check if it was added to the combobox
     assert dialog.combobsp.get_row_by_text("TestProfile") != -1
+    assert dialog.profile is None, "no profile is active initially"
+    assert dialog.combobsp.get_active_text() is None, "no-profile row is shown"
+    assert dialog.combobsp.get_row_by_text(_("No profile")) == 0
+
+
+def test_clear_profile_selects_placeholder() -> None:
+    """Clearing the profile selects the visible no-profile row."""
+    dialog = Scan(
+        title="title",
+        transient_for=Gtk.Window(),
+        profiles={"TestProfile": {"backend": [("mode", "Color")]}},
+    )
+    dialog._profile = "TestProfile"
+    dialog.combobsp.set_active_by_text("TestProfile")
+
+    dialog.profile = None
+
+    assert dialog.profile is None
+    assert dialog.combobsp.get_active_text() is None
+    assert dialog.combobsp.get_row_by_text(_("No profile")) == 0
+
+
+def test_remove_active_profile_selects_placeholder() -> None:
+    """Deleting the active profile selects the no-profile row."""
+    dialog = Scan(
+        title="title",
+        transient_for=Gtk.Window(),
+        profiles={"TestProfile": {"backend": [("mode", "Color")]}},
+    )
+    dialog._profile = "TestProfile"
+    dialog.combobsp.set_active_by_text("TestProfile")
+
+    dialog.remove_profile("TestProfile")
+
+    assert dialog.profiles == {}
+    assert dialog.profile is None
+    assert dialog.combobsp.get_active_text() is None
+
+    dialog.remove_profile(None)
+
+    assert dialog.combobsp.get_active_text() is None
 
 
 def test_init_with_legacy_profile() -> None:

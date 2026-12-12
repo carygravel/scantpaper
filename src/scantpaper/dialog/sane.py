@@ -214,6 +214,7 @@ class SaneScanDialog(Scan):
         # We have hereby removed the active profile and paper,
         # so update the properties without triggering the signals
         self._profile = None
+        self.combobsp.set_active(-1)
         self._paper = None
         self.combobp = None  # So we don't carry over from one device to another
         for i in range(1, num_dev_options):

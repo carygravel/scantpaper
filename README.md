@@ -181,9 +181,11 @@ confirmation, set `"warn-libusb-cache": true` in `~/.config/scantpaperrc`.
 The **Scan profiles** frame in the scan dialog stores the current scan options
 under a name. Set the device and options as you want them, click **Save**, and
 enter a name; the profile then appears in the list above the buttons. Choosing
-a profile from the list applies its saved options. **Edit** opens the profile's
-option list, where each backend and frontend option is shown with its current
-value and can be removed. **Delete** removes the selected profile.
+a profile from the list applies its saved options. The list also has a **No
+profile** row, shown when no profile is applied; changing any scan option
+returns the selection to that row. **Edit** opens the profile's option list,
+where each backend and frontend option is shown with its current value and can
+be removed. **Delete** removes the selected profile.
 
 Profiles are stored in `~/.config/scantpaperrc` and are available again the
 next time scantpaper starts.

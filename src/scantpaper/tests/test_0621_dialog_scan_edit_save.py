@@ -121,7 +121,7 @@ def test_save_profile_overwrite_dialog(
     ]
     assert parent.profiles["MyProfile"] == parent.current_scan_options
     assert parent.profiles["MyProfile"] != original
-    assert parent.combobsp.get_num_rows() == 1
+    assert parent.combobsp.get_num_rows() == 2
 
 
 def test_save_profile_overwrite_cancel(
@@ -145,7 +145,7 @@ def test_save_profile_overwrite_cancel(
     _save_profile_callback(None, parent)
 
     assert parent.profiles["MyProfile"] is original
-    assert parent.combobsp.get_num_rows() == 0
+    assert parent.combobsp.get_num_rows() == 1
 
 
 def test_edit_paper_cancel(mocker: pytest.MockerFixture) -> None:

@@ -716,7 +716,7 @@ class TestScanDialog:
 
         _save_profile_callback(None, sane_scan_dialog)
 
-        assert sane_scan_dialog.combobsp.get_num_rows() == 1
+        assert sane_scan_dialog.combobsp.get_num_rows() == 2
         assert sane_scan_dialog.combobsp.get_active_text() == "New Profile"
         assert list(sane_scan_dialog.profiles) == ["New Profile"]
 

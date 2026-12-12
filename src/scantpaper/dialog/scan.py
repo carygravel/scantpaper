@@ -461,7 +461,7 @@ class Scan(PageControls):
             orientation=Gtk.Orientation.VERTICAL, spacing=DIALOG_ROW_SPACING
         )
         framesp.set_child(vboxsp)
-        self.combobsp = ComboBoxText()
+        self.combobsp = ComboBoxText(placeholder=_("No profile"))
         for profile in profiles:
             self._add_profile(
                 profile,
