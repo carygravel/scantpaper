@@ -20,6 +20,11 @@
   choices, displayed value and sensitivity. The refresh was skipped for all
   real options because the descriptor size was read as a value count instead
   of a size in bytes.
+* Undoing an edit and then making another now removes the page versions and
+  images that only the discarded redo history used. Reopening a session also
+  removes any such rows left by earlier versions, so session files no longer
+  grow with edits that were undone and replaced. Pages still needed by an
+  older undo step are kept.
 
 
 ## 4.1.1 (2026-12-13)

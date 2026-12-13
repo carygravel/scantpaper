@@ -359,6 +359,8 @@ class DocThread(SaveThread):
                     self._execute(f"PRAGMA user_version = {USER_VERSION}")
                     self._con[threading.get_native_id()].commit()
         self._migrate_page_order_schema()
+        self._delete_unreferenced_rows()
+        self._con[threading.get_native_id()].commit()
         self._action_id = self._latest_action_id()
 
     def _migrate_page_order_schema(self) -> None:
@@ -1006,6 +1008,13 @@ class DocThread(SaveThread):
         request.data({"type": "page", "new_pages": rows})
         return [int(cast("int", row[0])) for row in rows]
 
+    def _delete_unreferenced_rows(self) -> None:
+        """Delete page and image rows that no retained state references."""
+        self._execute(
+            "DELETE FROM page WHERE id NOT IN (SELECT page_id FROM page_order)"
+        )
+        self._execute("DELETE FROM image WHERE id NOT IN (SELECT image_id FROM page)")
+
     def _take_snapshot(self) -> None:
         """Take a snapshot of the current state of the document."""
         self._check_write_tid()
@@ -1020,7 +1029,12 @@ class DocThread(SaveThread):
         # in case the user has undone one or more actions, before taking a
         # snapshot, remove the redo steps
         self._execute("DELETE FROM page_order WHERE action_id > ?", (self._action_id,))
+        redo_discarded = self._cur[threading.get_native_id()].rowcount
         self._execute("DELETE FROM selection WHERE action_id > ?", (self._action_id,))
+        if redo_discarded:
+            # Page and image rows reachable only from the discarded steps are
+            # no longer referenced by any retained action.
+            self._delete_unreferenced_rows()
 
         # copy page ids and order to buffer
         self._execute(
@@ -1053,10 +1067,6 @@ class DocThread(SaveThread):
             (self._action_id, row_ids),
         )
 
-        # TODO: implement set number_undo_steps depending on available disk space
-        # TODO: after deleting from selection, page_order, also delete rows in
-        # page & image that are no longer referenced.
-        # delete those outside the undo limit
         self._con[threading.get_native_id()].commit()
 
     def _get_snapshot(self) -> list[list[object]]:

@@ -381,6 +381,7 @@ def test_open_session_file(mocker: pytest.MockerFixture) -> None:
     thread._write_tid = threading.get_native_id()
 
     mocker.patch.object(thread, "_connect")
+    thread._con[threading.get_native_id()] = mocker.Mock()
     mock_execute = mocker.patch.object(thread, "_execute")
     mocker.patch.object(
         thread,
@@ -397,10 +398,16 @@ def test_open_session_file(mocker: pytest.MockerFixture) -> None:
 
     assert thread._db == "test.db"
     assert thread._action_id == 10
-    assert mock_execute.call_count == 4
+    assert mock_execute.call_count == 6
     mock_execute.assert_any_call("PRAGMA application_id")
     mock_execute.assert_any_call("PRAGMA user_version")
     mock_execute.assert_any_call("PRAGMA table_info(page_order)")
+    mock_execute.assert_any_call(
+        "DELETE FROM page WHERE id NOT IN (SELECT page_id FROM page_order)"
+    )
+    mock_execute.assert_any_call(
+        "DELETE FROM image WHERE id NOT IN (SELECT image_id FROM page)"
+    )
     mock_execute.assert_any_call(
         """SELECT MAX(action_id) FROM (
                    SELECT action_id FROM page_order
@@ -700,6 +707,16 @@ def _make_empty_session(path: pathlib.Path) -> None:
     thread.quit()
 
 
+def _ids(
+    thread: DocThread,
+    query: str,
+    params: tuple[object, ...] | None = None,
+) -> set[int]:
+    """Return the first column of every row produced by the query."""
+    thread._execute(query, params)
+    return {cast("int", row[0]) for row in thread._fetchall()}
+
+
 def test_reopen_empty_session_adds_first_page(tmp_path: pathlib.Path) -> None:
     """A restored empty session accepts a page as its first undo step."""
     session = tmp_path / "empty.sdb"
@@ -799,6 +816,163 @@ def test_reopened_empty_session_offers_no_undo_or_redo(
         assert thread.can_redo() is False
     finally:
         thread.quit()
+
+
+def test_discarded_added_page_reclaims_page_and_image(temp_db: object) -> None:
+    """A page added in a discarded redo branch takes its image with it."""
+    thread = DocThread(db=temp_db.name)
+    thread._write_tid = threading.get_native_id()
+    try:
+        thread.add_page(Page(image_object=Image.new("RGB", (10, 10), "white")))
+        thread.do_undo(Request("undo", (), thread.responses))
+
+        thread.add_page(Page(image_object=Image.new("RGB", (10, 10), "red")))
+
+        assert len(_ids(thread, "SELECT id FROM page")) == 1, (
+            "discarded page row is gone"
+        )
+        assert len(_ids(thread, "SELECT id FROM image")) == 1, (
+            "image only the discarded page used is gone"
+        )
+    finally:
+        thread.quit()
+
+
+def test_discarded_page_version_is_reclaimed(temp_db: object) -> None:
+    """A page version created by a discarded edit is removed."""
+    thread = DocThread(db=temp_db.name)
+    thread._write_tid = threading.get_native_id()
+    try:
+        _, _, page_id = thread.add_page(
+            Page(image_object=Image.new("RGB", (10, 10), "white"))
+        )
+        thread.do_set_text(Request("set_text", (page_id, "first"), thread.responses))
+        thread.do_undo(Request("undo", (), thread.responses))
+
+        thread.do_set_text(Request("set_text", (page_id, "second"), thread.responses))
+
+        assert len(_ids(thread, "SELECT id FROM page")) == 2, (
+            "only the retained version and the current version remain"
+        )
+        assert thread.get_text(page_id) == "second"
+    finally:
+        thread.quit()
+
+
+def test_discarded_page_version_keeps_shared_image(temp_db: object) -> None:
+    """A page version's image survives while a retained page still uses it."""
+    thread = DocThread(db=temp_db.name)
+    thread._write_tid = threading.get_native_id()
+    try:
+        _, _, page_id = thread.add_page(
+            Page(image_object=Image.new("RGB", (10, 10), "white"))
+        )
+        thread.do_set_text(Request("set_text", (page_id, "first"), thread.responses))
+        thread.do_undo(Request("undo", (), thread.responses))
+
+        thread.do_set_text(Request("set_text", (page_id, "second"), thread.responses))
+
+        assert len(_ids(thread, "SELECT id FROM page")) == 2
+        assert len(_ids(thread, "SELECT id FROM image")) == 1, (
+            "the shared image is still referenced by the retained page"
+        )
+        assert thread.get_page(id=page_id).get_size() == (10, 10)
+    finally:
+        thread.quit()
+
+
+def test_discarded_action_keeps_pages_from_older_actions(temp_db: object) -> None:
+    """Pages that a retained action references are not discarded."""
+    thread = DocThread(db=temp_db.name)
+    thread._write_tid = threading.get_native_id()
+    try:
+        _, _, page_a = thread.add_page(
+            Page(image_object=Image.new("RGB", (10, 10), "white"))
+        )
+        _, _, page_b = thread.add_page(
+            Page(image_object=Image.new("RGB", (10, 10), "black"))
+        )
+        thread.do_delete_pages(
+            Request("delete_pages", ({"page_ids": [page_b]},), thread.responses)
+        )
+        thread.do_undo(Request("undo", (), thread.responses))
+
+        thread.do_set_text(Request("set_text", (page_a, "changed"), thread.responses))
+
+        assert page_b in _ids(
+            thread,
+            "SELECT page_id FROM page_order WHERE initial_page_id = ?",
+            (page_b,),
+        ), "page B is still referenced by the retained action"
+        assert thread.get_page(id=page_b).get_size() == (10, 10)
+    finally:
+        thread.quit()
+
+
+def test_forward_action_does_not_sweep_unreferenced_rows(temp_db: object) -> None:
+    """Normal editing leaves a pre-existing unreferenced row to the open sweep."""
+    thread = DocThread(db=temp_db.name)
+    thread._write_tid = threading.get_native_id()
+    try:
+        thread.add_page(Page(image_object=Image.new("RGB", (10, 10), "white")))
+        thread._execute(
+            """INSERT INTO image (id, image, thumb, original)
+               VALUES (NULL, ?, ?, 0)""",
+            (b"orphan", b"thumb"),
+        )
+        thread._execute("SELECT last_insert_rowid()")
+        orphan_image = cast("int", cast("tuple[object, ...]", thread._fetchone())[0])
+        thread._execute(
+            "INSERT INTO page (id, image_id) VALUES (NULL, ?)", (orphan_image,)
+        )
+        thread._execute("SELECT last_insert_rowid()")
+        orphan_page = cast("int", cast("tuple[object, ...]", thread._fetchone())[0])
+        thread._con[threading.get_native_id()].commit()
+
+        thread.add_page(Page(image_object=Image.new("RGB", (10, 10), "red")))
+
+        assert orphan_page in _ids(thread, "SELECT id FROM page")
+        assert orphan_image in _ids(thread, "SELECT id FROM image")
+    finally:
+        thread.quit()
+
+
+def test_open_reclaims_unreferenced_rows(temp_db: object) -> None:
+    """Opening a session removes rows that no recorded action references."""
+    thread = DocThread(db=temp_db.name)
+    thread._write_tid = threading.get_native_id()
+    thread.add_page(Page(image_object=Image.new("RGB", (10, 10), "white")))
+    thread._execute("DELETE FROM page_order")
+    thread._con[threading.get_native_id()].commit()
+    thread.quit()
+
+    reopened = DocThread(db=temp_db.name)
+    try:
+        assert _ids(reopened, "SELECT id FROM page") == set()
+        assert _ids(reopened, "SELECT id FROM image") == set()
+    finally:
+        reopened.quit()
+
+
+def test_open_keeps_referenced_rows(temp_db: object) -> None:
+    """Opening a clean session leaves its pages and images alone."""
+    thread = DocThread(db=temp_db.name)
+    thread._write_tid = threading.get_native_id()
+    _, _, page_id = thread.add_page(
+        Page(image_object=Image.new("RGB", (10, 10), "white"))
+    )
+    thread.quit()
+
+    reopened = DocThread(db=temp_db.name)
+    try:
+        assert _ids(
+            reopened,
+            "SELECT id FROM page WHERE id = ?",
+            (page_id,),
+        ) == {page_id}
+        assert len(_ids(reopened, "SELECT id FROM image")) == 1
+    finally:
+        reopened.quit()
 
 
 def test_do_set_saved(mocker: pytest.MockerFixture) -> None:
@@ -1352,6 +1526,7 @@ def test_open_newer_version(mocker: pytest.MockerFixture) -> None:
     thread._write_tid = threading.get_native_id()
 
     mocker.patch.object(thread, "_connect")
+    thread._con[threading.get_native_id()] = mocker.Mock()
     mocker.patch.object(thread, "_execute")
     mocker.patch.object(
         thread,
