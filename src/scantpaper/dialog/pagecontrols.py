@@ -9,7 +9,7 @@ from typing import ClassVar
 from gi.repository import GObject, Gtk
 
 from scantpaper.comboboxtext import ComboBoxText
-from scantpaper.const import DIALOG_ROW_SPACING
+from scantpaper.const import DIALOG_ROW_SPACING, Sided, SideToScan
 from scantpaper.dialog import Dialog
 from scantpaper.gobject import property_
 from scantpaper.helpers import pack_box, set_margins
@@ -48,8 +48,8 @@ class PageControls(Dialog):
     _batch_n = 0  # number of pages scanned in the current facing batch
     _page_number_start = 1
     _page_number_increment = 1
-    _sided = "single"
-    _side_to_scan = "facing"
+    _sided = Sided.SINGLE
+    _side_to_scan = SideToScan.FACING
     _document = None
     thread = None  # set by subclasses such as SaneScanDialog
     available_scan_options = Options([])
@@ -96,7 +96,11 @@ class PageControls(Dialog):
             return True
         # The facing pass of a double-sided workflow is deliberately open
         # ended; the reverse pass is bounded by the facing batch.
-        if newval == 0 and self.sided == "double" and self.side_to_scan == "facing":
+        if (
+            newval == 0
+            and self.sided == Sided.DOUBLE
+            and self.side_to_scan == SideToScan.FACING
+        ):
             return True
         if self.allow_batch_flatbed:
             return not (
@@ -163,44 +167,41 @@ class PageControls(Dialog):
         self._page_number_increment = newval
         self.emit("changed-page-number-increment", newval)
 
-    # TODO: now we can use an enum here, now supported by the python bindings
-    # GObject.TypeModule.register_enum( 'Scantpaper::Dialog::Scan::Sided',
-    #         ["single","double"] )
-    @property_(
-        type=str, default="single", nick="Sided", blurb="Either single or double"
-    )
-    def sided(self) -> str:
+    @property
+    def sided(self) -> Sided:
         """Getter for sided attribute."""
         return self._sided
 
     @sided.setter
-    def sided(self, newval: str) -> None:
-        self._sided = newval
+    def sided(self, newval: str | Sided) -> None:
+        self._sided = newval if isinstance(newval, Sided) else Sided(newval)
         widget = self.buttons
-        if newval == "double":
+        if self._sided is Sided.DOUBLE:
             widget = self.buttond
         else:
             # selecting single-sided also selects facing page.
-            self.side_to_scan = "facing"
+            self.side_to_scan = SideToScan.FACING
         widget.set_active(True)
 
-    # TODO: now we can use an enum here, now supported by the python bindings
-    # GObject.TypeModule.register_enum( 'Scantpaper::Dialog::Scan::Side',
-    #         ["facing","reverse"] )
-    @property_(type=object, nick="Side to scan", blurb="Either facing or reverse")
-    def side_to_scan(self) -> str:
+    @property
+    def side_to_scan(self) -> SideToScan:
         """Getter for side_to_scan attribute."""
         return self._side_to_scan
 
     @side_to_scan.setter
-    def side_to_scan(self, newval: str) -> None:
-        if newval not in ["facing", "reverse"]:
-            msg = f"Invalid value for side-to-scan: {newval}"
-            raise ValueError(msg)
-        self._side_to_scan = newval
-        self.combobs.set_active(0 if newval == "facing" else 1)
-        self.emit("changed-side-to-scan", newval)
-        if newval == "facing":
+    def side_to_scan(self, newval: str | SideToScan) -> None:
+        if isinstance(newval, SideToScan):
+            side = newval
+        else:
+            try:
+                side = SideToScan(newval)
+            except ValueError as exc:
+                msg = f"Invalid value for side-to-scan: {newval}"
+                raise ValueError(msg) from exc
+        self._side_to_scan = side
+        self.combobs.set_active(0 if side is SideToScan.FACING else 1)
+        self.emit("changed-side-to-scan", side)
+        if side is SideToScan.FACING:
             self._reset_batch()
         else:
             self._fix_batch()
@@ -476,16 +477,18 @@ class PageControls(Dialog):
         bscannum.set_active(True)  # Set the radiobutton active
 
     def _do_buttons_clicked(self, buttons: Gtk.CheckButton) -> None:
-        self.sided = "single" if buttons.get_active() == 1 else "double"
+        self.sided = Sided.SINGLE if buttons.get_active() == 1 else Sided.DOUBLE
 
     def _do_side_to_scan_combo_changed(self, combobs: ComboBoxText) -> None:
         self.buttond.set_active(True)  # Set the radiobutton active
-        self.side_to_scan = "facing" if combobs.get_active() == 0 else "reverse"
+        self.side_to_scan = (
+            SideToScan.FACING if combobs.get_active() == 0 else SideToScan.REVERSE
+        )
 
     def _do_side_to_scan_changed(self, _self: Gtk.Widget, value: str) -> None:
-        if self.sided != "double":
+        if self.sided != Sided.DOUBLE:
             return
-        if value == "facing":
+        if value == SideToScan.FACING:
             self.num_pages = 0
 
     def _reset_batch(self) -> None:

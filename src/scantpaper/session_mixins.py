@@ -19,6 +19,8 @@ from scantpaper.const import (
     MAX_FOCUS_ZOOM,
     MIN_FOCUS_ZOOM,
     SPACE,
+    Sided,
+    SideToScan,
 )
 from scantpaper.dependencies import DEPS
 from scantpaper.dialog import (
@@ -323,16 +325,16 @@ class SessionMixins:
         """Handle the completion of a process."""
         logger.debug("signal 'finished-process' emitted with data: %s", process)
         self._scan_progress.set_visible(False)
-        if process == "scan_pages" and widget.sided == "double":
+        if process == "scan_pages" and widget.sided == Sided.DOUBLE:
 
             def prompt_reverse_sides() -> None:
                 message, side = None, None
-                if widget.side_to_scan == "facing":
+                if widget.side_to_scan == SideToScan.FACING:
                     message = _("Finished scanning facing pages. Scan reverse pages?")
-                    side = "reverse"
+                    side = SideToScan.REVERSE
                 else:
                     message = _("Finished scanning reverse pages. Scan facing pages?")
-                    side = "facing"
+                    side = SideToScan.FACING
 
                 response = self._ask_question(
                     parent=widget,

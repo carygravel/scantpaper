@@ -10,7 +10,7 @@ from gi.repository import GLib, GObject, Gtk
 from typing_extensions import override
 
 from scantpaper.comboboxtext import ComboBoxText
-from scantpaper.const import DIALOG_ROW_SPACING, EMPTY
+from scantpaper.const import DIALOG_ROW_SPACING, EMPTY, Sided, SideToScan
 from scantpaper.dialog.scan import Scan, _geometry_option, make_progress_string
 from scantpaper.frontend import enums
 from scantpaper.frontend.image_sane import SaneThread
@@ -574,7 +574,9 @@ class SaneScanDialog(Scan):
             and self.max_pages == 0
             and self.flatbed_source_selected()
             and not self._flatbed_page_count_explicit
-            and not (self.sided == "double" and self.side_to_scan == "facing")
+            and not (
+                self.sided == Sided.DOUBLE and self.side_to_scan == SideToScan.FACING
+            )
         ):
             logger.warning(
                 "Refusing an unbounded flatbed batch without an explicit choice"
@@ -586,8 +588,8 @@ class SaneScanDialog(Scan):
         if num_pages == 0 and self.max_pages > 0:
             num_pages = self.max_pages
         if (
-            self.sided == "double"
-            and self.side_to_scan == "reverse"
+            self.sided == Sided.DOUBLE
+            and self.side_to_scan == SideToScan.REVERSE
             and self._batch_n == 0
         ):
             self.emit("process-error", "scan", _("Must scan facing pages first"))

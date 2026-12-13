@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING
 
 import gi
 
@@ -18,12 +18,10 @@ from gi.repository import (  # noqa: E402
     Gtk,
 )
 
-# TODO: can now be done with enums:
-# Enumerations can now be registered from Python since pygobject 3.52.0
-# (see https://gitlab.gnome.org/GNOME/pygobject/-/merge_requests/400
-#  and https://gitlab.gnome.org/GNOME/pygobject/-/issues/215).
-# Some target distros currently ship < 3.52 (e.g. noble LTS: 3.48.2,
-# Debian trixie/stable: 3.50), so this must stay behind a runtime guard:
+# `active` is a plain attribute: nothing observes it with notify or
+# bind_property. A Python-registered GType enum needs PyGObject 3.52, above
+# the supported floor (jammy 3.42, noble 3.48, trixie 3.50), and would add
+# nothing to an internal widget.
 
 
 class PageRange(Gtk.Box):
@@ -34,9 +32,7 @@ class PageRange(Gtk.Box):
     ] = {
         "changed": (GObject.SignalFlags.RUN_FIRST, None, (str,)),
     }
-    active = GObject.Property(
-        type=str, default="selected", nick="active", blurb="Either selected or all"
-    )
+    active = "selected"
     widget_list: ClassVar[list[PageRange]] = []  # list of all PageRange widgets
 
     def __init__(self, *args: object, **kwargs: object) -> None:
@@ -78,7 +74,7 @@ class PageRange(Gtk.Box):
 
     def get_active(self) -> str:
         """Return active button."""
-        return cast("str", (self.active))
+        return self.active
 
     def set_active(self, active: str) -> None:
         """Set active button."""

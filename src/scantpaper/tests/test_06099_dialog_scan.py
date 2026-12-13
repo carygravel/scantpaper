@@ -998,7 +998,7 @@ def test_insert_target_batch_n_zero() -> None:
     scan = MockScan()
     scan.checkx = unittest.mock.Mock()
     scan.checkx.get_active.return_value = False
-    scan.sided = "duplex"
+    scan.sided = "double"
     scan.side_to_scan = "reverse"
     scan._batch_n = 0
     result = scan._insert_target(1)
@@ -1010,7 +1010,7 @@ def test_insert_target_facing_no_batch_start() -> None:
     scan = MockScan()
     scan.checkx = unittest.mock.Mock()
     scan.checkx.get_active.return_value = False
-    scan.sided = "duplex"
+    scan.sided = "double"
     scan.side_to_scan = "facing"
     scan._batch_start = None
     scan._batch_n = 0

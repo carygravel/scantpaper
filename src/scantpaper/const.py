@@ -5,6 +5,7 @@ from __future__ import annotations
 import datetime as dt
 import importlib.metadata
 import sys
+from enum import Enum
 from pathlib import Path
 from typing import cast
 
@@ -177,3 +178,17 @@ DIALOG_BUTTON_SPACING = 6
 
 APPLICATION_ID = 223562788
 USER_VERSION = 3
+
+
+class Sided(str, Enum):
+    """Whether the source document is single- or double-sided."""
+
+    SINGLE = "single"
+    DOUBLE = "double"
+
+
+class SideToScan(str, Enum):
+    """Which side of a double-sided document the next pass scans."""
+
+    FACING = "facing"
+    REVERSE = "reverse"

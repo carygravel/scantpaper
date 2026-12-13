@@ -12,7 +12,13 @@ from gi.repository import Gdk, GLib, GObject, Gtk, Pango
 from typing_extensions import override
 
 from scantpaper.comboboxtext import ComboBoxText
-from scantpaper.const import DIALOG_ROW_SPACING, PERCENT, POINTS_PER_INCH
+from scantpaper.const import (
+    DIALOG_ROW_SPACING,
+    PERCENT,
+    POINTS_PER_INCH,
+    Sided,
+    SideToScan,
+)
 from scantpaper.dialog import Dialog, pad_action_area, pad_content_area
 from scantpaper.dialog.pagecontrols import MAX_PAGES, PageControls
 from scantpaper.dialog.paperlist import PaperList
@@ -1255,10 +1261,10 @@ class Scan(PageControls):
         side = self.side_to_scan
         if self.checkx.get_active():
             position = self.page_number_start + (k - 1) * self.page_number_increment
-            return self._uuid_before_position(position), side
-        if self.sided == "single":
+            return self._uuid_before_position(position), side.value
+        if self.sided == Sided.SINGLE:
             return None, "facing"
-        if side == "facing":
+        if side == SideToScan.FACING:
             if self._batch_start is None:
                 slist = self.document
                 self._batch_start = len(slist.data) + 1 if slist else 1
@@ -1650,7 +1656,7 @@ class Scan(PageControls):
                 bscannum.set_active(True)
                 self.num_pages = 1
                 if not self.allow_batch_flatbed:
-                    self.sided = "single"
+                    self.sided = Sided.SINGLE
 
             if is_flatbed:
                 self.framen.set_sensitive(sensitive=self.allow_batch_flatbed)

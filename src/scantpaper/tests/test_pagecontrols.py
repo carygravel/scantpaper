@@ -9,7 +9,7 @@ from unittest.mock import MagicMock
 import gi
 import pytest
 
-from scantpaper.const import POINTS_PER_INCH
+from scantpaper.const import POINTS_PER_INCH, Sided, SideToScan
 from scantpaper.dialog.pagecontrols import (
     PageControls,
     _extended_pagenumber_checkbox_callback,
@@ -30,10 +30,34 @@ def test_side_to_scan_invalid_value() -> None:
     """Test that ValueError is raised for invalid side-to-scan values."""
     page_controls = PageControls()
 
-    set_side_to_scan = vars(PageControls.side_to_scan)["fset"]
+    set_side_to_scan = PageControls.side_to_scan.fset
+    assert set_side_to_scan is not None
 
     with pytest.raises(ValueError, match="Invalid value for side-to-scan: invalid"):
         set_side_to_scan(page_controls, "invalid")
+
+
+def test_sided_invalid_value() -> None:
+    """Test that ValueError is raised for invalid sided values."""
+    page_controls = PageControls()
+
+    with pytest.raises(ValueError, match="not a valid Sided"):
+        page_controls.sided = "invalid"
+
+
+def test_setters_accept_enum_members() -> None:
+    """Both setters accept their own enum members as well as strings."""
+    page_controls = PageControls()
+
+    page_controls.sided = Sided.DOUBLE
+    assert page_controls.sided is Sided.DOUBLE
+
+    page_controls.side_to_scan = SideToScan.REVERSE
+    assert page_controls.side_to_scan is SideToScan.REVERSE
+
+    page_controls.sided = Sided.SINGLE
+    assert page_controls.sided is Sided.SINGLE
+    assert page_controls.side_to_scan is SideToScan.FACING
 
 
 def test_do_spin_buttoni_value_changed() -> None:
