@@ -454,6 +454,7 @@ class ApplicationWindow(
             ("rotate-90", self.rotate_90),
             ("rotate-180", self.rotate_180),
             ("rotate-270", self.rotate_270),
+            ("auto-rotate", self.auto_rotate),
             ("threshold", self.threshold),
             ("reduce-colours", self.reduce_colours),
             ("brightness-contrast", self.brightness_contrast),
@@ -700,6 +701,8 @@ class ApplicationWindow(
         for dep in DEPS:
             if not dep.warn_at_startup:
                 continue
+            if dep.name == "osd" and not self._dependencies["tesseract"]:
+                continue
             if dep.name == "tesseract":
                 if not self._dependencies["ocr"]:
                     msg += dep.message + "\n"
@@ -752,6 +755,7 @@ class ApplicationWindow(
             "split",
             "unpaper",
             "ocr",
+            "auto-rotate",
             "user-defined",
         ]:
             self._actions[action].set_enabled(False)
@@ -1197,6 +1201,7 @@ class ApplicationWindow(
             "rotate-90",
             "rotate-180",
             "rotate-270",
+            "auto-rotate",
             "threshold",
             "reduce-colours",
             "brightness-contrast",
@@ -1222,6 +1227,10 @@ class ApplicationWindow(
         # Ghost ocr item if ocr  not available
         if not self._dependencies["ocr"]:
             self._actions["ocr"].set_enabled(False)
+
+        # Ghost auto-rotate if the OSD language data is not available
+        if not self._dependencies["osd"]:
+            self._actions["auto-rotate"].set_enabled(False)
 
         self._update_send_save_actions()
 

@@ -29,7 +29,7 @@ from scantpaper.const import (
 )
 from scantpaper.helpers import exec_command_run
 from scantpaper.i18n import _
-from scantpaper.importthread import _note_callbacks
+from scantpaper.importthread import CancelledError, _note_callbacks
 from scantpaper.page import Page, _has_alpha, quantize_image
 from scantpaper.savethread import SaveThread
 from scantpaper.tesseract import (
@@ -37,7 +37,11 @@ from scantpaper.tesseract import (
     ENGINE_MODE_DEFAULT,
     ENGINE_MODE_LEGACY,
     ENGINE_MODE_LSTM,
+    detect_orientation,
     engine_mode_name,
+    orientation_correction,
+    orientation_detector,
+    osd_available,
     page_segmentation_modes,
     parse_variables,
     resolve_file_variables,
@@ -1491,17 +1495,13 @@ class DocThread(SaveThread):
         self._in_batch = False
         self._batch_pending_snapshot = False
 
-    def do_rotate(self, request: Request) -> None:
-        """Rotate page in thread."""
-        options = cast("dict[str, Any]", request.args[0])
-        page = self.get_page(id=options["page"])
-        logger.info("Rotating %s by %s degrees", page.id, options["angle"])
-        page.image_object = page.image_object.rotate(options["angle"], expand=True)
-        self.check_cancelled()
-
+    def _rotate_page(self, page: Page, angle: int) -> None:
+        """Rotate a page image, its geometry and any text layer."""
+        logger.info("Rotating %s by %s degrees", page.id, angle)
+        page.image_object = page.image_object.rotate(angle, expand=True)
         page.dirty_time = dt.datetime.now(_LOCAL_TZ)  # flag as dirty
         page.saved = False
-        if options["angle"] in (-270, -90, 90, 270):
+        if angle in (-270, -90, 90, 270):
             page.width, page.height = page.height, page.width
             resolution = cast("tuple[float, float, str]", page.resolution)
             page.resolution = (
@@ -1509,6 +1509,15 @@ class DocThread(SaveThread):
                 resolution[0],
                 resolution[2],
             )
+        if isinstance(page.text_layer, str) and page.text_layer:
+            page.text_layer = Bboxtree(page.text_layer).rotate(angle).json()
+
+    def do_rotate(self, request: Request) -> None:
+        """Rotate page in thread."""
+        options = cast("dict[str, Any]", request.args[0])
+        page = self.get_page(id=options["page"])
+        self._rotate_page(page, options["angle"])
+        self.check_cancelled()
         request.data(
             {
                 "type": "page",
@@ -1550,11 +1559,6 @@ class DocThread(SaveThread):
             logger.info("std dev: %s mean: %s", page.std_dev, page.mean)
             self.check_cancelled()
 
-            # TODO: add any other useful image analysis here e.g. is the page mis-oriented?
-            #  detect mis-orientation possible algorithm:
-            #   blur or low-pass filter the image (so words look like ovals)
-            #   look at few vertical narrow slices of the image and get the Standard Deviation
-            #   if most of the Std Dev are high, then it might be portrait
             page.analyse_time = dt.datetime.now(_LOCAL_TZ)
             request.data(
                 {
@@ -1932,6 +1936,73 @@ class DocThread(SaveThread):
                 "row": self.replace_page(page, cast("int", page.id), reuse_image=True),
                 "replace": page.id,
             }
+        )
+
+    def auto_rotate(self, **kwargs: object) -> uuid.UUID:
+        """Detect and correct the orientation of the given pages."""
+        callbacks = _note_callbacks(kwargs)
+        return self.send("auto_rotate", kwargs, **callbacks)
+
+    def do_auto_rotate(self, request: Request) -> None:
+        """Detect and correct page orientation in thread."""
+        options = cast("dict[str, Any]", request.args[0])
+        page_ids = cast("list[int]", options["pages"])
+        tessdata_dir = options.get("tessdata_dir", "")
+        if not page_ids:
+            request.data({"type": "auto-rotate-summary", "rotated": 0, "unchanged": 0})
+            return
+        if not osd_available(tessdata_dir):
+            request.error(_("Auto-rotate requires the tesseract osd language data"))
+            return
+
+        rotated = 0
+        unchanged = 0
+        total = len(page_ids)
+        try:
+            with orientation_detector(tessdata_dir) as api:
+                for i, page_id in enumerate(page_ids, start=1):
+                    self.progress = (i - 1) / total
+                    self.message = _(
+                        "Checking the orientation of page %(current)i of %(total)i"
+                    ) % {"current": i, "total": total}
+                    self.check_cancelled()
+                    page = self.get_page(id=page_id)
+                    orientation = detect_orientation(
+                        api, cast("Image.Image", page.image_object)
+                    )
+                    correction = orientation_correction(orientation)
+                    if correction is None or correction == 0:
+                        unchanged += 1
+                        logger.info(
+                            "Auto-rotate left page %s unchanged: %s",
+                            page.id,
+                            orientation,
+                        )
+                        continue
+                    self._rotate_page(page, correction)
+                    self.check_cancelled()
+                    request.data(
+                        {
+                            "type": "page",
+                            "row": self.replace_page(page, cast("int", page.id)),
+                            "replace": page.id,
+                        }
+                    )
+                    rotated += 1
+        except CancelledError:
+            raise
+        except RuntimeError as exc:
+            request.error(str(exc))
+            return
+
+        self.progress = 1.0
+        logger.info(
+            "Auto-rotate rotated %s and left %s page(s) unchanged",
+            rotated,
+            unchanged,
+        )
+        request.data(
+            {"type": "auto-rotate-summary", "rotated": rotated, "unchanged": unchanged}
         )
 
     def unpaper(self, **kwargs: object) -> uuid.UUID:

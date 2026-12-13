@@ -35,6 +35,7 @@ from scantpaper.helpers import (
 )
 from scantpaper.i18n import _
 from scantpaper.postprocess_controls import OCRControls
+from scantpaper.tesseract import osd_available
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -105,6 +106,49 @@ class ToolsMenuMixins:
                     error_callback=self._error_callback,
                     display_callback=self._display_callback,
                 )
+        finally:
+            self.slist.end_undo_batch()
+
+    def auto_rotate(
+        self, _action: Gio.SimpleAction, _param: GLib.Variant | None
+    ) -> None:
+        """Detect and correct the orientation of the selected pages."""
+        pages = list(self.slist.indices2pages(self.slist.get_selected_indices()))
+        if not pages:
+            return
+        summary = {"rotated": 0, "unchanged": 0}
+
+        def summary_callback(response: Response) -> None:
+            info = response.info
+            if isinstance(info, dict):
+                summary["rotated"] = int(cast("int", info.get("rotated", 0)))
+                summary["unchanged"] = int(cast("int", info.get("unchanged", 0)))
+
+        def finished_callback(response: Response) -> None:
+            self.post_process_progress.finish(response)
+            self._show_message_dialog(
+                parent=self,
+                message_type="info",
+                buttons=Gtk.ButtonsType.CLOSE,
+                process="auto_rotate",
+                text=_("Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged")
+                % summary,
+                page=None,
+            )
+
+        self.slist.begin_undo_batch()
+        try:
+            self.slist.auto_rotate(
+                pages=pages,
+                tessdata_dir=self.settings.get("tessdata directory", ""),
+                queued_callback=self.post_process_progress.queued,
+                started_callback=self.post_process_progress.update,
+                running_callback=self.post_process_progress.update,
+                finished_callback=finished_callback,
+                error_callback=self._error_callback,
+                display_callback=self._display_callback,
+                summary_callback=summary_callback,
+            )
         finally:
             self.slist.end_undo_batch()
 
@@ -807,6 +851,8 @@ class ToolsMenuMixins:
             self.settings["ocr psm"] = ocr_controls.psm
             self.settings["ocr engine mode"] = ocr_controls.engine_mode
             self.settings["tessdata directory"] = ocr_controls.tessdata_dir
+            self._dependencies["osd"] = osd_available(ocr_controls.tessdata_dir)
+            self._update_uimanager()
 
         kwargs = {
             "queued_callback": self.post_process_progress.queued,

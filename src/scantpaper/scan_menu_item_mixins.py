@@ -18,6 +18,7 @@ from scantpaper.helpers import run_dialog, set_margins
 from scantpaper.i18n import _
 from scantpaper.postprocess_controls import OCRControls, RotateControls
 from scantpaper.scanner.profile import Profile
+from scantpaper.tesseract import osd_available
 
 if TYPE_CHECKING:
     from gi.repository import Gio, GLib
@@ -309,6 +310,9 @@ class ScanMenuItemMixins:
         abutton = self._add_alternate_rotation_toggle(vboxp)
         self._alternate_rotation_button = abutton
 
+        # CheckButton for auto-rotation
+        arbutton = self._add_postprocessing_auto_rotate(vboxp)
+
         # CheckButton for unpaper
         ubutton = self._add_postprocessing_unpaper(vboxp)
 
@@ -337,6 +341,8 @@ class ScanMenuItemMixins:
             logger.info("rotate reverse %s", self.settings["rotate reverse"])
             self.settings["alternate rotation"] = abutton.get_active()
             logger.info("alternate rotation %s", self.settings["alternate rotation"])
+            self.settings["auto-rotate on scan"] = arbutton.get_active()
+            logger.info("auto-rotate %s", self.settings["auto-rotate on scan"])
             # Reset parity only for multi-page batches at job start; manual mode
             # keeps parity stateful across scans
             windows = self._windows
@@ -418,6 +424,24 @@ class ScanMenuItemMixins:
         abutton.connect("toggled", _on_alternate_rotation_toggled)
         vboxp.append(abutton)
         return abutton
+
+    def _add_postprocessing_auto_rotate(self, vboxp: Gtk.Box) -> Gtk.CheckButton:
+        """Add the auto-rotate postprocessing toggle."""
+        arbutton = Gtk.CheckButton(label=_("Auto-rotate pages"))
+        arbutton.set_tooltip_text(
+            _(
+                "Rotate scanned pages upright using Tesseract orientation "
+                "detection. Pages whose orientation is not clear are left as "
+                "scanned."
+            )
+        )
+        if not osd_available(self.settings.get("tessdata directory", "")):
+            arbutton.set_sensitive(sensitive=False)
+            arbutton.set_active(False)
+        elif self.settings.get("auto-rotate on scan", False):
+            arbutton.set_active(True)
+        vboxp.append(arbutton)
+        return arbutton
 
     def _add_postprocessing_unpaper(self, vboxp: Gtk.Box) -> Gtk.CheckButton:
         hboxu = Gtk.Box(spacing=DIALOG_ROW_SPACING)
@@ -660,6 +684,7 @@ class ScanMenuItemMixins:
         options = {
             "dir": self.session.name,
             "rotate": rotate,
+            "auto_rotate": bool(self.settings.get("auto-rotate on scan", False)),
             "ocr": bool(self.settings["OCR on scan"])
             and not getattr(self, "_skip_ocr_batch", False),
             "engine": self.settings["ocr engine"],

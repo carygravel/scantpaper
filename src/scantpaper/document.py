@@ -224,6 +224,23 @@ class Document(BaseDocument):
         del rotate_options["finished_callback"]
         self.rotate(**rotate_options)
 
+    def _post_process_auto_rotate(self, page_id: int, options: dict[str, Any]) -> None:
+        """Auto-rotate a scanned page, then continue the postprocessing chain."""
+
+        def summary_callback(response: Response) -> None:
+            info = response.info
+            if isinstance(info, dict) and info.get("type") == "auto-rotate-summary":
+                del options["auto_rotate"]
+                self._post_process_scan(page_id, options)
+
+        auto_options = options.copy()
+        auto_options["pages"] = [page_id]
+        auto_options["tessdata_dir"] = options.get("tessdata_dir", "")
+        auto_options["summary_callback"] = summary_callback
+        for key in ("finished_callback", "data_callback", "auto_rotate"):
+            auto_options.pop(key, None)
+        self.auto_rotate(**auto_options)
+
     def _post_process_enforce_depth(
         self, page_id: int, options: dict[str, Any]
     ) -> None:
@@ -306,6 +323,10 @@ class Document(BaseDocument):
             self._post_process_rotate(cast("int", page_id), options)
             return
 
+        if options.get("auto_rotate"):
+            self._post_process_auto_rotate(cast("int", page_id), options)
+            return
+
         if options.get("unpaper"):
             self._post_process_unpaper(cast("int", page_id), options)
             return
@@ -367,6 +388,22 @@ class Document(BaseDocument):
         kwargs.pop("data_callback", None)
         data_callback = partial(self.data_callback, options=dict(kwargs))
         self.thread.user_defined(data_callback=data_callback, **kwargs)
+
+    def auto_rotate(self, **kwargs: object) -> None:
+        """Detect and correct the orientation of the given pages."""
+        kwargs.pop("data_callback", None)
+        summary_callback = kwargs.pop("summary_callback", None)
+        self._note_callbacks(kwargs, "auto_rotate")
+
+        def _data_callback(response: Response) -> None:
+            info = response.info
+            if isinstance(info, dict) and info.get("type") == "auto-rotate-summary":
+                if summary_callback is not None:
+                    cast("Callable[..., object]", summary_callback)(response)
+                return
+            self.data_callback(response, options=dict(kwargs))
+
+        self.thread.auto_rotate(data_callback=_data_callback, **kwargs)
 
     def undo(
         self,

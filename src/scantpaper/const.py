@@ -88,6 +88,11 @@ POINTS_PER_INCH = 72
 MAX_DPI = 2400
 MIN_BASELINE_COEFFICIENTS = 2
 
+# Tesseract documents 15.0 as "reasonably confident" for orientation
+# detection. Below this the detected quarter turn is ignored rather than
+# risking an upside-down correction.
+MIN_ORIENTATION_CONFIDENCE = 15.0
+
 # A grayscale image carrying at most this many distinct intensity levels is
 # treated as posterised rather than photographic: page._is_low_colour_depth
 # stores and writes it losslessly, because JPEG both loses the levels and

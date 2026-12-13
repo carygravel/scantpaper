@@ -144,6 +144,7 @@ def _make_create_temp_func(
             "xdg": True,
             "unpaper": True,
             "tesseract": True,
+            "osd": True,
             "qpdf": True,
             "jbig2": True,
             "ocr": True,
@@ -305,6 +306,7 @@ def app_window(
             "xdg": True,
             "unpaper": True,
             "tesseract": True,
+            "osd": True,
             "qpdf": True,
             "jbig2": True,
             "ocr": True,
@@ -823,6 +825,7 @@ def test_create_toolbar_missing_deps(app_window: ApplicationWindow) -> None:
         "xdg": False,
         "unpaper": False,
         "tesseract": False,
+        "osd": False,
         "qpdf": False,
         "jbig2": False,
         "ocr": False,
@@ -894,6 +897,7 @@ def test_update_uimanager(app_window: ApplicationWindow) -> None:
     assert not app_window._actions["import-hocr"].get_enabled()
     assert not app_window._actions["crop-dialog"].get_enabled()
     assert not app_window._actions["reduce-colours"].get_enabled()
+    assert not app_window._actions["auto-rotate"].get_enabled()
 
     # Simulate selection and data
     app_window.slist.get_selected_indices.return_value = [0]
@@ -905,6 +909,7 @@ def test_update_uimanager(app_window: ApplicationWindow) -> None:
     assert app_window._actions["import-hocr"].get_enabled()
     assert app_window._actions["crop-dialog"].get_enabled()
     assert app_window._actions["reduce-colours"].get_enabled()
+    assert app_window._actions["auto-rotate"].get_enabled()
 
 
 def test_scoped_actions_remain_available_with_text_focus(
@@ -987,6 +992,7 @@ def test_missing_packages_message_order(app_window: ApplicationWindow) -> None:
         "xdg": True,
         "unpaper": False,
         "tesseract": False,
+        "osd": False,
         "qpdf": False,
         "jbig2": False,
         "ocr": False,
@@ -1002,6 +1008,39 @@ def test_missing_packages_message_order(app_window: ApplicationWindow) -> None:
         _("PDF encryption requires qpdf"),
         _("JBIG2 PDF compression requires jbig2"),
     ]
+    assert not any("Auto-rotate" in line for line in lines)
+
+
+def test_missing_packages_message_osd(
+    app_window: ApplicationWindow, mocker: pytest.MockerFixture
+) -> None:
+    """Missing OSD data is reported only when tesseract itself is present."""
+    app_window._dependencies = {
+        "imagemagick": True,
+        "libtiff": True,
+        "djvu": True,
+        "xdg": True,
+        "unpaper": True,
+        "tesseract": True,
+        "osd": False,
+        "qpdf": True,
+        "jbig2": True,
+        "ocr": True,
+    }
+    mocker.patch("scantpaper.app_window.locale_installed", return_value="")
+    mocker.patch(
+        "scantpaper.app_window.resolve_tessdata_dir",
+        return_value=("/tessdata/", None),
+    )
+    mocker.patch(
+        "scantpaper.app_window.get_tesseract_codes",
+        return_value=["eng"],
+    )
+
+    lines = [
+        line for line in app_window._missing_packages_message().split("\n") if line
+    ]
+    assert _("Auto-rotate requires the tesseract osd language data") in lines
 
 
 def test_update_uimanager_ocr_missing(app_window: ApplicationWindow) -> None:
@@ -1009,6 +1048,19 @@ def test_update_uimanager_ocr_missing(app_window: ApplicationWindow) -> None:
     app_window._dependencies["ocr"] = False
     app_window._update_uimanager()
     assert not app_window._actions["ocr"].get_enabled()
+
+
+def test_update_uimanager_auto_rotate_missing_osd(
+    app_window: ApplicationWindow,
+) -> None:
+    """Auto-rotate is ghosted when the OSD language data is unavailable."""
+    app_window._dependencies["osd"] = False
+    app_window.slist.get_selected_indices.return_value = [0]
+    cast("Any", app_window.slist).data = [MagicMock()]
+
+    app_window._update_uimanager()
+
+    assert not app_window._actions["auto-rotate"].get_enabled()
 
 
 def test_update_uimanager_no_pages_hide_email_dialog(
@@ -2450,6 +2502,7 @@ def test_pre_flight_linux(mocker: pytest.MockerFixture) -> None:
             "xdg": True,
             "unpaper": True,
             "tesseract": True,
+            "osd": True,
             "qpdf": True,
             "jbig2": True,
             "ocr": True,

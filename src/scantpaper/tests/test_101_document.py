@@ -1287,6 +1287,86 @@ def test_post_process_chain() -> None:
         assert finished_callback.called
 
 
+def test_post_process_auto_rotate_order() -> None:
+    """Auto-rotate runs after rotation and before clean-up and OCR."""
+    with patch("scantpaper.basedocument.DocThread") as mockdocthread:
+        mockdocthread.return_value.dir = "/tmp"
+        doc = Document()
+        doc.thread = mockdocthread.return_value
+        doc.create_pidfile = MagicMock()
+        doc.add_page = MagicMock()
+        order: list[str] = []
+
+        doc.rotate = MagicMock()
+        doc.auto_rotate = MagicMock()
+        doc.unpaper = MagicMock()
+        doc.ocr_pages = MagicMock()
+
+        def import_page_side_effect(**kwargs: object) -> None:
+            callback = cast("Callable[..., object]", kwargs["data_callback"])
+            response = MagicMock()
+            response.info = {"type": "page", "row": [1, None, "uuid1"]}
+            callback(response)
+
+        def page_step(name: str) -> Callable[..., None]:
+            def side_effect(**kwargs: object) -> None:
+                order.append(name)
+                callback = cast(
+                    "Callable[..., object]", kwargs["updated_page_callback"]
+                )
+                response = MagicMock()
+                response.info = {"type": "page", "row": [1, None, "uuid1"]}
+                callback(response)
+
+            return side_effect
+
+        def auto_rotate_side_effect(**kwargs: object) -> None:
+            order.append("auto_rotate")
+            assert kwargs["pages"] == ["uuid1"]
+            callback = cast("Callable[..., object]", kwargs["summary_callback"])
+            not_a_summary = MagicMock()
+            not_a_summary.info = {"type": "page"}
+            callback(not_a_summary)
+            response = MagicMock()
+            response.info = {
+                "type": "auto-rotate-summary",
+                "rotated": 0,
+                "unchanged": 1,
+            }
+            callback(response)
+
+        def ocr_side_effect(**kwargs: object) -> None:
+            order.append("ocr")
+            callback = cast("Callable[..., object]", kwargs["finished_callback"])
+            callback(None)
+
+        doc.thread.import_page.side_effect = import_page_side_effect
+        doc.rotate.side_effect = page_step("rotate")
+        doc.auto_rotate.side_effect = auto_rotate_side_effect
+        doc.unpaper.side_effect = page_step("unpaper")
+        doc.ocr_pages.side_effect = ocr_side_effect
+
+        mock_unpaper_obj = MagicMock()
+        mock_unpaper_obj.get_cmdline.return_value = "unpaper_cmd"
+        mock_unpaper_obj.get_option.return_value = "direction"
+        finished_callback = MagicMock()
+
+        doc.import_scan(
+            resolution=300,
+            rotate=90,
+            auto_rotate=True,
+            tessdata_dir="/models/tessdata",
+            unpaper=mock_unpaper_obj,
+            ocr=True,
+            engine="tesseract",
+            language="eng",
+            finished_callback=finished_callback,
+        )
+
+        assert order == ["rotate", "auto_rotate", "unpaper", "ocr"]
+        assert finished_callback.called
+
+
 def test_split_page() -> None:
     """Test split_page."""
     with patch("scantpaper.basedocument.DocThread") as mockdocthread:

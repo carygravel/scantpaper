@@ -195,12 +195,14 @@ next time scantpaper starts.
 - **Scan:** Options for device, page count, source document, side to scan, and
   device-dependent options (page size, mode, resolution, batch-scan, etc.).
   Optionally rotate (including alternating by page parity for book flatbed
-  scans), clean up with unpaper, or run a user-defined tool on each page on
-  scan, and OCR each page. When applying a scan-options profile, the
-  scanner driver may revert an option (some drivers couple or alias options,
-  e.g. page size and scan area); such an option is then set at most twice and
-  dropped for the rest of that apply, so the scan still proceeds instead of
-  ending in a reload-recursion error.
+  scans), auto-rotate each page upright, clean up with unpaper, or run a
+  user-defined tool on each page on scan, and OCR each page. Auto-rotate runs
+  after the configured rotation and before clean-up, user-defined tools and
+  OCR, and leaves pages whose orientation is not clear as scanned. When
+  applying a scan-options profile, the scanner driver may revert an option
+  (some drivers couple or alias options, e.g. page size and scan area); such
+  an option is then set at most twice and dropped for the rest of that apply,
+  so the scan still proceeds instead of ending in a reload-recursion error.
   If the scan options request 1-bit output - a 1-bit depth, or a bilevel
   scan mode such as Lineart - the delivered pages are checked
   against that request. Bilevel transfers always arrive as 8-bit grayscale
@@ -427,7 +429,8 @@ Further reading:
 - Rendering: pages are shown at high quality whenever they are static, so the
   full-page view is easy to assess; a faster rendering is used only while you
   are panning or zooming, for smooth interaction.
-- Rotate: 90° clockwise, 180°, and 90° anticlockwise.
+- Rotate: 90° clockwise, 180°, and 90° anticlockwise. Rotating a page also
+  rotates its OCR text layer, so the text stays aligned with the image.
 - Layer editing: choose **Edit text layer** or **Edit annotations** to work on
   that layer. In the tabbed view the selected tab decides which layer is shown,
   and its control bar appears below the image only while that tab is open (on
@@ -508,6 +511,12 @@ image view.
 - **Crop:** Crop selected pages. The selection rectangle stays visible when
   you move between pages, so you can preview where the crop will land on each
   page before applying it.
+- **Auto-rotate:** Upright the selected pages by detecting their quarter-turn
+  orientation with Tesseract's orientation and script detection, then rotating
+  the pages whose orientation is confidently detected. Pages that cannot be
+  detected confidently are left unchanged and reported. A page's text layer
+  rotates with it. This requires the Tesseract `osd` language data; when it is
+  missing, the action is disabled and startup reports the missing data.
 - **Clean up:** Use unpaper to clean up scans.
 - **Split:** Split pages vertically or horizontally.
 - **OCR:** Use tesseract to create a text layer for the selected pages. The

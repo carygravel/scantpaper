@@ -425,6 +425,10 @@
     </section>
     <section>
       <item>
+        <attribute name="action">win.auto-rotate</attribute>
+        <attribute name="label" translatable="yes">_Auto-rotate</attribute>
+      </item>
+      <item>
         <attribute name="action">win.unpaper</attribute>
         <attribute name="label" translatable="yes">_Clean up</attribute>
       </item>

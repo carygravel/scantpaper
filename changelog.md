@@ -1,4 +1,4 @@
-## 4.1.2 (unreleased)
+## 4.2.0 (unreleased)
 
 * Dragging a page in the thumbnail panel now moves the page you grabbed, even
   when another page is highlighted, instead of moving the highlighted page.
@@ -25,6 +25,15 @@
   removes any such rows left by earlier versions, so session files no longer
   grow with edits that were undone and replaced. Pages still needed by an
   older undo step are kept.
+* A new **Tools → Auto-rotate** action uprights the selected pages by
+  detecting their quarter-turn orientation with Tesseract's orientation and
+  script detection. Only pages whose orientation is confident are rotated;
+  the rest are left unchanged and reported. Rotating a page now also rotates
+  its OCR text layer, so a manual rotation no longer leaves the text
+  misaligned. A new **Auto-rotate pages** scan option runs the same check
+  after the configured rotation and before clean-up, user-defined tools and
+  OCR. The action and the scan option are disabled when the Tesseract `osd`
+  language data is missing, and startup warns about the missing data.
 
 
 ## 4.1.1 (2026-12-13)

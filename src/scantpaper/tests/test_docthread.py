@@ -19,10 +19,12 @@ from gi.repository import GLib
 from PIL import Image
 
 from scantpaper.basethread import Request
+from scantpaper.bboxtree import Bboxtree
 from scantpaper.const import APPLICATION_ID, USER_VERSION
 from scantpaper.docthread import INSERT_AT_START, DocThread, _calculate_crop_tuples
 from scantpaper.importthread import CancelledError
 from scantpaper.page import Page
+from scantpaper.tesseract import PageOrientation
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -2332,6 +2334,7 @@ def test_do_rotate_not_90(mocker: pytest.MockerFixture) -> None:
     page.height = 200
     page.dirty_time = None
     page.saved = False
+    page.text_layer = None
     img = mocker.Mock()
     img.width = 100
     img.height = 200
@@ -2346,6 +2349,225 @@ def test_do_rotate_not_90(mocker: pytest.MockerFixture) -> None:
     assert page.width == 100
     assert page.height == 200
     mock_replace.assert_called_once()
+
+
+def test_do_rotate_rotates_text_layer(mocker: pytest.MockerFixture) -> None:
+    """A manual rotation transforms the page's text layer."""
+    thread = DocThread(db=":memory:")
+    thread._write_tid = threading.get_native_id()
+    mocker.patch.object(thread, "check_cancelled")
+    mocker.patch.object(thread, "replace_page", return_value=(1, None, 99))
+
+    tree = Bboxtree()
+    tree.from_page(100, 50)
+    tree.bbox_tree.append(
+        {
+            "type": "word",
+            "bbox": [10, 10, 30, 20],
+            "depth": 1,
+            "text": "x",
+            "textangle": 270,
+            "baseline": [0, -2],
+        }
+    )
+
+    page = mocker.Mock(spec=Page)
+    page.id = 1
+    page.resolution = (200, 300, "PixelsPerInch")
+    page.width = 100
+    page.height = 50
+    page.dirty_time = None
+    page.saved = False
+    page.text_layer = tree.json()
+    page.image_object = Image.new("RGB", (100, 50), color="white")
+    mocker.patch.object(thread, "get_page", return_value=page)
+
+    thread.do_rotate(mocker.Mock(args=[{"angle": 90, "dir": "/tmp", "page": 1}]))
+
+    assert (page.width, page.height) == (50, 100)
+    assert page.resolution == (300, 200, "PixelsPerInch")
+    rotated = Bboxtree(page.text_layer)
+    assert rotated.bbox_tree[0]["bbox"] == [0, 0, 50, 100]
+    word = rotated.bbox_tree[1]
+    assert word["bbox"] == [10, 70, 20, 90]
+    assert "textangle" not in word
+    assert "baseline" not in word
+
+
+def test_auto_rotate_wrapper_notes_callbacks(mocker: pytest.MockerFixture) -> None:
+    """The auto-rotate wrapper forwards its callbacks to the worker request."""
+    thread = DocThread(db=":memory:")
+    send = mocker.patch.object(thread, "send", return_value="uid")
+    callback = mocker.Mock()
+
+    result = thread.auto_rotate(pages=[1], finished_callback=callback)
+
+    assert result == "uid"
+    send.assert_called_once()
+    assert send.call_args.args[0] == "auto_rotate"
+    assert send.call_args.kwargs["finished_callback"] is callback
+    assert send.call_args.args[1]["pages"] == [1]
+
+
+def test_do_auto_rotate_mixed_batch(mocker: pytest.MockerFixture) -> None:
+    """Auto-rotate rotates confident pages and leaves the rest unchanged."""
+    thread = DocThread(db=":memory:")
+    thread._write_tid = threading.get_native_id()
+    mocker.patch.object(thread, "check_cancelled")
+    mocker.patch("scantpaper.docthread.osd_available", return_value=True)
+    detector = mocker.patch("scantpaper.docthread.orientation_detector")
+
+    pages = [mocker.Mock(spec=Page) for _ in range(4)]
+    for page_id, page in enumerate(pages, start=1):
+        page.id = page_id
+        page.image_object = mocker.Mock()
+    mocker.patch.object(thread, "get_page", side_effect=pages)
+    rotate = mocker.patch.object(thread, "_rotate_page")
+    mocker.patch.object(
+        thread, "replace_page", side_effect=lambda _page, page_id: (1, None, page_id)
+    )
+    mocker.patch(
+        "scantpaper.docthread.detect_orientation",
+        side_effect=[
+            PageOrientation(90, 20.0),
+            PageOrientation(0, 20.0),
+            PageOrientation(0, 5.0),
+            None,
+        ],
+    )
+
+    request = mocker.Mock()
+    request.args = [{"pages": [1, 2, 3, 4], "tessdata_dir": ""}]
+    thread.do_auto_rotate(request)
+
+    detector.assert_called_once_with("")
+    detector.return_value.__enter__.assert_called_once()
+    rotate.assert_called_once_with(pages[0], 90)
+    assert request.data.call_count == 2
+    summary = request.data.call_args_list[1].args[0]
+    assert summary == {"type": "auto-rotate-summary", "rotated": 1, "unchanged": 3}
+
+
+def test_do_auto_rotate_empty_batch(mocker: pytest.MockerFixture) -> None:
+    """An empty batch reports a zero summary without starting tesseract."""
+    thread = DocThread(db=":memory:")
+    detector = mocker.patch("scantpaper.docthread.orientation_detector")
+    request = mocker.Mock()
+    request.args = [{"pages": [], "tessdata_dir": ""}]
+
+    thread.do_auto_rotate(request)
+
+    detector.assert_not_called()
+    assert request.data.call_args.args[0] == {
+        "type": "auto-rotate-summary",
+        "rotated": 0,
+        "unchanged": 0,
+    }
+
+
+def test_do_auto_rotate_without_osd(mocker: pytest.MockerFixture) -> None:
+    """Auto-rotate reports an actionable error when osd data is absent."""
+    thread = DocThread(db=":memory:")
+    mocker.patch("scantpaper.docthread.osd_available", return_value=False)
+    detector = mocker.patch("scantpaper.docthread.orientation_detector")
+    request = mocker.Mock()
+    request.args = [{"pages": [1], "tessdata_dir": ""}]
+
+    thread.do_auto_rotate(request)
+
+    detector.assert_not_called()
+    request.error.assert_called_once_with(
+        "Auto-rotate requires the tesseract osd language data"
+    )
+
+
+def test_do_auto_rotate_cancels_between_pages(mocker: pytest.MockerFixture) -> None:
+    """Cancellation after one page stops the batch before the next page."""
+    thread = DocThread(db=":memory:")
+    mocker.patch.object(
+        thread, "check_cancelled", side_effect=[None, None, CancelledError()]
+    )
+    mocker.patch("scantpaper.docthread.osd_available", return_value=True)
+    detector = mocker.patch("scantpaper.docthread.orientation_detector")
+    detector.return_value.__enter__.return_value = mocker.Mock()
+    pages = [mocker.Mock(spec=Page) for _ in range(2)]
+    for page_id, page in enumerate(pages, start=1):
+        page.id = page_id
+        page.image_object = mocker.Mock()
+    get_page = mocker.patch.object(thread, "get_page", side_effect=pages)
+    mocker.patch.object(thread, "_rotate_page")
+    replace = mocker.patch.object(thread, "replace_page")
+    mocker.patch(
+        "scantpaper.docthread.detect_orientation",
+        return_value=PageOrientation(90, 20.0),
+    )
+    request = mocker.Mock()
+    request.args = [{"pages": [1, 2], "tessdata_dir": ""}]
+
+    with pytest.raises(CancelledError):
+        thread.do_auto_rotate(request)
+
+    assert get_page.call_count == 1
+    replace.assert_called_once()
+    assert request.data.call_count == 1
+    assert request.data.call_args.args[0]["type"] == "page"
+
+
+def test_do_auto_rotate_initialisation_failure(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """A failure to open the OSD API is reported to the caller."""
+    thread = DocThread(db=":memory:")
+    mocker.patch("scantpaper.docthread.osd_available", return_value=True)
+    mocker.patch(
+        "scantpaper.docthread.orientation_detector",
+        side_effect=RuntimeError("no osd data"),
+    )
+    request = mocker.Mock()
+    request.args = [{"pages": [1], "tessdata_dir": ""}]
+
+    thread.do_auto_rotate(request)
+
+    request.error.assert_called_once_with("no osd data")
+
+
+def test_auto_rotate_batch_is_single_undo_step(
+    temp_db: object, mocker: pytest.MockerFixture
+) -> None:
+    """Several auto-rotated pages share one undo/redo step."""
+    thread = DocThread(db=temp_db.name)  # type: ignore[attr-defined]
+    thread._write_tid = threading.get_native_id()
+    mocker.patch("scantpaper.docthread.osd_available", return_value=True)
+    detector = mocker.patch("scantpaper.docthread.orientation_detector")
+    detector.return_value.__enter__.return_value = mocker.Mock()
+    mocker.patch(
+        "scantpaper.docthread.detect_orientation",
+        return_value=PageOrientation(90, 20.0),
+    )
+
+    _, _, p1 = thread.add_page(Page(image_object=Image.new("RGB", (10, 5))))
+    _, _, p2 = thread.add_page(Page(image_object=Image.new("RGB", (8, 4))))
+    base = thread._action_id
+    request = mocker.Mock()
+    request.args = [{"pages": [p1, p2], "tessdata_dir": ""}]
+
+    thread.do_begin_batch(mocker.Mock())
+    thread.do_auto_rotate(request)
+    thread.do_end_batch(mocker.Mock())
+
+    assert thread._action_id == base + 1, "batch auto-rotate records one undo step"
+    assert (thread.get_page(id=p1).width, thread.get_page(id=p1).height) == (5, 10)
+    assert (thread.get_page(id=p2).width, thread.get_page(id=p2).height) == (4, 8)
+
+    thread.do_undo(mocker.Mock())
+    assert thread._action_id == base
+    assert (thread.get_page(id=p1).width, thread.get_page(id=p1).height) == (10, 5)
+    assert (thread.get_page(id=p2).width, thread.get_page(id=p2).height) == (8, 4)
+
+    thread.do_redo(mocker.Mock())
+    assert thread._action_id == base + 1
+    assert (thread.get_page(id=p1).width, thread.get_page(id=p1).height) == (5, 10)
+    assert (thread.get_page(id=p2).width, thread.get_page(id=p2).height) == (4, 8)
 
 
 def test_batch_rotate_is_single_undo_step(

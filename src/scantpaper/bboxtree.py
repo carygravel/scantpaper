@@ -12,6 +12,9 @@ from typing import TYPE_CHECKING, TypedDict, cast
 from typing_extensions import override
 
 from scantpaper.const import (
+    _90_DEGREES,
+    _180_DEGREES,
+    _270_DEGREES,
     ANNOTATION_COLOR,
     HALF,
     MIN_BASELINE_COEFFICIENTS,
@@ -371,6 +374,40 @@ class Bboxtree:
 
         string += " </body>\n</html>\n"
         return cast("str", (string))
+
+    def rotate(self, angle: int) -> Bboxtree:
+        """Rotate the bboxtree by a PIL-style quarter turn.
+
+        ``angle`` uses PIL's sign convention: positive angles rotate
+        anticlockwise. A rotated baseline cannot be represented by the
+        canvas's horizontal-baseline model, so it is dropped.
+        """
+        normalised = angle % 360
+        if normalised not in (0, _90_DEGREES, _180_DEGREES, _270_DEGREES):
+            msg = f"Unsupported rotation angle: {angle}"
+            raise ValueError(msg)
+        if normalised == 0 or not self.bbox_tree:
+            return self
+
+        _x_1, _y_1, width, height = cast("BBox", self.bbox_tree[0])["bbox"]
+        for bbox in self.each_bbox():
+            x_1, y_1, x_2, y_2 = bbox["bbox"]
+            if normalised == _90_DEGREES:
+                bbox["bbox"] = [y_1, width - x_2, y_2, width - x_1]
+            elif normalised == _180_DEGREES:
+                bbox["bbox"] = [width - x_2, height - y_2, width - x_1, height - y_1]
+            else:
+                bbox["bbox"] = [height - y_2, x_1, height - y_1, x_2]
+
+            if "textangle" in bbox:
+                textangle = (bbox["textangle"] + normalised) % 360
+                if textangle:
+                    bbox["textangle"] = textangle
+                else:
+                    del bbox["textangle"]
+            bbox.pop("baseline", None)
+
+        return self
 
     def crop(self, left: int, top: int, width: int, height: int) -> Bboxtree:
         """Crop bboxtree."""

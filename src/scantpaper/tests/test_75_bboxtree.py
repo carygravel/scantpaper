@@ -1025,6 +1025,63 @@ def test_crop() -> None:
     assert tree.bbox_tree == [], "crop outside"
 
 
+def test_rotate() -> None:
+    """Test the quarter-turn rotation of boxes and text angles."""
+
+    def make_tree() -> Bboxtree:
+        tree = Bboxtree()
+        tree.from_page(100, 50)
+        tree.bbox_tree.append(
+            {
+                "type": "word",
+                "bbox": [10, 10, 30, 20],
+                "depth": 1,
+                "text": "x",
+                "textangle": 270,
+                "baseline": [0, -2],
+            }
+        )
+        return tree
+
+    tree = make_tree().rotate(90)
+    assert tree.bbox_tree[0]["bbox"] == [0, 0, 50, 100], "90 swaps page dimensions"
+    word = tree.bbox_tree[1]
+    assert word["bbox"] == [10, 70, 20, 90], "90 rotates the word box"
+    assert "textangle" not in word, "textangle 270 + 90 wraps to zero"
+    assert "baseline" not in word, "a rotated baseline is dropped"
+
+    tree = make_tree().rotate(180)
+    assert tree.bbox_tree[0]["bbox"] == [0, 0, 100, 50], "180 keeps dimensions"
+    word = tree.bbox_tree[1]
+    assert word["bbox"] == [70, 30, 90, 40], "180 rotates the word box"
+    assert word["textangle"] == 90, "textangle 270 + 180 is 90"
+    assert "baseline" not in word
+
+    tree = make_tree().rotate(270)
+    assert tree.bbox_tree[0]["bbox"] == [0, 0, 50, 100], "270 swaps dimensions"
+    word = tree.bbox_tree[1]
+    assert word["bbox"] == [30, 10, 40, 30], "270 rotates the word box"
+    assert word["textangle"] == 180, "textangle 270 + 270 is 180"
+    assert "baseline" not in word
+
+    tree = make_tree().rotate(-90)
+    assert tree.bbox_tree[0]["bbox"] == [0, 0, 50, 100], "negative angles normalise"
+    assert tree.bbox_tree[1]["bbox"] == [30, 10, 40, 30]
+
+    tree = make_tree()
+    assert tree.rotate(0) is tree
+    assert tree.bbox_tree[1]["bbox"] == [10, 10, 30, 20], "0 leaves boxes unchanged"
+    assert tree.bbox_tree[1]["textangle"] == 270
+    assert tree.bbox_tree[1]["baseline"] == [0, -2]
+
+    empty = Bboxtree()
+    assert empty.rotate(90) is empty
+    assert empty.bbox_tree == []
+
+    with pytest.raises(ValueError, match="45"):
+        make_tree().rotate(45)
+
+
 def test_to_hocr_flat_tree_wrapped_in_containers() -> None:
     """A flat page > word tree is wrapped in ocr_par/ocr_line on export."""
     tree = Bboxtree()

@@ -12,6 +12,7 @@ from scantpaper.dependencies import (
     ghostscript_version,
     jbig2_available,
     probe_ghostscript,
+    probe_osd,
     program_version_probe,
 )
 
@@ -78,6 +79,19 @@ def test_probe_graphicsmagick(mocker: pytest.MockerFixture) -> None:
     )
     result = _deps_by_name()["graphicsmagick"].probe()  # type: ignore[attr-defined]
     assert result == ProbeResult("1.3.41")
+
+
+def test_probe_osd_present(mocker: pytest.MockerFixture) -> None:
+    """The OSD probe reports the language data when it is installed."""
+    mock = mocker.patch("scantpaper.dependencies.osd_available", return_value=True)
+    assert probe_osd() == ProbeResult("osd")
+    mock.assert_called_once_with()
+
+
+def test_probe_osd_absent(mocker: pytest.MockerFixture) -> None:
+    """The OSD probe reports no version when the language data is absent."""
+    mocker.patch("scantpaper.dependencies.osd_available", return_value=False)
+    assert probe_osd() == ProbeResult(None)
 
 
 def test_probe_unpaper(mocker: pytest.MockerFixture) -> None:
@@ -179,6 +193,7 @@ def test_deps_startup_order_and_messages() -> None:
         "xdg",
         "unpaper",
         "tesseract",
+        "osd",
         "qpdf",
         "jbig2",
     ]

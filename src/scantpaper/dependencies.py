@@ -19,6 +19,7 @@ import tesserocr
 from scantpaper import config
 from scantpaper.helpers import program_version
 from scantpaper.i18n import _
+from scantpaper.tesseract import osd_available
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -152,13 +153,18 @@ def probe_tesseract() -> ProbeResult:
     return ProbeResult(tesserocr.tesseract_version())
 
 
+def probe_osd() -> ProbeResult:
+    """Probe the tesseract OSD language data."""
+    return ProbeResult("osd" if osd_available() else None)
+
+
 def probe_tesserocr() -> ProbeResult:
     """Probe the tesserocr binding version."""
     return ProbeResult(tesserocr.__version__)
 
 
 # Ordered so that the startup missing-package warning reads
-# imagemagick, libtiff, djvu, xdg, unpaper, tesseract, qpdf, jbig2.
+# imagemagick, libtiff, djvu, xdg, unpaper, tesseract, osd, qpdf, jbig2.
 DEPS = (
     Dependency(
         "imagemagick",
@@ -189,6 +195,12 @@ DEPS = (
     Dependency("unpaper", probe_unpaper, _("unpaper missing"), warn_at_startup=True),
     Dependency(
         "tesseract", probe_tesseract, _("OCR requires tesseract"), warn_at_startup=True
+    ),
+    Dependency(
+        "osd",
+        probe_osd,
+        _("Auto-rotate requires the tesseract osd language data"),
+        warn_at_startup=True,
     ),
     Dependency(
         "qpdf",

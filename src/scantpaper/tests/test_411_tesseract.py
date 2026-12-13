@@ -9,6 +9,8 @@ import subprocess
 from typing import TYPE_CHECKING
 
 import pytest
+import tesserocr
+from PIL import Image
 
 from scantpaper import config
 from scantpaper.document import Document
@@ -16,11 +18,13 @@ from scantpaper.helpers import Proc
 from scantpaper.loop_helpers import safe_mainloop
 from scantpaper.tesseract import (
     ENGINE_MODE_LSTM,
+    PageOrientation,
     TesseractParameter,
     _contains_traineddata,
     _iso639_1to3,
     _nested_tessdata_dirs,
     code2name,
+    detect_orientation,
     engine_mode_name,
     find_system_tessdata_dir,
     get_tesseract_codes,
@@ -29,6 +33,9 @@ from scantpaper.tesseract import (
     join_language_spec,
     languages,
     locale_installed,
+    orientation_correction,
+    orientation_detector,
+    osd_available,
     parse_variables,
     resolve_file_variables,
     resolve_tessdata_dir,
@@ -128,6 +135,145 @@ def test_get_tesseract_codes_mocked(mocker: pytest.MockerFixture) -> None:
     # Case 3: stdout without header, without trailing newline
     mock_exec.return_value = Proc(0, "eng\ndeu", "")
     assert get_tesseract_codes() == ["eng", "deu"]
+
+
+def test_osd_available(mocker: pytest.MockerFixture) -> None:
+    """OSD is available only when the language list contains osd."""
+    resolve = mocker.patch(
+        "scantpaper.tesseract.resolve_tessdata_dir",
+        return_value=("/tessdata/", None),
+    )
+    codes = mocker.patch(
+        "scantpaper.tesseract.get_tesseract_codes",
+        return_value=["eng", "osd"],
+    )
+    assert osd_available("custom")
+    resolve.assert_called_once_with("custom")
+    codes.assert_called_once_with("/tessdata/")
+
+    codes.return_value = ["eng"]
+    assert not osd_available()
+
+
+def test_osd_available_without_a_resolved_directory(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """An unusable tessdata directory makes OSD unavailable."""
+    mocker.patch(
+        "scantpaper.tesseract.resolve_tessdata_dir",
+        return_value=(None, "bad tessdata"),
+    )
+    codes = mocker.patch("scantpaper.tesseract.get_tesseract_codes")
+    assert not osd_available()
+    codes.assert_not_called()
+
+    mocker.patch(
+        "scantpaper.tesseract.resolve_tessdata_dir",
+        return_value=(None, None),
+    )
+    assert not osd_available()
+
+
+def test_orientation_detector_uses_osd_only_api(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """The orientation API loads osd data and uses OSD-only segmentation."""
+    mocker.patch(
+        "scantpaper.tesseract.resolve_tessdata_dir",
+        return_value=("/tessdata/", None),
+    )
+    mock_api = mocker.patch("scantpaper.tesseract.tesserocr.PyTessBaseAPI")
+    instance = mock_api.return_value
+    instance.__enter__.return_value = instance
+
+    with orientation_detector("custom") as api:
+        assert api is instance
+
+    mock_api.assert_called_once_with(init=False)
+    instance.InitFull.assert_called_once_with(path="/tessdata/", lang="osd")
+    instance.SetPageSegMode.assert_called_once_with(tesserocr.PSM.OSD_ONLY)
+    instance.__exit__.assert_called_once()
+
+
+def test_orientation_detector_initialisation_failure(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """A failure to load osd data propagates without setting a mode."""
+    mocker.patch(
+        "scantpaper.tesseract.resolve_tessdata_dir",
+        return_value=("/tessdata/", None),
+    )
+    mock_api = mocker.patch("scantpaper.tesseract.tesserocr.PyTessBaseAPI")
+    instance = mock_api.return_value
+    instance.__enter__.return_value = instance
+    instance.InitFull.side_effect = RuntimeError("no osd")
+
+    with pytest.raises(RuntimeError, match="no osd"):
+        orientation_detector().__enter__()
+
+    instance.SetPageSegMode.assert_not_called()
+    instance.__exit__.assert_called_once()
+
+
+def test_orientation_detector_rejects_a_bad_directory(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """An unresolvable tessdata directory is reported before tesseract starts."""
+    mocker.patch(
+        "scantpaper.tesseract.resolve_tessdata_dir",
+        return_value=(None, "bad tessdata"),
+    )
+    mock_api = mocker.patch("scantpaper.tesseract.tesserocr.PyTessBaseAPI")
+
+    with pytest.raises(RuntimeError, match="bad tessdata"):
+        orientation_detector().__enter__()
+
+    mock_api.assert_not_called()
+
+
+def test_detect_orientation_uses_in_memory_pixels(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """Detection passes the image to tesseract and returns its result."""
+    api = mocker.Mock()
+    api.DetectOrientationScript.return_value = {
+        "orient_deg": 90,
+        "orient_conf": 21.5,
+        "script_name": "Latin",
+        "script_conf": 10.0,
+    }
+    image = Image.new("RGB", (4, 3), color=(255, 0, 0))
+
+    assert detect_orientation(api, image) == PageOrientation(90, 21.5)
+    passed = api.SetImage.call_args.args[0]
+    assert passed.mode == "L"
+    assert passed.size == image.size
+
+    api.DetectOrientationScript.return_value = None
+    assert detect_orientation(api, image) is None
+
+
+def test_orientation_correction_skips_uncertain_results() -> None:
+    """Only a confident detection yields a rotation to apply."""
+    assert orientation_correction(None) is None
+    assert orientation_correction(PageOrientation(90, 14.9)) is None
+    assert orientation_correction(PageOrientation(90, 15.0)) == 90
+    assert orientation_correction(PageOrientation(0, 15.0)) == 0
+    assert orientation_correction(PageOrientation(180, 20.0)) == 180
+    assert orientation_correction(PageOrientation(270, 20.0)) == 270
+    assert orientation_correction(PageOrientation(360, 20.0)) == 0
+
+
+def test_orientation_correction_uses_pil_rotation() -> None:
+    """A detected clockwise rotation is undone by PIL's positive angle."""
+    original = Image.new("L", (8, 4))
+    original.putpixel((1, 1), 255)
+    clockwise = original.rotate(-90, expand=True)
+
+    angle = orientation_correction(PageOrientation(90, 20.0))
+    assert angle == 90
+    corrected = clockwise.rotate(angle, expand=True)
+    assert corrected.tobytes() == original.tobytes()
 
 
 def test_split_language_spec() -> None:

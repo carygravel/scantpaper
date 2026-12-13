@@ -66,6 +66,10 @@ def mock_scan_window(mocker: pytest.MockerFixture) -> object:
     window = MockWindow()
 
     # Common mocks
+    mocker.patch(
+        "scantpaper.scan_menu_item_mixins.osd_available",
+        return_value=True,
+    )
     window.slist = mocker.MagicMock()
     window.slist.data = []
     window.post_process_progress = mocker.Mock()
@@ -90,6 +94,7 @@ def mock_scan_window(mocker: pytest.MockerFixture) -> object:
         "rotate facing": 0,
         "rotate reverse": 0,
         "unpaper on scan": False,
+        "auto-rotate on scan": False,
         "udt_on_scan": False,
         "OCR on scan": False,
         "ocr engine": "tesseract",
@@ -108,7 +113,7 @@ def mock_scan_window(mocker: pytest.MockerFixture) -> object:
 
     window.session = mocker.Mock()
     window.session.name = "session_name"
-    window._dependencies = {"unpaper": True}
+    window._dependencies = {"unpaper": True, "osd": True}
     window._unpaper = mocker.Mock()
 
     return window
@@ -463,6 +468,7 @@ def test_add_postprocessing_options_clicked_cb(
     mock_udt_btn = mocker.Mock()
     scan_menu_item_mixins.Gtk.CheckButton.side_effect = [
         mock_alternate_btn,
+        mocker.Mock(),
         mock_unpaper_btn,
         mock_udt_btn,
     ]
@@ -607,6 +613,32 @@ def test_new_scan_callback_skips_ocr_when_validation_failed(
     assert call_kwargs["ocr"] is False
 
 
+def test_new_scan_callback_passes_auto_rotate(
+    mock_scan_window: object,
+) -> None:
+    """A saved auto-rotate choice is passed to the scan postprocessing."""
+    mock_image = MagicMock()
+    mock_scan_window.slist.import_scan = MagicMock()
+    mock_scan_window.settings["auto-rotate on scan"] = True
+
+    mock_scan_window._new_scan_callback(None, mock_image, None, "single", 300, 300)
+
+    assert mock_scan_window.slist.import_scan.call_args[1]["auto_rotate"] is True
+
+
+def test_new_scan_callback_omits_disabled_auto_rotate(
+    mock_scan_window: object,
+) -> None:
+    """Auto-rotate is not requested when the control is inactive."""
+    mock_image = MagicMock()
+    mock_scan_window.slist.import_scan = MagicMock()
+    mock_scan_window.settings["auto-rotate on scan"] = False
+
+    mock_scan_window._new_scan_callback(None, mock_image, None, "single", 300, 300)
+
+    assert mock_scan_window.slist.import_scan.call_args[1]["auto_rotate"] is False
+
+
 def test_add_postprocessing_options_alternate_rotation_toggle(
     mocker: pytest.MockerFixture, mock_scan_window: object
 ) -> None:
@@ -620,10 +652,12 @@ def test_add_postprocessing_options_alternate_rotation_toggle(
     mocker.patch("scantpaper.scan_menu_item_mixins.OCRControls")
 
     abutton = mocker.Mock()
+    mock_auto_btn = mocker.Mock()
     mock_unpaper_btn = mocker.Mock()
     mock_udt_btn = mocker.Mock()
     scan_menu_item_mixins.Gtk.CheckButton.side_effect = [
         abutton,
+        mock_auto_btn,
         mock_unpaper_btn,
         mock_udt_btn,
     ]
@@ -656,6 +690,7 @@ def test_add_postprocessing_options_clicked_cb_batch_parity_reset(
     mocker.patch("scantpaper.scan_menu_item_mixins.RotateControls")
     mocker.patch("scantpaper.scan_menu_item_mixins.OCRControls")
     scan_menu_item_mixins.Gtk.CheckButton.side_effect = [
+        mocker.Mock(),
         mocker.Mock(),
         mocker.Mock(),
         mocker.Mock(),
@@ -693,6 +728,7 @@ def test_alternate_rotation_toggled_handler(
         abutton,
         mocker.Mock(),
         mocker.Mock(),
+        mocker.Mock(),
     ]
 
     mock_scan_window.add_postprocessing_options(mock_widget)
@@ -718,6 +754,53 @@ def test_alternate_rotation_toggled_handler(
     handler(abutton)
     assert mock_scan_window._alternate_flatbed_count == 3
     assert mock_scan_window.settings["alternate rotation"] is True
+
+
+def test_add_postprocessing_auto_rotate_disabled(
+    mocker: pytest.MockerFixture, mock_scan_window: object
+) -> None:
+    """The auto-rotate toggle is ghosted when OSD data is unavailable."""
+    mocker.patch(
+        "scantpaper.scan_menu_item_mixins.osd_available",
+        return_value=False,
+    )
+    mock_scan_window.settings["auto-rotate on scan"] = True
+    mock_vbox = mocker.Mock()
+    mock_btn = mocker.Mock()
+    scan_menu_item_mixins.Gtk.CheckButton.return_value = mock_btn
+
+    mock_scan_window._add_postprocessing_auto_rotate(mock_vbox)
+
+    mock_btn.set_sensitive.assert_called_with(sensitive=False)
+    assert mock_btn.set_active.call_args.args == (False,)
+
+
+def test_add_postprocessing_auto_rotate_saved_enabled(
+    mocker: pytest.MockerFixture, mock_scan_window: object
+) -> None:
+    """A saved enabled auto-rotate setting activates the control."""
+    mock_vbox = mocker.Mock()
+    mock_btn = mocker.Mock()
+    scan_menu_item_mixins.Gtk.CheckButton.return_value = mock_btn
+    mock_scan_window.settings["auto-rotate on scan"] = True
+
+    mock_scan_window._add_postprocessing_auto_rotate(mock_vbox)
+
+    assert mock_btn.set_active.call_args.args == (True,)
+    mock_btn.set_sensitive.assert_not_called()
+
+
+def test_add_postprocessing_auto_rotate_saved_disabled(
+    mocker: pytest.MockerFixture, mock_scan_window: object
+) -> None:
+    """A saved disabled auto-rotate setting leaves the control inactive."""
+    mock_vbox = mocker.Mock()
+    mock_btn = mocker.Mock()
+    scan_menu_item_mixins.Gtk.CheckButton.return_value = mock_btn
+
+    mock_scan_window._add_postprocessing_auto_rotate(mock_vbox)
+
+    mock_btn.set_active.assert_not_called()
 
 
 def test_add_postprocessing_unpaper_disabled(

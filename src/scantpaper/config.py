@@ -73,6 +73,7 @@ DEFAULTS = {
     "device list": [],
     "device blacklist": None,
     "unpaper on scan": False,
+    "auto-rotate on scan": False,
     "unpaper options": None,
     "unsharp radius": 0,
     "unsharp percentage": 50,

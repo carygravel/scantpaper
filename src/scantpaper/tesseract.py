@@ -6,6 +6,7 @@ import logging
 import os
 import re
 import shutil
+from contextlib import contextmanager
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
@@ -14,11 +15,14 @@ from typing import TYPE_CHECKING, cast
 import iso639
 import tesserocr
 
+from scantpaper.const import MIN_ORIENTATION_CONFIDENCE
 from scantpaper.helpers import exec_command
 from scantpaper.i18n import _
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable, Mapping
+    from collections.abc import Generator, Iterable, Mapping
+
+    from PIL import Image
 
 logger = logging.getLogger(__name__)
 
@@ -354,6 +358,69 @@ def get_tesseract_codes(path: str | None = None) -> list[str]:
     if _codes[-1] == "":
         _codes.pop()
     return cast("list[str]", (_codes))
+
+
+OSD_LANGUAGE = "osd"
+
+
+@dataclass(frozen=True)
+class PageOrientation:
+    """A quarter-turn page orientation reported by tesseract OSD."""
+
+    angle: int
+    confidence: float
+
+
+def osd_available(tessdata_dir: object = "") -> bool:
+    """Return whether the tesseract OSD language data is installed."""
+    path, error = resolve_tessdata_dir(tessdata_dir)
+    if error is not None or path is None:
+        return False
+    return OSD_LANGUAGE in get_tesseract_codes(path)
+
+
+@contextmanager
+def orientation_detector(
+    tessdata_dir: object = "",
+) -> Generator[tesserocr.PyTessBaseAPI]:
+    """Yield an OSD-only tesseract API for the configured tessdata directory."""
+    path, error = resolve_tessdata_dir(tessdata_dir)
+    if error is not None or path is None:
+        raise RuntimeError(error or _("tessdata directory not found"))
+    with tesserocr.PyTessBaseAPI(init=False) as api:
+        api.InitFull(path=path, lang=OSD_LANGUAGE)
+        api.SetPageSegMode(cast("tesserocr.PSM", tesserocr.PSM.OSD_ONLY))
+        yield api
+
+
+def detect_orientation(
+    api: tesserocr.PyTessBaseAPI, image: Image.Image
+) -> PageOrientation | None:
+    """Detect a page's quarter-turn orientation from its in-memory pixels."""
+    api.SetImage(image.convert("L"))
+    # The binding's stub omits the documented None result for an image with
+    # too little text to analyse.
+    result = cast("object | None", api.DetectOrientationScript())
+    if result is None:
+        return None
+    data = cast("dict[str, object]", result)
+    return PageOrientation(
+        angle=int(cast("int", data["orient_deg"])),
+        confidence=float(cast("float", data["orient_conf"])),
+    )
+
+
+def orientation_correction(orientation: PageOrientation | None) -> int | None:
+    """Return the PIL rotation that corrects a confident orientation.
+
+    ``None`` means the orientation was not detected or is not confident
+    enough to act on. A zero angle means the page is already upright.
+    """
+    if orientation is None:
+        return None
+    if orientation.confidence < MIN_ORIENTATION_CONFIDENCE:
+        return None
+    return orientation.angle % 360
 
 
 def split_language_spec(spec: str | None) -> list[str]:

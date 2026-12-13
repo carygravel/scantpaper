@@ -2,7 +2,6 @@
 
 # Roadmap and wishlist:
 # look again at translating docs
-# remaining FIXMEs and TODOs
 
 import argparse
 import atexit

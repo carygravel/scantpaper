@@ -66,10 +66,17 @@ def mock_tool_window(
         def _show_message_dialog(self, **kwargs: object) -> None:
             """Mock."""
 
+        def _update_uimanager(self) -> None:
+            """Mock."""
+
     # Instantiate
     window = MockWindow()
 
     # Common mocks
+    mocker.patch(
+        "scantpaper.tools_menu_mixins.osd_available",
+        return_value=True,
+    )
     window.slist = mocker.MagicMock()
     window.post_process_progress = mocker.Mock()
     window.view = mocker.Mock()
@@ -188,6 +195,59 @@ def test_rotate_270(mock_tool_window: object) -> None:
     call_kwargs = mock_tool_window.slist.rotate.call_args[1]
     assert call_kwargs["angle"] == _90_DEGREES
     assert call_kwargs["page"] == "pageobject"
+
+
+def test_auto_rotate(mocker: pytest.MockerFixture, mock_tool_window: object) -> None:
+    """The auto-rotate action runs the selection as one undoable batch."""
+    mock_tool_window.settings = {"tessdata directory": "/tessdata/"}
+    mock_tool_window.slist.get_selected_indices.return_value = [0, 1]
+    mock_tool_window.slist.indices2pages.return_value = ["p1", "p2"]
+    show = mocker.patch.object(mock_tool_window, "_show_message_dialog")
+
+    mock_tool_window.auto_rotate(None, None)
+
+    mock_tool_window.slist.begin_undo_batch.assert_called_once()
+    mock_tool_window.slist.end_undo_batch.assert_called_once()
+    call_kwargs = mock_tool_window.slist.auto_rotate.call_args[1]
+    assert call_kwargs["pages"] == ["p1", "p2"]
+    assert call_kwargs["tessdata_dir"] == "/tessdata/"
+
+    summary_callback = call_kwargs["summary_callback"]
+    finished_callback = call_kwargs["finished_callback"]
+    summary_callback(SimpleNamespace(info="not a summary"))
+    response = SimpleNamespace(
+        info={"type": "auto-rotate-summary", "rotated": 1, "unchanged": 1}
+    )
+    summary_callback(response)
+    finished_callback(response)
+
+    mock_tool_window.post_process_progress.finish.assert_called_once_with(response)
+    text = show.call_args.kwargs["text"]
+    assert "1 rotated" in text
+    assert "1 left unchanged" in text
+
+
+def test_auto_rotate_without_selection(mock_tool_window: object) -> None:
+    """No page selection means no request and no undo batch."""
+    mock_tool_window.slist.get_selected_indices.return_value = []
+    mock_tool_window.slist.indices2pages.return_value = []
+
+    mock_tool_window.auto_rotate(None, None)
+
+    mock_tool_window.slist.begin_undo_batch.assert_not_called()
+    mock_tool_window.slist.auto_rotate.assert_not_called()
+
+
+def test_auto_rotate_ends_undo_batch_on_error(mock_tool_window: object) -> None:
+    """The undo batch is closed even when the request cannot be queued."""
+    mock_tool_window.slist.get_selected_indices.return_value = [0]
+    mock_tool_window.slist.indices2pages.return_value = ["p1"]
+    mock_tool_window.slist.auto_rotate.side_effect = RuntimeError("boom")
+
+    with pytest.raises(RuntimeError, match="boom"):
+        mock_tool_window.auto_rotate(None, None)
+
+    mock_tool_window.slist.end_undo_batch.assert_called_once()
 
 
 def test_threshold_dialog(
