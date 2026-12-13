@@ -17,6 +17,7 @@ from unittest.mock import MagicMock, Mock, patch
 import gi
 import pytest
 
+from scantpaper.basedocument import _RowDrag
 from scantpaper.basethread import ResponseType
 from scantpaper.const import A4_HEIGHT_MM, A4_WIDTH_MM
 from scantpaper.docthread import INSERT_AT_START
@@ -34,6 +35,7 @@ from gi.repository import (  # noqa: E402
     Gdk,
     GdkPixbuf,
     GLib,
+    GObject,
     Gtk,
 )
 
@@ -788,25 +790,91 @@ def test_open_session_error_no_db() -> None:
     error_callback.assert_called_once()
 
 
-def test_on_drag_prepare_requires_selection() -> None:
-    """Test _on_drag_prepare returns None when no page is selected."""
+def test_on_drag_prepare_requires_a_row(mocker: pytest.MockerFixture) -> None:
+    """Test _on_drag_prepare returns None when no row is under the pointer."""
     slist = Document()
     slist.add_page(1, None, 101)
-    slist.get_selection().unselect_all()
+    slist.select(0)
+    mocker.patch.object(slist, "get_row_at", return_value=None)
 
     assert slist._on_drag_prepare(MagicMock(), 0.0, 0.0) is None
     assert slist._internal_drag is False
+    assert slist._drag_rows is None
 
 
-def test_on_drag_prepare_starts_internal_drag() -> None:
+def test_on_drag_prepare_starts_internal_drag(
+    mocker: pytest.MockerFixture,
+) -> None:
     """Test _on_drag_prepare provides data and flags an internal drag."""
     slist = Document()
     slist.add_page(1, None, 101)
     slist.select(0)
+    mocker.patch.object(slist, "get_row_at", return_value=0)
 
     provider = slist._on_drag_prepare(MagicMock(), 0.0, 0.0)
     assert provider is not None
     assert slist._internal_drag is True
+    assert slist._drag_rows == [0]
+
+
+def test_on_drag_prepare_uses_grabbed_row_over_stale_selection(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """A grabbed row outside the selection becomes the only drag subject."""
+    slist = Document()
+    slist.add_page(1, None, 101)
+    slist.add_page(2, None, 102)
+    slist.select(1)
+    mocker.patch.object(slist, "get_row_at", return_value=0)
+
+    assert slist._on_drag_prepare(MagicMock(), 0.0, 0.0) is not None
+    assert slist._drag_rows == [0]
+
+
+def test_on_drag_prepare_keeps_a_selected_multi_page_drag(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """Grabbing a row already in the selection keeps the whole selection."""
+    slist = Document()
+    slist.add_page(1, None, 101)
+    slist.add_page(2, None, 102)
+    slist.select([0, 1])
+    mocker.patch.object(slist, "get_row_at", return_value=1)
+
+    assert slist._on_drag_prepare(MagicMock(), 0.0, 0.0) is not None
+    assert slist._drag_rows == [0, 1]
+
+
+def test_on_drag_prepare_starts_without_a_prior_selection(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """A drag can start on a row even when nothing is selected yet."""
+    slist = Document()
+    slist.add_page(1, None, 101)
+    slist.get_selection().unselect_all()
+    mocker.patch.object(slist, "get_row_at", return_value=0)
+
+    assert slist._on_drag_prepare(MagicMock(), 0.0, 0.0) is not None
+    assert slist._drag_rows == [0]
+
+
+def test_row_drag_payload_is_not_text(mocker: pytest.MockerFixture) -> None:
+    """The internal payload matches the row target but no text target."""
+    slist = Document()
+    slist.add_page(1, None, 101)
+    mocker.patch.object(slist, "get_row_at", return_value=0)
+
+    provider = slist._on_drag_prepare(MagicMock(), 0.0, 0.0)
+    assert provider is not None
+    formats = provider.ref_formats()
+    text_target = Gtk.DropTarget.new(GObject.TYPE_STRING, Gdk.DragAction.COPY)
+
+    assert not Gdk.ContentFormats.match(formats, text_target.get_formats()), (
+        "the row payload must not be accepted as text"
+    )
+    assert Gdk.ContentFormats.match(formats, slist.rows_drop_target.get_formats()), (
+        "the row payload must match the row target"
+    )
 
 
 def _test_pixbuf(width: int, height: int) -> GdkPixbuf.Pixbuf:
@@ -845,11 +913,11 @@ def _drop_target(state: Gdk.ModifierType) -> MagicMock:
     return target
 
 
-def test_on_drag_begin_uses_selected_thumbnail() -> None:
-    """Test the drag icon is the selected page's thumbnail."""
+def test_on_drag_begin_uses_dragged_thumbnail() -> None:
+    """Test the drag icon is the dragged page's thumbnail."""
     slist = Document()
     slist.add_page(1, _test_pixbuf(4, 3), 101)
-    slist.select(0)
+    slist._drag_rows = [0]
     source = MagicMock()
 
     slist._on_drag_begin(source, MagicMock())
@@ -859,8 +927,8 @@ def test_on_drag_begin_uses_selected_thumbnail() -> None:
     assert (hot_x, hot_y) == (0, 0)
 
 
-def test_on_drag_begin_without_selection_uses_blank_icon() -> None:
-    """Test the drag icon is blank when nothing is selected."""
+def test_on_drag_begin_without_dragged_rows_uses_blank_icon() -> None:
+    """Test the drag icon is blank when no drag subject is set."""
     slist = Document()
     source = MagicMock()
 
@@ -872,10 +940,10 @@ def test_on_drag_begin_without_selection_uses_blank_icon() -> None:
 
 
 def test_on_drag_begin_without_thumbnail_uses_blank_icon() -> None:
-    """Test the drag icon is blank when the selected page has no thumbnail."""
+    """Test the drag icon is blank when the dragged page has no thumbnail."""
     slist = Document()
     slist.add_page(1, None, 101)
-    slist.select(0)
+    slist._drag_rows = [0]
     source = MagicMock()
 
     slist._on_drag_begin(source, MagicMock())
@@ -886,11 +954,11 @@ def test_on_drag_begin_without_thumbnail_uses_blank_icon() -> None:
 
 
 def test_on_drag_begin_multi_selection_uses_first_page() -> None:
-    """Test a multi-page drag uses the first selected page's thumbnail."""
+    """Test a multi-page drag uses the first dragged page's thumbnail."""
     slist = Document()
     slist.add_page(1, _test_pixbuf(4, 3), 101)
     slist.add_page(2, _test_pixbuf(6, 5), 102)
-    slist.select([0, 1])
+    slist._drag_rows = [0, 1]
     source = MagicMock()
 
     slist._on_drag_begin(source, MagicMock())
@@ -916,33 +984,80 @@ def test_on_drop_rows_reorders() -> None:
     slist.add_page(1, None, 101)
     slist.add_page(2, None, 102)
     slist.add_page(3, None, 103)
-    slist.get_selection().unselect_all()
-    slist.select(0)
+    slist._drag_rows = [0]
     slist.reorder_pages = MagicMock()
 
     slist.get_drop_index = MagicMock(return_value=(2, True))
 
     assert (
-        slist._on_drop_rows(
-            _drop_target(Gdk.ModifierType(0)), "scantpaper-rows", 0.0, 0.0
-        )
+        slist._on_drop_rows(_drop_target(Gdk.ModifierType(0)), _RowDrag(), 0.0, 0.0)
         is True
     )
-    # A drop after row 2 inserts at index 3.
-    slist.reorder_pages.assert_called_once_with([101], 3)
+    # A drop after row 2 is index 3 in the current list; removing the moved
+    # page shifts the insertion point to 2.
+    slist.reorder_pages.assert_called_once_with([101], 2)
+
+
+def test_on_drop_rows_drops_down_after_the_indicated_row() -> None:
+    """A downward drop lands immediately after the row, not one past it."""
+    slist = Document()
+    slist.add_page(1, None, 101)
+    slist.add_page(2, None, 102)
+    slist.add_page(3, None, 103)
+    slist._drag_rows = [0]
+    slist.reorder_pages = MagicMock()
+    slist.get_drop_index = MagicMock(return_value=(1, True))
+
+    assert (
+        slist._on_drop_rows(_drop_target(Gdk.ModifierType(0)), _RowDrag(), 0.0, 0.0)
+        is True
+    )
+    slist.reorder_pages.assert_called_once_with([101], 1)
+
+
+def test_on_drop_rows_drops_a_block_down_after_the_indicated_row() -> None:
+    """A downward block drop is shifted by every moved page above the gap."""
+    slist = Document()
+    slist.add_page(1, None, 101)
+    slist.add_page(2, None, 102)
+    slist.add_page(3, None, 103)
+    slist._drag_rows = [0, 1]
+    slist.reorder_pages = MagicMock()
+    slist.get_drop_index = MagicMock(return_value=(2, True))
+
+    assert (
+        slist._on_drop_rows(_drop_target(Gdk.ModifierType(0)), _RowDrag(), 0.0, 0.0)
+        is True
+    )
+    slist.reorder_pages.assert_called_once_with([101, 102], 1)
+
+
+def test_on_drop_rows_drops_up_without_shifting() -> None:
+    """An upward drop's destination is already a post-removal index."""
+    slist = Document()
+    slist.add_page(1, None, 101)
+    slist.add_page(2, None, 102)
+    slist.add_page(3, None, 103)
+    slist._drag_rows = [2]
+    slist.reorder_pages = MagicMock()
+    slist.get_drop_index = MagicMock(return_value=(0, False))
+
+    assert (
+        slist._on_drop_rows(_drop_target(Gdk.ModifierType(0)), _RowDrag(), 0.0, 0.0)
+        is True
+    )
+    slist.reorder_pages.assert_called_once_with([103], 0)
 
 
 def test_on_drop_rows_no_selection() -> None:
-    """Test _on_drop_rows declines a drop without a selection."""
+    """Test _on_drop_rows declines a drop without a drag subject."""
     slist = Document()
     slist.add_page(1, None, 101)
-    slist.get_selection().unselect_all()
+    slist._drag_rows = None
     slist.reorder_pages = MagicMock()
 
     assert (
-        slist._on_drop_rows(
-            _drop_target(Gdk.ModifierType(0)), "scantpaper-rows", 0.0, 0.0
-        )
+        slist._on_drop_rows(_drop_target(Gdk.ModifierType(0)), _RowDrag(), 0.0, 0.0)
         is False
     )
     slist.reorder_pages.assert_not_called()
@@ -953,18 +1068,16 @@ def test_on_drop_rows_appends_without_dest_row() -> None:
     slist = Document()
     slist.add_page(1, None, 101)
     slist.add_page(2, None, 102)
-    slist.get_selection().unselect_all()
-    slist.select(0)
+    slist._drag_rows = [0]
     slist.reorder_pages = MagicMock()
     slist.get_drop_index = MagicMock(return_value=None)
 
     assert (
-        slist._on_drop_rows(
-            _drop_target(Gdk.ModifierType(0)), "scantpaper-rows", 0.0, 500.0
-        )
+        slist._on_drop_rows(_drop_target(Gdk.ModifierType(0)), _RowDrag(), 0.0, 500.0)
         is True
     )
-    slist.reorder_pages.assert_called_once_with([101], 2)
+    # The end-of-list index 2 shrinks to 1 once the moved page is removed.
+    slist.reorder_pages.assert_called_once_with([101], 1)
 
 
 def test_copy_pages_to_clones_and_selects() -> None:
@@ -998,8 +1111,7 @@ def test_on_drop_rows_ctrl_copies_instead_of_reordering() -> None:
     slist = Document()
     slist.add_page(1, None, 101)
     slist.add_page(2, None, 102)
-    slist.get_selection().unselect_all()
-    slist.select(0)
+    slist._drag_rows = [0]
     slist.reorder_pages = MagicMock()
     slist.get_drop_index = MagicMock(return_value=(1, True))
 
@@ -1016,7 +1128,7 @@ def test_on_drop_rows_ctrl_copies_instead_of_reordering() -> None:
     assert (
         slist._on_drop_rows(
             _drop_target(Gdk.ModifierType.CONTROL_MASK),
-            "scantpaper-rows",
+            _RowDrag(),
             0.0,
             0.0,
         )
@@ -1034,8 +1146,7 @@ def test_on_drop_rows_ctrl_copies_multi_page_in_order() -> None:
     slist.add_page(1, None, 101)
     slist.add_page(2, None, 102)
     slist.add_page(3, None, 103)
-    slist.get_selection().unselect_all()
-    slist.select([0, 1])
+    slist._drag_rows = [0, 1]
     slist.get_drop_index = MagicMock(return_value=(2, True))
 
     sent_args: list[object] = []
@@ -1056,7 +1167,7 @@ def test_on_drop_rows_ctrl_copies_multi_page_in_order() -> None:
     assert (
         slist._on_drop_rows(
             _drop_target(Gdk.ModifierType.CONTROL_MASK),
-            "scantpaper-rows",
+            _RowDrag(),
             0.0,
             0.0,
         )
@@ -1071,8 +1182,7 @@ def test_on_drop_rows_ctrl_keeps_clipboard_and_delete_state() -> None:
     """Test a Ctrl-drop leaves the clipboard alone and never suppresses delete."""
     slist = Document()
     slist.add_page(1, None, 101)
-    slist.get_selection().unselect_all()
-    slist.select(0)
+    slist._drag_rows = [0]
     slist.get_drop_index = MagicMock(return_value=(0, True))
 
     clipboard = MagicMock()
@@ -1092,7 +1202,7 @@ def test_on_drop_rows_ctrl_keeps_clipboard_and_delete_state() -> None:
     assert (
         slist._on_drop_rows(
             _drop_target(Gdk.ModifierType.CONTROL_MASK),
-            "scantpaper-rows",
+            _RowDrag(),
             0.0,
             0.0,
         )
@@ -1236,15 +1346,17 @@ def test_reorder_then_stray_deletion_not_double_deleted() -> None:
     assert slist._suppress_delete is False, "flag cleared at drag-end"
 
 
-def test_drag_end_clears_suppress_flag() -> None:
-    """Test a lingering reorder suppression is cleared once the drag ends."""
+def test_drag_end_clears_drag_state() -> None:
+    """Test a lingering reorder suppression and drag subject are cleared."""
     slist = Document()
     slist.add_page(1, None, 101)
     slist._suppress_delete = True
+    slist._drag_rows = [0]
 
     slist._on_drag_end(None, None, None)
 
     assert slist._suppress_delete is False, "drag-end clears the suppress flag"
+    assert slist._drag_rows is None, "drag-end clears the drag subject"
 
 
 def test_delete_selection_suppressed_after_reorder() -> None:

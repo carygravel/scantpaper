@@ -37,6 +37,12 @@ from gi.repository import (  # noqa: E402
 logger = logging.getLogger(__name__)
 
 
+class _RowDrag(GObject.Object):
+    """Internal payload for a thumbnail-row drag (never text)."""
+
+    __gtype_name__ = "ScantpaperRowDrag"
+
+
 class BaseDocument(SimpleList):
     """a Document is a simple list of pages, backed by SQLite."""
 
@@ -72,6 +78,7 @@ class BaseDocument(SimpleList):
         # would install its own drag source/drop target that reorders the
         # model directly, bypassing the worker reorder used here.
         self._internal_drag: bool = False
+        self._drag_rows: list[int] | None = None
         drag_source = Gtk.DragSource()
         drag_source.set_actions(Gdk.DragAction.COPY | Gdk.DragAction.MOVE)
         drag_source.connect("prepare", self._on_drag_prepare)
@@ -85,7 +92,7 @@ class BaseDocument(SimpleList):
         self.files_drop_target = files_target
 
         rows_target = Gtk.DropTarget.new(
-            GObject.TYPE_STRING, Gdk.DragAction.COPY | Gdk.DragAction.MOVE
+            _RowDrag, Gdk.DragAction.COPY | Gdk.DragAction.MOVE
         )
         rows_target.connect("accept", self._on_rows_accept)
         rows_target.connect("drop", self._on_drop_rows)
@@ -617,17 +624,21 @@ class BaseDocument(SimpleList):
         )
 
     def _on_drag_prepare(
-        self, _source: Gtk.DragSource, _x: float, _y: float
+        self, _source: Gtk.DragSource, x: float, y: float
     ) -> Gdk.ContentProvider | None:
-        """Start an internal row drag when at least one page is selected."""
-        if not self.get_selected_indices():
+        """Start an internal row drag from the row under the pointer."""
+        self._drag_rows = None
+        row = self.get_row_at(x, y)
+        if row is None:
             return None
+        selected = self.get_selected_indices()
+        self._drag_rows = selected if row in selected else [row]
         self._internal_drag = True
-        return Gdk.ContentProvider.new_for_value("scantpaper-rows")
+        return Gdk.ContentProvider.new_for_value(_RowDrag())
 
     def _on_drag_begin(self, source: Gtk.DragSource, _drag: Gdk.Drag) -> None:
         """Show the dragged page's thumbnail instead of the payload text."""
-        rows = self.get_selected_indices()
+        rows = self._drag_rows or []
         pixbuf = self.data[rows[0]][1] if rows else None
         if isinstance(pixbuf, GdkPixbuf.Pixbuf):
             icon = Gdk.Texture.new_for_pixbuf(pixbuf)
@@ -667,10 +678,10 @@ class BaseDocument(SimpleList):
         return bool(keyboard.get_modifier_state() & Gdk.ModifierType.CONTROL_MASK)
 
     def _on_drop_rows(
-        self, target: Gtk.DropTarget, _value: str, x: float, y: float
+        self, target: Gtk.DropTarget, _value: _RowDrag, x: float, y: float
     ) -> bool:
         """Copy or reorder the dragged pages at the drop position."""
-        rows = self.get_selected_indices()
+        rows = self._drag_rows or []
         if not rows:
             return False
 
@@ -684,6 +695,9 @@ class BaseDocument(SimpleList):
         if self._control_held(target):
             self.copy_pages_to(page_ids, dest)
         else:
+            # get_drop_index yields an index in the current list, but the
+            # worker inserts into the list with the moved pages removed.
+            dest -= sum(1 for i in rows if i < dest)
             self.reorder_pages(page_ids, dest)
         return True
 
@@ -704,6 +718,7 @@ class BaseDocument(SimpleList):
         ignored: reordering never deletes the dragged pages.
         """
         self._internal_drag = False
+        self._drag_rows = None
         self._suppress_delete = False
 
     def delete_selection_extra(self, **kwargs: object) -> None:

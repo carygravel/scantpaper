@@ -197,6 +197,30 @@ def test_wait_for_stops_on_timeout() -> None:
     _wait_for(lambda: False, timeout_ms=1)
 
 
+def _paint_scroll(scroll: Gtk.ScrolledWindow) -> Gsk.RenderNode:
+    """Snapshot the scrolled content without changing the mapped tree."""
+    snapshot = Gtk.Snapshot.new()
+    child = scroll.get_child()
+    if child is not None:
+        scroll.snapshot_child(child, snapshot)
+    node = snapshot.to_node()
+    assert node is not None, "expected a render tree from the thumbnail list"
+    return node
+
+
+def _row_point(slist: Document, position: int) -> tuple[float, float]:
+    """Return the centre of the realized row at *position*."""
+    row = next(widget for widget, pos in slist._positions.items() if pos == position)
+    result = row.compute_bounds(slist)
+    assert result is not None, "expected allocated row bounds"
+    assert result[0], "expected allocated row bounds"
+    bounds = result[1]
+    return (
+        cast("float", bounds.get_x() + bounds.get_width() / 2),
+        cast("float", bounds.get_y() + bounds.get_height() / 2),
+    )
+
+
 def _realize_and_paint(slist: Gtk.Widget) -> Gsk.RenderNode:
     """Map ``slist`` in the app's nesting and paint it.
 
@@ -216,13 +240,8 @@ def _realize_and_paint(slist: Gtk.Widget) -> Gsk.RenderNode:
     )
     # let the frame clock run one paint cycle now that the widget is allocated
     _wait_for(lambda: False, timeout_ms=100)
-    snapshot = Gtk.Snapshot.new()
-    child = scroll.get_child()
-    if child is not None:
-        scroll.snapshot_child(child, snapshot)
-    node = snapshot.to_node()
+    node = _paint_scroll(scroll)
     win.destroy()
-    assert node is not None, "expected a render tree from the thumbnail list"
     return node
 
 
@@ -290,36 +309,202 @@ def test_drag_reorder_cycle_crash_free_and_single_undo(
         c for c in slist.observe_controllers() if isinstance(c, Gtk.DragSource)
     )
     slist.rows_drop_target.connect("motion", drag_motion_callback, slist)
-    _realize_and_paint(slist)
 
-    # The exact signal sequence a real drag produces.
-    drag_source.emit("prepare", 0.0, 0.0)
-    slist.rows_drop_target.emit("accept", None)
-    slist.rows_drop_target.emit("motion", 20, 30)
-    _realize_and_paint(slist)  # repaint while dragging: the former crash frame
-    slist.rows_drop_target.emit("drop", "scantpaper-rows", 20, 500)
+    scroll = Gtk.ScrolledWindow()
+    scroll.set_child(slist)
+    win = Gtk.Window()
+    win.set_child(scroll)
+    win.set_default_size(300, 400)
+    win.present()
+    _wait_for(lambda: win.get_mapped() and slist.get_width() > 1)
+    _wait_for(lambda: len(slist._positions) >= len(slist.data))
+    try:
+        start_x, start_y = _row_point(slist, 0)
 
-    # Wait for the worker reorder to land: the moved page goes last.
-    def reordered() -> bool:
-        ids = [row[2] for row in slist.data]
-        return ids[-1] == moved and ids != start_ids
+        # The exact signal sequence a real drag produces.
+        drag_source.emit("prepare", start_x, start_y)
+        slist.rows_drop_target.emit("accept", None)
+        slist.rows_drop_target.emit("motion", start_x, start_y)
+        _paint_scroll(scroll)  # repaint while dragging: the former crash frame
+        slist.rows_drop_target.emit("drop", "scantpaper-rows", start_x, 500)
 
-    _wait_for(reordered)
-    assert slist.thread.can_undo(), "reorder must be undoable"
-    assert slist.get_selected_indices() == [2], "moved page stays selected"
+        # Wait for the worker reorder to land: the moved page goes last.
+        def reordered() -> bool:
+            ids = [row[2] for row in slist.data]
+            return ids[-1] == moved and ids != start_ids
 
-    # One undo restores the original order.
-    def after_undo() -> None:
-        nonlocal restored
-        restored = [row[2] for row in slist.data] == start_ids
+        _wait_for(reordered)
+        assert [row[2] for row in slist.data] == [*start_ids[1:], moved], (
+            "the reorder must land"
+        )
+        assert slist.thread.can_undo(), "reorder must be undoable"
+        assert slist.get_selected_indices() == [2], "moved page stays selected"
 
-    restored = False
-    slist.undo(finished_callback=after_undo)
-    _wait_for(lambda: restored)
-    assert [row[2] for row in slist.data] == start_ids, (
-        "one undo restores the previous order"
-    )
-    assert slist.get_selected_indices() == [0], "undo restores the pre-drag selection"
+        # One undo restores the original order.
+        def after_undo() -> None:
+            nonlocal restored
+            restored = [row[2] for row in slist.data] == start_ids
+
+        restored = False
+        slist.undo(finished_callback=after_undo)
+        _wait_for(lambda: restored)
+        assert [row[2] for row in slist.data] == start_ids, (
+            "one undo restores the previous order"
+        )
+        assert slist.get_selected_indices() == [0], (
+            "undo restores the pre-drag selection"
+        )
+    finally:
+        win.destroy()
+
+
+def test_drag_moves_grabbed_row_not_stale_selection(
+    two_page_thumbnail_list: Document,
+) -> None:
+    """Dragging an unselected page moves it, not the highlighted one.
+
+    GTK applies list-row selection on button release, which never happens
+    during a drag. The drag handlers therefore take their subject from the
+    row under the press point instead of the current selection.
+    """
+    slist = two_page_thumbnail_list
+    win = Gtk.Window()
+    win.set_child(slist)
+    win.set_default_size(300, 400)
+    win.present()
+    _wait_for(lambda: win.get_mapped() and slist.get_width() > 1)
+    _wait_for(lambda: len(slist._positions) >= 2)
+    try:
+        slist.get_selection().unselect_all()
+        slist.select([1])
+        start_ids = [row[2] for row in slist.data]
+        assert slist.get_selected_indices() == [1], "second page highlighted"
+
+        x, y = _row_point(slist, 0)
+
+        drag_source = next(
+            c for c in slist.observe_controllers() if isinstance(c, Gtk.DragSource)
+        )
+        drag_source.emit("prepare", x, y)
+        assert slist._drag_rows == [0], "the grabbed row is the drag subject"
+        slist.rows_drop_target.emit("accept", None)
+        slist.rows_drop_target.emit("motion", x, 500)
+        slist.rows_drop_target.emit("drop", "scantpaper-rows", x, 500)
+
+        _wait_for(
+            lambda: [row[2] for row in slist.data] == [start_ids[1], start_ids[0]]
+        )
+        assert [row[2] for row in slist.data] == [start_ids[1], start_ids[0]], (
+            "the grabbed page moved below the highlighted page"
+        )
+        assert slist.get_selected_indices() == [1], "the moved page stays selected"
+    finally:
+        win.destroy()
+
+
+def test_drag_down_lands_after_the_indicated_row(
+    thumbnail_list: Document,
+    import_in_mainloop: Callable[[object, list[str]], None],
+    rose_png: str,
+) -> None:
+    """A page dropped further down lands immediately after the target row."""
+    slist = thumbnail_list
+    for _ in range(4):
+        import_in_mainloop(slist, [rose_png])
+    start_ids = [row[2] for row in slist.data]
+    assert len(start_ids) == 5, "expected five pages"
+    slist.get_selection().unselect_all()
+    slist.select([0])
+
+    win = Gtk.Window()
+    win.set_child(slist)
+    win.set_default_size(300, 400)
+    win.present()
+    _wait_for(lambda: win.get_mapped() and slist.get_width() > 1)
+    _wait_for(lambda: 0 in slist._positions.values() and 2 in slist._positions.values())
+    try:
+        start_x, start_y = _row_point(slist, 0)
+        row = next(widget for widget, pos in slist._positions.items() if pos == 2)
+        result = row.compute_bounds(slist)
+        assert result is not None, "expected allocated row bounds"
+        assert result[0], "expected allocated row bounds"
+        bounds = result[1]
+        drop_x = bounds.get_x() + bounds.get_width() / 2
+        drop_y = bounds.get_y() + bounds.get_height() * 0.75
+
+        drag_source = next(
+            c for c in slist.observe_controllers() if isinstance(c, Gtk.DragSource)
+        )
+        drag_source.emit("prepare", start_x, start_y)
+        slist.rows_drop_target.emit("accept", None)
+        slist.rows_drop_target.emit("motion", drop_x, drop_y)
+        slist.rows_drop_target.emit("drop", "scantpaper-rows", drop_x, drop_y)
+
+        expected = [
+            start_ids[1],
+            start_ids[2],
+            start_ids[0],
+            *start_ids[3:],
+        ]
+        _wait_for(lambda: [r[2] for r in slist.data] == expected)
+        assert [row[2] for row in slist.data] == expected, (
+            "page 1 lands immediately after page 3"
+        )
+    finally:
+        win.destroy()
+
+
+def test_drop_on_page_number_cell_reorders_without_editing(
+    thumbnail_list: Document,
+    import_in_mainloop: Callable[[object, list[str]], None],
+    rose_png: str,
+) -> None:
+    """Dropping over the page-number cell reorders and never edits it."""
+    slist = thumbnail_list
+    import_in_mainloop(slist, [rose_png])
+    import_in_mainloop(slist, [rose_png])
+    start_ids = [row[2] for row in slist.data]
+    assert len(start_ids) == 3, "expected three pages"
+
+    win = Gtk.Window()
+    win.set_child(slist)
+    win.set_default_size(300, 400)
+    win.present()
+    _wait_for(lambda: win.get_mapped() and slist.get_width() > 1)
+    _wait_for(lambda: len(slist._positions) >= 3)
+    try:
+        row = next(widget for widget, pos in slist._positions.items() if pos == 0)
+        entry = row.get_first_child()
+        assert isinstance(entry, Gtk.Entry), "page-number cell is an entry"
+        result = entry.compute_bounds(slist)
+        assert result is not None, "expected allocated entry bounds"
+        assert result[0], "expected allocated entry bounds"
+        bounds = result[1]
+        drop_x = bounds.get_x() + bounds.get_width() / 2
+        drop_y = bounds.get_y() + bounds.get_height() / 2
+
+        start_x, start_y = _row_point(slist, 2)
+        drag_source = next(
+            c for c in slist.observe_controllers() if isinstance(c, Gtk.DragSource)
+        )
+        drag_source.emit("prepare", start_x, start_y)
+        slist.rows_drop_target.emit("accept", None)
+        slist.rows_drop_target.emit("motion", drop_x, drop_y)
+        slist.rows_drop_target.emit("drop", "scantpaper-rows", drop_x, drop_y)
+
+        _wait_for(lambda: [r[2] for r in slist.data] != start_ids)
+        order = [row[2] for row in slist.data]
+        assert order != start_ids, "the row must reorder"
+        assert start_ids[2] in order[:2], "the dragged page moved to the top"
+
+        _wait_for(lambda: sorted(_entry_texts(slist)) == ["1", "2", "3"])
+        texts = _entry_texts(slist)
+        assert sorted(texts) == ["1", "2", "3"], "page numbers stay 1..n"
+        assert all(text.isdigit() for text in texts), (
+            "the internal payload must not be inserted into a page number"
+        )
+    finally:
+        win.destroy()
 
 
 def test_attach_thumbnail_css_tolerates_no_display(

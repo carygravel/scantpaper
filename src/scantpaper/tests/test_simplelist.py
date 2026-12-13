@@ -512,6 +512,70 @@ def test_drop_index_without_bounds(mocker: pytest.MockerFixture) -> None:
     assert slist.get_drop_index(0, 0) == (0, False)
 
 
+def test_get_row_at_walks_to_the_bound_row(mocker: pytest.MockerFixture) -> None:
+    """A picked child resolves to the row widget that owns its position."""
+    slist = SimpleList(col1="text")
+    slist.data.append(["row"])
+    row = mocker.MagicMock(spec=Gtk.Widget)
+    child = mocker.MagicMock(spec=Gtk.Widget)
+    child.get_parent.return_value = row
+    slist._positions[row] = 0
+    mocker.patch.object(slist, "pick", return_value=child)
+    assert slist.get_row_at(1, 2) == 0
+
+
+def test_get_row_at_returns_none_outside_a_row(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """Picking nothing, or a widget outside every row, yields None."""
+    slist = SimpleList(col1="text")
+    slist.data.append(["row"])
+
+    mocker.patch.object(slist, "pick", return_value=None)
+    assert slist.get_row_at(0, 0) is None
+    assert slist.get_drop_index(0, 0) is None
+
+    stray = mocker.MagicMock(spec=Gtk.Widget)
+    stray.get_parent.return_value = None
+    mocker.patch.object(slist, "pick", return_value=stray)
+    assert slist.get_row_at(0, 0) is None
+
+
+def test_get_row_at_on_realized_headerless_row() -> None:
+    """A child of a realized ListView row resolves to the row position."""
+    slist = SimpleList(col1="text", col2="pixbuf")
+    slist.set_headers_visible(visible=False)
+    slist.data.append(["row1", None])
+    slist.data.append(["row2", None])
+    window = _present(slist)
+    try:
+        _wait_for(lambda: len(slist._positions) >= 2)
+        row = next(widget for widget, pos in slist._positions.items() if pos == 1)
+        result = row.compute_bounds(slist)
+        assert result is not None, "expected allocated row bounds"
+        assert result[0], "expected allocated row bounds"
+        bounds = result[1]
+        x = bounds.get_x() + bounds.get_width() / 2
+        y = bounds.get_y() + bounds.get_height() / 2
+        assert slist.get_row_at(x, y) == 1
+
+        child = row.get_first_child()
+        assert child is not None, "expected a cell child"
+        child_result = child.compute_bounds(slist)
+        assert child_result is not None
+        assert child_result[0]
+        child_bounds = child_result[1]
+        assert (
+            slist.get_row_at(
+                child_bounds.get_x() + 1,
+                child_bounds.get_y() + child_bounds.get_height() / 2,
+            )
+            == 1
+        )
+    finally:
+        window.destroy()
+
+
 def test_scroll_to_row_fallback() -> None:
     """The toolkit-floor fallback scrolls through the scrolled window."""
     slist = SimpleList(col1="text")

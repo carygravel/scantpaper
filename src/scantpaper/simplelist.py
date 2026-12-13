@@ -443,12 +443,23 @@ class SimpleList(Gtk.Box):
             parent = parent.get_parent()
         return None
 
-    def get_drop_index(self, x: float, y: float) -> tuple[int, bool] | None:
-        """Return the row under (x, y) and whether to insert after it."""
-        picked = self.pick(x, y, Gtk.PickFlags.DEFAULT)
-        widget = picked
+    def _pick_row(self, x: float, y: float) -> Gtk.Widget | None:
+        """Return the row widget under (x, y), or None outside a row."""
+        widget = self.pick(x, y, Gtk.PickFlags.DEFAULT)
         while widget is not None and widget not in self._positions:
             widget = widget.get_parent()
+        return widget
+
+    def get_row_at(self, x: float, y: float) -> int | None:
+        """Return the position of the row under (x, y), if any."""
+        widget = self._pick_row(x, y)
+        if widget is None:
+            return None
+        return cast("int", self._positions[widget])
+
+    def get_drop_index(self, x: float, y: float) -> tuple[int, bool] | None:
+        """Return the row under (x, y) and whether to insert after it."""
+        widget = self._pick_row(x, y)
         if widget is None:
             return None
         result = widget.compute_bounds(self)

@@ -305,10 +305,15 @@ next time scantpaper starts.
   thumbnail list's drop-highlight drawing). The temporary drop-position line
   that was drawn while dragging has been removed; the same drag still reorders
   the pages, the moved pages stay selected, and **Edit → Undo** restores the
-  previous order in one step. While dragging, the pointer shows the page's
-  thumbnail instead of the internal `scantpaper-rows` payload text. Hold
-  **Ctrl** while dropping to copy the pages at the drop position instead: the
-  originals stay in place and the new copies are selected.
+  previous order in one step. The page under the pointer is the page that
+  moves: if a different page is highlighted, dragging the grabbed page moves
+  it (or the whole selection when the grabbed page is already selected), not
+  the highlighted page. While dragging, the pointer shows the page's
+  thumbnail rather than the internal payload; the payload is no longer text,
+  so the page-number cell cannot receive it and a drop there reorders the
+  row. A page dropped further down lands immediately after the row under the
+  pointer. Hold **Ctrl** while dropping to copy the pages at the drop position
+  instead: the originals stay in place and the new copies are selected.
 - **Email as PDF:** Attach pages as PDF to a blank email (requires xdg-email).
 - **Print:** Print selected/all pages.
 - **Dialogs:** Every dialog insets its content and its action buttons from the

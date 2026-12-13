@@ -1,3 +1,13 @@
+## 4.1.2 (unreleased)
+
+* Dragging a page in the thumbnail panel now moves the page you grabbed, even
+  when another page is highlighted, instead of moving the highlighted page.
+  The internal drag payload is no longer text, so dropping over the page-number
+  field reorders that row instead of pasting payload text into the number. A
+  page dragged further down now lands immediately after the row under the
+  pointer instead of one row past it.
+
+
 ## 4.1.1 (2026-12-13)
 
 * Changing the scan source no longer aborts the scan-option reload when the
