@@ -235,8 +235,14 @@ jammy user never installs a build that requires a widget its GTK4 cannot
 provide.
 
 
-1. gscan2pdf-announce@lists.sourceforge.net, gscan2pdf-help@lists.sourceforge.net,
-   sane-devel@lists.alioth.debian.org
+1. Announce the release. This opens your desktop mail composer (Thunderbird
+   through `xdg-email`) with the newest changelog section, the announcement
+   and support lists and sane-devel already filled in:
+   ```sh
+   python3 dev/announce.py
+   ```
+   Review the draft and send it. Use `--version X.Y.Z` to announce an older
+   section, and `--dry-run` to print the message without opening the composer.
 1. To interactively debug in the schroot:
    Duplicate the config file, typically in /etc/schroot/chroot.d/, changing
    the sbuild profile to desktop
