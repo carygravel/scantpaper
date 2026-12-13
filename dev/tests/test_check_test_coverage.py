@@ -195,9 +195,36 @@ def test_main_passes_when_both_scopes_are_complete(
     output = capsys.readouterr().out
     assert (
         "Audited 1 test modules: 0 unexecuted statements, "
-        "40 partial branches (baseline 84)."
+        "40 partial branches (baseline 76)."
     ) in output
     assert (
         "Audited 1 application modules: 0 unexecuted statements, "
-        "170 partial branches (baseline 175)."
+        "170 partial branches (baseline 174)."
+    ) in output
+
+
+def test_main_suggests_lowering_a_ratchet_below_its_baseline(
+    monkeypatch: pytest.MonkeyPatch,
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """A scope below its baseline names the constant and its new value."""
+    check = _load_check()
+    report = {
+        Path("/repo/test_a.py"): _entry(partial=39),
+        Path("/repo/app.py"): _entry(partial=169),
+    }
+    data_file = _stub_main(check, monkeypatch, tmp_path, report, [])
+
+    status = check.main(["--data-file", str(data_file)])
+
+    assert status == 0
+    output = capsys.readouterr().out
+    assert (
+        "[RATCHET] test partial branches 39 are below baseline 76; "
+        "lower PARTIAL_BRANCH_BASELINE to 39."
+    ) in output
+    assert (
+        "[RATCHET] application partial branches 169 are below baseline 174; "
+        "lower PACKAGE_PARTIAL_BRANCH_BASELINE to 169."
     ) in output

@@ -98,6 +98,8 @@ This document provides essential context for anyone working on this project. Adh
     `python3 dev/check_test_coverage.py`; it runs in the complete GitHub jobs,
     requires zero unexecuted statements in either scope, and ratchets partial
     branches separately at the recorded test-code and application baselines.
+    When it reports a `[RATCHET]` advisory, include the suggested baseline
+    change in the test-results summary.
 -   **Mutation testing:** an advisory developer-only check, not part of the
     required gate. Run `python3 dev/run_mutations.py` from a Python 3.11+
     environment with the pinned `pytest-gremlins` from

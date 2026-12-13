@@ -134,6 +134,11 @@ def _wait_for_capture(capture: Path, timeout: float = 5.0) -> list[str]:
     return lines
 
 
+def test_wait_for_capture_times_out_without_a_capture(tmp_path: Path) -> None:
+    """Return no arguments when the stub never writes its capture file."""
+    assert _wait_for_capture(tmp_path / "missing", timeout=0.05) == []
+
+
 def test_newest_section_is_default(tmp_path: Path) -> None:
     """Use the newest dated section when no version is given."""
     result = _run(_write(tmp_path), "--dry-run")
