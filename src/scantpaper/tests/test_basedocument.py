@@ -1760,6 +1760,36 @@ def test_delete_selection_callback_removes_rows() -> None:
     assert len(slist.get_model()) == 0
 
 
+def test_delete_selection_sends_page_ids_not_row_indices() -> None:
+    """Test delete_selection addresses the selected pages by stable page ID."""
+    slist = Document()
+    slist.add_page(1, None, 101)
+    slist.add_page(2, None, 102)
+    slist.add_page(3, None, 103)
+
+    captured: dict[str, object] = {}
+
+    def mock_send(
+        cmd: str,
+        args: object,
+        data_callback: Callable[[object], object] | None = None,
+        **kwargs: object,
+    ) -> None:
+        del data_callback, kwargs
+        captured["cmd"] = cmd
+        captured["args"] = args
+
+    slist.thread.send = mock_send
+    slist.select([0, 2])
+    slist.delete_selection()
+
+    assert captured["cmd"] == "delete_pages"
+    assert captured["args"] == {"page_ids": [101, 103]}, (
+        "page IDs stay correct when a queued request is processed after "
+        "the remaining rows have been renumbered"
+    )
+
+
 def test_delete_all_pages_sends_page_ids_and_clears_on_response() -> None:
     """Test delete_all_pages sends all page ids and clears rows in data_callback."""
     slist = Document()

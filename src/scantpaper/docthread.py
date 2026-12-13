@@ -711,36 +711,24 @@ class DocThread(SaveThread):
         self._con[threading.get_native_id()].commit()
         return int(cast("int", position)), thumb, initial_page_id
 
-    # TODO: Commit a95296e93b392b35285d00bc633a9aa94c76995c fixed a bug
-    # seemingly deleting extra pages. Please write a test which passes after
-    # this commit, but fails before it.
     def do_delete_pages(self, request: Request) -> None:
         """Delete a page from the database."""
         self._check_write_tid()
         self._take_snapshot()
         kwargs = cast("dict[str, Any]", request.args[0])
 
-        row_ids = kwargs.get("row_ids", [])
-        page_ids = kwargs.get("page_ids", [])
+        page_ids = cast("list[int]", kwargs.get("page_ids", []))
 
-        if not row_ids and not page_ids:
-            msg = "Specify either row_id or page_id"
+        if not page_ids:
+            msg = "Specify page_ids"
             raise ValueError(msg)
 
-        if row_ids:
-            self._execute(
-                f"""DELETE FROM page_order
-                    WHERE row_id IN ({", ".join(["?"] * len(row_ids))}) AND action_id = ?""",  # noqa: S608 - placeholder count only; values are bound below
-                (*row_ids, self._action_id),
-            )
-
-        if page_ids:
-            self._execute(
-                f"""DELETE FROM page_order
-                    WHERE initial_page_id IN ({", ".join(["?"] * len(page_ids))})
-                        AND action_id = ?""",  # noqa: S608 - placeholder count only; values are bound below
-                (*page_ids, self._action_id),
-            )
+        self._execute(
+            f"""DELETE FROM page_order
+                WHERE initial_page_id IN ({", ".join(["?"] * len(page_ids))})
+                    AND action_id = ?""",  # noqa: S608 - placeholder count only; values are bound below
+            (*page_ids, self._action_id),
+        )
 
         # renumber remaining rows
         self._execute(
@@ -760,7 +748,7 @@ class DocThread(SaveThread):
         request.data(
             {
                 "type": "page",
-                "remove": row_ids,
+                "remove": page_ids,
             }
         )
 

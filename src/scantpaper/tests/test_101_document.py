@@ -649,7 +649,11 @@ def test_db(temp_db: object) -> None:
     # spoof the write thread check
     thread._write_tid = threading.get_native_id()
     thread.add_page(Page(image_object=Image.new("RGB", (210, 297))))
-    request = Request("delete_pages", ({"row_ids": [0]},), thread.responses)
+    request = Request(
+        "delete_pages",
+        ({"page_ids": [(thread.page_number_table() or [])[0][2]]},),
+        thread.responses,
+    )
     thread.do_delete_pages(request)
     assert cast("list[list[object]]", thread.page_number_table())[0][0] == 0, (
         "deleted page"

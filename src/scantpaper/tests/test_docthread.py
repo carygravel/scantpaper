@@ -1002,16 +1002,20 @@ def test_version_page_noops_without_source_row(
     thread = DocThread(db=temp_db.name)
     thread._write_tid = threading.get_native_id()
 
+    page_ids = []
     for _ in range(2):
-        thread.add_page(Page(image_object=Image.new("RGB", (10, 10), color="red")))
+        _, _, page_id = thread.add_page(
+            Page(image_object=Image.new("RGB", (10, 10), color="red"))
+        )
+        page_ids.append(page_id)
     assert len(thread.page_number_table() or []) == 2
 
-    request = Request("delete_pages", ({"row_ids": [1]},), thread.responses)
+    request = Request("delete_pages", ({"page_ids": [page_ids[1]]},), thread.responses)
     thread.do_delete_pages(request)
     assert len(thread.page_number_table() or []) == 1
 
     logger = mocker.patch("scantpaper.docthread.logger")
-    request = Request("set_text", (2, "text"), thread.responses)
+    request = Request("set_text", (page_ids[1], "text"), thread.responses)
     thread.do_set_text(request)
     logger.warning.assert_called_once()
 
@@ -1073,9 +1077,33 @@ def test_do_delete_pages_ids(mocker: pytest.MockerFixture) -> None:
 
     mock_execute.assert_any_call(
         """DELETE FROM page_order
-                    WHERE initial_page_id IN (?)
-                        AND action_id = ?""",
+                WHERE initial_page_id IN (?)
+                    AND action_id = ?""",
         (1, 0),
+    )
+
+
+def test_repeated_delete_by_page_id_is_idempotent(temp_db: object) -> None:
+    """A repeated page-ID delete removes only the named page."""
+    thread = DocThread(db=temp_db.name)
+    thread._write_tid = threading.get_native_id()
+
+    ids = []
+    for color in ("red", "green", "blue"):
+        _, _, page_id = thread.add_page(
+            Page(image_object=Image.new("RGB", (10, 10), color=color))
+        )
+        ids.append(page_id)
+
+    for _ in range(2):
+        thread.do_delete_pages(
+            Request("delete_pages", ({"page_ids": [ids[0]]},), thread.responses)
+        )
+
+    rows = thread.page_number_table() or []
+    assert [row[0] for row in rows] == [0, 1], "row IDs stay consecutive"
+    assert [row[2] for row in rows] == ids[1:], (
+        "the repeat is a no-op instead of deleting the next page by position"
     )
 
 
@@ -1389,28 +1417,6 @@ def test_add_page_insert_after_not_found(mocker: pytest.MockerFixture) -> None:
         thread.add_page(mock_page, insert_after=999)
 
 
-def test_do_delete_pages_row_ids(mocker: pytest.MockerFixture) -> None:
-    """Test do_delete_pages with row_ids."""
-    thread = DocThread(db=":memory:")
-    thread._write_tid = threading.get_native_id()
-
-    mocker.patch.object(thread, "_take_snapshot")
-    mock_execute = mocker.patch.object(thread, "_execute")
-    mocker.patch.object(thread, "_executemany")
-    mocker.patch.object(thread, "_fetchall", return_value=[])
-    tid = threading.get_native_id()
-    thread._con[tid] = mocker.Mock()
-    thread._cur[tid] = mocker.Mock()
-
-    request = mocker.Mock()
-    request.args = [{"row_ids": [1, 2]}]
-
-    thread.do_delete_pages(request)
-
-    # We can inspect the calls if needed, or rely on execution
-    assert mock_execute.call_count >= 1
-
-
 def test_do_delete_pages_no_args(mocker: pytest.MockerFixture) -> None:
     """Test do_delete_pages with no args."""
     thread = DocThread(db=":memory:")
@@ -1421,7 +1427,7 @@ def test_do_delete_pages_no_args(mocker: pytest.MockerFixture) -> None:
     request = mocker.Mock()
     request.args = [{}]
 
-    with pytest.raises(ValueError, match="Specify either row_id or page_id"):
+    with pytest.raises(ValueError, match="Specify page_ids"):
         thread.do_delete_pages(request)
 
 
