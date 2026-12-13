@@ -43,9 +43,17 @@ def _settle(iterations: int = 50) -> None:
 
 
 def _type(entry: EntryCompletion, text: str, position: int = 0) -> None:
-    """Insert *text* as a keystroke would and let the deferred preview run."""
+    """Insert *text* as a keystroke would and wait for the deferred preview.
+
+    Stop as soon as the preview idle has run rather than settling for a fixed
+    number of iterations: unrelated main-context work (for example a focus
+    change queued by another window) may otherwise arrive afterwards and
+    commit or collapse the selection the test is about to inspect.
+    """
     entry.insert_text(text, position)
-    _settle()
+    # A missing idle (no delegated focus) leaves the id at zero, and the test
+    # that expects no preview then checks the text itself.
+    assert _pump_until(lambda: entry._preview_idle_id == 0), "the deferred preview runs"
 
 
 @contextlib.contextmanager
