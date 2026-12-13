@@ -1,4 +1,4 @@
-## 4.1.1 (unreleased)
+## 4.1.1 (2026-12-13)
 
 * Changing the scan source no longer aborts the scan-option reload when the
   scanner marks a source-specific option inactive. Python-SANE raises an
