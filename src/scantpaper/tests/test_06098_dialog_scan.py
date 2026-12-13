@@ -50,7 +50,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT,
-        size=1,
+        size=6,
         name="mode",
         index=2,
         unit=enums.UNIT_NONE,
@@ -61,7 +61,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT,
-        size=1,
+        size=4,
         name="depth",
         index=3,
         unit=enums.UNIT_NONE,
@@ -73,7 +73,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT,
-        size=1,
+        size=4,
         name="hand-scanner",
         index=4,
         unit=enums.UNIT_NONE,
@@ -87,7 +87,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT + enums.CAP_INACTIVE,
-        size=1,
+        size=4,
         name="three-pass",
         unit=enums.UNIT_NONE,
         index=5,
@@ -98,7 +98,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT + enums.CAP_INACTIVE,
-        size=1,
+        size=4,
         name="three-pass-order",
         index=6,
         unit=enums.UNIT_NONE,
@@ -109,7 +109,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT,
-        size=1,
+        size=4,
         name="resolution",
         index=7,
         unit=enums.UNIT_DPI,
@@ -120,7 +120,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT,
-        size=1,
+        size=26,
         name="source",
         index=8,
         unit=enums.UNIT_NONE,
@@ -143,7 +143,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT,
-        size=1,
+        size=14,
         name="test-picture",
         index=10,
         unit=enums.UNIT_NONE,
@@ -158,7 +158,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT + enums.CAP_INACTIVE,
-        size=1,
+        size=4,
         name="invert-endianess",
         unit=enums.UNIT_NONE,
         index=11,
@@ -171,7 +171,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT,
-        size=1,
+        size=4,
         name="read-limit",
         index=12,
         unit=enums.UNIT_NONE,
@@ -182,7 +182,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT + enums.CAP_INACTIVE,
-        size=1,
+        size=4,
         name="read-limit-size",
         index=13,
         unit=enums.UNIT_NONE,
@@ -193,7 +193,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT,
-        size=1,
+        size=4,
         name="read-delay",
         index=14,
         unit=enums.UNIT_NONE,
@@ -204,7 +204,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT + enums.CAP_INACTIVE,
-        size=1,
+        size=4,
         name="read-delay-duration",
         index=15,
         unit=enums.UNIT_MICROSECOND,
@@ -215,7 +215,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT,
-        size=1,
+        size=26,
         name="read-return-value",
         index=16,
         unit=enums.UNIT_NONE,
@@ -241,7 +241,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT,
-        size=1,
+        size=4,
         name="ppl-loss",
         index=17,
         unit=enums.UNIT_PIXEL,
@@ -252,7 +252,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT,
-        size=1,
+        size=4,
         name="fuzzy-parameters",
         index=18,
         unit=enums.UNIT_NONE,
@@ -264,7 +264,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT,
-        size=1,
+        size=4,
         name="non-blocking",
         index=19,
         unit=enums.UNIT_NONE,
@@ -275,7 +275,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT,
-        size=1,
+        size=4,
         name="select-fd",
         index=20,
         unit=enums.UNIT_NONE,
@@ -286,7 +286,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT,
-        size=1,
+        size=4,
         name="enable-test-options",
         index=21,
         unit=enums.UNIT_NONE,
@@ -298,7 +298,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT,
-        size=1,
+        size=4,
         name="read-length-zero",
         index=22,
         unit=enums.UNIT_NONE,
@@ -334,7 +334,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT,
-        size=1,
+        size=4,
         name="tl-x",
         index=25,
         unit=enums.UNIT_MM,
@@ -345,7 +345,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT,
-        size=1,
+        size=4,
         name="tl-y",
         index=26,
         unit=enums.UNIT_MM,
@@ -356,7 +356,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT,
-        size=1,
+        size=4,
         name="br-x",
         index=27,
         unit=enums.UNIT_MM,
@@ -367,7 +367,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT,
-        size=1,
+        size=4,
         name="br-y",
         index=28,
         unit=enums.UNIT_MM,
@@ -378,7 +378,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT,
-        size=1,
+        size=4,
         name="page-width",
         index=29,
         unit=enums.UNIT_MM,
@@ -390,7 +390,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT,
-        size=1,
+        size=4,
         name="page-height",
         index=30,
         unit=enums.UNIT_MM,
@@ -412,7 +412,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT + enums.CAP_INACTIVE,
-        size=1,
+        size=4,
         name="bool-soft-select-soft-detect",
         unit=enums.UNIT_NONE,
         index=32,
@@ -424,7 +424,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT + enums.CAP_INACTIVE,
-        size=1,
+        size=4,
         name="bool-soft-select-soft-detect-emulated",
         unit=enums.UNIT_NONE,
         index=33,
@@ -439,7 +439,7 @@ raw_options = [
         + enums.CAP_SOFT_SELECT
         + enums.CAP_INACTIVE
         + enums.CAP_AUTOMATIC,
-        size=1,
+        size=4,
         name="bool-soft-select-soft-detect-auto",
         unit=enums.UNIT_NONE,
         index=34,
@@ -463,7 +463,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT + enums.CAP_INACTIVE,
-        size=1,
+        size=4,
         name="int",
         unit=enums.UNIT_NONE,
         index=36,
@@ -474,7 +474,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT + enums.CAP_INACTIVE,
-        size=1,
+        size=4,
         name="int-constraint-range",
         index=37,
         unit=enums.UNIT_PIXEL,
@@ -486,7 +486,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT + enums.CAP_INACTIVE,
-        size=1,
+        size=4,
         name="int-constraint-word-list",
         index=38,
         unit=enums.UNIT_BIT,
@@ -497,7 +497,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT + enums.CAP_INACTIVE,
-        size=255,
+        size=24,
         name="int-constraint-array",
         unit=enums.UNIT_NONE,
         index=39,
@@ -508,7 +508,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT + enums.CAP_INACTIVE,
-        size=255,
+        size=24,
         name="int-constraint-array-constraint-range",
         index=40,
         unit=enums.UNIT_DPI,
@@ -520,7 +520,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT + enums.CAP_INACTIVE,
-        size=255,
+        size=24,
         name="int-constraint-array-constraint-word-list",
         index=41,
         unit=enums.UNIT_PERCENT,
@@ -543,7 +543,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT + enums.CAP_INACTIVE,
-        size=1,
+        size=4,
         name="fixed",
         unit=enums.UNIT_NONE,
         index=43,
@@ -554,7 +554,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT + enums.CAP_INACTIVE,
-        size=1,
+        size=4,
         name="fixed-constraint-range",
         index=44,
         unit=enums.UNIT_MICROSECOND,
@@ -566,7 +566,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT + enums.CAP_INACTIVE,
-        size=1,
+        size=4,
         name="fixed-constraint-word-list",
         index=45,
         unit=enums.UNIT_NONE,
@@ -588,7 +588,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT + enums.CAP_INACTIVE,
-        size=1,
+        size=97,
         name="string",
         unit=enums.UNIT_NONE,
         index=47,
@@ -599,7 +599,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT + enums.CAP_INACTIVE,
-        size=1,
+        size=84,
         name="string-constraint-string-list",
         index=48,
         unit=enums.UNIT_NONE,
@@ -617,7 +617,7 @@ raw_options = [
     ),
     Option(
         cap=enums.CAP_SOFT_DETECT + enums.CAP_SOFT_SELECT + enums.CAP_INACTIVE,
-        size=1,
+        size=13,
         name="string-constraint-long-string-list",
         index=49,
         unit=enums.UNIT_NONE,

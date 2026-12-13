@@ -3159,6 +3159,13 @@ msgstr "Seleccion de retalh"
 msgid "Quit"
 msgstr "Quitar"
 
+#: dialog/scan.py:124
+#, python-format
+msgid "%(count)d value"
+msgid_plural "%(count)d values"
+msgstr[0] ""
+msgstr[1] ""
+
 #~ msgid "Pan"
 #~ msgstr "Desplaçar"
 

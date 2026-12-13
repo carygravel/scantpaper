@@ -17,7 +17,7 @@ from scantpaper.dialog.sane import SaneScanDialog
 from scantpaper.frontend import enums
 from scantpaper.frontend.enums import TYPE_INT
 from scantpaper.helpers import configure_fractional_spinbutton
-from scantpaper.i18n import _
+from scantpaper.i18n import _, d_sane
 from scantpaper.scanner.options import Option, Options
 from scantpaper.scanner.profile import Profile
 from scantpaper.tests.environment import DE_LOCALE
@@ -1160,63 +1160,164 @@ def test_sane_scan_dialog_errors(
     assert callbacks == 2
 
 
-def test_multiple_values_option(
-    mocker: pytest.MockerFixture, sane_scan_dialog: SaneScanDialog
+@pytest.mark.parametrize(
+    "constraint",
+    [None, (4.0, 192.0, 2.0), [1, 2, 3]],
+    ids=["none", "range", "word-list"],
+)
+def test_vector_option_row(
+    mocker: pytest.MockerFixture,
+    sane_scan_dialog: SaneScanDialog,
+    constraint: list[Any] | tuple[Any, ...] | None,
 ) -> None:
-    """Test option with multiple values (list) to cover line 221."""
+    """A vector option is shown as a disabled count row, not a control."""
     dialog = sane_scan_dialog
-
-    # Use real Options object
-    # Option index, name, title, desc, type, unit, size, cap, constraint
     group_opt = Option(
         0, "group", "Group", "desc", enums.TYPE_GROUP, enums.UNIT_NONE, 0, 0, None
     )
-    multi_opt = Option(
+    vector_opt = Option(
         1,
-        "test-multiple",
-        "Test Multiple",
-        "desc",
+        "test-vector",
+        "Test Vector",
+        "Vector desc",
         enums.TYPE_INT,
-        enums.UNIT_NONE,
-        0,
+        enums.UNIT_DPI,
+        6 * enums.SANE_WORD_SIZE,
         enums.CAP_SOFT_DETECT | enums.CAP_SOFT_SELECT,
-        None,
+        constraint,
     )
-    options = Options([group_opt, multi_opt])
+    options = Options([group_opt, vector_opt])
 
-    # Mock device_handle to have a list value for this option
-    cast("Any", dialog.thread).device_handle = MagicMock()
-    dialog.thread.device_handle.test_multiple = [1, 2, 3]
-
-    # Update d_sane to just return the input
     mocker.patch("scantpaper.dialog.sane.d_sane", side_effect=lambda x: x)
+    get_value = mocker.patch.object(
+        dialog.thread, "get_option_value", side_effect=AssertionError("fetched")
+    )
 
     dialog._initialise_options(options)
 
-    # Scan through all children recursively
-    def find_button(container: object) -> bool:
-        if (
-            isinstance(container, Gtk.Button)
-            and container.get_label() == "Test Multiple"
-        ):
-            return True
-        if isinstance(container, Gtk.Widget):
-            for child in list(container.observe_children()):
-                if find_button(child):
-                    return True
-        return False
+    widget = dialog.option_widgets["test-vector"]
+    assert isinstance(widget, Gtk.Label)
+    assert widget.get_text() == "6 values"
+    assert widget.signal is None
+    hbox = widget.get_parent()
+    assert hbox is not None
+    assert not hbox.get_sensitive()
+    assert hbox.get_tooltip_text() == "Vector desc"
+    labels = [
+        child for child in hbox.observe_children() if isinstance(child, Gtk.Label)
+    ]
+    assert [label.get_text() for label in labels] == ["Test Vector", "6 values"]
+    get_value.assert_not_called()
 
-    # Verify a button was created for this option
-    found_button = False
-    # SaneScanDialog.scan_options adds pages to notebook
-    # The first group option creates a page
-    for i in range(dialog.notebook.get_n_pages()):
-        page = dialog.notebook.get_nth_page(i)
-        if find_button(page):
-            found_button = True
-            break
 
-    assert found_button, "Button for multiple values option should be found"
+def test_real_vector_rows(
+    sane_scan_dialog: SaneScanDialog,
+    set_device_wait_reload: Callable[[SaneScanDialog, str], None],
+) -> None:
+    """The test backend's gamma tables are shown as disabled count rows."""
+    dialog = sane_scan_dialog
+    set_device_wait_reload(dialog, "test:0")
+
+    for name, text in (
+        ("gamma-table", "4096 values"),
+        ("red-gamma-table", "256 values"),
+    ):
+        widget = dialog.option_widgets[name]
+        assert isinstance(widget, Gtk.Label)
+        assert widget.get_text() == text
+        hbox = widget.get_parent()
+        assert hbox is not None
+        assert not hbox.get_sensitive()
+
+
+def test_reload_keeps_scalars_and_vector_rows(
+    sane_scan_dialog: SaneScanDialog,
+    set_device_wait_reload: Callable[[SaneScanDialog, str], None],
+    set_option_in_mainloop: Callable[[SaneScanDialog, str, object], bool],
+) -> None:
+    """A reload refreshes scalar widgets and keeps the vector rows read-only."""
+    dialog = sane_scan_dialog
+    set_device_wait_reload(dialog, "test:0")
+
+    assert set_option_in_mainloop(dialog, "mode", "Color")
+
+    for name in ("resolution", "mode"):
+        value = dialog.thread.get_option_value(name)
+        widget = dialog.option_widgets[name]
+        if isinstance(widget, Gtk.SpinButton):
+            assert widget.get_value() == value
+        else:
+            assert isinstance(widget, ComboBoxText)
+            assert widget.get_active_text() == d_sane(str(value))
+
+    vector = dialog.option_widgets["gamma-table"]
+    assert isinstance(vector, Gtk.Label)
+    assert vector.get_text() == "4096 values"
+    hbox = vector.get_parent()
+    assert hbox is not None
+    assert not hbox.get_sensitive()
+
+
+def test_test_options_vectors(
+    sane_scan_dialog: SaneScanDialog,
+    set_device_wait_reload: Callable[[SaneScanDialog, str], None],
+    set_option_in_mainloop: Callable[[SaneScanDialog, str, object], bool],
+) -> None:
+    """The enabled test options' arrays stay disabled count rows."""
+    dialog = sane_scan_dialog
+    set_device_wait_reload(dialog, "test:0")
+    enabled = True
+    assert set_option_in_mainloop(dialog, "enable-test-options", enabled)
+
+    for name in (
+        "int-constraint-array",
+        "int-constraint-array-constraint-range",
+        "int-constraint-array-constraint-word-list",
+    ):
+        widget = dialog.option_widgets[name]
+        assert isinstance(widget, Gtk.Label)
+        assert widget.get_text() == "6 values"
+        hbox = widget.get_parent()
+        assert hbox is not None
+        assert not hbox.get_sensitive()
+
+    gamma = dialog.option_widgets["gamma-table"]
+    assert isinstance(gamma, Gtk.Label)
+    assert gamma.get_text() == "4096 values"
+
+    assert set_option_in_mainloop(dialog, "source", "Automatic Document Feeder")
+    assert isinstance(dialog.option_widgets["mode"], ComboBoxText)
+
+
+def test_set_option_refuses_vector(
+    mocker: pytest.MockerFixture,
+    sane_scan_dialog: SaneScanDialog,
+) -> None:
+    """A direct set of a vector option is logged and never reaches the thread."""
+    dialog = sane_scan_dialog
+    opt = Option(
+        1,
+        "test-vector",
+        "Test Vector",
+        "Vector desc",
+        enums.TYPE_INT,
+        enums.UNIT_NONE,
+        6 * enums.SANE_WORD_SIZE,
+        enums.CAP_SOFT_DETECT | enums.CAP_SOFT_SELECT,
+        None,
+    )
+    set_option = mocker.patch.object(dialog.thread, "set_option")
+    mock_logger = mocker.patch("scantpaper.dialog.sane.logger")
+
+    dialog.set_option(opt, 7)
+
+    set_option.assert_not_called()
+    mock_logger.warning.assert_called_once_with(
+        "Ignoring option '%s' with %d values: this scanner binding"
+        " cannot read or set vector-valued options.",
+        "test-vector",
+        6,
+    )
 
 
 def test_switch_and_button_widgets(

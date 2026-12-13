@@ -3015,3 +3015,10 @@ msgstr ""
 #: app.ui:750
 msgid "Quit"
 msgstr ""
+
+#: dialog/scan.py:124
+#, python-format
+msgid "%(count)d value"
+msgid_plural "%(count)d values"
+msgstr[0] ""
+msgstr[1] ""

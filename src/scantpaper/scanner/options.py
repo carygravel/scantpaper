@@ -17,7 +17,12 @@ if TYPE_CHECKING:
 
 
 class Option(NamedTuple):
-    """A single SANE scan option with index, name, type, and constraint."""
+    """A single SANE scan option with index, name, type, and constraint.
+
+    ``size`` follows SANE's definition and is measured in bytes. For integer
+    and fixed-point options it spans the whole value vector; for a string it
+    is the maximum length, and for a boolean it is one word.
+    """
 
     index: int
     name: str
@@ -28,6 +33,18 @@ class Option(NamedTuple):
     size: int
     cap: int
     constraint: list[Any] | tuple[Any, ...] | None
+
+    @property
+    def num_values(self) -> int:
+        """Return the number of values the descriptor declares."""
+        if self.type in (enums.TYPE_INT, enums.TYPE_FIXED):
+            return max(1, self.size // enums.SANE_WORD_SIZE)
+        return 1
+
+    @property
+    def is_vector(self) -> bool:
+        """Return whether the option holds more than one value."""
+        return self.num_values > 1
 
 
 class Options(GObject.Object):

@@ -71,6 +71,9 @@ class MockOption:
         """Initialise MockOptions."""
         self.name = name
         self.type = enums.TYPE_INT
+        self.size = enums.SANE_WORD_SIZE
+        self.is_vector = False
+        self.num_values = 1
 
 
 def test_current_scan_options_property() -> None:
@@ -1314,6 +1317,7 @@ def test_profile_not_cleared_during_profile_setting(
     mock_opt = mocker.Mock()
     mock_opt.name = "resolution"
     mock_opt.type = enums.TYPE_INT
+    mock_opt.is_vector = False
 
     # Mock emit and _update_widget_value to avoid errors
     mocker.patch.object(dialog, "emit")
@@ -1357,6 +1361,7 @@ def test_profile_not_cleared_by_late_paper_option(
     mock_opt = mocker.Mock()
     mock_opt.name = "tl-x"
     mock_opt.type = enums.TYPE_FIXED
+    mock_opt.is_vector = False
 
     mocker.patch.object(dialog, "emit")
     mocker.patch.object(dialog, "_update_widget_value")
@@ -1408,6 +1413,7 @@ def test_profile_cleared_when_user_changes_option(
     mock_opt = mocker.Mock()
     mock_opt.name = "resolution"
     mock_opt.type = enums.TYPE_INT
+    mock_opt.is_vector = False
 
     # Mock emit to avoid errors
     mocker.patch.object(dialog, "emit")
@@ -1534,6 +1540,7 @@ def test_paper_dimension_changed_unsets_paper(
         opt = mocker.Mock()
         opt.name = name
         opt.type = enums.TYPE_INT
+        opt.is_vector = False
         opt.unit = enums.UNIT_MM
         opt.desc = f"desc for {name}"
 
@@ -1620,6 +1627,7 @@ def test_race_condition_device_switching(
     mock_opt = MagicMock()
     mock_opt.name = "resolution"
     mock_opt.type = enums.TYPE_INT
+    mock_opt.is_vector = False
     mock_opt.cap = 0  # Active
     mock_opt.constraint = (0, 200, 1)
 
@@ -1691,6 +1699,7 @@ def test_infinite_loop_reproduction(
     mock_opt = MagicMock()
     mock_opt.name = "resolution"
     mock_opt.type = enums.TYPE_INT
+    mock_opt.is_vector = False
     mock_opt.cap = 0
     mock_opt.constraint = (0, 200, 1)
 
@@ -1760,10 +1769,12 @@ def test_set_option_profile_without_device_handle_covers_both_cleanups(
     opt = mocker.Mock()
     opt.name = "resolution"
     opt.type = enums.TYPE_INT
+    opt.is_vector = False
     opt.cap = 0
     opt.constraint = None
     options = mocker.Mock()
     options.by_name.return_value = opt
+    options.num_options.return_value = 1
     dialog.available_scan_options = options
 
     dialog.thread = mocker.Mock()
@@ -1833,6 +1844,7 @@ def test_set_option_profile_inexact(mocker: pytest.MockerFixture) -> None:
     mock_opt.name = "resolution"
     mock_opt.cap = 0
     mock_opt.type = enums.TYPE_INT
+    mock_opt.is_vector = False
     mock_opt.constraint = (0, 600, 1)
 
     mock_options = mocker.Mock()

@@ -2988,6 +2988,13 @@ msgstr "Tonder li selection"
 msgid "Quit"
 msgstr "Surtir"
 
+#: dialog/scan.py:124
+#, python-format
+msgid "%(count)d value"
+msgid_plural "%(count)d values"
+msgstr[0] ""
+msgstr[1] ""
+
 #~ msgid "Cut"
 #~ msgstr "Exciser"
 

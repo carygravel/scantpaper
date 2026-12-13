@@ -11,6 +11,15 @@
   row under the pointer, and after the last row when the pages will be
   appended. It is hidden when the pointer leaves the list or the drag ends,
   and file drags do not show it.
+* Scan options that report more than one value, such as a gamma table, now
+  appear as a disabled row showing how many values the option holds. The
+  scanner binding cannot read or write those tables, so the old editable
+  control could send a single value with the rest of its buffer
+  uninitialised. A saved value for such an option is ignored and dropped.
+* Reloading the scanner options now refreshes every scalar control's range,
+  choices, displayed value and sensitivity. The refresh was skipped for all
+  real options because the descriptor size was read as a value count instead
+  of a size in bytes.
 
 
 ## 4.1.1 (2026-12-13)

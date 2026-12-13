@@ -219,6 +219,9 @@ next time scantpaper starts.
   applies to the page-properties resolution fields and to the
   blank/dark-page and unpaper white/black thresholds, so e.g. `300` dpi and
   `0,9` are shown exactly as typed.
+  Scan options that report several values, such as a gamma table, are shown
+  as a disabled row with the number of values; the scanner binding cannot
+  read or write those tables.
 - **Save:** Save selected/all pages in multiple formats. Supports metadata. The
   Title, Author, Subject, and Keywords fields offer autocompletion, suggesting
   values from imported documents and values you have entered before. The rest
@@ -1281,7 +1284,11 @@ documented in [po/README.md](po/README.md).
 
 ### Why isn't option xyz available in the scan window?
 
-It may not be supported by SANE or your scanner. If you see it in `scanimage --help` but not in scantpaper, send the output to the maintainer.
+It may not be supported by SANE or your scanner. If you see it in
+`scanimage --help` but not in scantpaper, send the output to the maintainer.
+Options that the scanner reports as multi-value tables, such as gamma tables,
+appear as a disabled row with the number of values; scantpaper cannot read or
+write those tables.
 
 ### How do I scan a multipage document with a flatbed scanner?
 

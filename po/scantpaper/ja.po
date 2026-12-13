@@ -3057,6 +3057,13 @@ msgstr "選択範囲のクロップ"
 msgid "Quit"
 msgstr "終了"
 
+#: dialog/scan.py:124
+#, python-format
+msgid "%(count)d value"
+msgid_plural "%(count)d values"
+msgstr[0] ""
+msgstr[1] ""
+
 #~ msgid "Pan"
 #~ msgstr "パン"
 

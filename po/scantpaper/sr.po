@@ -3236,6 +3236,13 @@ msgid "Quit"
 msgstr ""
 
 #, fuzzy
+#: dialog/scan.py:124
+#, python-format
+msgid "%(count)d value"
+msgid_plural "%(count)d values"
+msgstr[0] ""
+msgstr[1] ""
+
 #~ msgid "Select All"
 #~ msgstr "Изабрана алатка"
 

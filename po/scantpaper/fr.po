@@ -3197,6 +3197,13 @@ msgstr "Sélection de la partie à recadrer"
 msgid "Quit"
 msgstr "Quitter"
 
+#: dialog/scan.py:124
+#, python-format
+msgid "%(count)d value"
+msgid_plural "%(count)d values"
+msgstr[0] ""
+msgstr[1] ""
+
 #~ msgid "Pan"
 #~ msgstr "Panoramique"
 

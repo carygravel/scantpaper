@@ -11,6 +11,7 @@ import gi
 from gi.repository import GObject, Gtk
 from typing_extensions import override
 
+from scantpaper.comboboxtext import ComboBoxText
 from scantpaper.const import A4_HEIGHT_MM, A4_WIDTH_MM
 from scantpaper.dialog.scan import (
     POINTS_PER_INCH,
@@ -20,6 +21,7 @@ from scantpaper.dialog.scan import (
     _new_val,
     _save_profile_callback,
     _value_for_active_option,
+    _vector_count_text,
     do_delete_profile_backend_item,
     make_progress_string,
 )
@@ -55,6 +57,7 @@ class MockOption:
         cap: int = 0,
         constraint: object = None,
         desc: str = "",
+        size: int = enums.SANE_WORD_SIZE,
     ) -> None:
         """Initialise MockOption."""
         self.name = name
@@ -64,7 +67,19 @@ class MockOption:
         self.cap = cap
         self.constraint = constraint
         self.desc = desc
-        self.size = 1
+        self.size = size
+
+    @property
+    def num_values(self) -> int:
+        """Return the number of values the descriptor declares."""
+        if self.type in (enums.TYPE_INT, enums.TYPE_FIXED):
+            return max(1, self.size // enums.SANE_WORD_SIZE)
+        return 1
+
+    @property
+    def is_vector(self) -> bool:
+        """Return whether the option holds more than one value."""
+        return self.num_values > 1
 
 
 class MockOptions:
@@ -165,6 +180,11 @@ class MockScan(Scan):
 
 class TestScanDialog:
     """Test Scan dialog edge cases."""
+
+    def test_vector_count_text(self) -> None:
+        """Test the singular and plural vector count labels."""
+        assert _vector_count_text(1) == "1 value"
+        assert _vector_count_text(6) == "6 values"
 
     def test_value_for_active_option(self) -> None:
         """Test _value_for_active_option.
@@ -483,6 +503,191 @@ class TestScanDialog:
         scan.set_option.assert_called_once()
         # the value passed onward is a real Python bool, proving bool() ran
         assert scan.set_option.call_args[0][1] is False
+
+    def test_set_option_profile_skips_vector(
+        self, mocker: pytest.MockerFixture
+    ) -> None:
+        """A vector value is skipped before coercion and the rest is applied."""
+        scan = MockScan()
+        scan.thread.device_handle.resolution = 50
+        scan.available_scan_options = MockOptions(
+            [
+                MockOption(
+                    "gamma",
+                    enums.TYPE_INT,
+                    size=6 * enums.SANE_WORD_SIZE,
+                ),
+                MockOption(
+                    "resolution",
+                    enums.TYPE_INT,
+                    cap=enums.CAP_SOFT_DETECT | enums.CAP_SOFT_SELECT,
+                    constraint=(1, 1200, 1),
+                ),
+            ]
+        )
+        scan.set_option = mocker.Mock()
+        mock_logger = mocker.patch("scantpaper.dialog.scan.logger")
+        profile = Profile(
+            backend=[("gamma", [1, 2, 3]), ("resolution", 100)],
+        )
+
+        scan._set_option_profile(profile, profile.each_backend_option())
+
+        mock_logger.warning.assert_any_call(
+            "Ignoring option '%s' with %d values: this scanner binding"
+            " cannot read or set vector-valued options.",
+            "gamma",
+            6,
+        )
+        scan.set_option.assert_called_once()
+        opt, val = scan.set_option.call_args[0][:2]
+        assert opt.name == "resolution"
+        assert val == 100
+
+    def test_complete_profile_setting_prunes_vectors(
+        self, mocker: pytest.MockerFixture
+    ) -> None:
+        """Vector values do not survive a completed profile apply."""
+        scan = MockScan()
+        scan.available_scan_options = MockOptions(
+            [
+                MockOption("gamma", enums.TYPE_INT, size=6 * enums.SANE_WORD_SIZE),
+                MockOption("resolution", enums.TYPE_INT),
+            ]
+        )
+        scan.current_scan_options = Profile(
+            backend=[("gamma", [1, 2, 3]), ("resolution", 100)]
+        )
+        scan.setting_current_scan_options = []
+        scan.emit = mocker.Mock()
+        scan._end_busy = mocker.Mock()
+        mocker.patch("scantpaper.dialog.scan.logger")
+
+        scan._complete_profile_setting(scan.current_scan_options)
+
+        assert scan.current_scan_options.get_option_by_name("gamma") is None
+        assert scan.current_scan_options.get_option_by_name("resolution") == 100
+
+    def test_update_option_refreshes_spinbutton(
+        self, mocker: pytest.MockerFixture
+    ) -> None:
+        """A reload updates the spin-button range and value."""
+        scan = MockScan()
+        set_option = mocker.patch.object(scan, "set_option")
+        old = MockOption("spin", enums.TYPE_INT, cap=5, constraint=(0, 100, 1))
+        new = MockOption("spin", enums.TYPE_INT, cap=5, constraint=(0, 200, 1))
+        widget = Gtk.SpinButton.new_with_range(0, 100, 1)
+        widget.signal = None
+        hbox = Gtk.Box()
+        hbox.append(widget)
+        scan.option_widgets = {"spin": widget}
+        scan.thread.device_handle.spin = 60
+
+        assert not scan._update_option(cast("Option", old), cast("Option", new))
+        assert widget.get_range() == (0, 200)
+        assert widget.get_value() == 60
+        assert hbox.get_sensitive()
+        set_option.assert_not_called()
+
+    def test_update_option_refreshes_combobox(
+        self, mocker: pytest.MockerFixture
+    ) -> None:
+        """A reload replaces the combo-box entries and selects the value."""
+        scan = MockScan()
+        set_option = mocker.patch.object(scan, "set_option")
+        old = MockOption("combo", enums.TYPE_STRING, cap=5, constraint=["a", "b"])
+        new = MockOption("combo", enums.TYPE_STRING, cap=5, constraint=["a", "b", "c"])
+        widget = ComboBoxText()
+        widget.append_text("a")
+        widget.append_text("b")
+        widget.set_active(0)
+        widget.signal = None
+        hbox = Gtk.Box()
+        hbox.append(widget)
+        scan.option_widgets = {"combo": widget}
+        scan.thread.device_handle.combo = "c"
+
+        assert not scan._update_option(cast("Option", old), cast("Option", new))
+        assert widget.get_num_rows() == 3
+        assert widget.get_active_text() == "c"
+        set_option.assert_not_called()
+
+    def test_update_option_refreshes_entry(self, mocker: pytest.MockerFixture) -> None:
+        """A reload updates a free-text option value."""
+        scan = MockScan()
+        set_option = mocker.patch.object(scan, "set_option")
+        old = MockOption("entry", enums.TYPE_STRING, cap=5)
+        new = MockOption("entry", enums.TYPE_STRING, cap=5)
+        widget = Gtk.Entry()
+        widget.set_text("old")
+        widget.signal = None
+        hbox = Gtk.Box()
+        hbox.append(widget)
+        scan.option_widgets = {"entry": widget}
+        scan.thread.device_handle.entry = "new"
+
+        assert not scan._update_option(cast("Option", old), cast("Option", new))
+        assert widget.get_text() == "new"
+        set_option.assert_not_called()
+
+    def test_update_option_refreshes_sensitivity(self) -> None:
+        """A reload follows the inactive capability of an option."""
+        scan = MockScan()
+        old = MockOption("opt", enums.TYPE_INT, cap=5, constraint=(0, 100, 1))
+        inactive = MockOption(
+            "opt",
+            enums.TYPE_INT,
+            cap=5 | enums.CAP_INACTIVE,
+            constraint=(0, 100, 1),
+        )
+        widget = Gtk.SpinButton.new_with_range(0, 100, 1)
+        widget.signal = None
+        hbox = Gtk.Box()
+        hbox.append(widget)
+        scan.option_widgets = {"opt": widget}
+        scan.thread.device_handle.opt = 50
+
+        assert not scan._update_option(cast("Option", old), cast("Option", inactive))
+        assert not hbox.get_sensitive()
+
+        assert not scan._update_option(cast("Option", inactive), cast("Option", old))
+        assert hbox.get_sensitive()
+
+    def test_update_option_refreshes_vector_count(self) -> None:
+        """A reload updates the count on a disabled vector row."""
+        scan = MockScan()
+        old = MockOption("vec", enums.TYPE_INT, size=1024)
+        new = MockOption("vec", enums.TYPE_INT, size=2048)
+        widget = Gtk.Label(label="256 values")
+        widget.signal = None
+        hbox = Gtk.Box()
+        hbox.append(widget)
+        scan.option_widgets = {"vec": widget}
+
+        assert not scan._update_option(cast("Option", old), cast("Option", new))
+        assert widget.get_text() == "512 values"
+        assert not hbox.get_sensitive()
+
+    def test_update_option_rejects_classification_change(
+        self, mocker: pytest.MockerFixture
+    ) -> None:
+        """A reload that turns a scalar into a vector is reported, not applied."""
+        scan = MockScan()
+        old = MockOption("opt", enums.TYPE_INT, size=enums.SANE_WORD_SIZE)
+        new = MockOption("opt", enums.TYPE_INT, size=6 * enums.SANE_WORD_SIZE)
+        widget = Gtk.Label(label="6 values")
+        widget.signal = None
+        hbox = Gtk.Box()
+        hbox.append(widget)
+        scan.option_widgets = {"opt": widget}
+        mock_logger = mocker.patch("scantpaper.dialog.scan.logger")
+
+        assert scan._update_option(cast("Option", old), cast("Option", new))
+        mock_logger.error.assert_called_once_with(
+            "Error updating options: option '%s' changed between scalar and vector",
+            "opt",
+        )
+        assert widget.get_text() == "6 values"
 
     def test_update_widget_value_types(self) -> None:
         """Test updating widget values for different option types."""

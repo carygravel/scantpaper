@@ -3441,6 +3441,13 @@ msgid "Quit"
 msgstr "Спиране на програмата"
 
 #, fuzzy
+#: dialog/scan.py:124
+#, python-format
+msgid "%(count)d value"
+msgid_plural "%(count)d values"
+msgstr[0] ""
+msgstr[1] ""
+
 #~ msgid "Cut"
 #~ msgstr "Из_рязване"
 

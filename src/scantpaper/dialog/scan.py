@@ -36,7 +36,7 @@ from scantpaper.helpers import (
     show_message_dialog,
     spin_step,
 )
-from scantpaper.i18n import _, d_sane
+from scantpaper.i18n import _, d_sane, ngettext
 from scantpaper.scanner.options import Options, within_tolerance
 from scantpaper.scanner.profile import Profile
 
@@ -55,7 +55,6 @@ CANVAS_POINT_SIZE = 10
 CANVAS_MIN_WIDTH = 1
 NO_INDEX = -1
 MAX_REVERTED_OPTION_COUNT = 2
-MULTI_VALUE_OPTION_SIZE = 2
 FIXED_PAPER_SIZES = 2
 PROFILE_VALUE_MAX_WIDTH_CHARS = 40
 
@@ -117,6 +116,15 @@ def _coerce_option_value(opt: Option, val: object) -> object:
     if opt.type == enums.TYPE_BOOL:
         return bool(val)
     return val
+
+
+def _vector_count_text(count: int) -> str:
+    """Return the translated label for a vector option's value count."""
+    return ngettext(
+        "%(count)d value",
+        "%(count)d values",
+        count,
+    ) % {"count": count}
 
 
 class Scan(PageControls):
@@ -752,14 +760,18 @@ class Scan(PageControls):
             else:
                 hbox.append(widget)
 
+            self.option_widgets[opt.name] = widget
+
+            widget.set_tooltip_text(d_sane(opt.desc))
+
+            if cast("Option", opt).is_vector:
+                hbox.set_tooltip_text(d_sane(opt.desc))
+                return
+
             # Add label for units
             unit_text = self._unit_text(opt.unit)
             if unit_text is not None:
                 hbox.append(Gtk.Label(label=unit_text))
-
-            self.option_widgets[opt.name] = widget
-
-            widget.set_tooltip_text(d_sane(opt.desc))
 
             # Look-up to hide/show the box if necessary
             if _geometry_option(cast("Option", opt)):
@@ -943,6 +955,11 @@ class Scan(PageControls):
         elif opt.type != enums.TYPE_BUTTON:
             self._set_entry_widget(widget, value, opt)
 
+    def _set_vector_widget(self, widget: Gtk.Widget, opt: Option) -> None:
+        """Refresh the count label of a disabled vector-valued option."""
+        if isinstance(widget, Gtk.Label):
+            widget.set_text(_vector_count_text(opt.num_values))
+
     def _set_switch_widget(
         self, widget: Gtk.Switch, value: object, opt: Option
     ) -> None:
@@ -1003,6 +1020,13 @@ class Scan(PageControls):
             )
             return True
 
+        if opt.is_vector != new_opt.is_vector:
+            logger.error(
+                "Error updating options: option '%s' changed between scalar and vector",
+                opt.name,
+            )
+            return True
+
         # Block the signal handler for the widget to prevent infinite
         # loops of the widget updating the option, updating the widget, etc.
         blocked = widget.signal is not None and widget.handler_is_connected(
@@ -1014,12 +1038,13 @@ class Scan(PageControls):
 
         # HBox for option
         hbox = widget.get_parent()
-        hbox.set_sensitive(
-            (not opt.cap & enums.CAP_INACTIVE) and opt.cap & enums.CAP_SOFT_SELECT
-        )
-
-        # TODO: test options with multiple values in more detail
-        if opt.size < MULTI_VALUE_OPTION_SIZE:
+        if opt.is_vector:
+            hbox.set_sensitive(False)
+            self._set_vector_widget(widget, opt)
+        else:
+            hbox.set_sensitive(
+                (not opt.cap & enums.CAP_INACTIVE) and opt.cap & enums.CAP_SOFT_SELECT
+            )
             self._update_single_option(opt)
 
         if blocked:
@@ -1401,8 +1426,16 @@ class Scan(PageControls):
             self._finalize_profile(profile)
             return
 
-        if opt is None or opt.cap & enums.CAP_INACTIVE:
-            logger.warning("Ignoring inactive option '%s'.", name)
+        if opt is None or opt.cap & enums.CAP_INACTIVE or opt.is_vector:
+            if opt is not None and opt.is_vector:
+                logger.warning(
+                    "Ignoring option '%s' with %d values: this scanner binding"
+                    " cannot read or set vector-valued options.",
+                    name,
+                    opt.num_values,
+                )
+            else:
+                logger.warning("Ignoring inactive option '%s'.", name)
             self._set_option_profile(profile, itr)
             return
 
@@ -1520,6 +1553,7 @@ class Scan(PageControls):
 
     def _complete_profile_setting(self, profile: Profile) -> None:
         """Mark the current scan options as set for the given profile."""
+        self._prune_vector_options()
         if self.setting_current_scan_options:
             self.setting_current_scan_options.pop()
         self.emit(
@@ -1527,6 +1561,23 @@ class Scan(PageControls):
         )
         self.cursor = "default"
         self._end_busy()
+
+    def _prune_vector_options(self) -> None:
+        """Drop vector-valued options this binding cannot read or set."""
+        options = self.available_scan_options
+        names = []
+        for i in self.current_scan_options.each_backend_option():
+            name, _val = self.current_scan_options.get_backend_option_by_index(i)
+            opt = options.by_name(name)
+            if opt is not None and opt.is_vector:
+                names.append(name)
+        for name in names:
+            logger.warning(
+                "Removing option '%s' from the current scan options: this"
+                " scanner binding cannot read or set vector-valued options.",
+                name,
+            )
+            self.current_scan_options.remove_backend_option_by_name(name)
 
     def _finalize_profile(self, profile: Profile) -> None:
         # Having set all backend options, set the frontend options

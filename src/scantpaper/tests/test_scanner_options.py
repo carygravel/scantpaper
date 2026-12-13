@@ -190,6 +190,54 @@ def test_within_tolerance() -> None:
     )
 
 
+def _option(type_: int, size: int) -> Option:
+    """Return an option with the given type and descriptor size."""
+    return Option(
+        index=1,
+        name="opt",
+        title="Option",
+        desc="Description",
+        type=type_,
+        unit=enums.UNIT_NONE,
+        size=size,
+        cap=enums.CAP_SOFT_SELECT + enums.CAP_SOFT_DETECT,
+        constraint=None,
+    )
+
+
+@pytest.mark.parametrize(
+    ("type_", "size", "values"),
+    [
+        (enums.TYPE_INT, enums.SANE_WORD_SIZE, 1),
+        (enums.TYPE_INT, 6 * enums.SANE_WORD_SIZE, 6),
+        (enums.TYPE_FIXED, 2 * enums.SANE_WORD_SIZE, 2),
+        (enums.TYPE_BOOL, enums.SANE_WORD_SIZE, 1),
+        (enums.TYPE_STRING, 97, 1),
+    ],
+)
+def test_num_values(type_: int, size: int, values: int) -> None:
+    """Test the value count derived from the SANE descriptor size."""
+    option = _option(type_, size)
+    assert option.num_values == values
+    assert option.is_vector is (values > 1)
+
+
+def test_num_values_real_test_backend() -> None:
+    """Test the value count against the real test backend descriptors."""
+    sane = pytest.importorskip("sane")
+    device = sane.open("test:0")
+    try:
+        options = Options(device.get_options())
+    finally:
+        device.close()
+
+    assert cast("Option", options.by_name("gamma-table")).num_values == 4096
+    assert cast("Option", options.by_name("red-gamma-table")).num_values == 256
+    assert cast("Option", options.by_name("mode")).num_values == 1
+    assert cast("Option", options.by_name("string")).num_values == 1
+    assert cast("Option", options.by_name("int")).num_values == 1
+
+
 @pytest.mark.parametrize(
     ("options", "exception"),
     [(None, ValueError), ("", TypeError)],

@@ -11,7 +11,12 @@ from typing_extensions import override
 
 from scantpaper.comboboxtext import ComboBoxText
 from scantpaper.const import DIALOG_ROW_SPACING, EMPTY, Sided, SideToScan
-from scantpaper.dialog.scan import Scan, _geometry_option, make_progress_string
+from scantpaper.dialog.scan import (
+    Scan,
+    _geometry_option,
+    _vector_count_text,
+    make_progress_string,
+)
 from scantpaper.frontend import enums
 from scantpaper.frontend.image_sane import SaneThread
 from scantpaper.helpers import (
@@ -268,12 +273,6 @@ class SaneScanDialog(Scan):
         if not opt.cap & enums.CAP_SOFT_DETECT:
             return vbox, hboxp
 
-        # Widget
-        try:
-            val = self.thread.get_option_value(opt.name)
-        except (KeyError, AttributeError):
-            val = None
-
         # Define HBox for paper size here
         # so that it can be put before first geometry option
         if hboxp is None and _geometry_option(opt):
@@ -286,9 +285,14 @@ class SaneScanDialog(Scan):
         if opt.cap & enums.CAP_INACTIVE or not opt.cap & enums.CAP_SOFT_SELECT:
             hbox.set_sensitive(False)
 
-        if isinstance(val, list):  # $opt->{max_values} > 1
-            widget = Gtk.Button(label=d_sane(opt.title))
+        if opt.is_vector:
+            # The binding cannot read the values, so do not fetch one.
+            widget = self._create_widget_vector(opt, hbox)
         else:
+            try:
+                val = self.thread.get_option_value(opt.name)
+            except (KeyError, AttributeError):
+                val = None
             widget = self._create_widget(opt, val, hbox)
             if widget is None:
                 return vbox, hboxp
@@ -431,14 +435,7 @@ class SaneScanDialog(Scan):
         self, opt: Option, val: object, hbox: Gtk.Box
     ) -> Gtk.Widget | None:
 
-        # Label
-        if opt.type != enums.TYPE_BUTTON:
-            text = opt.title
-            if text == EMPTY:
-                text = opt.name
-
-            label = Gtk.Label(label=d_sane(text))
-            hbox.append(label)
+        self._create_widget_title(opt, hbox)
 
         widget = None
         if opt.type == enums.TYPE_BOOL:
@@ -451,6 +448,24 @@ class SaneScanDialog(Scan):
             widget = self._create_widget_combobox(opt, val)
         else:
             widget = self._create_widget_entry(opt, val)
+        return widget
+
+    def _create_widget_title(self, opt: Option, hbox: Gtk.Box) -> None:
+        """Append the option's translated title as a label."""
+        if opt.type == enums.TYPE_BUTTON:
+            return
+        text = opt.title
+        if text == EMPTY:
+            text = opt.name
+        hbox.append(Gtk.Label(label=d_sane(text)))
+
+    def _create_widget_vector(self, opt: Option, hbox: Gtk.Box) -> Gtk.Label:
+        """Return a disabled count label for a vector-valued option."""
+        self._create_widget_title(opt, hbox)
+        widget = Gtk.Label(label=_vector_count_text(opt.num_values))
+        widget.signal = None
+        hbox.set_sensitive(False)
+        hbox.set_tooltip_text(d_sane(opt.desc))
         return widget
 
     def _post_set_option_hook(
@@ -487,6 +502,15 @@ class SaneScanDialog(Scan):
         and walking the options tree, update the widgets.
         """
         if option is None:
+            return
+
+        if option.is_vector:
+            logger.warning(
+                "Ignoring option '%s' with %d values: this scanner binding"
+                " cannot read or set vector-valued options.",
+                option.name,
+                option.num_values,
+            )
             return
 
         value = self._clamp_option_value(option, value)

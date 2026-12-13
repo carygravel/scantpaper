@@ -3036,6 +3036,13 @@ msgstr "裁剪選取範圍"
 msgid "Quit"
 msgstr "退出"
 
+#: dialog/scan.py:124
+#, python-format
+msgid "%(count)d value"
+msgid_plural "%(count)d values"
+msgstr[0] ""
+msgstr[1] ""
+
 #~ msgid "Pan"
 #~ msgstr "平移"
 

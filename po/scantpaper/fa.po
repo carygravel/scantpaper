@@ -3114,6 +3114,13 @@ msgstr "برش انتخاب"
 msgid "Quit"
 msgstr "خروج"
 
+#: dialog/scan.py:124
+#, python-format
+msgid "%(count)d value"
+msgid_plural "%(count)d values"
+msgstr[0] ""
+msgstr[1] ""
+
 #~ msgid "Pan"
 #~ msgstr "تابه"
 
