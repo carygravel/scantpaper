@@ -54,7 +54,6 @@ class BaseDocument(SimpleList):
         self.set_selection_mode(multiple=True)
         self.set_headers_visible(visible=False)
         self.dir: str | pathlib.Path | None = None
-        self._context = {}
         self._suppress_delete = False
         for key, val in kwargs.items():
             setattr(self, key, val)
@@ -504,8 +503,6 @@ class BaseDocument(SimpleList):
 
     def delete_selection(
         self,
-        _self: object | None = None,
-        context: object | None = None,
         **kwargs: object,
     ) -> None:
         """Delete the selected pages."""
@@ -515,17 +512,6 @@ class BaseDocument(SimpleList):
         # the whole drag is over, because the reorder may still be in flight.
         if getattr(self, "_suppress_delete", False):
             return
-
-        # Historical guard against the same drop being reported twice (GTK3
-        # emitted drag-data-delete more than once per drop). Kept because
-        # callers may still pass a context; there must be a less hacky way of
-        # solving this. FIXME
-        if context is not None:
-            if context in self._context:
-                self._context = {}
-                return
-
-            self._context[context] = 1
 
         paths = self.get_selected_indices()
 

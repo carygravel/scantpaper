@@ -237,10 +237,7 @@ def test_delete_selection_extra_edge_cases() -> None:
     slist.add_page(3, None, 103)
 
     # Mock delete_selection to actually remove the rows since we've mocked the thread
-    def mock_delete_selection(
-        _self: object = None, context: object = None, **kwargs: object
-    ) -> None:
-        del context
+    def mock_delete_selection(**kwargs: object) -> None:
         indices = slist.get_selected_indices()
         for i in reversed(indices):
             del slist.data[i]
@@ -1346,30 +1343,6 @@ def test_paste_selection_default_dest() -> None:
     finished_callback.assert_called_once()
 
 
-def test_delete_selection_with_context() -> None:
-    """Test delete_selection with duplicate context."""
-    slist = Document()
-    slist.add_page(1, None, 101)
-
-    slist.select(0)
-    context = MagicMock()
-    # Need to make context hashable
-    context.__hash__ = MagicMock(return_value=12345)
-
-    # First call - should proceed
-    slist.thread.send = MagicMock()
-    slist.delete_selection(context=context)
-    slist.thread.send.assert_called_once()
-
-    # Second call with same context - should be ignored
-    slist.thread.send.reset_mock()
-    slist.delete_selection(context=context)
-    slist.thread.send.assert_not_called()
-
-    slist.delete_selection(context=context)
-    slist.thread.send.assert_called_once()
-
-
 def test_selection_changed_blocked(mock_thread: MagicMock) -> None:
     """Test _on_selection_changed when signals blocked."""
     slist = Document()
@@ -1420,10 +1393,7 @@ def test_delete_selection_extra_reselect() -> None:
     slist.add_page(2, None, 102)
     slist.add_page(3, None, 103)
 
-    def mock_delete_selection(
-        _self: object = None, context: object = None, **kwargs: object
-    ) -> None:
-        del context
+    def mock_delete_selection(**kwargs: object) -> None:
         # We MUST capture the indices before deleting anything from data.
         indices_to_del = sorted(slist.get_selected_indices(), reverse=True)
         for i in indices_to_del:
