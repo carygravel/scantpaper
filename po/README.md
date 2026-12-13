@@ -147,11 +147,19 @@ Translations may be contributed through
 request or an issue with a `.po` attachment. Only confirmed translations
 reach users; a fuzzy entry always falls back to English.
 
-Upload the template directory as-is:
+Upload the template directory as-is from the
+[scantpaper template upload page](https://translations.launchpad.net/scantpaper/trunk/+pots/scantpaper/+upload):
 
 ```sh
 python3 dev/rosetta_tarball.py
 ```
+
+Upload the tarball there, not from the project or series page. The template
+page attaches the `scantpaper` template to every file in the tarball, so
+Launchpad can approve the pot and the catalogs without a per-entry template
+selection. A project or series upload records no import target and leaves
+every entry as **Needs Review**; a template upload may also do so until the
+gardener's next pass, but needs no manual selection.
 
 ### Downloading a Rosetta export
 

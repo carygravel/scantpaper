@@ -1,11 +1,11 @@
 {
   "series": "trunk",
   "pot": "scantpaper",
-  "captured": "2026-12-05T16:03:03.432113+00:00",
+  "captured": "2026-12-13T07:33:24.344842+00:00",
   "template": {
-    "date_last_updated": "2026-12-05T16:02:01.958294+00:00",
-    "etag": "\"8d764cfd659ce13b9b75c7659284a567a1a033f0-27be05b1119c455cc80f0e2655530061b47ce2fb\"",
-    "message_count": 680
+    "date_last_updated": "2026-12-13T07:31:01.824504+00:00",
+    "etag": "\"67318e9c39d0fa6bc05297647e235bfbb5984b10-c6c971350d2312fa05c2169b7deaeffdc94d29ff\"",
+    "message_count": 686
   },
   "languages": {
     "ab": {
@@ -14,52 +14,52 @@
       "suggestions": 0
     },
     "af": {
-      "last_changed": "2026-12-05 16:00:25",
+      "last_changed": "2026-12-13 07:12:24",
       "untranslated": 680,
       "suggestions": 0
     },
     "ar": {
-      "last_changed": "2026-12-05 16:00:35",
+      "last_changed": "2026-12-13 07:12:29",
       "untranslated": 680,
       "suggestions": 0
     },
     "be": {
-      "last_changed": "2026-12-05 16:00:40",
+      "last_changed": "2026-12-13 07:12:34",
       "untranslated": 624,
       "suggestions": 0
     },
     "bg": {
-      "last_changed": "2026-12-05 16:00:44",
+      "last_changed": "2026-12-13 07:12:38",
       "untranslated": 534,
       "suggestions": 0
     },
     "ca": {
-      "last_changed": "2026-12-05 16:00:50",
+      "last_changed": "2026-12-13 07:12:43",
       "untranslated": 1,
       "suggestions": 141
     },
     "cs": {
-      "last_changed": "2026-12-05 16:00:58",
+      "last_changed": "2026-12-13 07:12:51",
       "untranslated": 1,
       "suggestions": 60
     },
     "da": {
-      "last_changed": "2026-12-05 16:01:07",
+      "last_changed": "2026-12-13 07:12:59",
       "untranslated": 0,
       "suggestions": 100
     },
     "de": {
-      "last_changed": "2026-12-05 16:01:18",
+      "last_changed": "2026-12-13 07:13:13",
       "untranslated": 0,
       "suggestions": 0
     },
     "el": {
-      "last_changed": "2026-12-05 16:02:59",
-      "untranslated": 4,
+      "last_changed": "2026-12-13 07:13:21",
+      "untranslated": 3,
       "suggestions": 0
     },
     "en_GB": {
-      "last_changed": "2026-12-05 16:03:05",
+      "last_changed": "2026-12-13 07:13:27",
       "untranslated": 0,
       "suggestions": 0
     },
@@ -230,11 +230,12 @@
     }
   },
   "uploaded_pot": {
-    "msgid_count": 680,
-    "digest": "71c52ee13f0da5f9e3380f4e60b7b0f3e2a8ad6a08a720f7fc7e10144fe61945",
+    "msgid_count": 686,
+    "digest": "17355a1f76032c532adfa8c79a30a71d9cb437d01e106517d559b45e29f68907",
     "msgids": [
       "# Output pages",
       "# Pages",
+      "%",
       "%(language)s (not installed)",
       "%(mb)dMb free in %(name)s.",
       "%(variable)s names a file that cannot be read: %(path)s",
@@ -292,6 +293,7 @@
       "Brightness ratio below which a pixel is considered black (non-gray). This is used by the gray-filter. This value is also used when converting a grayscale image to black-and-white mode.",
       "Browse",
       "Browse the parameters the installed Tesseract reports",
+      "C_ut",
       "Cache device list",
       "Caching the device list with libusb devices is not recommended, as they can change between reboots. Cache them anyway?",
       "Cancel",
@@ -300,9 +302,9 @@
       "Changes will only take effect after restarting scantpaper.",
       "Checking hOCR page %(current)i of %(total)i",
       "Choose the tessdata directory",
+      "Clea_r OCR",
       "Clean up images",
       "Clean up scanned images with unpaper",
-      "Clear OCR",
       "Clear image selection",
       "Clears all pages",
       "Close dialog on save",
@@ -325,7 +327,7 @@
       "Contrast",
       "Converting to JBIG2",
       "Converting to PS",
-      "Copy",
+      "Cop_y",
       "Copy selection",
       "Copyright 2006--2026 Jeffrey Ratcliffe",
       "Could not remove %(count)d crashed session.",
@@ -333,7 +335,6 @@
       "Crop",
       "Crop selection",
       "Cu_t",
-      "Cut",
       "Cut selection",
       "Cycle SANE handle after scan",
       "Dark threshold",
@@ -391,6 +392,9 @@
       "Encrypt PDF",
       "Enter user password for PDF %s",
       "Error",
+      "Error adding the annotation layer to the DjVu: %(detail)s",
+      "Error adding the metadata to the DjVu: %(detail)s",
+      "Error adding the text layer to the DjVu: %(detail)s",
       "Error appending PDF: %s",
       "Error converting PDF to PS: %s",
       "Error converting TIFF to PS: %s",
@@ -474,7 +478,6 @@
       "Insert before page N",
       "Invalid Tesseract option on line %(line)s: %(text)s",
       "Invalid regex. Try without special characters such as '*'",
-      "Invert selection",
       "It presents a thumbnail view of scanned pages, and permits simple operations such as cropping, rotating and deleting pages.",
       "JBIG2",
       "JBIG2 PDF compression requires jbig2",
@@ -524,9 +527,11 @@
       "No pages to process",
       "No pages were modified. If the tool was already running (for example GIMP), it may have opened the images in the existing instance.",
       "No parameters match",
+      "No profile",
       "No tesseract language specified",
       "None",
       "Now",
+      "Number of pages",
       "Number of pages to output.",
       "OCR",
       "OCR can be used to recognise text in the scans, and the output embedded in the PDF or DjVu.",
@@ -535,6 +540,8 @@
       "OCR requires tesseract",
       "OCR scanned pages",
       "OK",
+      "Off",
+      "On",
       "One name=value engine parameter per line, e.g. user_words_file=/path/to/words.txt. Write engine parameters, not command-line options such as --user-words.",
       "One page per sheet, oriented upwards without rotation.",
       "Only two clicks are required to scan several pages and then save all or a selection as a PDF or DjVu file, including metadata if required.",
@@ -564,9 +571,8 @@
       "Page segmentation mode",
       "Pages are matched to the hOCR pages in order.",
       "Pages to extract",
-      "Pan",
       "Paper size",
-      "Paste",
+      "Pas_te",
       "Paste selection",
       "Percentage",
       "Pixels that differ from the paper colour by more than this percentage are rendered black. Higher values only keep stronger marks.",
@@ -607,6 +613,7 @@
       "Processing PDF",
       "Profile '%s' exists. Overwrite?",
       "Propert_ies",
+      "Propertie_s",
       "Properties",
       "Quality",
       "Quit",
@@ -664,13 +671,12 @@
       "Scanning page %(current)d",
       "Scanning page %(current)d of %(total)d",
       "Scripts like Arabic or Hebrew.",
-      "Select",
       "Select # pages = all on selecting ADF",
-      "Select & pan",
-      "Select All",
+      "Select & p_an",
       "Select Date",
-      "Select Even",
-      "Select Odd",
+      "Select E_ven",
+      "Select _All",
+      "Select _Odd",
       "Select all pages",
       "Select angle of rotation",
       "Select date with calendar",
@@ -827,7 +833,6 @@
       "Year-Month-Day",
       "You are using locale '%s'.",
       "Zip",
-      "Zoom 100%",
       "Zoom _100%",
       "Zoom _in",
       "Zoom _out",
@@ -859,6 +864,7 @@
       "_Help",
       "_Insert",
       "_Invert",
+      "_Invert selection",
       "_Modified",
       "_Negate",
       "_New",
@@ -914,6 +920,6 @@
       "y",
       "μs"
     ],
-    "recorded_at": "2026-12-05T15:52:51.034477+00:00"
+    "recorded_at": "2026-12-13T07:32:37.511972+00:00"
   }
 }

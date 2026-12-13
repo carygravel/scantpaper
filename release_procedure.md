@@ -61,18 +61,18 @@
    python3 dev/generate_pot.py
    python3 dev/rosetta_tarball.py --out dist/scantpaper-po.tar.gz
    ```
-   Upload `dist/scantpaper-po.tar.gz` to the
-   [scantpaper template](https://translations.launchpad.net/scantpaper).
+   Upload `dist/scantpaper-po.tar.gz` at the
+   [scantpaper template upload page](https://translations.launchpad.net/scantpaper/trunk/+pots/scantpaper/+upload),
+   not from the project or series page. The template page attaches the
+   `scantpaper` template to every file in the tarball, so Launchpad can approve
+   the pot and the catalogs without a per-entry template selection. A project
+   or series upload records no import target and leaves every entry as **Needs
+   Review**; a template upload may also do so until the gardener's next pass,
+   but needs no manual selection.
    It carries the new pot and every catalog, not just the pot, so the
    translations merged or corrected locally reach Rosetta along with the new
    strings. `dist/` is ignored by git.
-   Launchpad may queue the uploaded files as **Needs Review** with no import
-   target selected. If it does, log in to the
-   [filtered import queue](https://translations.launchpad.net/scantpaper/trunk/+imports?field.filter_status=NEEDS_REVIEW),
-   select the `scantpaper` template for each entry and approve the import. The
-   `.pot` is in the queue, so the template does not move until it is reviewed;
-   confirm the filtered queue is empty before continuing. After the upload and
-   the queue review, record the template's message set as the baseline for the
+   After the upload, record the template's message set as the baseline for the
    local staleness check, then wait for Launchpad's import queue to settle and
    advance the upstream baseline, so the next run reports neither a stale pot
    nor our own import as upstream work
