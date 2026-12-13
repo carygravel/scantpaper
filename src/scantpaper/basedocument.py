@@ -95,6 +95,7 @@ class BaseDocument(SimpleList):
             _RowDrag, Gdk.DragAction.COPY | Gdk.DragAction.MOVE
         )
         rows_target.connect("accept", self._on_rows_accept)
+        rows_target.connect("leave", self._on_rows_leave)
         rows_target.connect("drop", self._on_drop_rows)
         self.add_controller(rows_target)
         self.rows_drop_target = rows_target
@@ -658,6 +659,10 @@ class BaseDocument(SimpleList):
         """Accept only our own row drags, not external text drops."""
         return bool(self._internal_drag)
 
+    def _on_rows_leave(self, _target: Gtk.DropTarget) -> None:
+        """Hide the insertion line when the pointer leaves the list."""
+        self.clear_drop_indicator()
+
     def _control_held(self, target: Gtk.DropTarget) -> bool:
         """Return whether Control is held for the drop in progress."""
         # Drag-and-drop events carry no modifier state, so
@@ -681,6 +686,7 @@ class BaseDocument(SimpleList):
         self, target: Gtk.DropTarget, _value: _RowDrag, x: float, y: float
     ) -> bool:
         """Copy or reorder the dragged pages at the drop position."""
+        self.clear_drop_indicator()
         rows = self._drag_rows or []
         if not rows:
             return False
@@ -720,6 +726,7 @@ class BaseDocument(SimpleList):
         self._internal_drag = False
         self._drag_rows = None
         self._suppress_delete = False
+        self.clear_drop_indicator()
 
     def delete_selection_extra(self, **kwargs: object) -> None:
         """Delete the current selection."""

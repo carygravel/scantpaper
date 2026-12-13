@@ -191,7 +191,7 @@ def _attach_selection_css() -> Gtk.CssProvider | None:
 
 
 def drag_motion_callback(
-    target: Gtk.DropTarget, _x: float, y: float, slist: Gtk.Widget
+    target: Gtk.DropTarget, x: float, y: float, slist: Gtk.Widget
 ) -> Gdk.DragAction:
     """Handle drag motion over the thumbnail list.
 
@@ -201,9 +201,15 @@ def drag_motion_callback(
     helpers; a custom DnD setup that never calls them crashes on the
     highlight repaint (gtk_tree_view_bin_snapshot, gtktreeview.c:4849). The
     drop index is computed by _on_drop_rows at drop time, so only the
-    auto-scroll feedback (driven by the pointer's y position) is provided
-    during the drag.
+    custom insertion line and the auto-scroll feedback (driven by the
+    pointer's y position) are provided during the drag.
     """
+    internal = bool(getattr(slist, "_internal_drag", False))
+    if target is getattr(slist, "rows_drop_target", None) and internal:
+        cast("Document", slist).show_drop_indicator(x, y)
+    else:
+        cast("Document", slist).clear_drop_indicator()
+
     # Make move the default
     action = Gdk.DragAction.MOVE
     if target.get_actions() == Gdk.DragAction.COPY:

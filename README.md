@@ -312,8 +312,10 @@ next time scantpaper starts.
   thumbnail rather than the internal payload; the payload is no longer text,
   so the page-number cell cannot receive it and a drop there reorders the
   row. A page dropped further down lands immediately after the row under the
-  pointer. Hold **Ctrl** while dropping to copy the pages at the drop position
-  instead: the originals stay in place and the new copies are selected.
+  pointer. While dragging, a green line marks the gap before, after or below
+  the row under the pointer, so the drop position is visible. Hold **Ctrl**
+  while dropping to copy the pages at the drop position instead: the originals
+  stay in place and the new copies are selected.
 - **Email as PDF:** Attach pages as PDF to a blank email (requires xdg-email).
 - **Print:** Print selected/all pages.
 - **Dialogs:** Every dialog insets its content and its action buttons from the

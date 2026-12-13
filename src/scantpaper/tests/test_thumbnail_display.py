@@ -8,6 +8,7 @@ import gi
 import pytest
 
 from scantpaper.app_window import _attach_thumbnail_css, drag_motion_callback
+from scantpaper.basedocument import _RowDrag
 from scantpaper.const import THUMBNAIL
 from scantpaper.document import Document
 
@@ -38,6 +39,35 @@ def _texture_nodes(node: Gsk.RenderNode) -> Iterator[Gsk.TextureNode]:
         child = node.get_child()
         if child is not None:
             yield from _texture_nodes(child)
+
+
+def _color_nodes(node: Gsk.RenderNode) -> Iterator[Gsk.ColorNode]:
+    """Yield the colour nodes in a render node tree."""
+    if isinstance(node, Gsk.ColorNode):
+        yield node
+    if isinstance(node, Gsk.ContainerNode):
+        for index in range(node.get_n_children()):
+            child = node.get_child(index)
+            if child is not None:
+                yield from _color_nodes(child)
+    elif isinstance(node, Gsk.TransformNode):
+        child = node.get_child()
+        if child is not None:
+            yield from _color_nodes(child)
+
+
+def _insertion_lines(node: Gsk.RenderNode) -> list[Gsk.ColorNode]:
+    """Return the drop-indicator's green colour nodes."""
+    lines = []
+    for color_node in _color_nodes(node):
+        color = color_node.get_color()
+        if (
+            abs(color.red - 46 / 255) < 0.02
+            and abs(color.green - 194 / 255) < 0.02
+            and abs(color.blue - 126 / 255) < 0.02
+        ):
+            lines.append(color_node)
+    return lines
 
 
 def _wait_for(condition: Callable[[], bool], timeout_ms: int = 5000) -> None:
@@ -179,6 +209,21 @@ def test_texture_nodes_walks_containers(mocker: pytest.MockerFixture) -> None:
     assert list(_texture_nodes(container)) == [texture]
 
 
+def test_color_nodes_walks_containers_and_transforms(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """Colour traversal follows containers and transforms, skipping gaps."""
+    color = mocker.MagicMock(spec=Gsk.ColorNode)
+    container = mocker.MagicMock(spec=Gsk.ContainerNode)
+    container.get_n_children.return_value = 2
+    container.get_child.side_effect = [color, None]
+    assert list(_color_nodes(container)) == [color]
+
+    transform = mocker.MagicMock(spec=Gsk.TransformNode)
+    transform.get_child.return_value = None
+    assert list(_color_nodes(transform)) == []
+
+
 def test_wait_for_stops_when_condition_holds() -> None:
     """The idle callback ends the loop as soon as the condition holds."""
     calls = 0
@@ -208,17 +253,25 @@ def _paint_scroll(scroll: Gtk.ScrolledWindow) -> Gsk.RenderNode:
     return node
 
 
-def _row_point(slist: Document, position: int) -> tuple[float, float]:
-    """Return the centre of the realized row at *position*."""
+def _row_bounds(slist: Document, position: int) -> tuple[float, float, float, float]:
+    """Return the x, y, width and height of the realized row."""
     row = next(widget for widget, pos in slist._positions.items() if pos == position)
     result = row.compute_bounds(slist)
     assert result is not None, "expected allocated row bounds"
     assert result[0], "expected allocated row bounds"
     bounds = result[1]
     return (
-        cast("float", bounds.get_x() + bounds.get_width() / 2),
-        cast("float", bounds.get_y() + bounds.get_height() / 2),
+        cast("float", bounds.get_x()),
+        cast("float", bounds.get_y()),
+        cast("float", bounds.get_width()),
+        cast("float", bounds.get_height()),
     )
+
+
+def _row_point(slist: Document, position: int) -> tuple[float, float]:
+    """Return the centre of the realized row at *position*."""
+    x, y, width, height = _row_bounds(slist, position)
+    return (x + width / 2, y + height / 2)
 
 
 def _realize_and_paint(slist: Gtk.Widget) -> Gsk.RenderNode:
@@ -450,6 +503,67 @@ def test_drag_down_lands_after_the_indicated_row(
         assert [row[2] for row in slist.data] == expected, (
             "page 1 lands immediately after page 3"
         )
+    finally:
+        win.destroy()
+
+
+@pytest.mark.skipif(
+    not SAFE_SNAPSHOT,
+    reason="PyGObject 3.42 cannot marshal Gtk.Snapshot through snapshot_child",
+)
+def test_drop_indicator_paints_the_insertion_gap(
+    two_page_thumbnail_list: Document,
+    mocker: pytest.MockerFixture,
+) -> None:
+    """The green line appears at the before/after/append gaps and clears."""
+    slist = two_page_thumbnail_list
+    scroll = Gtk.ScrolledWindow()
+    scroll.set_child(slist)
+    win = Gtk.Window()
+    win.set_child(scroll)
+    win.set_default_size(300, 400)
+    win.present()
+    _wait_for(lambda: win.get_mapped() and slist.get_width() > 1)
+    _wait_for(lambda: len(slist._positions) >= 2)
+    try:
+        x, top, width, height = _row_bounds(slist, 0)
+        before = (x + width / 2, top + height * 0.25)
+        after = (x + width / 2, top + height * 0.75)
+        last_x, last_top, last_width, last_height = _row_bounds(slist, 1)
+
+        slist.show_drop_indicator(*before)
+        lines = _insertion_lines(_paint_scroll(scroll))
+        assert len(lines) == 1, "expected one insertion line"
+        assert abs(lines[0].get_bounds().get_y() - top) <= 1, (
+            "the line marks the gap above the row"
+        )
+
+        slist.show_drop_indicator(*after)
+        lines = _insertion_lines(_paint_scroll(scroll))
+        assert len(lines) == 1, "expected one insertion line"
+        assert abs(lines[0].get_bounds().get_y() - (top + height)) <= 1, (
+            "the line marks the gap below the row"
+        )
+
+        slist.show_drop_indicator(last_x + last_width / 2, slist.get_height() - 1)
+        lines = _insertion_lines(_paint_scroll(scroll))
+        assert len(lines) == 1, "expected one insertion line"
+        assert abs(lines[0].get_bounds().get_y() - (last_top + last_height)) <= 1, (
+            "the line marks the append gap"
+        )
+
+        slist.clear_drop_indicator()
+        assert _insertion_lines(_paint_scroll(scroll)) == []
+
+        slist.show_drop_indicator(*before)
+        slist.rows_drop_target.emit("leave")
+        assert slist._drop_indicator.y is None
+
+        slist.show_drop_indicator(*before)
+        slist._drag_rows = [0]
+        slist.reorder_pages = mocker.MagicMock()
+        assert slist._on_drop_rows(slist.rows_drop_target, _RowDrag(), *before)
+        assert slist._drop_indicator.y is None
     finally:
         win.destroy()
 

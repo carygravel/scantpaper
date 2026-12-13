@@ -3,13 +3,13 @@
 from __future__ import annotations
 
 from types import SimpleNamespace
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 from unittest.mock import MagicMock
 
 import gi
 import pytest
 
-from scantpaper.simplelist import SimpleList
+from scantpaper.simplelist import SimpleList, _DropIndicator
 
 gi.require_version("GdkPixbuf", "2.0")
 gi.require_version("Gtk", "4.0")
@@ -574,6 +574,220 @@ def test_get_row_at_on_realized_headerless_row() -> None:
         )
     finally:
         window.destroy()
+
+
+def test_drop_indicator_defaults_to_hidden() -> None:
+    """The indicator starts hidden and never takes input or focus."""
+    indicator = _DropIndicator()
+    assert indicator.y is None
+    assert indicator.get_can_target() is False
+    assert indicator.get_focusable() is False
+
+
+def test_drop_indicator_redraws_only_on_change(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """Moving the line queues one redraw; clearing hides it."""
+    indicator = _DropIndicator()
+    draw = mocker.patch.object(indicator, "queue_draw")
+
+    indicator.set_y(10)
+    indicator.set_y(10)
+    draw.assert_called_once()
+
+    indicator.set_y(None)
+    assert indicator.y is None
+    assert draw.call_count == 2
+
+
+def test_drop_indicator_snapshot_skips_without_width() -> None:
+    """A zero-width allocation paints nothing but keeps the y."""
+    indicator = _DropIndicator()
+    indicator.set_y(10)
+
+    indicator.do_snapshot(Gtk.Snapshot.new())
+
+    assert indicator.y == 10
+
+
+def _row_with_bounds(
+    mocker: pytest.MockerFixture,
+    *,
+    y: float = 10,
+    height: float = 20,
+) -> MagicMock:
+    """Return a fake row widget with known bounds."""
+    row = mocker.MagicMock()
+    bounds = mocker.MagicMock()
+    bounds.get_y.return_value = y
+    bounds.get_height.return_value = height
+    row.compute_bounds.return_value = (True, bounds)
+    return cast("MagicMock", row)
+
+
+def test_show_drop_indicator_before_row(mocker: pytest.MockerFixture) -> None:
+    """The upper half of a row marks the gap above it."""
+    slist = SimpleList(col1="text")
+    slist._positions[_row_with_bounds(mocker)] = 0
+    mocker.patch.object(slist, "get_drop_index", return_value=(0, False))
+    mocker.patch.object(slist, "get_height", return_value=100)
+
+    slist.show_drop_indicator(0, 0)
+
+    assert slist._drop_indicator.y == 10
+
+
+def test_show_drop_indicator_after_row(mocker: pytest.MockerFixture) -> None:
+    """The lower half of a row marks the gap below it."""
+    slist = SimpleList(col1="text")
+    slist._positions[_row_with_bounds(mocker)] = 0
+    mocker.patch.object(slist, "get_drop_index", return_value=(0, True))
+    mocker.patch.object(slist, "get_height", return_value=100)
+
+    slist.show_drop_indicator(0, 0)
+
+    assert slist._drop_indicator.y == 30
+
+
+def test_show_drop_indicator_below_the_last_row(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """A drop with no row marks the gap after the last visible row."""
+    slist = SimpleList(col1="text")
+    slist._positions[_row_with_bounds(mocker, y=40, height=20)] = 1
+    mocker.patch.object(slist, "get_drop_index", return_value=None)
+    mocker.patch.object(slist, "get_height", return_value=100)
+
+    slist.show_drop_indicator(0, 500)
+
+    assert slist._drop_indicator.y == 60
+
+
+def test_show_drop_indicator_hides_without_rows(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """An empty list has no gap to mark."""
+    slist = SimpleList(col1="text")
+    slist._drop_indicator.set_y(5)
+    mocker.patch.object(slist, "get_drop_index", return_value=None)
+
+    slist.show_drop_indicator(0, 0)
+
+    assert slist._drop_indicator.y is None
+
+
+def test_show_drop_indicator_hides_without_bounds(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """A picked row with no usable bounds hides the line."""
+    slist = SimpleList(col1="text")
+    row = mocker.MagicMock()
+    row.compute_bounds.return_value = (False, None)
+    slist._positions[row] = 0
+    mocker.patch.object(slist, "get_drop_index", return_value=(0, False))
+
+    slist.show_drop_indicator(0, 0)
+
+    assert slist._drop_indicator.y is None
+
+
+def test_show_drop_indicator_hides_without_bounds_result(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """A row whose bounds cannot be computed hides the line."""
+    slist = SimpleList(col1="text")
+    row = mocker.MagicMock()
+    row.compute_bounds.return_value = None
+    slist._positions[row] = 0
+    mocker.patch.object(slist, "get_drop_index", return_value=(0, False))
+
+    slist.show_drop_indicator(0, 0)
+
+    assert slist._drop_indicator.y is None
+
+
+def test_row_widget_returns_none_for_an_unknown_position(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """An unknown position has no widget, even when rows are bound."""
+    slist = SimpleList(col1="text")
+    assert slist._row_widget(0) is None
+
+    slist._positions[mocker.MagicMock()] = 0
+    assert slist._row_widget(99) is None
+
+
+def test_show_drop_indicator_hides_without_the_row_widget(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """A drop index with no bound widget hides the line."""
+    slist = SimpleList(col1="text")
+    slist._drop_indicator.set_y(5)
+    mocker.patch.object(slist, "get_drop_index", return_value=(99, False))
+
+    slist.show_drop_indicator(0, 0)
+
+    assert slist._drop_indicator.y is None
+
+
+def test_show_drop_indicator_clamps_to_the_viewport(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """The line stays inside the visible height."""
+    slist = SimpleList(col1="text")
+    slist._positions[_row_with_bounds(mocker, y=-20, height=10)] = 0
+    mocker.patch.object(slist, "get_drop_index", return_value=(0, False))
+    mocker.patch.object(slist, "get_height", return_value=100)
+    slist.show_drop_indicator(0, 0)
+    assert slist._drop_indicator.y == 0
+
+    slist._positions[_row_with_bounds(mocker, y=500, height=10)] = 1
+    mocker.patch.object(slist, "get_drop_index", return_value=(1, False))
+    slist.show_drop_indicator(0, 0)
+    assert slist._drop_indicator.y == 98
+
+
+def test_show_drop_indicator_skips_an_unchanged_gap(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """Repeated motion over the same gap does not queue another redraw."""
+    slist = SimpleList(col1="text")
+    slist._positions[_row_with_bounds(mocker)] = 0
+    mocker.patch.object(slist, "get_drop_index", return_value=(0, False))
+    mocker.patch.object(slist, "get_height", return_value=100)
+    draw = mocker.patch.object(slist._drop_indicator, "queue_draw")
+
+    slist.show_drop_indicator(0, 0)
+    slist.show_drop_indicator(0, 0)
+
+    draw.assert_called_once()
+
+
+def test_show_drop_indicator_without_allocation_keeps_the_y(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """An unallocated list stores the row edge without clamping."""
+    slist = SimpleList(col1="text")
+    slist._positions[_row_with_bounds(mocker)] = 0
+    mocker.patch.object(slist, "get_drop_index", return_value=(0, False))
+    mocker.patch.object(slist, "get_height", return_value=0)
+
+    slist.show_drop_indicator(0, 0)
+
+    assert slist._drop_indicator.y == 10
+
+
+def test_overlay_keeps_the_indicator_across_a_view_rebuild() -> None:
+    """The indicator stays parented to the overlay when headers toggle."""
+    slist = SimpleList(col1="text")
+    assert slist._overlay.get_child() is slist._view
+    assert slist._drop_indicator.get_parent() is slist._overlay
+
+    slist.set_headers_visible(visible=False)
+
+    assert isinstance(slist._view, Gtk.ListView)
+    assert slist._overlay.get_child() is slist._view
+    assert slist._drop_indicator.get_parent() is slist._overlay
 
 
 def test_scroll_to_row_fallback() -> None:

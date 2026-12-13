@@ -431,6 +431,48 @@ def test_drag_motion_callback_copy() -> None:
     assert drag_motion_callback(target, 0.0, 50.0, tree) == Gdk.DragAction.COPY
 
 
+def test_drag_motion_callback_shows_the_row_indicator() -> None:
+    """A row drag draws the insertion line at the pointer."""
+    slist = MagicMock()
+    slist._internal_drag = True
+    slist.get_parent.return_value = None
+    target = slist.rows_drop_target
+    target.get_actions.return_value = Gdk.DragAction.MOVE
+
+    assert drag_motion_callback(target, 12.0, 34.0, slist) == Gdk.DragAction.MOVE
+
+    slist.show_drop_indicator.assert_called_once_with(12.0, 34.0)
+    slist.clear_drop_indicator.assert_not_called()
+
+
+def test_drag_motion_callback_hides_the_indicator_for_other_targets() -> None:
+    """A file or external target never shows a row gap."""
+    slist = MagicMock()
+    slist._internal_drag = True
+    slist.get_parent.return_value = None
+    target = MagicMock()
+    target.get_actions.return_value = Gdk.DragAction.COPY
+
+    assert drag_motion_callback(target, 0.0, 0.0, slist) == Gdk.DragAction.COPY
+
+    slist.clear_drop_indicator.assert_called_once()
+    slist.show_drop_indicator.assert_not_called()
+
+
+def test_drag_motion_callback_hides_the_indicator_without_an_internal_drag() -> None:
+    """The row target shows no gap when no row drag is active."""
+    slist = MagicMock()
+    slist._internal_drag = False
+    slist.get_parent.return_value = None
+    target = slist.rows_drop_target
+    target.get_actions.return_value = Gdk.DragAction.MOVE
+
+    assert drag_motion_callback(target, 0.0, 0.0, slist) == Gdk.DragAction.MOVE
+
+    slist.clear_drop_indicator.assert_called_once()
+    slist.show_drop_indicator.assert_not_called()
+
+
 def test_view_html(mocker: pytest.MockerFixture) -> None:
     """Test view_html."""
     mocker.patch("pathlib.Path.exists", return_value=True)

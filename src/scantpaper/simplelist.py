@@ -12,11 +12,13 @@ from typing_extensions import override
 from scantpaper.helpers import format_number, parse_number
 
 gi.require_version("Gtk", "4.0")
+gi.require_version("Graphene", "1.0")
 from gi.repository import (  # noqa: E402
     Gdk,
     GdkPixbuf,
     Gio,
     GObject,
+    Graphene,
     Gtk,
 )
 
@@ -87,6 +89,45 @@ column_types: dict[str, dict[str, object]] = {
 }
 
 
+class _DropIndicator(Gtk.Widget):
+    """A 2px insertion line drawn over the list while a row is dragged."""
+
+    def __init__(self) -> None:
+        """Create a hidden, non-interactive indicator."""
+        super().__init__()
+        self._y: float | None = None
+        self._color = Gdk.RGBA()
+        self._color.parse("#2ec27e")
+        self.set_can_target(False)
+        self.set_focusable(False)
+        self.set_hexpand(True)
+        self.set_vexpand(True)
+        self.set_halign(Gtk.Align.FILL)
+        self.set_valign(Gtk.Align.FILL)
+
+    @property
+    def y(self) -> float | None:
+        """Return the line's y position, or None when hidden."""
+        return cast("float | None", self._y)
+
+    def set_y(self, y: float | None) -> None:
+        """Move or hide the line, redrawing only when it changes."""
+        if y == self._y:
+            return
+        self._y = y
+        self.queue_draw()
+
+    @override
+    def do_snapshot(self, snapshot: Gtk.Snapshot) -> None:
+        """Paint the line at the stored y."""
+        if self._y is None:
+            return
+        width = self.get_width()
+        if width <= 0:
+            return
+        snapshot.append_color(self._color, Graphene.Rect().init(0, self._y, width, 2))
+
+
 class SimpleList(Gtk.Box):
     """A simple interface to a Gio.ListStore with a GTK list view."""
 
@@ -147,7 +188,11 @@ class SimpleList(Gtk.Box):
         self._row_handlers: dict[Gtk.Widget, tuple[_Row, int]] = {}
         self._positions: dict[Gtk.Widget, int] = {}
         self._view = self._build_view()
-        self.append(self._view)
+        self._drop_indicator = _DropIndicator()
+        self._overlay = Gtk.Overlay()
+        self._overlay.set_child(self._view)
+        self._overlay.add_overlay(self._drop_indicator)
+        self.append(self._overlay)
 
     def _build_view(self) -> Gtk.Widget:
         """Build the ColumnView or the headerless ListView."""
@@ -469,6 +514,46 @@ class SimpleList(Gtk.Box):
         after = y > bounds.get_y() + bounds.get_height() / 2
         return cast("int", self._positions[widget]), after
 
+    def _row_widget(self, position: int) -> Gtk.Widget | None:
+        """Return the bound widget for a row position, if it is visible."""
+        for widget, pos in self._positions.items():
+            if pos == position:
+                return widget
+        return None
+
+    def show_drop_indicator(self, x: float, y: float) -> None:
+        """Mark the gap where a row drop will insert the pages."""
+        drop = self.get_drop_index(x, y)
+        if drop is None:
+            if not self._positions:
+                self.clear_drop_indicator()
+                return
+            position = max(self._positions.values())
+            after = True
+        else:
+            position, after = drop
+
+        widget = self._row_widget(position)
+        if widget is None:
+            self.clear_drop_indicator()
+            return
+        result = widget.compute_bounds(self)
+        if result is None or not result[0]:
+            self.clear_drop_indicator()
+            return
+        bounds = result[1]
+        line_y = bounds.get_y()
+        if after:
+            line_y += bounds.get_height()
+        height = self.get_height()
+        if height > 0:
+            line_y = min(max(line_y, 0.0), height - 2.0)
+        self._drop_indicator.set_y(line_y)
+
+    def clear_drop_indicator(self) -> None:
+        """Hide the insertion line."""
+        self._drop_indicator.set_y(None)
+
     def _on_view_activated(self, _view: Gtk.Widget, position: int) -> None:
         """Forward a row activation to the SimpleList signal."""
         self.emit("row-activated", position)
@@ -478,9 +563,8 @@ class SimpleList(Gtk.Box):
         if visible == self._headers_visible:
             return
         self._headers_visible = visible
-        self.remove(self._view)
         self._view = self._build_view()
-        self.append(self._view)
+        self._overlay.set_child(self._view)
 
     def get_model(self) -> Gio.ListStore:
         """Return the backing list store."""

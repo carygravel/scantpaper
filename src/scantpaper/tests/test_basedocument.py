@@ -978,6 +978,36 @@ def test_on_rows_accept_only_internal_drags() -> None:
     assert slist._on_rows_accept(MagicMock(), MagicMock()) is False
 
 
+def test_on_rows_leave_clears_the_indicator(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """Leaving the list hides the insertion line."""
+    slist = Document()
+    clear = mocker.patch.object(slist, "clear_drop_indicator")
+
+    slist._on_rows_leave(MagicMock())
+
+    clear.assert_called_once()
+
+
+def test_on_drop_rows_clears_the_indicator(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """A drop hides the insertion line before dispatching."""
+    slist = Document()
+    slist.add_page(1, None, 101)
+    slist._drag_rows = [0]
+    slist.get_drop_index = MagicMock(return_value=None)
+    slist.reorder_pages = MagicMock()
+    clear = mocker.patch.object(slist, "clear_drop_indicator")
+
+    assert (
+        slist._on_drop_rows(_drop_target(Gdk.ModifierType(0)), _RowDrag(), 0.0, 500.0)
+        is True
+    )
+    clear.assert_called_once()
+
+
 def test_on_drop_rows_reorders() -> None:
     """Test _on_drop_rows dispatches reorder_pages with the drop position."""
     slist = Document()
@@ -1346,17 +1376,19 @@ def test_reorder_then_stray_deletion_not_double_deleted() -> None:
     assert slist._suppress_delete is False, "flag cleared at drag-end"
 
 
-def test_drag_end_clears_drag_state() -> None:
+def test_drag_end_clears_drag_state(mocker: pytest.MockerFixture) -> None:
     """Test a lingering reorder suppression and drag subject are cleared."""
     slist = Document()
     slist.add_page(1, None, 101)
     slist._suppress_delete = True
     slist._drag_rows = [0]
+    clear = mocker.patch.object(slist, "clear_drop_indicator")
 
     slist._on_drag_end(None, None, None)
 
     assert slist._suppress_delete is False, "drag-end clears the suppress flag"
     assert slist._drag_rows is None, "drag-end clears the drag subject"
+    clear.assert_called_once()
 
 
 def test_delete_selection_suppressed_after_reorder() -> None:

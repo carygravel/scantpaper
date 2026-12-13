@@ -6,6 +6,11 @@
   field reorders that row instead of pasting payload text into the number. A
   page dragged further down now lands immediately after the row under the
   pointer instead of one row past it.
+* Dragging a page in the thumbnail panel now shows a green insertion line at
+  the gap where the page will land. The line marks the gap before or after the
+  row under the pointer, and after the last row when the pages will be
+  appended. It is hidden when the pointer leaves the list or the drag ends,
+  and file drags do not show it.
 
 
 ## 4.1.1 (2026-12-13)
