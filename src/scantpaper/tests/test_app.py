@@ -4,11 +4,9 @@ from __future__ import annotations
 
 import contextlib
 import gzip
-import importlib
 import logging
 import pathlib
 import runpy
-import sys
 from typing import cast
 from unittest.mock import MagicMock, patch
 
@@ -441,21 +439,6 @@ def test_application_do_startup(mocker: pytest.MockerFixture) -> None:
     mock_do_startup.assert_called_with(app)
 
 
-@pytest.mark.usefixtures("mock_deps")
-def test_pyinstaller_path(mocker: pytest.MockerFixture) -> None:
-    """Test icons are resolved from _MEIPASS when running as a PyInstaller bundle."""
-    # Simulate the pyinstaller branch, where BASE_DIR is _MEIPASS
-    mocker.patch.object(app_module, "BASE_DIR", "/fake/meipass")
-    mocker.patch.object(pathlib.Path, "is_dir", return_value=True)
-    mocker.patch.object(app_module.Gdk.Display, "get_default", return_value=MagicMock())
-    mock_icon_theme = mocker.patch.object(app_module.Gtk, "IconTheme")
-    mock_icon_theme.get_for_display().get_search_path.return_value = []
-    Application()
-    mock_icon_theme.get_for_display().set_search_path.assert_called_with(
-        ["/fake/meipass/icons"]
-    )
-
-
 def test_script_entry_point() -> None:
     """Test that the script entry point calls main() when run as __main__."""
     with (
@@ -483,18 +466,6 @@ def test_parse_arguments_version_fallback(
     with patch("sys.argv", ["scantpaper", "--version"]), pytest.raises(SystemExit):
         _parse_arguments()
     assert capsys.readouterr().out.strip() == f"{PROG_NAME} unknown"
-
-
-def test_base_dir_frozen(mocker: pytest.MockerFixture) -> None:
-    """BASE_DIR resolves to _MEIPASS when running as a frozen bundle."""
-    original = app_module.BASE_DIR
-    try:
-        mocker.patch.object(sys, "frozen", value=True, create=True)
-        mocker.patch.object(sys, "_MEIPASS", "/fake/meipass", create=True)
-        importlib.reload(app_module)
-        assert app_module.BASE_DIR == "/fake/meipass"
-    finally:
-        app_module.BASE_DIR = original
 
 
 def test_handle_exception(mocker: pytest.MockerFixture) -> None:

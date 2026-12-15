@@ -18,12 +18,6 @@ import warnings
 from types import TracebackType
 from typing import cast
 
-# check for pyinstaller
-if hasattr(sys, "frozen"):
-    BASE_DIR = getattr(sys, "_MEIPASS", str(pathlib.Path(__file__).resolve().parent))
-else:
-    BASE_DIR = str(pathlib.Path(__file__).resolve().parent)
-
 import gi
 
 from scantpaper.app_window import ApplicationWindow
@@ -55,7 +49,7 @@ class Application(Gtk.Application):
 
         # Add extra icons early to be available for Gtk.Builder
         # Check for icons in the package first, then fallback to system icons.
-        iconpath = str((pathlib.Path(BASE_DIR) / "icons").resolve())
+        iconpath = str((pathlib.Path(__file__).resolve().parent / "icons").resolve())
         if not pathlib.Path(iconpath).is_dir():
             iconpath = "/usr/share/scantpaper/icons"
         # GTK4: the icon theme is per-display (Gtk.IconTheme.get_default() and
