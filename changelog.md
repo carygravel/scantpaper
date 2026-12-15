@@ -34,6 +34,7 @@
   after the configured rotation and before clean-up, user-defined tools and
   OCR. The action and the scan option are disabled when the Tesseract `osd`
   language data is missing, and startup warns about the missing data.
+* Updated German translation thanks to Martin Butter
 
 
 ## 4.1.1 (2026-12-13)
