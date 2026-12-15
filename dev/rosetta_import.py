@@ -72,19 +72,29 @@ def merge_entry(
     exported: polib.POEntry,
 ) -> bool:
     """Merge one exported translation into the catalog; return whether it changed."""
-    target = catalog.find(exported.msgid, msgctxt=exported.msgctxt or False)
-    if target is None:
+    key = entry_key(exported)
+    matches = [entry for entry in catalog if entry_key(entry) == key]
+    target = next((entry for entry in matches if not entry.obsolete), None)
+    changed = False
+    if target is None and matches:
+        target = matches[0]
+        target.obsolete = False
+        target.occurrences = list(exported.occurrences)
+        changed = True
+    elif target is None:
         target = polib.POEntry(
             msgid=exported.msgid,
             msgstr=exported.msgstr,
             msgid_plural=exported.msgid_plural,
-            occurrences=exported.occurrences,
+            occurrences=list(exported.occurrences),
         )
         target.msgctxt = exported.msgctxt
         catalog.append(target)
-        created = True
-    else:
-        created = False
+        changed = True
+    for duplicate in matches:
+        if duplicate is not target:
+            catalog.remove(duplicate)
+            changed = True
 
     before = (target.msgstr, dict(target.msgstr_plural or {}), set(target.flags))
     target.msgstr = exported.msgstr
@@ -95,7 +105,7 @@ def merge_entry(
     if "fuzzy" in exported.flags:
         target.flags.append("fuzzy")
     after = (target.msgstr, dict(target.msgstr_plural or {}), set(target.flags))
-    return created or before != after
+    return changed or before != after
 
 
 def merge_export(

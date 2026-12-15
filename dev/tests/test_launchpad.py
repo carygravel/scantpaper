@@ -239,6 +239,22 @@ def _import_row(status: str) -> str:
     )
 
 
+def _queued_upload(source: str, status: str, uploaded_at: str) -> str:
+    """Build one import entry with its source name and upload moment."""
+    label = status.replace("_", " ").title()
+    return (
+        '<tr class="import_entry_row">'
+        f'<td class="import_source">'
+        f'<a href="https://launchpadlibrarian.net/1/x">{source}</a> in '
+        '<a href="/scantpaper/trunk">scantpaper trunk series</a></td>'
+        f'<td class="import_status"><span class="translationimportstatus{status}">'
+        f"{label}</span></td></tr>"
+        '<tr class="lesser secondary"><td colspan="3">Uploaded by '
+        '<a href="https://launchpad.net/~x">X</a> on '
+        f"<span>{uploaded_at} UTC</span></td></tr>"
+    )
+
+
 # A template exercising the message-set parsing: a header entry, a multi-line
 # msgid, a plural entry, and `#:` reference comments that must be ignored.
 _POT = """\
@@ -289,7 +305,9 @@ def _baseline(languages: dict[str, object] | None = None) -> dict[str, object]:
     }
 
 
-def _import_baseline(*, recorded_at: str | None = None) -> dict[str, object]:
+def _import_baseline(
+    *, recorded_at: str | None = None, uploaded_at: str | None = None
+) -> dict[str, object]:
     """Return the 2026-11-27 stale-baseline fixture."""
     baseline = _baseline()
     languages = baseline["languages"]
@@ -312,6 +330,8 @@ def _import_baseline(*, recorded_at: str | None = None) -> dict[str, object]:
     }
     if recorded_at is not None:
         uploaded["recorded_at"] = recorded_at
+    if uploaded_at is not None:
+        uploaded["uploaded_at"] = uploaded_at
     baseline["uploaded_pot"] = uploaded
     return baseline
 
@@ -564,6 +584,23 @@ def _load_check() -> ModuleType:
     return module
 
 
+def test_http_headers_ask_caches_to_revalidate() -> None:
+    """A read carries the no-cache directive so a stale snapshot is not reused."""
+    check = _load_check()
+    headers = check._request_headers(None)
+    assert headers["Cache-Control"] == "no-cache"
+    assert headers["User-Agent"]
+    assert "If-None-Match" not in headers
+
+
+def test_conditional_headers_keep_no_cache() -> None:
+    """A conditional read keeps its entity tag alongside the no-cache directive."""
+    check = _load_check()
+    headers = check._request_headers(_ETAG)
+    assert headers["If-None-Match"] == _ETAG
+    assert headers["Cache-Control"] == "no-cache"
+
+
 def test_fingerprint_pot_parses_the_message_set() -> None:
     """A template's fingerprint is its sorted, unique, decoded msgids."""
     check = _load_check()
@@ -649,6 +686,66 @@ def test_record_pot_stamps_then_reports_unchanged(tmp_path: Path) -> None:
     quiet = _run(tmp_path, "--json", baseline="keep")
     assert quiet.returncode == 0, quiet.stdout + quiet.stderr
     assert _payload(quiet)["local_pot_changed"] is False
+
+
+def test_record_pot_records_the_public_upload_time(tmp_path: Path) -> None:
+    """The queue's pot timestamp is recorded with the fingerprint."""
+    baseline = _baseline()
+    imports = _page(
+        _queued_upload("scantpaper/scantpaper.pot", "IMPORTED", "2026-12-13 07:09:33")
+    )
+    result = _run(tmp_path, "--record-pot", baseline=baseline, imports=imports)
+    assert result.returncode == 0, result.stdout + result.stderr
+    updated = json.loads(
+        (tmp_path / "launchpad-state.json").read_text(encoding="utf-8")
+    )
+    assert updated["uploaded_pot"]["uploaded_at"] == "2026-12-13 07:09:33"
+
+
+def test_record_pot_without_a_pot_entry_omits_the_upload_time(
+    tmp_path: Path,
+) -> None:
+    """A queue without the pot leaves the upload time absent."""
+    baseline = _baseline()
+    imports = _page(
+        _queued_upload("scantpaper/de.po", "IMPORTED", "2026-12-13 07:09:33")
+    )
+    result = _run(tmp_path, "--record-pot", baseline=baseline, imports=imports)
+    assert result.returncode == 0, result.stdout + result.stderr
+    updated = json.loads(
+        (tmp_path / "launchpad-state.json").read_text(encoding="utf-8")
+    )
+    assert "uploaded_at" not in updated["uploaded_pot"]
+
+
+def test_record_pot_ignores_a_future_pot_upload(tmp_path: Path) -> None:
+    """A pot timestamp after the stamp is not recorded."""
+    baseline = _baseline()
+    imports = _page(
+        _queued_upload("scantpaper/scantpaper.pot", "IMPORTED", "2099-01-01 00:00:00")
+    )
+    result = _run(tmp_path, "--record-pot", baseline=baseline, imports=imports)
+    assert result.returncode == 0, result.stdout + result.stderr
+    updated = json.loads(
+        (tmp_path / "launchpad-state.json").read_text(encoding="utf-8")
+    )
+    assert "uploaded_at" not in updated["uploaded_pot"]
+
+
+def test_record_pot_with_an_unreadable_queue_still_records(
+    tmp_path: Path,
+) -> None:
+    """A missing queue does not block recording the fingerprint."""
+    baseline = _baseline()
+    missing = tmp_path / "missing-imports.html"
+    result = _run(tmp_path, "--record-pot", baseline=baseline, imports=missing)
+    assert result.returncode == 0, result.stdout + result.stderr
+    updated = json.loads(
+        (tmp_path / "launchpad-state.json").read_text(encoding="utf-8")
+    )
+    assert updated["uploaded_pot"]["msgid_count"] == 3
+    assert "uploaded_at" not in updated["uploaded_pot"]
+    assert "pot upload time not recorded" in result.stdout
 
 
 def test_local_pot_without_record_is_not_unchanged(tmp_path: Path) -> None:
@@ -747,6 +844,25 @@ def test_upload_lower_bound_requires_a_matching_template() -> None:
     assert check._upload_lower_bound(baseline, template) is None
 
 
+def test_upload_lower_bound_prefers_the_upload_time() -> None:
+    """The public upload time wins over the later recording stamp."""
+    check = _load_check()
+    template = check.TemplateState(
+        date_last_updated=_IMPORT_API_DATE, etag='"new"', message_count=3
+    )
+    baseline = {
+        "captured": _IMPORT_CAPTURED,
+        "uploaded_pot": {
+            "msgid_count": 3,
+            "recorded_at": "2026-11-27 21:05:00",
+            "uploaded_at": "2026-11-27 20:45:00",
+        },
+    }
+    assert check._upload_lower_bound(baseline, template) == dt.datetime.fromisoformat(
+        "2026-11-27T20:45:00+00:00"
+    )
+
+
 def test_slow_import_is_expected_fallout(tmp_path: Path) -> None:
     """An import inside the window is fallout; later work stays upstream."""
     baseline = _import_baseline(recorded_at=_IMPORT_CAPTURED)
@@ -773,6 +889,26 @@ def test_slow_import_is_expected_fallout(tmp_path: Path) -> None:
     text = _run(tmp_path, baseline=baseline, page=page, api=_import_api())
     assert "af (expected): 2026-11-27 20:51:55" in text.stdout
     assert "ru (changed): 2026-11-30 09:47:19" in text.stdout
+
+
+def test_settle_window_starts_at_the_pot_upload_time(tmp_path: Path) -> None:
+    """A late stamp no longer hides an import that finished before it."""
+    baseline = _import_baseline(
+        recorded_at="2026-11-27 21:05:00",
+        uploaded_at="2026-11-27 20:45:00",
+    )
+    page = _page(
+        _language_row("af", "Afrikaans", "2026-11-27 20:51:55", untranslated=676)
+    )
+    result = _run(tmp_path, "--json", baseline=baseline, page=page, api=_import_api())
+    assert result.returncode == 0, result.stdout + result.stderr
+    payload = _payload(result)
+    window = payload["import_fallout"]["window"]
+    assert window is not None
+    assert window["start"] == "2026-11-27T20:45:00+00:00"
+    assert set(payload["import_fallout"]["languages"]) == {"af"}
+    assert payload["languages"]["af"]["changed"] is False
+    assert payload["changed"] is False
 
 
 def test_expected_fallout_alone_reports_no_upstream_change(tmp_path: Path) -> None:
@@ -928,6 +1064,27 @@ def test_parse_import_queue_text_status_fallback() -> None:
         '<td class="import_status">Approved</td></tr></table></body></html>'
     )
     assert check.parse_import_queue(html).pending == 1
+
+
+def test_parse_import_queue_records_pot_upload_time() -> None:
+    """The queue exposes the latest pot upload and ignores catalog uploads."""
+    check = _load_check()
+    html = _page(
+        _queued_upload("scantpaper/scantpaper.pot", "IMPORTED", "2026-12-13 07:09:33"),
+        _queued_upload("scantpaper/de.po", "IMPORTED", "2026-12-13 07:09:34"),
+        _queued_upload("scantpaper/scantpaper.pot", "IMPORTED", "2026-12-13 07:09:35"),
+    )
+    state = check.parse_import_queue(html)
+    assert state.pot_uploaded_at == "2026-12-13 07:09:35"
+    assert state.pending == 0
+    assert state.settled == 3
+
+
+def test_parse_import_queue_without_pot_has_no_upload_time() -> None:
+    """Catalog uploads alone do not supply the pot's upload time."""
+    check = _load_check()
+    html = _page(_queued_upload("scantpaper/de.po", "IMPORTED", "2026-12-13 07:09:33"))
+    assert check.parse_import_queue(html).pot_uploaded_at is None
 
 
 def test_update_refuses_while_an_import_is_pending(tmp_path: Path) -> None:

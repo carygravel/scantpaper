@@ -109,6 +109,10 @@ REQUEST_TIMEOUT = 30
 # taken. The `$` keeps it from matching the `?show=...` links in the same row.
 _LANGUAGE_ANCHOR = re.compile(r"/\+pots/[^/]+/(?P<lang>[A-Za-z0-9_@.+-]+)/\+translate$")
 
+# The upload moment shown on an import-queue entry, e.g.
+# "2026-12-13 07:09:33 UTC". The suffix is dropped when it is stored.
+_IMPORT_UPLOAD_TIME = re.compile(r"\d{4}-\d{2}-\d{2} \d{2}:\d{2}:\d{2} UTC")
+
 
 class LaunchpadError(Exception):
     """An error whose message is safe to show the user."""
@@ -157,6 +161,7 @@ class ImportQueueState:
     pending: int
     settled: int
     unsuccessful: dict[str, int]
+    pot_uploaded_at: str | None = None
 
     @property
     def clean(self) -> bool:
@@ -191,6 +196,15 @@ class UpdateOptions:
     interval: float
     dry_run: bool
     now: dt.datetime
+
+
+@dataclass(frozen=True)
+class RecordOptions:
+    """The inputs for a pot-recording run."""
+
+    uploaded_at: str | None
+    now: dt.datetime
+    dry_run: bool
 
 
 @dataclass
@@ -325,39 +339,68 @@ def parse_languages(html: str) -> dict[str, LanguageState]:
     return parser.languages
 
 
-class _ImportPageParser(HTMLParser):
-    """Extract one status per import-queue entry from the public page.
+@dataclass
+class _QueuedImport:
+    """One uploaded file parsed from the public import queue."""
 
-    The page renders each entry as a `tr.import_entry_row` carrying a
-    `td.import_status`; the status itself is the suffix of the
-    `translationimportstatus<STATUS>` class on that cell's span.
+    source: str | None = None
+    uploaded_at: str | None = None
+
+
+class _ImportPageParser(HTMLParser):
+    """Extract each import-queue entry, its status and its upload moment.
+
+    The page renders each file as a `tr.import_entry_row` carrying a
+    `td.import_source` link and a `td.import_status` cell, followed by a
+    `tr.lesser.secondary` row whose `span` holds the upload timestamp. The
+    status itself is the suffix of the `translationimportstatus<STATUS>`
+    class on the status cell's span.
     """
 
     def __init__(self) -> None:
-        """Initialise the parser's row and status-cell state."""
+        """Initialise the parser's row, source and status state."""
         super().__init__()
         self.statuses: list[str] = []
+        self.entries: list[_QueuedImport] = []
         self.rows = 0
         self.text: list[str] = []
         self._in_entry = False
         self._in_status = False
         self._status_class: str | None = None
         self._status_text: list[str] = []
+        self._in_source = False
+        self._in_source_anchor = False
+        self._source_seen = False
+        self._source_text: list[str] = []
+        self._in_secondary = False
 
     @override
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
-        """Begin an entry row, a status cell or its status span."""
+        """Begin an entry row, a source cell, a status cell or an upload row."""
         attributes = dict(attrs)
         classes = (attributes.get("class") or "").split()
         if tag == "tr" and "import_entry_row" in classes:
             self._in_entry = True
             self.rows += 1
+            self.entries.append(_QueuedImport())
             self._status_class = None
             self._status_text = []
+            self._in_source = False
+            self._in_source_anchor = False
+            self._source_seen = False
+            self._source_text = []
+        elif tag == "tr" and "lesser" in classes and "secondary" in classes:
+            self._in_secondary = True
         elif tag == "td" and self._in_entry and "import_status" in classes:
             self._in_status = True
             self._status_class = None
             self._status_text = []
+        elif tag == "td" and self._in_entry and "import_source" in classes:
+            self._in_source = True
+        elif tag == "a" and self._in_source and not self._source_seen:
+            self._in_source_anchor = True
+            self._source_seen = True
+            self._source_text = []
         elif tag == "span" and self._in_status:
             prefix = "translationimportstatus"
             for name in classes:
@@ -367,15 +410,27 @@ class _ImportPageParser(HTMLParser):
 
     @override
     def handle_data(self, data: str) -> None:
-        """Collect page text and the current status cell's text."""
+        """Collect page text, a source name, a status or an upload moment."""
         self.text.append(data)
         if self._in_status:
             self._status_text.append(data)
+        elif self._in_source_anchor:
+            self._source_text.append(data)
+        elif self._in_secondary:
+            moment = data.strip()
+            if _IMPORT_UPLOAD_TIME.fullmatch(moment) and self.entries:
+                self.entries[-1].uploaded_at = moment[:19]
 
     @override
     def handle_endtag(self, tag: str) -> None:
-        """Finish a status cell or an entry row."""
-        if tag == "td" and self._in_status:
+        """Finish a source anchor, a status cell, an upload row or an entry."""
+        if tag == "a" and self._in_source_anchor:
+            source = "".join(self._source_text).strip()
+            if source and self.entries:
+                self.entries[-1].source = source
+            self._in_source_anchor = False
+            self._source_text = []
+        elif tag == "td" and self._in_status:
             status = self._status_class
             if status is None:
                 text = " ".join("".join(self._status_text).split())
@@ -385,9 +440,14 @@ class _ImportPageParser(HTMLParser):
             self._in_status = False
             self._status_class = None
             self._status_text = []
+        elif tag == "td" and self._in_source:
+            self._in_source = False
         elif tag == "tr" and self._in_entry:
             self._in_entry = False
             self._in_status = False
+            self._in_source = False
+        elif tag == "tr" and self._in_secondary:
+            self._in_secondary = False
 
 
 def parse_import_queue(html: str) -> ImportQueueState:
@@ -417,7 +477,19 @@ def parse_import_queue(html: str) -> ImportQueueState:
         else:
             message = f"unrecognised import status {status!r}"
             raise LaunchpadError(message)
-    return ImportQueueState(pending=pending, settled=settled, unsuccessful=unsuccessful)
+    pot_times = [
+        entry.uploaded_at
+        for entry in parser.entries
+        if entry.uploaded_at is not None
+        and entry.source is not None
+        and entry.source.rsplit("/", 1)[-1] == f"{POT}.pot"
+    ]
+    return ImportQueueState(
+        pending=pending,
+        settled=settled,
+        unsuccessful=unsuccessful,
+        pot_uploaded_at=max(pot_times) if pot_times else None,
+    )
 
 
 def _decode_po_quoted(text: str) -> str:
@@ -568,13 +640,23 @@ def _read_file(path_text: str) -> bytes:
         raise LaunchpadError(message) from error
 
 
+def _request_headers(etag: str | None) -> dict[str, str]:
+    """Return the headers for one read, asking caches to revalidate the copy."""
+    headers = {
+        "User-Agent": USER_AGENT,
+        "Accept": "application/json, text/html",
+        "Cache-Control": "no-cache",
+    }
+    if etag is not None:
+        headers["If-None-Match"] = etag
+    return headers
+
+
 def _request(
     url: str, parts: urllib.parse.SplitResult, etag: str | None
 ) -> tuple[int, bytes]:
     """Perform one HTTP(S) GET and return (status, body)."""
-    headers = {"User-Agent": USER_AGENT, "Accept": "application/json, text/html"}
-    if etag is not None:
-        headers["If-None-Match"] = etag
+    headers = _request_headers(etag)
     target = parts.path or "/"
     if parts.query:
         target = f"{target}?{parts.query}"
@@ -789,13 +871,17 @@ def _upload_lower_bound(
 ) -> dt.datetime | None:
     """Return when the upload that is now live was recorded.
 
-    A baseline written before ``recorded_at`` existed falls back to its
+    The pot's public upload time is preferred, then the ``recorded_at``
+    stamp. A baseline written before either existed falls back to its
     ``captured`` time, but only when the live template is the recorded pot;
     otherwise the bound would be unrelated to an upload.
     """
     uploaded = baseline.get("uploaded_pot")
     if not isinstance(uploaded, dict):
         return None
+    uploaded_at = _parse_moment(uploaded.get("uploaded_at"))
+    if uploaded_at is not None:
+        return uploaded_at
     recorded = _parse_moment(uploaded.get("recorded_at"))
     if recorded is not None:
         return recorded
@@ -1204,15 +1290,35 @@ def _apply_update(
     return _write_baseline(path, baseline)
 
 
-def _uploaded_pot_section(pot_text: str, now: dt.datetime) -> dict[str, object]:
+def _uploaded_pot_section(
+    pot_text: str, now: dt.datetime, uploaded_at: str | None = None
+) -> dict[str, object]:
     """Return the uploaded-pot record for the current template's message set."""
     state = _pot_state(pot_text)
-    return {
+    section: dict[str, object] = {
         "msgid_count": len(state.msgids),
         "digest": state.digest,
         "msgids": list(state.msgids),
         "recorded_at": now.isoformat(),
     }
+    if uploaded_at is not None:
+        section["uploaded_at"] = uploaded_at
+    return section
+
+
+def _pot_upload_time(imports_url: str, now: dt.datetime) -> str | None:
+    """Return the pot's latest public upload moment, or None when unreadable."""
+    queue, problem = _read_import_queue(imports_url)
+    if queue is None:
+        print(f"[info] pot upload time not recorded: {problem}")
+        return None
+    if queue.pot_uploaded_at is None:
+        print("[info] pot upload time not recorded: the queue does not list the pot")
+        return None
+    stamp = now.astimezone(dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+    if queue.pot_uploaded_at > stamp:
+        return None
+    return queue.pot_uploaded_at
 
 
 def _apply_record_pot(
@@ -1220,8 +1326,7 @@ def _apply_record_pot(
     pot_problem: str | None,
     previous: dict[str, object],
     path: Path,
-    *,
-    dry_run: bool,
+    options: RecordOptions,
 ) -> int:
     """Record the current pot's fingerprint as the last uploaded pot."""
     if pot_text is None:
@@ -1231,9 +1336,9 @@ def _apply_record_pot(
         return 1
     baseline = dict(previous)
     baseline["uploaded_pot"] = _uploaded_pot_section(
-        pot_text, dt.datetime.now(tz=dt.timezone.utc)
+        pot_text, options.now, options.uploaded_at
     )
-    if dry_run:
+    if options.dry_run:
         print(f"Dry run: would record the current pot in {path}.")
         return 0
     return _write_baseline(path, baseline)
@@ -1359,7 +1464,11 @@ def main() -> int:
             pot_problem,
             baseline,
             args.baseline,
-            dry_run=args.dry_run,
+            RecordOptions(
+                uploaded_at=_pot_upload_time(args.imports_url, now),
+                now=now,
+                dry_run=args.dry_run,
+            ),
         )
 
     if args.update:

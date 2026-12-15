@@ -890,12 +890,16 @@ template is stale relative to the last pot uploaded. It is advisory and never
 downloads a catalog.
 
 A pot or catalog upload from this project rewrites every language file, so
-the check separates that self-inflicted import from real upstream work. It
-records the upload time as `uploaded_pot.recorded_at` when
-`--record-pot` runs, and reports language and template changes inside the
-settle window as "Expected upload import (no action)". Only changes outside
-that window set `changed` and file the scheduled issue. Use
-`--fail-on-change` to make a detected upstream change non-zero.
+the check separates that self-inflicted import from real upstream work. When
+`--record-pot` runs it also reads the public import queue for the pot's upload
+time and records it as `uploaded_pot.uploaded_at`, falling back to the stamp
+time in `uploaded_pot.recorded_at` when the queue cannot be read or does not
+list the pot. The settle window starts at that upload time, so a pot recorded
+after Launchpad has imported it no longer makes the import look like upstream
+work. Language and template changes inside the window are reported as
+"Expected upload import (no action)". Only changes outside that window set
+`changed` and file the scheduled issue. Use `--fail-on-change` to make a
+detected upstream change non-zero.
 
 Advance the baseline with:
 

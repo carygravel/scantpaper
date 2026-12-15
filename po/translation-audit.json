@@ -3,12 +3,12 @@
   "snapshot": "1a3037183eadc10004f7f4d6228bd7f9192aa2ec",
   "snapshot_date": "2026-02-28",
   "totals": {
-    "shipped": 22897,
-    "unchanged": 9641,
+    "shipped": 22902,
+    "unchanged": 9642,
     "model-changed": 3271,
-    "model-added": 9985,
-    "approved": 9659,
-    "pending": 13238,
+    "model-added": 9989,
+    "approved": 9660,
+    "pending": 13242,
     "restored": 7
   },
   "languages": {
@@ -63,12 +63,12 @@
       "has_snapshot": 1
     },
     "de": {
-      "shipped": 681,
-      "unchanged": 462,
+      "shipped": 686,
+      "unchanged": 463,
       "model-changed": 0,
-      "model-added": 219,
-      "approved": 462,
-      "pending": 219,
+      "model-added": 223,
+      "approved": 463,
+      "pending": 223,
       "restored": 0,
       "has_snapshot": 1
     },
@@ -9637,6 +9637,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "No profile",
+      "msgid_plural": null
+    },
+    {
+      "language": "de",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Delete",
       "msgid_plural": null
     },
@@ -9686,6 +9694,30 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Apply",
+      "msgid_plural": null
+    },
+    {
+      "language": "de",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "On",
+      "msgid_plural": null
+    },
+    {
+      "language": "de",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Off",
+      "msgid_plural": null
+    },
+    {
+      "language": "de",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Number of pages",
       "msgid_plural": null
     },
     {
@@ -106362,6 +106394,6 @@
     }
   ],
   "notes": [
-    "The planning estimate of 13,615 shipped, 2,240 model-added and 1,467 model-changed covered the catalogs with a pre-2026 snapshot. The measured snapshot-covered total is 21971 with 9059 model-added and 3271 model-changed; the remaining difference is a boundary in the estimate, not an unaccounted entry. The report also measures 679 entries in en_US and 247 entries in ie, which have no snapshot, so the grand total is 22897."
+    "The planning estimate of 13,615 shipped, 2,240 model-added and 1,467 model-changed covered the catalogs with a pre-2026 snapshot. The measured snapshot-covered total is 21976 with 9063 model-added and 3271 model-changed; the remaining difference is a boundary in the estimate, not an unaccounted entry. The report also measures 679 entries in en_US and 247 entries in ie, which have no snapshot, so the grand total is 22902."
   ]
 }

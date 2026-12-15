@@ -80,6 +80,10 @@
    python3 dev/check_launchpad.py --record-pot
    python3 dev/check_launchpad.py --update --wait
    ```
+   `--record-pot` also records the pot's public upload time, read from the
+   import queue, as `uploaded_pot.uploaded_at`; the stamp time is the fallback
+   when the queue cannot be read or does not list the pot. The settle window
+   starts at that upload time, so recording after the import does not hide it.
    If new entries still need review, `--update --wait` prints the filtered
    queue URL; resolve them and rerun the command.
 1. Tag the release and push the tag. The tag is what identifies a release:

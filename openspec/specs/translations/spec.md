@@ -86,6 +86,36 @@ dependency, and a release SHALL proceed when no sync has run.
 - **WHEN** CI runs any translation check
 - **THEN** it sends no Launchpad credential and downloads no catalog
 
+### Requirement: Downloaded exports revive obsolete catalog entries
+Merging a downloaded Rosetta export SHALL match each exported message to the
+catalog by source key, including obsolete entries. When the catalog holds the
+key only as an obsolete entry, the merge SHALL revive that entry in place,
+adopting the export's translation, references and plural forms, and SHALL NOT
+append a second entry for the same key, because a duplicate msgid makes the
+catalog fail `msgfmt --check`. A repeated merge of the same export SHALL leave
+the catalog unchanged.
+
+#### Scenario: An export message matches an obsolete entry
+- **WHEN** the catalog stores the exported msgid only as an obsolete entry
+- **THEN** the merge turns that entry active and adopts the exported
+  translation
+- **AND** the catalog holds one entry for the msgid
+- **AND** `msgfmt --check` passes
+
+#### Scenario: An export message matches an active entry
+- **WHEN** the catalog already holds the exported msgid as an active entry
+- **THEN** the merge updates that entry in place without adding another
+
+#### Scenario: A catalog already holds both forms
+- **WHEN** the catalog contains an active entry and an obsolete entry for the
+  same source key
+- **THEN** the merge keeps the active entry and drops the obsolete duplicate
+- **AND** the catalog holds one entry for the key
+
+#### Scenario: Repeating the merge is idempotent
+- **WHEN** the same export is merged a second time
+- **THEN** the catalog is unchanged
+
 ### Requirement: Translation catalogs are mechanically validated
 The system SHALL validate every translation catalog mechanically before it
 is accepted: each `po/*.po` SHALL pass `msgfmt --check` (format-specifier
@@ -404,6 +434,24 @@ template changing.
   baseline
 - **THEN** the check reports that language as new
 
+### Requirement: Upstream reads revalidate cached copies
+Every HTTP request the check issues SHALL ask intermediaries to revalidate
+their cached copy with Launchpad, so a snapshot sampled while an import was
+still running is not reused after the import completes. A conditional
+template read SHALL keep sending its entity tag, so an unchanged template
+still answers `304` without a response body.
+
+#### Scenario: A cached snapshot is not reused
+- **WHEN** the check reads the series translation page or the template
+- **THEN** the request asks intermediaries to revalidate with Launchpad
+- **AND** a copy cached before a partial import completed is not used
+
+#### Scenario: A conditional template read stays conditional
+- **WHEN** the baseline holds the template's entity tag
+- **THEN** the request carries `If-None-Match` together with the revalidation
+  directive
+- **AND** an unchanged template may answer `304`
+
 ### Requirement: The baseline is advanced only on request
 The baseline SHALL record the values Launchpad reported at the last sync and
 SHALL be advanced only by a distinct, explicit action, after the maintainer's
@@ -485,6 +533,22 @@ report the local state as not determined rather than unchanged.
 - **THEN** the check reports the local template state as not determined rather
   than as unchanged
 
+### Requirement: The pot's public upload time is recorded with its fingerprint
+When the public import queue can be read at stamp time, the baseline SHALL
+record the latest upload time of the pot that is not later than the stamp
+time, alongside the fingerprint and the stamp time. An unreadable queue or a
+missing pot entry SHALL NOT block recording: the upload time is left absent
+and the stamp time is the fallback.
+
+#### Scenario: The upload time comes from the import queue
+- **WHEN** the import queue lists the pot with an upload timestamp
+- **THEN** the baseline records that timestamp as the pot's upload time
+
+#### Scenario: An unreadable queue does not block recording
+- **WHEN** the import queue cannot be read or does not list the pot
+- **THEN** the baseline still records the fingerprint and the stamp time
+- **AND** the upload time is left absent so the stamp time is used instead
+
 ### Requirement: Undetermined state is distinct from unchanged
 The check SHALL NOT report a unit as unchanged unless it actually read that
 unit's current state. When it cannot determine a unit's state — a failed
@@ -529,9 +593,9 @@ request a non-zero exit on change through an explicit option.
 Requests issued by the check SHALL identify the tool with a descriptive
 `User-Agent` and SHALL be limited to those needed to answer the question. The
 reporting mode SHALL issue one request to the API for the template and one to
-the series translation page. The baseline-advancing mode MAY also read the
-public import queue to learn whether the upload has settled, and its wait
-option MAY poll that queue.
+the series translation page. A baseline-advancing mode MAY also read the
+public import queue to learn whether the upload has settled or when the pot
+was uploaded, and the wait option MAY poll that queue.
 
 #### Scenario: Requests are identified and bounded
 - **WHEN** the check runs in its reporting mode
@@ -541,7 +605,7 @@ option MAY poll that queue.
 #### Scenario: Settling reads the import queue
 - **WHEN** the check runs in a baseline-advancing mode
 - **THEN** it may additionally read the public import queue to determine
-  whether the upload has finished importing
+  whether the upload has finished importing or when it was uploaded
 
 ### Requirement: A recorded upload's import is not an upstream change
 The check SHALL classify a change caused by the maintainer's own recorded
@@ -587,6 +651,23 @@ upstream change.
   message count matches the recorded uploaded pot
 - **THEN** the check uses the baseline's `captured` time as the lower bound of
   the settle window and reports the upload's fallout as expected
+
+### Requirement: The settle window starts at the pot's upload time
+The lower bound of a recorded upload's settle window SHALL be the pot's
+recorded public upload time when present, then the time the fingerprint was
+recorded, then the baseline's `captured` time under the existing self-upload
+condition.
+
+#### Scenario: A pot recorded after its import still suppresses fallout
+- **WHEN** the pot fingerprint was recorded after the import had already moved
+  the languages' last-changed times, and the recorded upload time precedes
+  those movements
+- **THEN** the check reports those languages as expected fallout rather than as
+  upstream changes
+
+#### Scenario: A baseline without an upload time uses the stamp time
+- **WHEN** the baseline records the pot's stamp time but no public upload time
+- **THEN** the settle window starts at the stamp time, as it did before
 
 ### Requirement: The baseline is advanced only after the import settles
 The check SHALL NOT advance the baseline while the public import queue lists
