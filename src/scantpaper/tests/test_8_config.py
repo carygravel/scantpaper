@@ -1023,6 +1023,7 @@ def test_boolean_defaults_keep_their_explicit_values() -> None:
         "cache-device-list": True,
         "warn-libusb-cache": True,
         "unpaper on scan": False,
+        "auto-rotate on scan": False,
         "allow-batch-flatbed": False,
         "cancel-between-pages": False,
         "adf-defaults-scan-all-pages": True,

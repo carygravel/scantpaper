@@ -164,14 +164,15 @@ def test_osd_available_without_a_resolved_directory(
         return_value=(None, "bad tessdata"),
     )
     codes = mocker.patch("scantpaper.tesseract.get_tesseract_codes")
-    assert not osd_available()
+    assert osd_available() is False
     codes.assert_not_called()
 
     mocker.patch(
         "scantpaper.tesseract.resolve_tessdata_dir",
         return_value=(None, None),
     )
-    assert not osd_available()
+    assert osd_available() is False
+    codes.assert_not_called()
 
 
 def test_orientation_detector_uses_osd_only_api(
@@ -231,6 +232,22 @@ def test_orientation_detector_rejects_a_bad_directory(
     mock_api.assert_not_called()
 
 
+def test_orientation_detector_rejects_a_missing_directory(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """A directory that resolves to nothing is reported before tesseract starts."""
+    mocker.patch(
+        "scantpaper.tesseract.resolve_tessdata_dir",
+        return_value=(None, None),
+    )
+    mock_api = mocker.patch("scantpaper.tesseract.tesserocr.PyTessBaseAPI")
+
+    with pytest.raises(RuntimeError, match="tessdata directory not found"):
+        orientation_detector().__enter__()
+
+    mock_api.assert_not_called()
+
+
 def test_detect_orientation_uses_in_memory_pixels(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -274,6 +291,13 @@ def test_orientation_correction_uses_pil_rotation() -> None:
     assert angle == 90
     corrected = clockwise.rotate(angle, expand=True)
     assert corrected.tobytes() == original.tobytes()
+
+
+def test_page_orientation_is_immutable() -> None:
+    """A detected orientation cannot be changed after construction."""
+    orientation = PageOrientation(90, 20.0)
+    with pytest.raises(dataclasses.FrozenInstanceError):
+        orientation.__setattr__("angle", 180)
 
 
 def test_split_language_spec() -> None:
