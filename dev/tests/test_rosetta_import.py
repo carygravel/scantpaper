@@ -58,7 +58,7 @@ def _entry(
     msgstr: str,
     *,
     obsolete: bool = False,
-    occurrences: list[tuple[str, str | None]] | None = None,
+    occurrences: list[tuple[str, str]] | None = None,
     msgctxt: str | None = None,
 ) -> polib.POEntry:
     """Build a catalog entry for a fixture."""
