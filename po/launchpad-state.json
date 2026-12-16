@@ -1,241 +1,242 @@
 {
   "series": "trunk",
   "pot": "scantpaper",
-  "captured": "2026-12-16T18:23:10.341577+00:00",
+  "captured": "2026-12-16T18:28:27.170539+00:00",
   "template": {
-    "date_last_updated": "2026-12-13T07:31:01.824504+00:00",
-    "etag": "\"67318e9c39d0fa6bc05297647e235bfbb5984b10-c6c971350d2312fa05c2169b7deaeffdc94d29ff\"",
-    "message_count": 686
+    "date_last_updated": "2026-12-16T18:30:27.346394+00:00",
+    "etag": "\"103606743f89ba0bd54938d9ae6878b16e047b28-f9304af1b4fdcf1e341ee026fbbea09444026dff\"",
+    "message_count": 693
   },
   "languages": {
     "ab": {
       "last_changed": "2026-07-10 20:20:50",
-      "untranslated": 686,
+      "untranslated": 693,
       "suggestions": 0
     },
     "af": {
       "last_changed": "2026-12-13 07:12:24",
-      "untranslated": 686,
+      "untranslated": 693,
       "suggestions": 0
     },
     "ar": {
       "last_changed": "2026-12-13 07:12:29",
-      "untranslated": 686,
+      "untranslated": 693,
       "suggestions": 0
     },
     "be": {
       "last_changed": "2026-12-13 07:12:34",
-      "untranslated": 630,
+      "untranslated": 637,
       "suggestions": 0
     },
     "bg": {
       "last_changed": "2026-12-13 07:12:38",
-      "untranslated": 540,
+      "untranslated": 547,
       "suggestions": 0
     },
     "ca": {
       "last_changed": "2026-12-13 07:12:43",
-      "untranslated": 5,
+      "untranslated": 12,
       "suggestions": 137
     },
     "cs": {
       "last_changed": "2026-12-13 07:12:51",
-      "untranslated": 5,
+      "untranslated": 12,
       "suggestions": 56
     },
     "da": {
       "last_changed": "2026-12-13 07:12:59",
-      "untranslated": 4,
+      "untranslated": 11,
       "suggestions": 96
     },
     "de": {
       "last_changed": "2026-12-13 12:17:52",
-      "untranslated": 0,
+      "untranslated": 7,
       "suggestions": 0
     },
     "el": {
       "last_changed": "2026-12-13 07:13:21",
-      "untranslated": 8,
+      "untranslated": 15,
       "suggestions": 0
     },
     "en_GB": {
       "last_changed": "2026-12-13 07:13:27",
-      "untranslated": 5,
+      "untranslated": 12,
       "suggestions": 0
     },
     "es": {
       "last_changed": "2026-12-13 07:29:26",
-      "untranslated": 5,
+      "untranslated": 12,
       "suggestions": 42
     },
     "eu": {
       "last_changed": "2026-12-13 07:29:32",
-      "untranslated": 9,
+      "untranslated": 16,
       "suggestions": 0
     },
     "fa": {
       "last_changed": "2026-12-13 07:29:37",
-      "untranslated": 8,
+      "untranslated": 15,
       "suggestions": 0
     },
     "fi": {
       "last_changed": "2026-12-13 07:29:38",
-      "untranslated": 7,
+      "untranslated": 14,
       "suggestions": 0
     },
     "fr": {
       "last_changed": "2026-12-13 07:29:43",
-      "untranslated": 5,
+      "untranslated": 12,
       "suggestions": 93
     },
     "gl": {
       "last_changed": "2026-12-13 07:29:50",
-      "untranslated": 8,
+      "untranslated": 15,
       "suggestions": 0
     },
     "gu": {
       "last_changed": "2026-12-13 07:29:54",
-      "untranslated": 548,
+      "untranslated": 555,
       "suggestions": 0
     },
     "he": {
       "last_changed": "2026-12-13 07:29:59",
-      "untranslated": 11,
+      "untranslated": 18,
       "suggestions": 0
     },
     "hi": {
       "last_changed": "2026-12-13 07:30:01",
-      "untranslated": 686,
+      "untranslated": 693,
       "suggestions": 0
     },
     "hr": {
       "last_changed": "2026-12-13 07:30:20",
-      "untranslated": 12,
+      "untranslated": 19,
       "suggestions": 0
     },
     "hu": {
       "last_changed": "2026-12-13 07:30:23",
-      "untranslated": 11,
+      "untranslated": 18,
       "suggestions": 0
     },
     "id": {
       "last_changed": "2026-12-13 07:30:28",
-      "untranslated": 686,
+      "untranslated": 693,
       "suggestions": 0
     },
     "ie": {
       "last_changed": "2026-11-30 09:38:47",
-      "untranslated": 439,
+      "untranslated": 446,
       "suggestions": 0
     },
     "it": {
       "last_changed": "2026-12-13 07:30:35",
-      "untranslated": 5,
+      "untranslated": 12,
       "suggestions": 69
     },
     "ja": {
       "last_changed": "2026-12-13 07:30:42",
-      "untranslated": 6,
+      "untranslated": 13,
       "suggestions": 163
     },
     "ko": {
       "last_changed": "2026-12-13 07:30:49",
-      "untranslated": 5,
+      "untranslated": 12,
       "suggestions": 174
     },
     "nb": {
       "last_changed": "2026-12-13 07:30:56",
-      "untranslated": 9,
+      "untranslated": 16,
       "suggestions": 0
     },
     "nl": {
       "last_changed": "2026-12-13 07:31:14",
-      "untranslated": 4,
+      "untranslated": 11,
       "suggestions": 111
     },
     "oc": {
       "last_changed": "2026-12-13 07:31:22",
-      "untranslated": 10,
+      "untranslated": 17,
       "suggestions": 0
     },
     "pl": {
       "last_changed": "2026-12-13 07:31:24",
-      "untranslated": 5,
+      "untranslated": 12,
       "suggestions": 100
     },
     "pt": {
       "last_changed": "2026-12-13 07:31:32",
-      "untranslated": 5,
+      "untranslated": 12,
       "suggestions": 202
     },
     "pt_BR": {
       "last_changed": "2026-12-13 07:31:41",
-      "untranslated": 5,
+      "untranslated": 12,
       "suggestions": 100
     },
     "ro": {
       "last_changed": "2026-12-13 07:31:47",
-      "untranslated": 686,
+      "untranslated": 693,
       "suggestions": 0
     },
     "ru": {
       "last_changed": "2026-12-13 07:31:51",
-      "untranslated": 4,
+      "untranslated": 11,
       "suggestions": 23
     },
     "sk": {
       "last_changed": "2026-12-13 07:28:43",
-      "untranslated": 9,
+      "untranslated": 16,
       "suggestions": 0
     },
     "sl": {
       "last_changed": "2026-12-13 07:28:48",
-      "untranslated": 11,
+      "untranslated": 18,
       "suggestions": 0
     },
     "sr": {
       "last_changed": "2026-12-13 07:28:51",
-      "untranslated": 686,
+      "untranslated": 693,
       "suggestions": 0
     },
     "sv": {
       "last_changed": "2026-12-13 07:28:55",
-      "untranslated": 5,
+      "untranslated": 12,
       "suggestions": 96
     },
     "tr": {
       "last_changed": "2026-12-13 07:29:00",
-      "untranslated": 10,
+      "untranslated": 17,
       "suggestions": 0
     },
     "uk": {
       "last_changed": "2026-12-13 07:29:05",
-      "untranslated": 5,
+      "untranslated": 12,
       "suggestions": 23
     },
     "vi": {
       "last_changed": "2026-12-13 07:29:12",
-      "untranslated": 686,
+      "untranslated": 693,
       "suggestions": 0
     },
     "zh_CN": {
       "last_changed": "2026-12-13 07:29:17",
-      "untranslated": 5,
+      "untranslated": 12,
       "suggestions": 147
     },
     "zh_TW": {
       "last_changed": "2026-12-13 07:29:24",
-      "untranslated": 12,
+      "untranslated": 19,
       "suggestions": 0
     }
   },
   "uploaded_pot": {
-    "msgid_count": 686,
-    "digest": "17355a1f76032c532adfa8c79a30a71d9cb437d01e106517d559b45e29f68907",
+    "msgid_count": 693,
+    "digest": "e88ac7156c99bd258d73e1a854b269c187667ad6fe7cb40617493ffcfc8755a4",
     "msgids": [
       "# Output pages",
       "# Pages",
       "%",
+      "%(count)d value",
       "%(language)s (not installed)",
       "%(mb)dMb free in %(name)s.",
       "%(variable)s names a file that cannot be read: %(path)s",
@@ -273,6 +274,9 @@
       "Apply",
       "Attach as PDF to a new email",
       "Author",
+      "Auto-rotate pages",
+      "Auto-rotate requires the tesseract osd language data",
+      "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged",
       "Automatic",
       "Automatically open the scan dialog in the background at program start. This saves time clicking the scan button and waiting for the program to find the list of scanners",
       "Backend options",
@@ -301,6 +305,7 @@
       "Cannot delete all paper sizes",
       "Changes will only take effect after restarting scantpaper.",
       "Checking hOCR page %(current)i of %(total)i",
+      "Checking the orientation of page %(current)i of %(total)i",
       "Choose the tessdata directory",
       "Clea_r OCR",
       "Clean up images",
@@ -652,6 +657,7 @@
       "Rotate image 90 degrees clockwise.",
       "Rotate image after scanning",
       "Rotate odd pages by the chosen angle and even pages by that angle plus 180 degrees. Use when scanning a book where every sheet is aligned to the same edge, so the back of each sheet is rotated 180 degrees relative to its front.",
+      "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
       "Rotate text anticlockwise",
       "Rotate text clockwise",
       "Run command on saved file. The available commands are those user-defined tools that do not specify %o",
@@ -844,6 +850,7 @@
       "_About",
       "_All",
       "_Apply",
+      "_Auto-rotate",
       "_Available parameters",
       "_Blank",
       "_Brightness / Contrast",
@@ -920,6 +927,7 @@
       "y",
       "μs"
     ],
-    "recorded_at": "2026-12-13T07:32:37.511972+00:00"
+    "recorded_at": "2026-12-16T18:28:08.238196+00:00",
+    "uploaded_at": "2026-12-16 18:27:12"
   }
 }
