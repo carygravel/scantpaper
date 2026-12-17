@@ -221,3 +221,16 @@ jobs:
             esac
             namcap "${package}"
           done
+
+      - name: Copy packages
+        run: |
+          mkdir -p artifacts
+          find /home/builder/arch -maxdepth 2 -type f \
+            -name '*.pkg.tar.zst' ! -name '*-debug-*' \
+            -exec cp {} artifacts/ \;
+
+      - name: Upload packages
+        uses: actions/upload-artifact@v7
+        with:
+          name: scantpaper-arch
+          path: artifacts/*.pkg.tar.zst

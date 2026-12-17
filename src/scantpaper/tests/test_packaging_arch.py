@@ -179,6 +179,9 @@ def test_arch_workflow_builds_the_committed_recipes() -> None:
     assert "desktop-file-validate" in text
     assert "appstreamcli validate" in text
     assert "namcap" in text
+    assert "actions/upload-artifact@v7" in text
+    assert "name: scantpaper-arch" in text
+    assert "artifacts/*.pkg.tar.zst" in text
 
 
 def test_arch_workflow_does_not_author_a_pkgbuild() -> None:
