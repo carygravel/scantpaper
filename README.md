@@ -808,8 +808,11 @@ to `~/.local/share/applications/` and change its `Exec` line to:
 Exec=env GTK_THEME=Adwaita scantpaper %f
 ```
 
-Alternatively, select Adwaita system-wide under **System Settings → Colors &
-Themes → Application Style → GNOME/GTK Application Style**.
+For KDE users, the simplest durable fix is to change KDE's default GTK theme:
+open **System Settings → Colors & Themes → Application Style → GNOME/GTK
+Application Style** (labelled **GNOME/GTK Theming Defaults** in some
+versions) and select **Adwaita**. This applies whether scantpaper is started
+from a terminal or from the menu.
 
 An empty `GTK_THEME` does not select Adwaita: GTK treats an empty value as
 unset and uses the desktop's configured theme (Breeze), so the crash remains.
