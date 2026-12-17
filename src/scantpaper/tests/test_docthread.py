@@ -377,6 +377,41 @@ def test_get_text(mocker: pytest.MockerFixture) -> None:
     assert result == "dummy_text"
 
 
+def test_do_get_text_layers_preserves_request_order(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """Requested page ids keep their order and missing rows become None."""
+    thread = DocThread(db=":memory:")
+    mock_execute = mocker.patch.object(thread, "_execute")
+    mocker.patch.object(
+        thread,
+        "_fetchall",
+        return_value=[(3, "third"), (1, "first")],
+    )
+    request = Request(
+        "get_text_layers",
+        ({"page_ids": [1, 2, 3]},),
+        thread.responses,
+    )
+
+    result = thread.do_get_text_layers(request)
+
+    assert result == ["first", None, "third"]
+    sql, params = mock_execute.call_args.args
+    assert "IN (?, ?, ?)" in sql
+    assert params == (thread._action_id, 1, 2, 3)
+
+
+def test_do_get_text_layers_empty_request(mocker: pytest.MockerFixture) -> None:
+    """An empty request does not touch the database."""
+    thread = DocThread(db=":memory:")
+    mock_execute = mocker.patch.object(thread, "_execute")
+    request = Request("get_text_layers", ({"page_ids": []},), thread.responses)
+
+    assert thread.do_get_text_layers(request) == []
+    mock_execute.assert_not_called()
+
+
 def test_open_session_file(mocker: pytest.MockerFixture) -> None:
     """Test open session file."""
     thread = DocThread(db=":memory:")

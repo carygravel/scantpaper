@@ -1249,6 +1249,26 @@ class DocThread(SaveThread):
         )
         return cast("str | None", cast("tuple[object, ...]", self._fetchone())[0])
 
+    def do_get_text_layers(self, request: Request) -> list[str | None]:
+        """Return the requested pages' text layers in the order requested."""
+        kwargs = cast("dict[str, Any]", request.args[0])
+        page_ids = cast("list[int]", kwargs["page_ids"])
+        if not page_ids:
+            return []
+        placeholders = ", ".join(["?"] * len(page_ids))
+        self._execute(
+            f"""SELECT page_order.initial_page_id, page.text
+                FROM page_order
+                JOIN page ON page.id = page_order.page_id
+                WHERE page_order.action_id = ?
+                 AND page_order.initial_page_id IN ({placeholders})""",  # noqa: S608 - placeholder count only; values are bound below
+            (self._action_id, *page_ids),
+        )
+        layers = {
+            cast("int", row[0]): cast("str | None", row[1]) for row in self._fetchall()
+        }
+        return [layers.get(page_id) for page_id in page_ids]
+
     def parse_bboxtree(self, json_string: str, **kwargs: object) -> uuid.UUID:
         """Parse bboxtree in thread."""
         callbacks = _note_callbacks(kwargs)

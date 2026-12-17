@@ -16,6 +16,7 @@ from scantpaper.entry_completion import EntryCompletion
 from scantpaper.gobject import property_
 from scantpaper.helpers import icon_button, pack_box
 from scantpaper.i18n import _
+from scantpaper.metadata import SUGGESTION_KEYS, PageText, suggest_metadata
 
 gi.require_version("Gdk", "4.0")
 gi.require_version("Gtk", "4.0")
@@ -112,6 +113,8 @@ class Save(Dialog):
 
     _meta_datetime = None
     _meta_datetime_widget = None
+    _ocr_pending = False
+    _ocr_request_id = 0
 
     @property_(type=object)
     def meta_datetime(self) -> dt.datetime | dt.date | None:
@@ -362,6 +365,24 @@ class Save(Dialog):
     pdf_user_password = GObject.Property(
         type=str, default=None, nick="PDF user password", blurb="PDF user password"
     )
+    page_text_provider = GObject.Property(
+        type=object,
+        default=None,
+        nick="Page text provider",
+        blurb="Callable returning the current page range's text layers",
+    )
+    ocr_language = GObject.Property(
+        type=str,
+        default=None,
+        nick="OCR language",
+        blurb="Tesseract language specification used for date parsing",
+    )
+    metadata_error_callback = GObject.Property(
+        type=object,
+        default=None,
+        nick="Metadata error callback",
+        blurb="Callback for errors raised while suggesting metadata",
+    )
 
     def __init__(self, *args: object, **kwargs: object) -> None:
         """Initialise ."""
@@ -603,6 +624,110 @@ class Save(Dialog):
             )
             hbox.append(getattr(self, f"_meta_{name}_widget"))
             getattr(self, f"_meta_{name}_widget").set_hexpand(True)
+
+        self._suggest_button = Gtk.Button(label=_("Suggest from OCR"))
+        self._suggest_button.set_tooltip_text(
+            _("Fill the metadata fields from the selected pages' OCR text")
+        )
+        self._suggest_button.connect("clicked", self._suggest_from_ocr_clicked)
+        self._suggest_button.set_sensitive(self.page_text_provider is not None)
+        grid.attach(self._suggest_button, 0, row, 2, 1)
+        self.connect("notify::visible", self._ocr_visibility_changed)
+
+    def _set_metadata_without_suggestion(self, name: str, value: str) -> None:
+        """Set a metadata field without adding the value to its suggestions."""
+        setattr(self, f"_meta_{name}", value)
+        getattr(self, f"_meta_{name}_widget").set_text(value)
+
+    def _suggest_from_ocr_clicked(self, _button: Gtk.Button) -> None:
+        """Request the page text and fill the metadata fields from it."""
+        provider = self.page_text_provider
+        if provider is None or self._ocr_pending:
+            return
+        self._ocr_pending = True
+        self._suggest_button.set_sensitive(False)
+        self._ocr_request_id += 1
+        request_id = self._ocr_request_id
+
+        def _finish() -> None:
+            self._ocr_pending = False
+            self._suggest_button.set_sensitive(True)
+
+        def _finished(layers: list[str | None]) -> None:
+            # Hiding the dialog advances the id, so a late result is discarded.
+            if request_id != self._ocr_request_id:
+                return
+            _finish()
+            self._apply_ocr_suggestions(layers)
+
+        def _error(*args: object) -> None:
+            if request_id != self._ocr_request_id:
+                return
+            _finish()
+            if self.metadata_error_callback is not None:
+                self.metadata_error_callback(*args)
+
+        provider(
+            self.page_range,
+            finished_callback=_finished,
+            error_callback=_error,
+        )
+
+    def _apply_ocr_suggestions(self, layers: list[str | None]) -> None:
+        """Apply the extraction result to the metadata widgets."""
+        pages = [
+            PageText(
+                text_layer=layer,
+                is_first=index == 0,
+                is_last=index == len(layers) - 1,
+            )
+            for index, layer in enumerate(layers)
+        ]
+        suggestions = suggest_metadata(
+            pages,
+            language=self.ocr_language,
+            suggestions={
+                "title-suggestions": self.meta_title_suggestions,
+                "author-suggestions": self.meta_author_suggestions,
+                "subject-suggestions": self.meta_subject_suggestions,
+                "keywords-suggestions": self.meta_keywords_suggestions,
+            },
+        )
+        if not suggestions.has_ocr_text:
+            self._show_no_ocr_message()
+            return
+        for name in SUGGESTION_KEYS:
+            value = getattr(suggestions, name)
+            if value:
+                self._set_metadata_without_suggestion(name, value)
+        if suggestions.date is not None:
+            self._meta_specify_widget.set_active(True)
+            self.meta_datetime = suggestions.date
+            self._meta_datetime_widget.get_buffer().set_text(
+                suggestions.date.isoformat(), -1
+            )
+
+    def _show_no_ocr_message(self) -> None:
+        """Tell the user that the selected pages have no OCR text."""
+        dialog = Gtk.MessageDialog(
+            transient_for=self,
+            modal=True,
+            destroy_with_parent=True,
+            message_type=Gtk.MessageType.INFO,
+            buttons=Gtk.ButtonsType.CLOSE,
+            text=_("No OCR text was found in the selected pages."),
+        )
+        dialog.connect("response", lambda widget, _response: widget.destroy())
+        dialog.present()
+
+    def _ocr_visibility_changed(
+        self, _dialog: Gtk.Widget, _param: GObject.ParamSpec
+    ) -> None:
+        """Invalidate a pending request when the dialog is hidden."""
+        if not self.get_visible():
+            self._ocr_request_id += 1
+            self._ocr_pending = False
+            self._suggest_button.set_sensitive(True)
 
     def _on_toggle_include_time(self, *, newval: bool) -> None:
         if hasattr(self, "_meta_box_widget"):

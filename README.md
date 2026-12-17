@@ -228,7 +228,15 @@ next time scantpaper starts.
   Title, Author, Subject, and Keywords fields offer autocompletion, suggesting
   values from imported documents and values you have entered before. The rest
   of the best match is filled in and selected as you type; Enter or leaving the
-  field keeps it, Escape removes it, and typing replaces it. When saving
+  field keeps it, Escape removes it, and typing replaces it. The **Suggest from
+  OCR** button fills the metadata fields from the OCR text layer already present
+  on the pages in the current page range. It never runs OCR. Each field with a
+  found value is replaced, including a value loaded from the configuration or
+  from imported document metadata; a field with no candidate keeps its current
+  value. A found date switches the date control to **Specify** so it is
+  visible. When no page in range has OCR text, nothing changes and a message
+  says so. Suggested values are not added to the autocompletion history until
+  the document is saved. When saving
   as PDF, the progress bar tracks each page as it is written and reports the PDF
   conversion step. Imported images are stored in a compact format (JPEG for
   scanned pages, the original bytes for imported JPEG/PNG files, lossless PNG
@@ -930,6 +938,7 @@ instructions.
 - libtiff-tools
 - ocrmypdf
 - poppler-utils
+- python3-dateparser
 - python3-gi
 - python3-gi-cairo
 - python3-iso639

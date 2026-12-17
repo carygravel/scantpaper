@@ -1029,6 +1029,9 @@ class ToolsMenuMixins:
             downsample=self.settings["downsample"],
             pdf_compression=self.settings["pdf compression"],
             can_encrypt_pdf="qpdf" in self._dependencies,
+            page_text_provider=self.slist.get_page_text_layers,
+            ocr_language=self.settings["ocr language"],
+            metadata_error_callback=self._error_callback,
         )
 
         # Frame for page range

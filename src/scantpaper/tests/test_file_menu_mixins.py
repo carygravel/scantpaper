@@ -78,6 +78,9 @@ class MockSlist:
     def save_session(self, filename: object, version: object) -> None:
         """Mock save_session."""
 
+    def get_page_text_layers(self, *_args: object, **_kwargs: object) -> None:
+        """Mock get_page_text_layers."""
+
 
 class MockView:
     """A mock view class."""
@@ -274,6 +277,7 @@ class TestFileMenuMixins:
             "keywords-suggestions": [],
             "image type": "pdf",
             "user_defined_tools": ["tool"],
+            "ocr language": None,
         }
         app._dependencies = {
             "pdfunite": True,
@@ -895,6 +899,15 @@ class TestFileMenuMixins:
 
         mock_save_dialog.assert_called_once()
         assert app._windowi == mock_dialog
+        assert (
+            mock_save_dialog.call_args.kwargs["page_text_provider"]
+            == app.slist.get_page_text_layers
+        )
+        assert mock_save_dialog.call_args.kwargs["ocr_language"] is None
+        assert (
+            mock_save_dialog.call_args.kwargs["metadata_error_callback"]
+            is app._error_callback
+        )
         mock_dialog.add_page_range.assert_called_once()
         mock_dialog.add_image_type.assert_called_once()
         mock_dialog.add_actions.assert_called_once()

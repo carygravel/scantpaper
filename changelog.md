@@ -1,3 +1,17 @@
+## 4.3.0 (unreleased)
+
+* The save dialog, including the email flow, now has a **Suggest from OCR**
+  button that fills the title, author, subject, keywords and date fields from
+  the OCR text layer already present on the pages in the current page range.
+  It never runs OCR or changes pages, images or undo history. Each field with a
+  candidate is replaced, including a value loaded from the configuration or
+  imported metadata, while a field with no candidate keeps its value. A found
+  date switches the date control to **Specify**, and when no page in range has
+  OCR text the fields are left unchanged and the user is told so. Suggested
+  values join the autocompletion history only when the document is saved. This
+  adds the `dateparser` runtime dependency (`python3-dateparser`).
+
+
 ## 4.2.0 (2026-12-19)
 
 * Dragging a page in the thumbnail panel now moves the page you grabbed, even
