@@ -1145,6 +1145,43 @@ for the site-packages directory of the interpreter that runs scantpaper; on
 Leap 16 it is `/usr/lib/python3.13/site-packages`. The command deletes only
 empty directories, so the current release's metadata is left alone.
 
+#### Arch Linux, Manjaro and EndeavourOS
+
+Install from the AUR with an AUR helper such as `yay` or `paru`:
+
+```sh
+yay -S scantpaper
+```
+
+On Manjaro use `pamac build scantpaper`, or run `paru -S scantpaper` on any
+of the three distributions. The package builds the release tag, so it installs
+the same desktop entry, AppStream metadata, icons, man page and approved
+translations as the other distribution packages.
+
+For scanners that need the `snap()` fix, notably Epson `epsonscan2`, install
+the companion package:
+
+```sh
+yay -S python-sane-snap
+```
+
+It provides `python-sane` and replaces the distribution package. Without it,
+the unpatched `python-sane` is used and affected scanners fail after
+`sane_start()`.
+
+The AUR `python-iso639` package is an unrelated, unmaintained 0.4.5 library
+that installs the same `iso639` module. scantpaper needs
+`python-python-iso639`; remove the old package if it is installed:
+
+```sh
+sudo pacman -R python-iso639
+```
+
+On Manjaro `stable`, an AUR dependency can lag a version floor until the next
+branch sync; the only floor is `ocrmypdf>=16.10.0`. Wait for the sync or build
+the dependency from the AUR. Maintainer and AUR publication notes are in the
+[packaging/arch README](packaging/arch/README.md).
+
 #### From a wheel file
 
 Download `.whl` from [Github](https://github.com/carygravel/scantpaper/releases/).

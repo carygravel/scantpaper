@@ -1,0 +1,110 @@
+# Maintainer: Jeffrey Ratcliffe <jffry@posteo.net>
+
+pkgname=scantpaper
+pkgver=4.1.1
+pkgrel=1
+pkgdesc='GUI to produce PDFs or DjVus from scanned documents'
+arch=('any')
+url='https://github.com/carygravel/scantpaper'
+license=('GPL-3.0-only')
+depends=(
+    'python'
+    'python-sane'
+    'python-tesserocr'
+    'ocrmypdf>=16.10.0'
+    'img2pdf'
+    'python-pikepdf'
+    'python-python-iso639'
+    'python-gobject'
+    'python-cairo'
+    'python-pillow'
+    'python-typing_extensions'
+    'tesseract'
+    'ghostscript'
+    'qpdf'
+    'unpaper'
+    'sane'
+    'libtiff'
+    'poppler'
+    'imagemagick'
+    'djvulibre'
+    'xdg-utils'
+    'file'
+    'gtk4'
+    'gobject-introspection'
+    'librsvg'
+)
+makedepends=(
+    'git'
+    'python-build'
+    'python-installer'
+    'python-setuptools'
+    'python-wheel'
+    'python-polib'
+    'appstream'
+    'gettext'
+    'help2man'
+)
+source=("git+https://github.com/carygravel/scantpaper.git#tag=v$pkgver")
+sha256sums=('SKIP')
+
+build() {
+    cd "$srcdir/$pkgname"
+
+    # Build from an exported tree. The source is a git checkout, and an
+    # ambient setuptools-scm plugin (installed with another AUR package's
+    # build dependencies) otherwise treats every tracked file as package data
+    # and ships the test suite the package does not depend on.
+    rm -rf export
+    git archive --prefix=export/ HEAD | tar -x
+    cd export
+
+    python -m build --wheel --no-isolation --outdir dist
+
+    # Generate the template and gettext message catalogs.
+    PYTHONPATH=src python dev/generate_pot.py
+    python dev/compile_mo.py \
+        --src po \
+        --out locale \
+        --domain scantpaper \
+        --approvals po/approvals \
+        --pot po/scantpaper/scantpaper.pot \
+        --report translation-report.json
+
+    # Join the approved catalogs into the installed metadata.
+    python dev/join_metadata.py \
+        --mo locale \
+        --out-dir generated
+}
+
+package() {
+    cd "$srcdir/$pkgname/export"
+
+    python -m installer --destdir="$pkgdir" dist/*.whl
+
+    install -d "$pkgdir/usr/share/locale"
+    cp -a locale/. "$pkgdir/usr/share/locale/"
+
+    install -Dm644 generated/org.scantpaper.desktop \
+        "$pkgdir/usr/share/applications/org.scantpaper.desktop"
+    install -Dm644 generated/org.scantpaper.desktop.metainfo.xml \
+        "$pkgdir/usr/share/metainfo/org.scantpaper.desktop.metainfo.xml"
+
+    install -d "$pkgdir/usr/share/icons"
+    cp -a src/scantpaper/icons/. "$pkgdir/usr/share/icons/"
+
+    install -Dm644 README.md \
+        "$pkgdir/usr/share/doc/$pkgname/README.md"
+
+    install -d "$pkgdir/usr/share/man/man1"
+    help2man \
+        --no-info \
+        --name='a GUI to produce PDFs or DjVus from scanned documents' \
+        --version-string="$pkgver" \
+        --output="$pkgdir/usr/share/man/man1/scantpaper.1" \
+        'PYTHONPATH=src python -m scantpaper.app'
+    sed -i \
+        -e 's/APP.PY/SCANTPAPER/' \
+        -e 's/app.py/scantpaper/' \
+        "$pkgdir/usr/share/man/man1/scantpaper.1"
+}

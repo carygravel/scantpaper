@@ -1,0 +1,223 @@
+name: Build Arch packages
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        description: "Git revision to build (default: github.sha)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    container:
+      image: archlinux:latest
+
+    steps:
+      - name: Install build prerequisites
+        run: |
+          pacman -Syu --noconfirm
+          pacman -S --noconfirm --needed \
+            base-devel \
+            appstream \
+            cython \
+            desktop-file-utils \
+            djvulibre \
+            file \
+            gettext \
+            ghostscript \
+            git \
+            gobject-introspection \
+            gtk4 \
+            help2man \
+            imagemagick \
+            img2pdf \
+            leptonica \
+            libtiff \
+            librsvg \
+            namcap \
+            pngquant \
+            poppler \
+            python \
+            python-build \
+            python-cairo \
+            python-defusedxml \
+            python-deprecation \
+            python-fonttools \
+            python-gobject \
+            python-hatch-vcs \
+            python-importlib_resources \
+            python-installer \
+            python-numpy \
+            python-packaging \
+            python-pdfminer \
+            python-pikepdf \
+            python-pillow \
+            python-pluggy \
+            python-polib \
+            python-pydantic \
+            python-pytest \
+            python-reportlab \
+            python-rich \
+            python-sane \
+            python-setuptools \
+            python-tqdm \
+            python-typing_extensions \
+            python-uharfbuzz \
+            python-wheel \
+            qpdf \
+            sane \
+            tesseract \
+            tesseract-data-eng \
+            tesseract-data-osd \
+            unpaper \
+            xdg-utils
+
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          ref: ${{ inputs.source_ref || github.sha }}
+
+      # The job container runs as a different user from the workspace owner,
+      # so git refuses to read the checkout unless it is marked safe.
+      - name: Trust the checkout
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: Create a non-root builder
+        run: |
+          # makepkg refuses to run as root and writes src/, pkg/ and the
+          # package beside the PKGBUILD, so build from a copy owned by the
+          # builder.
+          useradd -m -s /bin/bash builder
+          install -d -o builder -g builder /home/builder/aur
+          install -d -o builder -g builder /home/builder/arch
+
+      - name: Build and install the AUR dependencies
+        run: |
+          # The AUR packages are built from their AUR repositories, newest
+          # state first. ocrmypdf needs python-fpdf2, so install fpdf2 first.
+          as_builder() {
+            runuser -u builder -- env HOME=/home/builder "$@"
+          }
+          packages=(
+            python-python-iso639
+            python-tesserocr
+            python-fpdf2
+            ocrmypdf
+          )
+          for package in "${packages[@]}"; do
+            as_builder git clone "https://aur.archlinux.org/${package}.git" \
+              "/home/builder/aur/${package}"
+            as_builder makepkg --noconfirm --nodeps \
+              --dir "/home/builder/aur/${package}"
+            for built in "/home/builder/aur/${package}"/*.pkg.tar.zst; do
+              case "${built}" in
+                *-debug-*) continue ;;
+              esac
+              pacman -U --noconfirm "${built}"
+            done
+          done
+
+      - name: Build the committed Arch recipes
+        run: |
+          cp -a packaging/arch/scantpaper /home/builder/arch/
+          cp -a packaging/arch/python-sane-snap /home/builder/arch/
+          chown -R builder:builder /home/builder/arch
+          for package in python-sane-snap scantpaper; do
+            runuser -u builder -- env HOME=/home/builder \
+              makepkg --noconfirm --nodeps \
+              --dir "/home/builder/arch/${package}"
+          done
+
+      - name: Remove the container documentation exclusions
+        run: |
+          # The archlinux image's pacman.conf strips help, locale, man and
+          # doc files. Remove only those rules so the install check sees the
+          # payload the package really ships.
+          grep -v -E \
+            '^NoExtract.*usr/share/(help|gtk-doc|locale|man|X11|i18n|vim)' \
+            /etc/pacman.conf > /tmp/pacman-payload.conf
+
+      - name: Verify scantpaper with the distribution python-sane
+        run: |
+          package=$(find /home/builder/arch/scantpaper -maxdepth 1 \
+            -name 'scantpaper-[0-9]*.pkg.tar.zst' \
+            ! -name '*-debug-*' -print -quit)
+          pacman --config /tmp/pacman-payload.conf -U --noconfirm "${package}"
+
+          installed=$(scantpaper --version)
+          expected="scantpaper $(sed -n 's/^pkgver=//p' \
+            /home/builder/arch/scantpaper/PKGBUILD)"
+          echo "${installed}"
+          if [ "${installed}" != "${expected}" ]; then
+            echo "::error::installed version '${installed}' does not match" \
+              "'${expected}'"
+            exit 1
+          fi
+
+          pacman -Q python-sane
+          python - <<'PY'
+          import ocrmypdf
+          import pikepdf
+          import sane
+          import tesserocr
+
+          print("imports ok", sane.__version__)
+          PY
+
+      - name: Verify the patched python-sane companion
+        run: |
+          # Replacing the distribution package is the user-visible action of
+          # the companion, so exercise it after the unpatched-package check.
+          package=$(find /home/builder/arch/python-sane-snap -maxdepth 1 \
+            -name 'python-sane-snap-[0-9]*.pkg.tar.zst' \
+            ! -name '*-debug-*' -print -quit)
+          pacman -Rdd --noconfirm python-sane
+          pacman --config /tmp/pacman-payload.conf -U --noconfirm "${package}"
+
+          # pacman -Q also matches a package through provides, so test the
+          # exact package name instead.
+          ! pacman -Qq | grep -qx python-sane
+          pacman -Q python-sane-snap
+          pacman -T python-sane
+          scantpaper --version
+          python - <<'PY'
+          import sane
+
+          print("patched sane ok", sane.__version__)
+          PY
+
+      - name: Verify the installed payload
+        run: |
+          test -f /usr/share/applications/org.scantpaper.desktop
+          test -f /usr/share/metainfo/org.scantpaper.desktop.metainfo.xml
+          test -f /usr/share/doc/scantpaper/README.md
+          test -f /usr/share/man/man1/scantpaper.1.gz
+          test -f /usr/share/locale/de/LC_MESSAGES/scantpaper.mo
+          test -f /usr/share/icons/hicolor/scalable/apps/scantpaper.svg
+          test ! -e /usr/share/doc/scantpaper/documentation.html
+
+          desktop-file-validate \
+            /usr/share/applications/org.scantpaper.desktop
+          appstreamcli validate --no-net \
+            /usr/share/metainfo/org.scantpaper.desktop.metainfo.xml
+
+      - name: Run namcap
+        run: |
+          for package in \
+            /home/builder/arch/scantpaper/scantpaper-*.pkg.tar.zst \
+            /home/builder/arch/python-sane-snap/python-sane-snap-*.pkg.tar.zst
+          do
+            case "${package}" in
+              *-debug-*) continue ;;
+            esac
+            namcap "${package}"
+          done

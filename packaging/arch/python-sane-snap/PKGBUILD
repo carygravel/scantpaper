@@ -1,0 +1,45 @@
+# Maintainer: Jeffrey Ratcliffe <jffry@posteo.net>
+#
+# Rebuilds python-sane with the snap() cached-parameters fix (PR 109) for
+# backends such as Epson epsonscan2. The package provides python-sane so it
+# satisfies scantpaper's dependency in place of the distribution package.
+
+pkgname=python-sane-snap
+pkgver=2.9.2
+pkgrel=1
+pkgdesc='Python interface to SANE scanners with the snap() cached-parameters fix'
+arch=('x86_64')
+url='https://github.com/python-pillow/Sane'
+license=('MIT')
+depends=('sane' 'python' 'python-pillow' 'python-numpy')
+makedepends=(
+    'python-build'
+    'python-installer'
+    'python-setuptools'
+    'python-wheel'
+)
+provides=('python-sane')
+conflicts=('python-sane')
+source=(
+    "python_sane-$pkgver.tar.gz::https://files.pythonhosted.org/packages/source/p/python-sane/python_sane-$pkgver.tar.gz"
+    'python-sane-snap-params-cache.patch'
+)
+sha256sums=(
+    '50ab8e0b033cececad26c7231a7254f80ad8fe9ec6b5c25add2493d7e2a07bbe'
+    'c40ed765a71af39876393ea9fb330b1a791de2bdec90b4183ae0b7932b47f223'
+)
+
+build() {
+    cd "$srcdir/python_sane-$pkgver"
+
+    patch -Np1 -i "$srcdir/python-sane-snap-params-cache.patch"
+    python -m build --wheel --no-isolation --outdir dist
+}
+
+package() {
+    cd "$srcdir/python_sane-$pkgver"
+
+    python -m installer --destdir="$pkgdir" dist/*.whl
+    install -Dm644 COPYING \
+        "$pkgdir/usr/share/licenses/$pkgname/COPYING"
+}
