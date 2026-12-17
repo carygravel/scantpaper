@@ -105,7 +105,7 @@
    defaults to `github.sha`; setting it makes the renderer read the version,
    source and commit date from the selected tag instead of `main`. The run is
    a branch run, so its artifacts are not attached automatically; download
-   each target's archive (`fedora-43`, `fedora-44`,
+   each target's archive (`fedora-43`, `fedora-44`, `fedora-45`,
    `opensuse-leap-16.0` and `opensuse-tumbleweed`) and replace the
    corresponding archive on the release. Replace the Debian `.deb` on its
    own. The release body is static and needs no edit.

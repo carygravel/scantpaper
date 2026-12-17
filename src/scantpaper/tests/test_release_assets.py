@@ -70,6 +70,7 @@ def test_release_body_names_every_target() -> None:
     for target in (
         "fedora-43",
         "fedora-44",
+        "fedora-45",
         "opensuse-leap-16.0",
         "opensuse-tumbleweed",
     ):
@@ -94,6 +95,7 @@ def test_docs_describe_the_archive_workflow() -> None:
     readme = README.read_text(encoding="utf-8")
 
     assert "tar -xf scantpaper-*-fedora-43.tar.gz" in readme
+    assert "fedora-45" in readme
     assert "tar -xf scantpaper-*-opensuse-leap-16.0.tar.gz" in readme
     assert "tar -xf scantpaper-*-opensuse-tumbleweed.tar.gz" in readme
     assert "the ones with the `.lp160.1` release" not in readme

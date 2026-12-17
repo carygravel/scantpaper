@@ -210,6 +210,7 @@ def test_archive_layout_and_checksums(tmp_path: Path) -> None:
     [
         ("fedora-43", "sudo dnf install ./*.rpm"),
         ("fedora-44", "sudo dnf install ./*.rpm"),
+        ("fedora-45", "sudo dnf install ./*.rpm"),
         (
             "opensuse-leap-16.0",
             "sudo zypper install --allow-unsigned-rpm ./*.rpm",

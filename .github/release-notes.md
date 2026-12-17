@@ -4,8 +4,8 @@ RPM packages are grouped into one archive per distribution target.
 Download the archive for your system, extract it, and install all of its
 RPMs in one transaction.
 
-Fedora 43 or 44 uses the `fedora-43` or `fedora-44` archive (set
-`FEDORA` to your release):
+Fedora 43, 44 or 45 uses the matching `fedora-43`, `fedora-44` or
+`fedora-45` archive (set `FEDORA` to your release):
 
 ```sh
 FEDORA=43
