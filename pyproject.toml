@@ -2,6 +2,7 @@
 name = "scantpaper"
 version = "4.2.0"
 dependencies = [
+  "dateparser",
   "img2pdf",
   "ocrmypdf>=16.10.0",
   "pikepdf",

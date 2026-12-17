@@ -466,7 +466,7 @@ jobs:
       - name: Verify the installed application runs
         run: |
           scantpaper --version
-          python3 -c 'import sane, tesserocr, iso639, img2pdf, ocrmypdf; print("imports ok")'
+          python3 -c 'import sane, tesserocr, iso639, img2pdf, ocrmypdf, dateparser; print("imports ok")'
           jbig2 --version 2>&1
 
       # A stale, empty dist-info directory left by an earlier openSUSE

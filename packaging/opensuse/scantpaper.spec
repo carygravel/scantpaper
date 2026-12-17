@@ -46,6 +46,7 @@ BuildRequires:  python3-sane
 BuildRequires:  python3-python-iso639
 BuildRequires:  python3-Pillow
 BuildRequires:  python3-pikepdf
+BuildRequires:  python3-dateparser
 # Imported by the GTK4 code; help2man imports the application at build time.
 BuildRequires:  python3-typing_extensions
 %else
@@ -59,6 +60,7 @@ BuildRequires:  python313-sane
 BuildRequires:  python313-python-iso639
 BuildRequires:  python313-Pillow
 BuildRequires:  python313-pikepdf
+BuildRequires:  python313-dateparser
 BuildRequires:  python313-typing_extensions
 %endif
 
@@ -98,6 +100,7 @@ Requires:  python3-Pillow
 Requires:  python3-pycairo
 Requires:  python3-gobject
 Requires:  python3-typing_extensions
+Requires:  python3-dateparser
 %else
 Requires:  python313-img2pdf
 Requires:  python313-ocrmypdf
@@ -109,6 +112,7 @@ Requires:  python313-Pillow
 Requires:  python313-pycairo
 Requires:  python313-gobject
 Requires:  python313-typing_extensions
+Requires:  python313-dateparser
 %endif
 
 # The tools invoked via subprocess (convert, tiffcp, pdfunite, rsvg-convert,

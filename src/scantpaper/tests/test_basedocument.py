@@ -468,6 +468,76 @@ def test_get_page_index_errors() -> None:
     error_callback.assert_called_with(None, "Get page", "No pages selected")
 
 
+def test_get_page_text_layers_all_range() -> None:
+    """The all range requests every page's text layer in order."""
+    slist = Document()
+    for number, page_id in enumerate([101, 102, 103], start=1):
+        slist.add_page(number, None, page_id)
+    finished_callback = MagicMock()
+    error_callback = MagicMock()
+    sent: dict[str, object] = {}
+
+    def mock_send(process: str, *args: object, **kwargs: object) -> MagicMock:
+        sent["process"] = process
+        sent["args"] = args
+        sent["kwargs"] = kwargs
+        response = MagicMock()
+        response.info = ["first", None, "third"]
+        cast("Callable[..., object]", kwargs["finished_callback"])(response)
+        return MagicMock()
+
+    slist.thread.send = mock_send
+    slist.get_page_text_layers("all", finished_callback, error_callback)
+
+    assert sent["process"] == "get_text_layers"
+    sent_args = cast("tuple[object, ...]", sent["args"])
+    assert sent_args[0] == {"page_ids": [101, 102, 103]}
+    assert cast("dict[str, object]", sent["kwargs"])["error_callback"] is error_callback
+    finished_callback.assert_called_once_with(["first", None, "third"])
+    error_callback.assert_not_called()
+
+
+def test_get_page_text_layers_selected_range() -> None:
+    """The selected range requests only the selected pages."""
+    slist = Document()
+    for number, page_id in enumerate([101, 102, 103], start=1):
+        slist.add_page(number, None, page_id)
+    slist.select([0, 2])
+    finished_callback = MagicMock()
+    error_callback = MagicMock()
+    send = MagicMock()
+    slist.thread.send = send
+
+    slist.get_page_text_layers("selected", finished_callback, error_callback)
+
+    send.assert_called_once()
+    process, request = send.call_args.args
+    assert process == "get_text_layers"
+    assert request == {"page_ids": [101, 103]}
+    assert send.call_args.kwargs["error_callback"] is error_callback
+
+
+def test_get_page_text_layers_reports_empty_ranges() -> None:
+    """No pages to process or select reports through the error callback."""
+    slist = Document()
+    finished_callback = MagicMock()
+    error_callback = MagicMock()
+    send = MagicMock()
+    slist.thread.send = send
+
+    slist.get_page_text_layers("all", finished_callback, error_callback)
+    error_callback.assert_called_with(None, "Get page", "No pages to process")
+
+    slist.add_page(1, None, 101)
+    slist.get_selection().unselect_all()
+    slist.get_page_text_layers("selected", finished_callback, error_callback)
+    error_callback.assert_called_with(None, "Get page", "No pages selected")
+    assert not any(
+        call.args and call.args[0] == "get_text_layers" for call in send.call_args_list
+    )
+    finished_callback.assert_not_called()
+
+
 def test_on_row_changed_sorting() -> None:
     """Test _on_row_changed triggers renumbering and maintains selection."""
     slist = Document()

@@ -4,12 +4,13 @@ from __future__ import annotations
 
 import datetime as dt
 import warnings
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 from unittest.mock import MagicMock
 
 import gi
 
 from scantpaper.dialog.save import Save, filter_table, pdf_compression_algs
+from scantpaper.metadata import MetadataSuggestions, PageText
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -20,6 +21,23 @@ gi.require_version("Gtk", "4.0")
 from gi.repository import Gdk, GLib, Gtk  # noqa: E402
 
 _LOCAL_TZ = dt.datetime.now().astimezone().tzinfo
+
+
+def _provider_capture(
+    captured: dict[str, object],
+) -> Callable[..., None]:
+    """Return a page-text provider that records its callbacks."""
+
+    def provider(
+        page_range: str,
+        finished_callback: Callable[[list[str | None]], None],
+        error_callback: Callable[..., None],
+    ) -> None:
+        captured["page_range"] = page_range
+        captured["finished"] = finished_callback
+        captured["error"] = error_callback
+
+    return provider
 
 
 def _pump_until(predicate: Callable[[], bool], iterations: int = 2000) -> bool:
@@ -677,3 +695,226 @@ def test_meta_datetime_when_initial_is_none() -> None:
 
     dialog.include_time = False
     assert dialog.meta_datetime == dt.date(2026, 5, 8)
+
+
+def test_suggest_from_ocr_button_is_present() -> None:
+    """The metadata frame offers the suggestion button."""
+    dialog = Save()
+    assert isinstance(dialog._suggest_button, Gtk.Button)
+    assert dialog._suggest_button.get_label() == "Suggest from OCR"
+    assert dialog._suggest_button.get_tooltip_text()
+    assert not dialog._suggest_button.get_sensitive()
+
+
+def test_suggest_from_ocr_fills_all_fields_without_changing_history(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """Every candidate replaces the field and stays out of completion history."""
+    suggestions = MetadataSuggestions(
+        title="New Title",
+        author="Jane Doe",
+        subject="Annual Budget",
+        keywords="invoice, payment",
+        date=dt.date(2024, 3, 31),
+        has_ocr_text=True,
+    )
+    mock_suggest = mocker.patch(
+        "scantpaper.dialog.save.suggest_metadata", return_value=suggestions
+    )
+    captured: dict[str, object] = {}
+    dialog = Save(
+        meta_title="Old Title",
+        meta_author="Old Author",
+        meta_subject="Old Subject",
+        meta_keywords="Old Keywords",
+        meta_title_suggestions=["Old Title"],
+        page_text_provider=_provider_capture(captured),
+        ocr_language="deu",
+    )
+    dialog.present()
+
+    dialog._suggest_button.emit("clicked")
+    assert captured["page_range"] == "selected"
+    cast("Callable[[list[str | None]], None]", captured["finished"])(["layer"])
+
+    assert dialog.meta_title == "New Title"
+    assert dialog.meta_author == "Jane Doe"
+    assert dialog.meta_subject == "Annual Budget"
+    assert dialog.meta_keywords == "invoice, payment"
+    assert dialog.meta_title_suggestions == ["Old Title"]
+    assert dialog._meta_specify_widget.get_active()
+    assert dialog.meta_datetime == dt.date(2024, 3, 31)
+    assert dialog._meta_datetime_widget.get_text() == "2024-03-31"
+    assert dialog._suggest_button.get_sensitive()
+    assert mock_suggest.call_args.kwargs["language"] == "deu"
+    assert mock_suggest.call_args.args[0] == [
+        PageText(text_layer="layer", is_first=True, is_last=True)
+    ]
+
+
+def test_suggest_from_ocr_leaves_missing_candidates_unchanged(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """A field without a candidate keeps its existing value."""
+    mocker.patch(
+        "scantpaper.dialog.save.suggest_metadata",
+        return_value=MetadataSuggestions(title="New", has_ocr_text=True),
+    )
+    captured: dict[str, object] = {}
+    dialog = Save(
+        meta_title="Old",
+        meta_author="Old Author",
+        meta_subject="Old Subject",
+        meta_keywords="Old Keywords",
+        page_text_provider=_provider_capture(captured),
+    )
+    dialog.present()
+    dialog._suggest_button.emit("clicked")
+    cast("Callable[[list[str | None]], None]", captured["finished"])(["layer"])
+
+    assert dialog.meta_title == "New"
+    assert dialog.meta_author == "Old Author"
+    assert dialog.meta_subject == "Old Subject"
+    assert dialog.meta_keywords == "Old Keywords"
+    assert not dialog._meta_specify_widget.get_active()
+
+
+def test_suggest_from_ocr_reports_no_ocr_text(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """No OCR text leaves the fields unchanged and tells the user."""
+    mocker.patch(
+        "scantpaper.dialog.save.suggest_metadata",
+        return_value=MetadataSuggestions(),
+    )
+    mock_message = mocker.patch("scantpaper.dialog.save.Gtk.MessageDialog")
+    captured: dict[str, object] = {}
+    dialog = Save(
+        meta_title="Old",
+        page_text_provider=_provider_capture(captured),
+    )
+    dialog.present()
+    dialog._suggest_button.emit("clicked")
+    cast("Callable[[list[str | None]], None]", captured["finished"])(["   "])
+
+    assert dialog.meta_title == "Old"
+    mock_message.assert_called_once()
+    assert (
+        mock_message.call_args.kwargs["text"]
+        == "No OCR text was found in the selected pages."
+    )
+    mock_message.return_value.present.assert_called_once()
+    assert dialog._suggest_button.get_sensitive()
+
+
+def test_suggest_from_ocr_uses_current_page_range(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """The provider receives the dialog's current page range."""
+    mocker.patch(
+        "scantpaper.dialog.save.suggest_metadata",
+        return_value=MetadataSuggestions(title="New", has_ocr_text=True),
+    )
+    captured: dict[str, object] = {}
+    dialog = Save(page_text_provider=_provider_capture(captured))
+    dialog.page_range = "all"
+    dialog.present()
+
+    dialog._suggest_button.emit("clicked")
+
+    assert captured["page_range"] == "all"
+
+
+def test_suggest_from_ocr_ignores_a_second_click_while_pending() -> None:
+    """The button is disabled and further clicks do nothing until it returns."""
+    captured: dict[str, object] = {}
+
+    def provider(
+        page_range: str,
+        finished_callback: Callable[[list[str | None]], None],
+        error_callback: Callable[..., None],
+    ) -> None:
+        captured["range"] = page_range
+        captured["finished"] = finished_callback
+        captured["error"] = error_callback
+
+    dialog = Save(page_text_provider=provider)
+    dialog.present()
+
+    dialog._suggest_button.emit("clicked")
+    assert not dialog._suggest_button.get_sensitive()
+    dialog._suggest_button.emit("clicked")
+    assert captured["range"] == "selected"
+
+
+def test_suggest_from_ocr_ignores_a_result_after_hiding(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """A result that arrives after the dialog is hidden is discarded."""
+    mock_suggest = mocker.patch("scantpaper.dialog.save.suggest_metadata")
+    error_callback = MagicMock()
+    captured: dict[str, object] = {}
+    dialog = Save(
+        meta_title="Old",
+        page_text_provider=_provider_capture(captured),
+        metadata_error_callback=error_callback,
+    )
+    dialog.present()
+    dialog._suggest_button.emit("clicked")
+    dialog.hide()
+    dialog.hide()
+
+    cast("Callable[[list[str | None]], None]", captured["finished"])(["layer"])
+    cast("Callable[..., None]", captured["error"])(None, "Get page", "No pages")
+
+    assert dialog.meta_title == "Old"
+    mock_suggest.assert_not_called()
+    error_callback.assert_not_called()
+    assert dialog._suggest_button.get_sensitive()
+
+
+def test_suggest_from_ocr_reports_page_range_errors() -> None:
+    """A page-range error is forwarded and re-enables the button."""
+    error_callback = MagicMock()
+    captured: dict[str, object] = {}
+    dialog = Save(
+        page_text_provider=_provider_capture(captured),
+        metadata_error_callback=error_callback,
+    )
+    dialog.present()
+
+    dialog._suggest_button.emit("clicked")
+    cast("Callable[..., None]", captured["error"])(
+        None, "Get page", "No pages selected"
+    )
+
+    error_callback.assert_called_once_with(None, "Get page", "No pages selected")
+    assert dialog._suggest_button.get_sensitive()
+
+
+def test_suggest_from_ocr_without_an_error_callback_is_silent() -> None:
+    """A page-range error without an app callback does not raise."""
+    captured: dict[str, object] = {}
+    dialog = Save(page_text_provider=_provider_capture(captured))
+    dialog.present()
+
+    dialog._suggest_button.emit("clicked")
+    cast("Callable[..., None]", captured["error"])(
+        None, "Get page", "No pages selected"
+    )
+
+    assert dialog._suggest_button.get_sensitive()
+
+
+def test_suggest_from_ocr_extracts_plain_text_layers() -> None:
+    """The dialog passes text layers through the real extraction entry point."""
+    captured: dict[str, object] = {}
+    dialog = Save(page_text_provider=_provider_capture(captured))
+    dialog.present()
+
+    dialog._suggest_button.emit("clicked")
+    cast("Callable[[list[str | None]], None]", captured["finished"])(
+        ["Annual Report\nSome text here"]
+    )
+
+    assert dialog.meta_title == "Annual Report"

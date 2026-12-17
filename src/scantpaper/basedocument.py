@@ -936,6 +936,28 @@ class BaseDocument(SimpleList):
                 error_callback(None, "Get page", _("No pages selected"))
         return index
 
+    def get_page_text_layers(
+        self,
+        page_range: str,
+        finished_callback: Callable[[list[str | None]], None],
+        error_callback: Callable[..., object],
+    ) -> None:
+        """Return the current page range's text layers in page order."""
+        page_indices = self.get_page_index(page_range, error_callback)
+        if not page_indices:
+            return
+        page_ids = [self.data[index][2] for index in page_indices]
+
+        def _finished(response: Response) -> None:
+            finished_callback(cast("list[str | None]", response.info))
+
+        self.thread.send(
+            "get_text_layers",
+            {"page_ids": page_ids},
+            finished_callback=_finished,
+            error_callback=error_callback,
+        )
+
     def _note_callbacks(self, kwargs: dict[str, object], process: str) -> None:
         """Create the mark_saved callback if necessary."""
         # File in which to store the process ID so that it can be killed if necessary

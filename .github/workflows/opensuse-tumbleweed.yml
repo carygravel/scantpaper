@@ -73,7 +73,7 @@ jobs:
           rpm -q scantpaper
           rpm -qa 'python3*-sane'
           scantpaper --version
-          python3 -c 'import sane, tesserocr, iso639, img2pdf, ocrmypdf; print("imports ok")'
+          python3 -c 'import sane, tesserocr, iso639, img2pdf, ocrmypdf, dateparser; print("imports ok")'
 
       - name: List RPMs
         run: |
@@ -186,7 +186,7 @@ jobs:
           rpm -q jbig2enc
           jbig2 --version 2>&1
           scantpaper --version
-          python3 -c 'import sane, tesserocr, iso639, img2pdf, ocrmypdf; print("imports ok")'
+          python3 -c 'import sane, tesserocr, iso639, img2pdf, ocrmypdf, dateparser; print("imports ok")'
 
       # A stale, empty dist-info directory left by an earlier openSUSE
       # upgrade can shadow the current distribution. The application must

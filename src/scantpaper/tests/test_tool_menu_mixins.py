@@ -1359,6 +1359,7 @@ def test_email_dialog(mocker: pytest.MockerFixture, mock_tool_window: object) ->
 
     mock_tool_window.settings = {
         "Page range": "all",
+        "ocr language": "eng",
         "use_time": True,
         "datetime offset": dt.timedelta(0),
         "title": "Title",
@@ -1385,6 +1386,15 @@ def test_email_dialog(mocker: pytest.MockerFixture, mock_tool_window: object) ->
     mock_tool_window.email(None, None)
 
     mock_save_dialog_cls.assert_called()
+    assert (
+        mock_save_dialog_cls.call_args.kwargs["page_text_provider"]
+        == mock_tool_window.slist.get_page_text_layers
+    )
+    assert mock_save_dialog_cls.call_args.kwargs["ocr_language"] == "eng"
+    assert (
+        mock_save_dialog_cls.call_args.kwargs["metadata_error_callback"]
+        is mock_tool_window._error_callback
+    )
 
     _trigger_apply(mock_save_dialog_instance)
 
@@ -1430,6 +1440,7 @@ def test_email_execution_flow(
 
     mock_tool_window.settings = {
         "Page range": "all",
+        "ocr language": "eng",
         "use_time": True,
         "datetime offset": dt.timedelta(0),
         "title": "",
@@ -1503,6 +1514,7 @@ def test_email_default_filename(
 
     mock_tool_window.settings = {
         "Page range": "all",
+        "ocr language": "eng",
         "use_time": True,
         "datetime offset": dt.timedelta(0),
         "title": "",
