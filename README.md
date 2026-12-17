@@ -785,6 +785,37 @@ To diagnose errors, start scantpaper from the command line with logging enabled:
 PYTHONPATH=src python3 -m scantpaper.app --debug
 ```
 
+### Crashes with the Breeze GTK theme
+
+Kubuntu 26.04 and 26.10 ship GTK 4.22 and the Breeze GTK theme. Breeze gives
+the scrollbar and slider negative margins, which GTK reports as
+`GtkGizmo (slider) reported min width/height -2` and can mishandle during a
+redraw, causing a segmentation fault while opening a scanner, scanning, or
+importing pages. See KDE bugs
+[486766](https://bugs.kde.org/show_bug.cgi?id=486766) and
+[524251](https://bugs.kde.org/show_bug.cgi?id=524251).
+
+Until `breeze-gtk` is fixed, start scantpaper with the Adwaita theme:
+
+```sh
+GTK_THEME=Adwaita scantpaper
+```
+
+For a menu launcher, copy `/usr/share/applications/org.scantpaper.desktop`
+to `~/.local/share/applications/` and change its `Exec` line to:
+
+```ini
+Exec=env GTK_THEME=Adwaita scantpaper %f
+```
+
+Alternatively, select Adwaita system-wide under **System Settings → Colors &
+Themes → Application Style → GNOME/GTK Application Style**.
+
+An empty `GTK_THEME` does not select Adwaita: GTK treats an empty value as
+unset and uses the desktop's configured theme (Breeze), so the crash remains.
+Any non-empty value bypasses the desktop theme; use `Adwaita` rather than an
+arbitrary string.
+
 ---
 
 ## Configuration
