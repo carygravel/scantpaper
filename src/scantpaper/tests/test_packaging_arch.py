@@ -1,0 +1,229 @@
+"""Tests for the Arch recipes and their CI workflow."""
+
+from __future__ import annotations
+
+import re
+from pathlib import Path
+from typing import cast
+
+from scantpaper.const import tomllib
+
+REPO_ROOT = Path(__file__).resolve().parents[3]
+ARCH = REPO_ROOT / "packaging" / "arch"
+SCANTPAPER = ARCH / "scantpaper" / "PKGBUILD"
+SANE = ARCH / "python-sane-snap" / "PKGBUILD"
+PATCH = ARCH / "python-sane-snap" / "python-sane-snap-params-cache.patch"
+FEDORA_PATCH = (
+    REPO_ROOT / "packaging" / "fedora" / ("python3-sane-snap-params-cache.patch")
+)
+OPENSUSE_PATCH = (
+    REPO_ROOT / "packaging" / "opensuse" / ("python3-sane-snap-params-cache.patch")
+)
+WORKFLOW = REPO_ROOT / ".github" / "workflows" / "arch.yml"
+README = REPO_ROOT / "README.md"
+ARCH_README = ARCH / "README.md"
+PYPROJECT = REPO_ROOT / "pyproject.toml"
+
+
+def _array(text: str, name: str) -> list[str]:
+    """Return the entries of a multiline PKGBUILD array."""
+    match = re.search(rf"(?ms)^{name}=\(\n(.*?)^\)", text)
+    assert match is not None, name
+    return [
+        line.strip().strip("'\"")
+        for line in match.group(1).splitlines()
+        if line.strip()
+    ]
+
+
+def _scalar(text: str, name: str) -> str:
+    """Return a scalar PKGBUILD assignment."""
+    match = re.search(rf"(?m)^{name}=(.+)$", text)
+    assert match is not None, name
+    value = match.group(1)
+    assert isinstance(value, str)
+    return value.strip().strip("'\"")
+
+
+def _project_version() -> str:
+    """Return ``[project] version`` from pyproject.toml."""
+    parsed = cast(
+        "dict[str, object]",
+        tomllib.loads(PYPROJECT.read_text(encoding="utf-8")),
+    )
+    project = cast("dict[str, object]", parsed["project"])
+    return cast("str", project["version"])
+
+
+def test_arch_recipe_shape() -> None:
+    """Keep the source recipe distribution-native and tag-pinned."""
+    text = SCANTPAPER.read_text(encoding="utf-8")
+
+    assert "pkgname=scantpaper" in text
+    assert _scalar(text, "pkgver") == _project_version()
+    assert _scalar(text, "pkgrel") == "1"
+    assert "arch=('any')" in text
+    assert "license=('GPL-3.0-only')" in text
+    assert 'source=("git+https://github.com/carygravel/scantpaper.git' in text
+    assert "#tag=v$pkgver" in text
+    assert "sha256sums=('SKIP')" in text
+
+
+def test_arch_dependencies_follow_the_distribution_python() -> None:
+    """Use unversioned Arch names and the modern iso639 provider."""
+    text = SCANTPAPER.read_text(encoding="utf-8")
+    deps = _array(text, "depends")
+
+    for name in (
+        "python",
+        "python-sane",
+        "python-tesserocr",
+        "ocrmypdf>=16.10.0",
+        "img2pdf",
+        "python-pikepdf",
+        "python-python-iso639",
+        "python-gobject",
+        "python-cairo",
+        "python-pillow",
+        "python-typing_extensions",
+        "tesseract",
+        "ghostscript",
+        "qpdf",
+        "unpaper",
+        "sane",
+        "libtiff",
+        "poppler",
+        "imagemagick",
+        "djvulibre",
+        "xdg-utils",
+        "file",
+        "gtk4",
+        "gobject-introspection",
+        "librsvg",
+    ):
+        assert name in deps
+    assert "python-iso639" not in deps
+    assert [name for name in deps if re.search(r"[<>=]", name)] == ["ocrmypdf>=16.10.0"]
+    assert all(not re.search(r"python3\d", name) for name in deps)
+
+
+def test_companion_package_provides_python_sane() -> None:
+    """Replace the distribution package while satisfying its name."""
+    text = SANE.read_text(encoding="utf-8")
+
+    assert "pkgname=python-sane-snap" in text
+    assert "provides=('python-sane')" in text
+    assert "conflicts=('python-sane')" in text
+    assert "python-sane-snap-params-cache.patch" in text
+    assert "python_sane-$pkgver.tar.gz" in text
+
+
+def test_patch_copies_are_identical() -> None:
+    """Keep the three packaged copies of the snap() fix in step."""
+    expected = FEDORA_PATCH.read_bytes()
+    assert OPENSUSE_PATCH.read_bytes() == expected
+    assert PATCH.read_bytes() == expected
+
+
+def test_arch_package_installs_the_release_payload() -> None:
+    """Build the wheel and the same extra files as the Fedora package."""
+    text = SCANTPAPER.read_text(encoding="utf-8")
+
+    assert "python -m build --wheel --no-isolation" in text
+    assert 'python -m installer --destdir="$pkgdir"' in text
+    assert "dev/compile_mo.py" in text
+    assert "--approvals po/approvals" in text
+    assert "--pot po/scantpaper/scantpaper.pot" in text
+    assert "dev/join_metadata.py" in text
+    assert "src/scantpaper/icons" in text
+    assert "help2man" in text
+    assert "scantpaper.1" in text
+    assert "documentation.html" not in text
+    assert "pandoc" not in text
+    assert re.search(r"(?m)^check\(\)", text) is None
+
+
+def test_arch_pkgver_tracks_pyproject() -> None:
+    """Fail when the release version and the recipe drift apart."""
+    text = SCANTPAPER.read_text(encoding="utf-8")
+
+    assert _scalar(text, "pkgver") == _project_version()
+
+
+def test_arch_workflow_builds_the_committed_recipes() -> None:
+    """Build both recipes and the AUR stack in an Arch container."""
+    text = WORKFLOW.read_text(encoding="utf-8")
+
+    assert "pull_request:" in text
+    assert "workflow_dispatch:" in text
+    assert "source_ref:" in text
+    assert "image: archlinux:latest" in text
+    assert "ref: ${{ inputs.source_ref || github.sha }}" in text
+    assert "cp -a packaging/arch/scantpaper /home/builder/arch/" in text
+    assert "cp -a packaging/arch/python-sane-snap /home/builder/arch/" in text
+    assert "makepkg --noconfirm --nodeps" in text
+    for name in (
+        "python-python-iso639",
+        "python-tesserocr",
+        "python-fpdf2",
+        "ocrmypdf",
+        "python-sane-snap",
+    ):
+        assert name in text
+    assert "pacman -U" in text
+    assert "scantpaper --version" in text
+    assert "import ocrmypdf" in text
+    assert "import pikepdf" in text
+    assert "import sane" in text
+    assert "import tesserocr" in text
+    assert "desktop-file-validate" in text
+    assert "appstreamcli validate" in text
+    assert "namcap" in text
+
+
+def test_arch_workflow_does_not_author_a_pkgbuild() -> None:
+    """Keep the recipe in the tree instead of writing it in the workflow."""
+    text = WORKFLOW.read_text(encoding="utf-8")
+
+    assert "cat >" not in text
+    assert "cat <<" not in text
+    assert "sed -i" not in text
+    assert "printf" not in text
+
+
+def test_arch_workflow_checks_the_installed_payload() -> None:
+    """Prove the package owns its metadata, locales, man page and icon."""
+    text = WORKFLOW.read_text(encoding="utf-8")
+
+    assert "NoExtract" in text
+    assert "/usr/share/applications/org.scantpaper.desktop" in text
+    assert "/usr/share/metainfo/org.scantpaper.desktop.metainfo.xml" in text
+    assert "/usr/share/man/man1/scantpaper.1.gz" in text
+    assert "/usr/share/locale/de/LC_MESSAGES/scantpaper.mo" in text
+    assert "/usr/share/icons/hicolor/scalable/apps/scantpaper.svg" in text
+    assert "pacman -Q python-sane" in text
+    assert "pacman -Q python-sane-snap" in text
+
+
+def test_readme_documents_the_arch_install() -> None:
+    """Give Arch, Manjaro and EndeavourOS users the AUR route."""
+    text = README.read_text(encoding="utf-8")
+
+    assert "#### Arch Linux, Manjaro and EndeavourOS" in text
+    assert "yay -S scantpaper" in text
+    assert "pamac build scantpaper" in text
+    assert "yay -S python-sane-snap" in text
+    assert "python-python-iso639" in text
+    assert "ocrmypdf>=16.10.0" in text
+    assert "packaging/arch/README.md" in text
+
+
+def test_arch_readme_documents_publication() -> None:
+    """Tell the maintainer how to copy a release into the AUR."""
+    text = ARCH_README.read_text(encoding="utf-8")
+
+    assert "makepkg --printsrcinfo > .SRCINFO" in text
+    assert "git clone ssh://aur@aur.archlinux.org/scantpaper.git" in text
+    assert "python-sane-snap-params-cache.patch" in text
+    assert "python-iso639" in text
+    assert "Manjaro" in text

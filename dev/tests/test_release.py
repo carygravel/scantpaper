@@ -38,6 +38,15 @@ METAINFO = """<?xml version="1.0" encoding="UTF-8" ?>
 </component>
 """
 
+PKGBUILD = """# Maintainer: Test <test@example.invalid>
+pkgname=scantpaper
+pkgver=3.0.21
+pkgrel=3
+arch=('any')
+"""
+
+PKGBUILD_PATH = Path("packaging") / "arch" / "scantpaper" / "PKGBUILD"
+
 
 def _write(
     tmp_path: Path,
@@ -45,6 +54,7 @@ def _write(
     changelog: str = CHANGELOG,
     pyproject: str = PYPROJECT,
     metainfo: str = METAINFO,
+    pkgbuild: str = PKGBUILD,
 ) -> Path:
     """Write a minimal release tree and return its root."""
     (tmp_path / "changelog.md").write_text(changelog, encoding="utf-8")
@@ -52,6 +62,8 @@ def _write(
     (tmp_path / "org.scantpaper.desktop.metainfo.xml").write_text(
         metainfo, encoding="utf-8"
     )
+    (tmp_path / PKGBUILD_PATH).parent.mkdir(parents=True, exist_ok=True)
+    (tmp_path / PKGBUILD_PATH).write_text(pkgbuild, encoding="utf-8")
     return tmp_path
 
 
@@ -71,12 +83,13 @@ def _run(
 
 
 def _unchanged(root: Path) -> bool:
-    """Return True if the three files still hold their original contents."""
+    """Return True if the four files still hold their original contents."""
     return (
         (root / "changelog.md").read_text(encoding="utf-8") == CHANGELOG
         and (root / "pyproject.toml").read_text(encoding="utf-8") == PYPROJECT
         and (root / "org.scantpaper.desktop.metainfo.xml").read_text(encoding="utf-8")
         == METAINFO
+        and (root / PKGBUILD_PATH).read_text(encoding="utf-8") == PKGBUILD
     )
 
 
@@ -203,6 +216,7 @@ def test_all_or_nothing_on_unparsable_metainfo(tmp_path: Path) -> None:
     assert (root / "org.scantpaper.desktop.metainfo.xml").read_text(
         encoding="utf-8"
     ) == metainfo_before
+    assert (root / PKGBUILD_PATH).read_text(encoding="utf-8") == PKGBUILD
 
 
 def test_dry_run_writes_nothing(tmp_path: Path) -> None:
@@ -220,3 +234,40 @@ def test_invalid_date_writes_nothing(tmp_path: Path) -> None:
     result = _run(root, "--date", "10-10-2026")
     assert result.returncode == 1
     assert _unchanged(root)
+
+
+def test_bump_pkgbuild_preserves_other_lines(tmp_path: Path) -> None:
+    """Bump pkgver and reset pkgrel, leaving every other line unchanged."""
+    root = _write(tmp_path)
+    result = _run(root, "--date", "2026-10-10")
+    assert result.returncode == 0, result.stdout + result.stderr
+    expected = PKGBUILD.replace("pkgver=3.0.21", "pkgver=3.0.22").replace(
+        "pkgrel=3", "pkgrel=1"
+    )
+    assert (root / PKGBUILD_PATH).read_text(encoding="utf-8") == expected
+
+
+def test_missing_pkgver_writes_nothing(tmp_path: Path) -> None:
+    """Fail without writing any file when pkgver is missing."""
+    pkgbuild = "# no version assignment\n"
+    root = _write(tmp_path, pkgbuild=pkgbuild)
+    result = _run(root, "--date", "2026-10-10")
+    assert result.returncode == 1
+    assert "pkgver" in result.stdout
+    assert (root / "changelog.md").read_text(encoding="utf-8") == CHANGELOG
+    assert (root / "pyproject.toml").read_text(encoding="utf-8") == PYPROJECT
+    assert (root / "org.scantpaper.desktop.metainfo.xml").read_text(
+        encoding="utf-8"
+    ) == METAINFO
+    assert (root / PKGBUILD_PATH).read_text(encoding="utf-8") == pkgbuild
+
+
+def test_missing_pkgrel_writes_nothing(tmp_path: Path) -> None:
+    """Fail without writing any file when pkgrel is missing."""
+    pkgbuild = "pkgname=scantpaper\npkgver=3.0.21\n"
+    root = _write(tmp_path, pkgbuild=pkgbuild)
+    result = _run(root, "--date", "2026-10-10")
+    assert result.returncode == 1
+    assert "pkgrel" in result.stdout
+    assert (root / "changelog.md").read_text(encoding="utf-8") == CHANGELOG
+    assert (root / PKGBUILD_PATH).read_text(encoding="utf-8") == pkgbuild
