@@ -11,16 +11,16 @@ release page explains that choice.
 ### Requirement: One archive per RPM target
 
 A tagged release SHALL publish exactly one archive per supported RPM
-target - Fedora 43, Fedora 44, openSUSE Leap 16.0 and openSUSE
+target - Fedora 43, Fedora 44, Fedora 45, openSUSE Leap 16.0 and openSUSE
 Tumbleweed - and SHALL NOT publish those targets' individual RPMs as
 separate release assets. The Debian package and the wheel SHALL remain
 individual assets.
 
 #### Scenario: Fedora release has one archive per version
 
-- **WHEN** a tag builds Fedora 43 and Fedora 44
-- **THEN** the release has one Fedora 43 archive and one Fedora 44
-  archive, and no individual Fedora RPMs
+- **WHEN** a tag builds Fedora 43, Fedora 44 and Fedora 45
+- **THEN** the release has one Fedora 43 archive, one Fedora 44 archive
+  and one Fedora 45 archive, and no individual Fedora RPMs
 
 #### Scenario: openSUSE targets are distinct
 

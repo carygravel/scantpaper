@@ -20,6 +20,7 @@ from typing import Final, NoReturn
 INSTALL_COMMANDS: Final = {
     "fedora-43": "sudo dnf install ./*.rpm",
     "fedora-44": "sudo dnf install ./*.rpm",
+    "fedora-45": "sudo dnf install ./*.rpm",
     "opensuse-leap-16.0": "sudo zypper install --allow-unsigned-rpm ./*.rpm",
     "opensuse-tumbleweed": "sudo zypper install --allow-unsigned-rpm ./*.rpm",
 }

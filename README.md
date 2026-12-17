@@ -1040,12 +1040,13 @@ sudo apt remove scantpaper
 
 #### From Fedora RPM packages
 
-Download the `fedora-43` or `fedora-44` archive for your Fedora release from
+Download the `fedora-43`, `fedora-44` or `fedora-45` archive for your
+Fedora release from
 [Github](https://github.com/carygravel/scantpaper/releases/), extract it, and
 install all of its RPMs in a single transaction:
 
 ```sh
-# Use fedora-44 instead on Fedora 44.
+# Use fedora-44 or fedora-45 instead on Fedora 44 or Fedora 45.
 tar -xf scantpaper-*-fedora-43.tar.gz
 sudo dnf install scantpaper-*-fedora-43/*.rpm
 ```
