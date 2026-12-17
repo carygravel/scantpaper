@@ -45,13 +45,16 @@
    python3 dev/check_launchpad.py --update
    ```
 1. Update translators in credits (https://launchpad.net/scantpaper/+topcontributors)
-1. Prepare the three version files. This bumps the version in pyproject.toml,
-   stamps the current `changelog.md` section with the release date, and adds
-   the dated `<release>` element to
-   [org.scantpaper.desktop.metainfo.xml](org.scantpaper.desktop.metainfo.xml).
-   The version is taken from the `(unreleased)` heading in `changelog.md`; the
-   same date is written to both the changelog and the metainfo file. The RPM
-   specs are build-time templates and are not changed by this step.
+1. Prepare the four version files. This bumps the version in pyproject.toml,
+   stamps the current `changelog.md` section with the release date, adds the
+   dated `<release>` element to
+   [org.scantpaper.desktop.metainfo.xml](org.scantpaper.desktop.metainfo.xml),
+   and sets `pkgver` in
+   [packaging/arch/scantpaper/PKGBUILD](packaging/arch/scantpaper/PKGBUILD),
+   resetting `pkgrel` to `1`. The version is taken from the `(unreleased)`
+   heading in `changelog.md`; the same date is written to both the changelog
+   and the metainfo file. The RPM specs are build-time templates and are not
+   changed by this step.
    ```sh
    python3 dev/release.py --dry-run  # preview the changes
    python3 dev/release.py            # write them
@@ -99,6 +102,22 @@
    package at `Release: 1`, without an `Epoch`. Only builds launched from a tag
    are attached to a GitHub release; branch and pull-request builds are not
    published.
+1. Publish the AUR packages after the tag is pushed. Copy the committed
+   recipes into their AUR repositories, generate `.SRCINFO`, and push both:
+   ```sh
+   git clone ssh://aur@aur.archlinux.org/scantpaper.git ~/aur/scantpaper
+   cp packaging/arch/scantpaper/PKGBUILD ~/aur/scantpaper/
+   cd ~/aur/scantpaper
+   makepkg --printsrcinfo > .SRCINFO
+   git add PKGBUILD .SRCINFO
+   git commit -m "Update to $(sed -n 's/^pkgver=//p' PKGBUILD)"
+   git push
+   ```
+   Repeat for `python-sane-snap`, also copying
+   `python-sane-snap-params-cache.patch`. The source is the pushed
+   `vx.x.x` tag, so no checksum update is needed. CI builds the recipes but
+   never pushes to the AUR; see
+   [packaging/arch/README.md](packaging/arch/README.md).
 1. Rebuild an already-tagged release. Dispatch the Fedora, openSUSE Leap,
    openSUSE Tumbleweed and Debian workflows from `main` with
    `source_ref=vx.x.x`. The dispatch input

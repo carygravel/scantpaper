@@ -1,10 +1,10 @@
 """Prepare the release version files for a release.
 
 The tool updates the release version in ``pyproject.toml``, dates the newest
-``(unreleased)`` section in ``changelog.md``, and adds a matching ``<release>``
-element to ``org.scantpaper.desktop.metainfo.xml``. A single resolved release
-date is written to both the changelog and the metainfo file, so the two can
-never drift apart.
+``(unreleased)`` section in ``changelog.md``, adds a matching ``<release>``
+element to ``org.scantpaper.desktop.metainfo.xml``, and sets ``pkgver`` in the
+Arch PKGBUILD. A single resolved release date is written to both the changelog
+and the metainfo file, so the two can never drift apart.
 
 It does not touch version control and does not regenerate the translation
 template: committing, tagging, pushing and ``dev/generate_pot.py`` remain
@@ -31,9 +31,12 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 CHANGELOG = "changelog.md"
 PYPROJECT = "pyproject.toml"
 METAINFO = "org.scantpaper.desktop.metainfo.xml"
+PKGBUILD = "packaging/arch/scantpaper/PKGBUILD"
 
 _DATE_RE = re.compile(r"\d{4}-\d{2}-\d{2}")
 _UNRELEASED_RE = re.compile(r"(?m)^##[ \t]+(\S+)[ \t]+\(unreleased\)[ \t]*$")
+_PKGVER_RE = re.compile(r"(?m)^pkgver=(\S+)$")
+_PKGREL_RE = re.compile(r"(?m)^pkgrel=(\S+)$")
 
 
 class ReleaseError(Exception):
@@ -122,6 +125,19 @@ def add_metainfo_release(metainfo: str, version: str, date: str) -> str:
     return f"{metainfo[:insert_at]}\n{entry}{metainfo[insert_at:]}"
 
 
+def bump_pkgbuild(pkgbuild: str, version: str) -> str:
+    """Set ``pkgver`` in the Arch PKGBUILD and reset ``pkgrel`` to 1."""
+    bumped, count = _PKGVER_RE.subn(f"pkgver={version}", pkgbuild)
+    if count != 1:
+        message = f"{PKGBUILD}: expected one 'pkgver=' assignment, found {count}"
+        raise ReleaseError(message)
+    reset, count = _PKGREL_RE.subn("pkgrel=1", bumped)
+    if count != 1:
+        message = f"{PKGBUILD}: expected one 'pkgrel=' assignment, found {count}"
+        raise ReleaseError(message)
+    return reset
+
+
 def prepare(
     root: Path,
     *,
@@ -138,10 +154,12 @@ def prepare(
     changelog_path = root / CHANGELOG
     pyproject_path = root / PYPROJECT
     metainfo_path = root / METAINFO
+    pkgbuild_path = root / PKGBUILD
 
     changelog = _read(changelog_path)
     pyproject = _read(pyproject_path)
     metainfo = _read(metainfo_path)
+    pkgbuild = _read(pkgbuild_path)
 
     resolved_version = resolve_version(changelog, version)
     resolved_date = resolve_date(date, source_date_epoch, now)
@@ -158,6 +176,10 @@ def prepare(
         metainfo_path: (
             metainfo,
             add_metainfo_release(metainfo, resolved_version, resolved_date),
+        ),
+        pkgbuild_path: (
+            pkgbuild,
+            bump_pkgbuild(pkgbuild, resolved_version),
         ),
     }
     return resolved_version, resolved_date, updates
