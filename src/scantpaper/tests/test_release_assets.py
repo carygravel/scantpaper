@@ -63,6 +63,21 @@ def test_rpm_workflow_builds_and_releases_a_bundle(
     assert "path: artifacts/*.rpm" in text
 
 
+@pytest.mark.parametrize(
+    "workflow", ["fedora.yml", "opensuse.yml", "opensuse-tumbleweed.yml"]
+)
+def test_rpm_workflow_builds_and_verifies_jbig2enc(workflow: str) -> None:
+    """Build the encoder per target and check the installed binary."""
+    text = _workflow(workflow)
+
+    if workflow == "fedora.yml":
+        assert "packaging/fedora/jbig2enc.spec" in text
+    else:
+        assert "bash packaging/opensuse/build.sh build jbig2enc" in text
+    assert "rpm -q jbig2enc" in text
+    assert "jbig2 --version 2>&1" in text
+
+
 def test_release_body_names_every_target() -> None:
     """Name every archive and the single-file alternatives."""
     text = BODY.read_text(encoding="utf-8")
@@ -105,3 +120,10 @@ def test_docs_describe_the_archive_workflow() -> None:
     assert "dev/make_release_bundle.py" in packaging_readme
     assert "collect-runtime" in packaging_readme
     assert "the release assets do not collide" not in packaging_readme
+
+
+def test_docs_describe_the_bundled_jbig2enc() -> None:
+    """Tell RPM users that the archives supply the JBIG2 encoder."""
+    assert "jbig2enc" in README.read_text(encoding="utf-8")
+    assert "jbig2enc" in BODY.read_text(encoding="utf-8")
+    assert "jbig2enc" in OPENSUE_README.read_text(encoding="utf-8")

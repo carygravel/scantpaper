@@ -38,6 +38,9 @@ jobs:
             gcc-c++ \
             make \
             pkgconf-pkg-config \
+            autoconf \
+            automake \
+            libtool \
             python3-devel \
             python3-setuptools \
             python3-pip \
@@ -59,13 +62,13 @@ jobs:
         run: |
           mkdir -p ~/rpmbuild/{BUILD,BUILDROOT,RPMS,SOURCES,SPECS,SRPMS}
 
-      # The dependency packages (cysignals, tesserocr, iso639, python3-sane)
-      # are only rebuilt when their own inputs change, i.e. when the cache
-      # key (a hash of the Fedora version, the spec and any patch files) no
-      # longer exists. On a cache hit the build steps below are skipped and
-      # the packaged RPMs are restored from the cache; on a miss they are
-      # rebuilt and the cache action stores the new entries at the end of
-      # the job.
+      # The dependency packages (cysignals, tesserocr, iso639, python3-sane
+      # and jbig2enc) are only rebuilt when their own inputs change, i.e.
+      # when the cache key (a hash of the Fedora version, the spec and any
+      # patch files) no longer exists. On a cache hit the build steps below
+      # are skipped and the packaged RPMs are restored from the cache; on a
+      # miss they are rebuilt and the cache action stores the new entries at
+      # the end of the job.
       #
       # Each Fedora release has its own cache namespace (the "fedoraN"
       # component of the key), since the built RPMs are only valid against
@@ -99,6 +102,13 @@ jobs:
         with:
           path: cache/sane
           key: fedora${{ matrix.fedora }}-sane-cache-${{ runner.os }}-${{ hashFiles('packaging/fedora/python3-sane.spec', 'packaging/fedora/python3-sane-snap-params-cache.patch') }}
+
+      - name: Restore jbig2enc cache
+        id: cache-jbig2enc
+        uses: actions/cache@v6
+        with:
+          path: cache/jbig2enc
+          key: fedora${{ matrix.fedora }}-jbig2enc-cache-${{ runner.os }}-${{ hashFiles('packaging/fedora/jbig2enc.spec') }}
 
       # Make cached RPMs available for the install steps below, which read
       # from the conventional ~/rpmbuild/RPMS/<arch> locations.
@@ -222,6 +232,32 @@ jobs:
         run: |
           dnf -y install \
             ~/rpmbuild/RPMS/$(rpm --eval '%{_arch}')/python3-sane-*.rpm
+
+      - name: Build jbig2enc
+        if: steps.cache-jbig2enc.outputs.cache-hit != 'true'
+        run: |
+          cp packaging/fedora/jbig2enc.spec \
+            ~/rpmbuild/SPECS/
+
+          spectool -g -R \
+            ~/rpmbuild/SPECS/jbig2enc.spec
+
+          rpmbuild -ba \
+            ~/rpmbuild/SPECS/jbig2enc.spec
+
+          mkdir -p cache/jbig2enc
+          cp ~/rpmbuild/RPMS/*/jbig2enc-*.rpm \
+            cache/jbig2enc/
+
+      - name: Install jbig2enc
+        run: |
+          dnf -y install \
+            ~/rpmbuild/RPMS/$(rpm --eval '%{_arch}')/jbig2enc-*.rpm
+
+      - name: Verify jbig2enc installation
+        run: |
+          rpm -q jbig2enc
+          jbig2 --version 2>&1
 
       - name: Install scantpaper build dependencies
         run: |

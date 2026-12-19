@@ -113,6 +113,13 @@ jobs:
           path: cache/ocrmypdf
           key: opensuse-${{ runner.os }}-ocrmypdf-cache-${{ hashFiles('packaging/opensuse/python313-ocrmypdf.spec') }}
 
+      - name: Restore jbig2enc cache
+        id: cache-jbig2enc
+        uses: actions/cache@v6
+        with:
+          path: cache/jbig2enc
+          key: opensuse-${{ runner.os }}-jbig2enc-cache-${{ hashFiles('packaging/opensuse/jbig2enc.spec') }}
+
       # Make cached RPMs available for the install steps below, which read
       # from the conventional ~/rpmbuild/RPMS/<arch> locations.
       - name: Restore dependency RPMs into build tree
@@ -192,6 +199,21 @@ jobs:
 
       - name: Install python313-sane
         run: bash packaging/opensuse/build.sh install sane
+
+      - name: Build jbig2enc
+        if: steps.cache-jbig2enc.outputs.cache-hit != 'true'
+        run: |
+          bash packaging/opensuse/build.sh build jbig2enc
+          mkdir -p cache/jbig2enc
+          cp ~/rpmbuild/RPMS/*/jbig2enc-*.rpm cache/jbig2enc/
+
+      - name: Install jbig2enc
+        run: bash packaging/opensuse/build.sh install jbig2enc
+
+      - name: Verify jbig2enc installation
+        run: |
+          rpm -q jbig2enc
+          jbig2 --version 2>&1
 
       - name: Verify PDF toolchain dependencies
         run: |
@@ -436,6 +458,7 @@ jobs:
             python313-cysignals python313-tesserocr \
             python313-python-iso639 python313-sane \
             python313-pdfminer.six python313-img2pdf python313-ocrmypdf
+          rpm -q jbig2enc
 
       # The build container could never answer this: it imports from the
       # build tree, so a broken install would still look fine. Here the only
@@ -444,6 +467,7 @@ jobs:
         run: |
           scantpaper --version
           python3 -c 'import sane, tesserocr, iso639, img2pdf, ocrmypdf; print("imports ok")'
+          jbig2 --version 2>&1
 
       # A stale, empty dist-info directory left by an earlier openSUSE
       # upgrade can shadow the current distribution. The application must

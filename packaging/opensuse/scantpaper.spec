@@ -124,6 +124,7 @@ Requires:  ghostscript
 # (libtiff 4.7 dropped tiff2ps); the "save as PS" path degrades with an
 # error dialog rather than being offered.
 Recommends: djvulibre
+Recommends: jbig2enc
 Recommends: qpdf
 Recommends: tesseract-ocr
 Recommends: unpaper

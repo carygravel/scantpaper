@@ -1,8 +1,9 @@
 #!/usr/bin/env bash
 #
 # Build the openSUSE RPMs for ScantPaper. Leap 16 needs the locally packaged
-# Python dependency set; Tumbleweed uses the distribution modules and builds
-# only the patched python-sane.
+# Python dependency set; Tumbleweed uses the distribution modules. Both
+# targets build the patched python-sane and jbig2enc, which openSUSE does not
+# package.
 #
 # This is the single source of truth for the openSUSE build. The CI
 # workflows (.github/workflows/opensuse.yml and
@@ -36,7 +37,7 @@ TARGET="${TARGET:-leap16}"
 case "$TARGET" in
   leap16)
     ORDER=(cysignals setuptools-scm hatch-vcs tesserocr iso639 sane pdfminer \
-           img2pdf ocrmypdf scantpaper)
+           img2pdf ocrmypdf jbig2enc scantpaper)
     # The packages ScantPaper needs at run time, in build order. The
     # build-only helper packages (python313-setuptools-scm,
     # python313-hatch-vcs) are deliberately excluded: installing them on a
@@ -45,13 +46,14 @@ case "$TARGET" in
     # copies exactly this set (minus the -debuginfo / -debugsource packages)
     # for publishing.
     RUNTIME=(cysignals tesserocr iso639 sane pdfminer img2pdf ocrmypdf \
-             scantpaper)
+             jbig2enc scantpaper)
     ;;
   tumbleweed)
     # Tumbleweed provides every Python dependency except the patched
-    # python-sane, so only those two packages are built locally.
-    ORDER=(sane scantpaper)
-    RUNTIME=(sane scantpaper)
+    # python-sane, and openSUSE does not package jbig2enc, so only those
+    # three packages are built locally.
+    ORDER=(sane jbig2enc scantpaper)
+    RUNTIME=(sane jbig2enc scantpaper)
     ;;
   *)
     echo "unknown target: $TARGET (expected leap16 or tumbleweed)" >&2
@@ -71,6 +73,7 @@ spec_for() {
     pdfminer)       echo python313-pdfminer.six.spec ;;
     img2pdf)        echo python313-img2pdf.spec ;;
     ocrmypdf)       echo python313-ocrmypdf.spec ;;
+    jbig2enc)       echo jbig2enc.spec ;;
     scantpaper)     echo scantpaper.spec ;;
     *) echo "unknown package: $1" >&2; return 1 ;;
   esac
@@ -98,6 +101,7 @@ rpmname_for() {
     pdfminer)       echo python313-pdfminer.six ;;
     img2pdf)        echo python313-img2pdf ;;
     ocrmypdf)       echo python313-ocrmypdf ;;
+    jbig2enc)       echo jbig2enc ;;
     scantpaper)     echo scantpaper ;;
     *) echo "unknown package: $1" >&2; return 1 ;;
   esac
@@ -131,7 +135,7 @@ do_setup() {
   # dev/join_metadata.py through msgfmt --xml.
   zypper -n --gpg-auto-import-keys install --no-recommends \
     git curl tar gzip \
-    rpm-build gcc gcc-c++ make pkgconf-pkg-config \
+    rpm-build gcc gcc-c++ make pkgconf-pkg-config autoconf automake libtool \
     python-rpm-macros python3-base python313-devel \
     python313-setuptools python313-pip python313-wheel \
     python313-Cython python313-build python313-flit-core \

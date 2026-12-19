@@ -940,7 +940,8 @@ instructions.
 ### Optional
 
 - djvulibre-bin
-- jbig2 (for JBIG2 PDF compression)
+- jbig2 (for JBIG2 PDF compression; bundled as `jbig2enc` in the Fedora and
+  openSUSE RPM archives)
 - qpdf (for PDF encryption)
 - unpaper
 - xdg-utils
@@ -1088,9 +1089,10 @@ sudo dnf install scantpaper-*-fedora-43/*.rpm
 The archive provides scantpaper together with locally rebuilt versions of
 `python3-sane`, `python3-tesserocr`, `python3-cysignals` and `python3-iso639`
 (packaged as RPMs because the Fedora versions do not satisfy scantpaper's
-dependencies, and with a `python3-sane` patch for Epson `epsonscan2` scanners).
-scantpaper requires these packages by their `python3dist(...)` names, so they
-must be installed in the same transaction: installing scantpaper first fails
+dependencies, and with a `python3-sane` patch for Epson `epsonscan2` scanners)
+and `jbig2enc`, the JBIG2 encoder that Fedora does not package. scantpaper
+requires the Python packages by their `python3dist(...)` names, so they must
+be installed in the same transaction: installing scantpaper first fails
 with `nothing provides python3.14dist(...)`.
 
 To remove scantpaper afterwards:
@@ -1101,7 +1103,8 @@ sudo dnf remove scantpaper
 
 Weak dependencies such as `qpdf` are installed by default, but can be skipped
 with `--setopt=install_weak_deps=0`, in which case the optional features they
-provide (e.g. PDF encryption) are disabled.
+provide (e.g. PDF encryption) are disabled. The archive includes `jbig2enc`,
+so JBIG2 PDF compression works without a separate build.
 
 #### From openSUSE RPM packages
 
@@ -1120,7 +1123,8 @@ versions of the Python dependencies that the distro does not package
 (`python313-sane`, `python313-tesserocr`, `python313-cysignals`,
 `python313-python-iso639`, `python313-pdfminer.six`, `python313-img2pdf`
 and `python313-ocrmypdf`, with a `python313-sane` patch for Epson
-`epsonscan2` scanners).
+`epsonscan2` scanners) and `jbig2enc`, the JBIG2 encoder that openSUSE does
+not package.
 
 Installing the set replaces any same-named packages you already have from
 repo-oss or from a third-party repository such as
@@ -1152,8 +1156,9 @@ sudo zypper install --allow-unsigned-rpm \
   scantpaper-*-opensuse-tumbleweed/*.rpm
 ```
 
-Only the patched `python-sane` is rebuilt; every other Python dependency
-comes from the Tumbleweed repositories. The patched package replaces
+Only the patched `python-sane` and `jbig2enc`, the JBIG2 encoder that openSUSE
+does not package, are rebuilt; every other Python dependency comes from the
+Tumbleweed repositories. The patched package replaces
 Tumbleweed's unpatched `2.9.2` build, so Epson `epsonscan2` scanners get the
 `snap()` fix. A later Tumbleweed `python-sane` release will sort above it
 until the fix is upstreamed. PostScript export has the same limitation as

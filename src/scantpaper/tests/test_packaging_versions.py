@@ -36,6 +36,27 @@ def test_specs_do_not_set_epoch() -> None:
         assert not re.search(r"(?m)^Epoch:", text), spec
 
 
+def test_specs_recommend_the_jbig2_encoder() -> None:
+    """Keep the encoder optional while the RPM archives supply it."""
+    for spec in SPECS:
+        text = spec.read_text(encoding="utf-8")
+        assert re.search(r"(?m)^Recommends:\s+jbig2enc$", text), spec
+
+
+def test_jbig2enc_specs_pin_the_upstream_source() -> None:
+    """Build the same upstream tag for Fedora and openSUSE."""
+    specs = (
+        REPO_ROOT / "packaging" / "fedora" / "jbig2enc.spec",
+        REPO_ROOT / "packaging" / "opensuse" / "jbig2enc.spec",
+    )
+    for spec in specs:
+        text = spec.read_text(encoding="utf-8")
+        assert re.search(r"(?m)^Version:\s+0\.32$", text), spec
+        assert "jbig2enc/archive/refs/tags/%{version}.tar.gz" in text, spec
+        assert "%configure --disable-shared" in text, spec
+        assert "%{_bindir}/jbig2" in text, spec
+
+
 def test_fedora_spec_requires_gtk_and_cairo_typelibs() -> None:
     """Require the packages that provide the Gtk and cairo typelibs."""
     text = (REPO_ROOT / "packaging" / "fedora" / "scantpaper.spec").read_text(

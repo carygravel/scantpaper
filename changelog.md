@@ -34,6 +34,9 @@
   after the configured rotation and before clean-up, user-defined tools and
   OCR. The action and the scan option are disabled when the Tesseract `osd`
   language data is missing, and startup warns about the missing data.
+* The Fedora 43/44/45 and openSUSE Leap 16.0/Tumbleweed RPM release archives
+  now include a locally built `jbig2enc` encoder, so lossless JBIG2 PDF
+  compression works without building the encoder separately.
 * Updated German translation thanks to Martin Butter
 
 

@@ -12,6 +12,7 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 BUILD = REPO_ROOT / "packaging" / "opensuse" / "build.sh"
 SANE = REPO_ROOT / "packaging" / "opensuse" / "python313-sane.spec"
 SPECS = tuple(sorted((REPO_ROOT / "packaging" / "opensuse").glob("*.spec")))
+PYTHON_SPECS = tuple(spec for spec in SPECS if spec.name != "jbig2enc.spec")
 WORKFLOW = REPO_ROOT / ".github" / "workflows" / "opensuse-tumbleweed.yml"
 LEAP_WORKFLOW = REPO_ROOT / ".github" / "workflows" / "opensuse.yml"
 RPM_WORKFLOWS = (LEAP_WORKFLOW, WORKFLOW)
@@ -42,11 +43,32 @@ def test_target_arrays_are_distinct() -> None:
     """Keep the Leap dependency chain out of the Tumbleweed target."""
     leap = _run("leap16").stderr
     tumbleweed = _run("tumbleweed").stderr
-    assert "ORDER=(sane scantpaper)" in tumbleweed
-    assert "RUNTIME=(sane scantpaper)" in tumbleweed
-    assert "ORDER=(sane scantpaper)" not in leap
+    assert "ORDER=(sane jbig2enc scantpaper)" in tumbleweed
+    assert "RUNTIME=(sane jbig2enc scantpaper)" in tumbleweed
+    assert "ORDER=(sane jbig2enc scantpaper)" not in leap
     assert "cysignals" in leap
     assert "ocrmypdf" in leap
+    assert "jbig2enc" in leap
+
+
+def test_build_driver_maps_jbig2enc() -> None:
+    """Build and collect the encoder for both openSUSE targets."""
+    text = BUILD.read_text(encoding="utf-8")
+    assert "jbig2enc)       echo jbig2enc.spec ;;" in text
+    assert "jbig2enc)       echo jbig2enc ;;" in text
+    assert "jbig2enc scantpaper" in text
+    assert "jbig2enc, which openSUSE does not" in text
+
+
+def test_setup_installs_jbig2enc_build_tools() -> None:
+    """Install the autotools the encoder spec regenerates with."""
+    text = BUILD.read_text(encoding="utf-8")
+    setup = text[text.index("do_setup()") : text.index("fetch_source()")]
+    packages = [line.strip() for line in setup.splitlines() if "autoconf" in line]
+    assert packages
+    assert "autoconf" in packages[-1]
+    assert "automake" in packages[-1]
+    assert "libtool" in packages[-1]
 
 
 def test_dist_suffix_is_target_specific() -> None:
@@ -91,8 +113,9 @@ def test_sane_spec_sorts_above_the_same_distro_version() -> None:
 
 def test_opensuse_specs_own_site_packages_directories() -> None:
     """Own the version-named metadata directory so upgrades clean it up."""
-    assert len(SPECS) == 10
-    for spec in SPECS:
+    assert len(SPECS) == 11
+    assert len(PYTHON_SPECS) == 10
+    for spec in PYTHON_SPECS:
         text = spec.read_text(encoding="utf-8")
         assert "-type d" in text, spec
         assert "%{python3_sitelib}/*" in text, spec
@@ -120,13 +143,25 @@ def test_tumbleweed_workflow_uses_the_standard_triggers() -> None:
 
 
 def test_tumbleweed_workflow_builds_the_distribution_set() -> None:
-    """Build only the patched sane and ScantPaper on Tumbleweed."""
+    """Build the patched sane, jbig2enc and ScantPaper on Tumbleweed."""
     text = WORKFLOW.read_text(encoding="utf-8")
     assert "image: opensuse/tumbleweed:latest" in text
     assert "TARGET=tumbleweed bash packaging/opensuse/build.sh build sane" in text
+    assert "TARGET=tumbleweed bash packaging/opensuse/build.sh build jbig2enc" in text
     assert "TARGET=tumbleweed bash packaging/opensuse/build.sh build scantpaper" in text
     assert "name: scantpaper-opensuse-tumbleweed" in text
     assert "Verify the installed version matches the release tag" in text
+
+
+def test_opensuse_workflows_build_and_verify_jbig2enc() -> None:
+    """Build, install and verify the bundled encoder on both targets."""
+    leap = LEAP_WORKFLOW.read_text(encoding="utf-8")
+    assert "Restore jbig2enc cache" in leap
+    assert "bash packaging/opensuse/build.sh build jbig2enc" in leap
+    assert "bash packaging/opensuse/build.sh install jbig2enc" in leap
+    for text in (leap, WORKFLOW.read_text(encoding="utf-8")):
+        assert text.count("rpm -q jbig2enc") >= 2
+        assert text.count("jbig2 --version 2>&1") >= 2
 
 
 def test_tumbleweed_workflow_has_a_seeded_clean_room() -> None:

@@ -50,6 +50,7 @@ Requires:  libtiff-tools
 Requires:  librsvg2
 Requires:  poppler-utils
 Recommends: djvulibre
+Recommends: jbig2enc
 Recommends: qpdf
 Recommends: tesseract
 Recommends: unpaper

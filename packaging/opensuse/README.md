@@ -1,9 +1,9 @@
 # openSUSE packaging
 
 This directory builds the openSUSE RPMs for ScantPaper. Leap 16 needs a
-locally rebuilt dependency set; Tumbleweed provides every dependency except
-the patched python-sane, so its target builds only that package and
-ScantPaper.
+locally rebuilt dependency set; Tumbleweed provides every Python dependency
+except the patched python-sane. Both targets also build `jbig2enc`, because
+openSUSE does not package the JBIG2 encoder.
 
 The build is driven by `build.sh`, which is the single source of truth for the
 openSUSE build: the CI workflows (`.github/workflows/opensuse.yml` and
@@ -15,24 +15,24 @@ build and a CI build behave identically.
 - `build.sh` - the build driver (setup / build / install / all / collect),
   with `TARGET=leap16` (default) or `TARGET=tumbleweed`.
 - `*.spec` - the RPM spec for each package (ScantPaper plus its unpackaged
-  Python dependencies). `scantpaper.spec` is a template; the dependency
-  specs are ordinary, directly buildable specs.
+  Python dependencies and `jbig2enc`). `scantpaper.spec` is a template; the
+  dependency specs are ordinary, directly buildable specs.
 - `python3-sane-snap-params-cache.patch` - a local patch applied to python-sane.
   It keeps its `python3-` name because the same patch is shared with the
   Fedora tree; the package name follows the target's Python flavor.
 
 On Leap 16, the dependency packages, in build order, are: cysignals,
 setuptools-scm, hatch-vcs, tesserocr, iso639, sane, pdfminer.six, img2pdf,
-ocrmypdf, and finally scantpaper. Each later package needs the earlier ones
-installed, which is why `all` builds and installs in this order.
+ocrmypdf, jbig2enc, and finally scantpaper. Each later package needs the
+earlier ones installed, which is why `all` builds and installs in this order.
 
 ## Tumbleweed target
 
-`TARGET=tumbleweed` builds only `python-sane` and `scantpaper`; the rest of
-the Python stack comes from the Tumbleweed repositories. The sane spec takes
-a `pyflavor` macro (default `313`), and `build.sh` passes the flavor of the
-installed `python3` to both `rpmspec` and `rpmbuild`, so a default-Python
-bump changes the package name and its dependencies together.
+`TARGET=tumbleweed` builds only `python-sane`, `jbig2enc` and `scantpaper`;
+the rest of the Python stack comes from the Tumbleweed repositories. The sane
+spec takes a `pyflavor` macro (default `313`), and `build.sh` passes the flavor
+of the installed `python3` to both `rpmspec` and `rpmbuild`, so a
+default-Python bump changes the package name and its dependencies together.
 
 The Tumbleweed build also declares `Provides: python3-sane` and
 `Provides: python3dist(python-sane)`, so replacing Tumbleweed's package
@@ -47,8 +47,9 @@ upstream `python-sane` release still wins.
 same triggers (`push`, `pull_request` and `workflow_dispatch` with the
 `source_ref` input). The Leap set is published in
 `scantpaper-<version>-opensuse-leap-16.0.tar.gz` and the Tumbleweed set in
-`scantpaper-<version>-opensuse-tumbleweed.tar.gz`. The CI artifacts keep the
-names `scantpaper-opensuse-leap16` and `scantpaper-opensuse-tumbleweed`.
+`scantpaper-<version>-opensuse-tumbleweed.tar.gz`. Both archives include the
+locally built `jbig2enc` encoder. The CI artifacts keep the names
+`scantpaper-opensuse-leap16` and `scantpaper-opensuse-tumbleweed`.
 
 ## Building locally
 
@@ -135,6 +136,7 @@ packages ScantPaper needs at run time; the build-only helper packages
 ```sh
 sudo zypper install --allow-unsigned-rpm \
     scantpaper-*.rpm \
+    jbig2enc-*.rpm \
     python313-cysignals-*.rpm \
     python313-img2pdf-*.rpm \
     python313-ocrmypdf-*.rpm \
@@ -165,6 +167,7 @@ Python stack comes from the distribution:
 ```sh
 sudo zypper install --allow-unsigned-rpm \
     scantpaper-*.rpm \
+    jbig2enc-*.rpm \
     python3*-sane-*.rpm
 ```
 
@@ -218,6 +221,9 @@ These are the openSUSE-specific decisions, each hard-won during bring-up.
   `/usr/lib` and `/usr/bin` stay unowned. Fedora does not need this
   because `%pyproject_save_files` already owns the directory, and dpkg
   tracks directories for the `.deb`.
+- **`jbig2enc.spec` is not a Python package.** It builds the upstream 0.32
+  encoder with autotools and installs only the `jbig2` executable, because
+  openSUSE packages the `jbig2dec` decoder but not the encoder.
 - **A `.0` version suffix, deliberately and with no epoch.** Three packages -
   the sane package (`2.9.2.0`), `python313-img2pdf` (`0.6.3.0`) and
   `python313-pdfminer.six` (`20260107.0`) - are also offered by a repository at

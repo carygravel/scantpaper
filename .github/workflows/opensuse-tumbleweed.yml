@@ -39,14 +39,26 @@ jobs:
       - name: Install RPM build tools
         run: TARGET=tumbleweed bash packaging/opensuse/build.sh setup
 
-      # Tumbleweed provides every dependency except the patched python-sane.
-      # The target builds only that package and ScantPaper; the rest of the
-      # runtime stack is pulled from the distribution by zypper.
+      # Tumbleweed provides every Python dependency except the patched
+      # python-sane, and openSUSE does not package jbig2enc. The target
+      # builds those two and ScantPaper; the rest of the runtime stack is
+      # pulled from the distribution by zypper.
       - name: Build python-sane
         run: TARGET=tumbleweed bash packaging/opensuse/build.sh build sane
 
       - name: Install python-sane
         run: TARGET=tumbleweed bash packaging/opensuse/build.sh install sane
+
+      - name: Build jbig2enc
+        run: TARGET=tumbleweed bash packaging/opensuse/build.sh build jbig2enc
+
+      - name: Install jbig2enc
+        run: TARGET=tumbleweed bash packaging/opensuse/build.sh install jbig2enc
+
+      - name: Verify jbig2enc installation
+        run: |
+          rpm -q jbig2enc
+          jbig2 --version 2>&1
 
       - name: Build scantpaper
         env:
@@ -171,6 +183,8 @@ jobs:
         run: |
           rpm -q scantpaper
           rpm -qa 'python3*-sane'
+          rpm -q jbig2enc
+          jbig2 --version 2>&1
           scantpaper --version
           python3 -c 'import sane, tesserocr, iso639, img2pdf, ocrmypdf; print("imports ok")'
 
