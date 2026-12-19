@@ -3,12 +3,12 @@
   "snapshot": "1a3037183eadc10004f7f4d6228bd7f9192aa2ec",
   "snapshot_date": "2026-02-28",
   "totals": {
-    "shipped": 22902,
-    "unchanged": 9642,
-    "model-changed": 3271,
-    "model-added": 9989,
-    "approved": 9660,
-    "pending": 13242,
+    "shipped": 23296,
+    "unchanged": 9654,
+    "model-changed": 3275,
+    "model-added": 10367,
+    "approved": 9672,
+    "pending": 13624,
     "restored": 7
   },
   "languages": {
@@ -33,132 +33,132 @@
       "has_snapshot": 1
     },
     "ca": {
-      "shipped": 676,
+      "shipped": 688,
       "unchanged": 212,
-      "model-changed": 251,
-      "model-added": 213,
+      "model-changed": 252,
+      "model-added": 224,
       "approved": 212,
-      "pending": 464,
+      "pending": 476,
       "restored": 0,
       "has_snapshot": 1
     },
     "cs": {
-      "shipped": 677,
-      "unchanged": 404,
+      "shipped": 689,
+      "unchanged": 405,
       "model-changed": 59,
-      "model-added": 214,
-      "approved": 405,
-      "pending": 272,
+      "model-added": 225,
+      "approved": 406,
+      "pending": 283,
       "restored": 1,
       "has_snapshot": 1
     },
     "da": {
-      "shipped": 676,
+      "shipped": 688,
       "unchanged": 313,
       "model-changed": 9,
-      "model-added": 354,
+      "model-added": 366,
       "approved": 313,
-      "pending": 363,
+      "pending": 375,
       "restored": 0,
       "has_snapshot": 1
     },
     "de": {
-      "shipped": 686,
+      "shipped": 693,
       "unchanged": 463,
       "model-changed": 0,
-      "model-added": 223,
+      "model-added": 230,
       "approved": 463,
-      "pending": 223,
+      "pending": 230,
       "restored": 0,
       "has_snapshot": 1
     },
     "el": {
-      "shipped": 678,
+      "shipped": 690,
       "unchanged": 282,
       "model-changed": 40,
-      "model-added": 356,
+      "model-added": 368,
       "approved": 282,
-      "pending": 396,
+      "pending": 408,
       "restored": 0,
       "has_snapshot": 1
     },
     "en_GB": {
-      "shipped": 681,
-      "unchanged": 406,
+      "shipped": 693,
+      "unchanged": 407,
       "model-changed": 0,
-      "model-added": 275,
-      "approved": 406,
-      "pending": 275,
+      "model-added": 286,
+      "approved": 407,
+      "pending": 286,
       "restored": 0,
       "has_snapshot": 1
     },
     "en_US": {
-      "shipped": 679,
+      "shipped": 693,
       "unchanged": 0,
       "model-changed": 0,
-      "model-added": 679,
+      "model-added": 693,
       "approved": 0,
-      "pending": 679,
+      "pending": 693,
       "restored": 0,
       "has_snapshot": 0
     },
     "es": {
-      "shipped": 680,
-      "unchanged": 439,
+      "shipped": 692,
+      "unchanged": 440,
       "model-changed": 23,
-      "model-added": 218,
-      "approved": 439,
-      "pending": 241,
+      "model-added": 229,
+      "approved": 440,
+      "pending": 252,
       "restored": 0,
       "has_snapshot": 1
     },
     "eu": {
-      "shipped": 677,
+      "shipped": 689,
       "unchanged": 311,
       "model-changed": 11,
-      "model-added": 355,
+      "model-added": 367,
       "approved": 311,
-      "pending": 366,
+      "pending": 378,
       "restored": 0,
       "has_snapshot": 1
     },
     "fa": {
-      "shipped": 678,
+      "shipped": 690,
       "unchanged": 20,
       "model-changed": 302,
-      "model-added": 356,
+      "model-added": 368,
       "approved": 20,
-      "pending": 658,
+      "pending": 670,
       "restored": 0,
       "has_snapshot": 1
     },
     "fi": {
-      "shipped": 678,
-      "unchanged": 464,
+      "shipped": 690,
+      "unchanged": 465,
       "model-changed": 0,
-      "model-added": 214,
-      "approved": 464,
-      "pending": 214,
+      "model-added": 225,
+      "approved": 465,
+      "pending": 225,
       "restored": 0,
       "has_snapshot": 1
     },
     "fr": {
-      "shipped": 678,
-      "unchanged": 356,
+      "shipped": 690,
+      "unchanged": 357,
       "model-changed": 105,
-      "model-added": 217,
-      "approved": 356,
-      "pending": 322,
+      "model-added": 228,
+      "approved": 357,
+      "pending": 333,
       "restored": 0,
       "has_snapshot": 1
     },
     "gl": {
-      "shipped": 677,
-      "unchanged": 342,
+      "shipped": 689,
+      "unchanged": 343,
       "model-changed": 121,
-      "model-added": 214,
-      "approved": 342,
-      "pending": 335,
+      "model-added": 225,
+      "approved": 343,
+      "pending": 346,
       "restored": 0,
       "has_snapshot": 1
     },
@@ -173,32 +173,32 @@
       "has_snapshot": 1
     },
     "he": {
-      "shipped": 675,
+      "shipped": 687,
       "unchanged": 138,
       "model-changed": 183,
-      "model-added": 354,
+      "model-added": 366,
       "approved": 138,
-      "pending": 537,
+      "pending": 549,
       "restored": 0,
       "has_snapshot": 1
     },
     "hr": {
-      "shipped": 674,
+      "shipped": 686,
       "unchanged": 114,
       "model-changed": 205,
-      "model-added": 355,
+      "model-added": 367,
       "approved": 114,
-      "pending": 560,
+      "pending": 572,
       "restored": 0,
       "has_snapshot": 1
     },
     "hu": {
-      "shipped": 674,
-      "unchanged": 464,
+      "shipped": 686,
+      "unchanged": 465,
       "model-changed": 0,
-      "model-added": 210,
-      "approved": 464,
-      "pending": 210,
+      "model-added": 221,
+      "approved": 465,
+      "pending": 221,
       "restored": 0,
       "has_snapshot": 1
     },
@@ -213,172 +213,172 @@
       "has_snapshot": 0
     },
     "it": {
-      "shipped": 677,
-      "unchanged": 397,
+      "shipped": 689,
+      "unchanged": 398,
       "model-changed": 64,
-      "model-added": 216,
-      "approved": 409,
-      "pending": 268,
+      "model-added": 227,
+      "approved": 410,
+      "pending": 279,
       "restored": 1,
       "has_snapshot": 1
     },
     "ja": {
-      "shipped": 669,
+      "shipped": 682,
       "unchanged": 218,
       "model-changed": 104,
-      "model-added": 347,
+      "model-added": 360,
       "approved": 218,
-      "pending": 451,
+      "pending": 464,
       "restored": 0,
       "has_snapshot": 1
     },
     "ko": {
-      "shipped": 669,
+      "shipped": 681,
       "unchanged": 127,
       "model-changed": 195,
-      "model-added": 347,
+      "model-added": 359,
       "approved": 127,
-      "pending": 542,
+      "pending": 554,
       "restored": 0,
       "has_snapshot": 1
     },
     "nb": {
-      "shipped": 677,
+      "shipped": 689,
       "unchanged": 227,
       "model-changed": 95,
-      "model-added": 355,
+      "model-added": 367,
       "approved": 227,
-      "pending": 450,
+      "pending": 462,
       "restored": 0,
       "has_snapshot": 1
     },
     "nl": {
-      "shipped": 676,
+      "shipped": 688,
       "unchanged": 277,
       "model-changed": 45,
-      "model-added": 354,
+      "model-added": 366,
       "approved": 277,
-      "pending": 399,
+      "pending": 411,
       "restored": 0,
       "has_snapshot": 1
     },
     "oc": {
-      "shipped": 676,
+      "shipped": 688,
       "unchanged": 36,
-      "model-changed": 425,
-      "model-added": 215,
+      "model-changed": 426,
+      "model-added": 226,
       "approved": 36,
-      "pending": 640,
+      "pending": 652,
       "restored": 0,
       "has_snapshot": 1
     },
     "pl": {
-      "shipped": 674,
+      "shipped": 686,
       "unchanged": 290,
       "model-changed": 32,
-      "model-added": 352,
+      "model-added": 364,
       "approved": 290,
-      "pending": 384,
+      "pending": 396,
       "restored": 0,
       "has_snapshot": 1
     },
     "pt": {
-      "shipped": 676,
+      "shipped": 688,
       "unchanged": 146,
       "model-changed": 175,
-      "model-added": 355,
+      "model-added": 367,
       "approved": 146,
-      "pending": 530,
+      "pending": 542,
       "restored": 0,
       "has_snapshot": 1
     },
     "pt_BR": {
-      "shipped": 676,
+      "shipped": 688,
       "unchanged": 296,
-      "model-changed": 166,
-      "model-added": 214,
+      "model-changed": 167,
+      "model-added": 225,
       "approved": 296,
-      "pending": 380,
+      "pending": 392,
       "restored": 0,
       "has_snapshot": 1
     },
     "ru": {
-      "shipped": 678,
-      "unchanged": 460,
+      "shipped": 690,
+      "unchanged": 461,
       "model-changed": 4,
-      "model-added": 214,
-      "approved": 464,
-      "pending": 214,
+      "model-added": 225,
+      "approved": 465,
+      "pending": 225,
       "restored": 4,
       "has_snapshot": 1
     },
     "sk": {
-      "shipped": 676,
-      "unchanged": 428,
+      "shipped": 688,
+      "unchanged": 429,
       "model-changed": 34,
-      "model-added": 214,
-      "approved": 428,
-      "pending": 248,
+      "model-added": 225,
+      "approved": 429,
+      "pending": 259,
       "restored": 0,
       "has_snapshot": 1
     },
     "sl": {
-      "shipped": 675,
+      "shipped": 687,
       "unchanged": 225,
       "model-changed": 97,
-      "model-added": 353,
+      "model-added": 365,
       "approved": 225,
-      "pending": 450,
+      "pending": 462,
       "restored": 0,
       "has_snapshot": 1
     },
     "sv": {
-      "shipped": 672,
+      "shipped": 684,
       "unchanged": 278,
-      "model-changed": 125,
-      "model-added": 269,
+      "model-changed": 126,
+      "model-added": 280,
       "approved": 278,
-      "pending": 394,
+      "pending": 406,
       "restored": 0,
       "has_snapshot": 1
     },
     "tr": {
-      "shipped": 675,
-      "unchanged": 406,
+      "shipped": 687,
+      "unchanged": 407,
       "model-changed": 35,
-      "model-added": 234,
-      "approved": 406,
-      "pending": 269,
+      "model-added": 245,
+      "approved": 407,
+      "pending": 280,
       "restored": 0,
       "has_snapshot": 1
     },
     "uk": {
-      "shipped": 678,
-      "unchanged": 463,
+      "shipped": 690,
+      "unchanged": 464,
       "model-changed": 1,
-      "model-added": 214,
-      "approved": 464,
-      "pending": 214,
+      "model-added": 225,
+      "approved": 465,
+      "pending": 225,
       "restored": 1,
       "has_snapshot": 1
     },
     "zh_CN": {
-      "shipped": 673,
+      "shipped": 685,
       "unchanged": 247,
       "model-changed": 73,
-      "model-added": 353,
+      "model-added": 365,
       "approved": 247,
-      "pending": 426,
+      "pending": 438,
       "restored": 0,
       "has_snapshot": 1
     },
     "zh_TW": {
-      "shipped": 674,
+      "shipped": 686,
       "unchanged": 53,
       "model-changed": 292,
-      "model-added": 329,
+      "model-added": 341,
       "approved": 53,
-      "pending": 621,
+      "pending": 633,
       "restored": 0,
       "has_snapshot": 1
     }
@@ -606,6 +606,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "OCR requires tesseract",
+      "msgid_plural": null
+    },
+    {
+      "language": "ca",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate requires the tesseract osd language data",
       "msgid_plural": null
     },
     {
@@ -1698,10 +1706,26 @@
     },
     {
       "language": "ca",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
+    },
+    {
+      "language": "ca",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "Scan profiles",
+      "msgid_plural": null
+    },
+    {
+      "language": "ca",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No profile",
       "msgid_plural": null
     },
     {
@@ -1742,38 +1766,6 @@
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "Error: unknown device: %s",
-      "msgid_plural": null
-    },
-    {
-      "language": "ca",
-      "category": "model-changed",
-      "reason": "model-changed with no human text",
-      "msgctxt": null,
-      "msgid": "pel",
-      "msgid_plural": null
-    },
-    {
-      "language": "ca",
-      "category": "model-changed",
-      "reason": "model-changed with no human text",
-      "msgctxt": null,
-      "msgid": "bit",
-      "msgid_plural": null
-    },
-    {
-      "language": "ca",
-      "category": "model-changed",
-      "reason": "model-changed with no human text",
-      "msgctxt": null,
-      "msgid": "mm",
-      "msgid_plural": null
-    },
-    {
-      "language": "ca",
-      "category": "model-changed",
-      "reason": "model-changed with no human text",
-      "msgctxt": null,
-      "msgid": "μs",
       "msgid_plural": null
     },
     {
@@ -1862,6 +1854,62 @@
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "Editing scan profile \"%s\"",
+      "msgid_plural": null
+    },
+    {
+      "language": "ca",
+      "category": "model-changed",
+      "reason": "model-changed with no human text",
+      "msgctxt": null,
+      "msgid": "pel",
+      "msgid_plural": null
+    },
+    {
+      "language": "ca",
+      "category": "model-changed",
+      "reason": "model-changed with no human text",
+      "msgctxt": null,
+      "msgid": "bit",
+      "msgid_plural": null
+    },
+    {
+      "language": "ca",
+      "category": "model-changed",
+      "reason": "model-changed with no human text",
+      "msgctxt": null,
+      "msgid": "mm",
+      "msgid_plural": null
+    },
+    {
+      "language": "ca",
+      "category": "model-changed",
+      "reason": "model-changed with no human text",
+      "msgctxt": null,
+      "msgid": "μs",
+      "msgid_plural": null
+    },
+    {
+      "language": "ca",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "On",
+      "msgid_plural": null
+    },
+    {
+      "language": "ca",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Off",
+      "msgid_plural": null
+    },
+    {
+      "language": "ca",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Number of pages",
       "msgid_plural": null
     },
     {
@@ -2070,6 +2118,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Unknown Tesseract option: %(variable)s",
+      "msgid_plural": null
+    },
+    {
+      "language": "ca",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Checking the orientation of page %(current)i of %(total)i",
       "msgid_plural": null
     },
     {
@@ -2922,6 +2978,22 @@
     },
     {
       "language": "ca",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate pages",
+      "msgid_plural": null
+    },
+    {
+      "language": "ca",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
+      "msgid_plural": null
+    },
+    {
+      "language": "ca",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
@@ -3330,10 +3402,26 @@
     },
     {
       "language": "ca",
+      "category": "model-changed",
+      "reason": "model-changed with no human text",
+      "msgctxt": null,
+      "msgid": "%",
+      "msgid_plural": null
+    },
+    {
+      "language": "ca",
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Writing page",
+      "msgid_plural": null
+    },
+    {
+      "language": "ca",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged",
       "msgid_plural": null
     },
     {
@@ -4042,6 +4130,14 @@
     },
     {
       "language": "ca",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Auto-rotate",
+      "msgid_plural": null
+    },
+    {
+      "language": "ca",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
@@ -4278,6 +4374,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "OCR requires tesseract",
+      "msgid_plural": null
+    },
+    {
+      "language": "cs",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate requires the tesseract osd language data",
       "msgid_plural": null
     },
     {
@@ -4653,6 +4757,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
+    },
+    {
+      "language": "cs",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No profile",
+      "msgid_plural": null
+    },
+    {
+      "language": "cs",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Delete",
       "msgid_plural": null
     },
@@ -4670,22 +4790,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Hide the selected device from the device list",
-      "msgid_plural": null
-    },
-    {
-      "language": "cs",
-      "category": "model-changed",
-      "reason": "model-changed with no human text",
-      "msgctxt": null,
-      "msgid": "pel",
-      "msgid_plural": null
-    },
-    {
-      "language": "cs",
-      "category": "model-changed",
-      "reason": "model-changed with no human text",
-      "msgctxt": null,
-      "msgid": "bit",
       "msgid_plural": null
     },
     {
@@ -4718,6 +4822,46 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Apply",
+      "msgid_plural": null
+    },
+    {
+      "language": "cs",
+      "category": "model-changed",
+      "reason": "model-changed with no human text",
+      "msgctxt": null,
+      "msgid": "pel",
+      "msgid_plural": null
+    },
+    {
+      "language": "cs",
+      "category": "model-changed",
+      "reason": "model-changed with no human text",
+      "msgctxt": null,
+      "msgid": "bit",
+      "msgid_plural": null
+    },
+    {
+      "language": "cs",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "On",
+      "msgid_plural": null
+    },
+    {
+      "language": "cs",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Off",
+      "msgid_plural": null
+    },
+    {
+      "language": "cs",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Number of pages",
       "msgid_plural": null
     },
     {
@@ -4910,6 +5054,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Unknown Tesseract option: %(variable)s",
+      "msgid_plural": null
+    },
+    {
+      "language": "cs",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Checking the orientation of page %(current)i of %(total)i",
       "msgid_plural": null
     },
     {
@@ -5573,6 +5725,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Auto-rotate pages",
+      "msgid_plural": null
+    },
+    {
+      "language": "cs",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
+      "msgid_plural": null
+    },
+    {
+      "language": "cs",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Warning: unable to use %(configured)s for temporary storage. Defaulting to %(default)s instead.",
       "msgid_plural": null
     },
@@ -5933,6 +6101,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged",
+      "msgid_plural": null
+    },
+    {
+      "language": "cs",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Ink strength",
       "msgid_plural": null
     },
@@ -6237,6 +6413,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "_Auto-rotate",
+      "msgid_plural": null
+    },
+    {
+      "language": "cs",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Open images",
       "msgid_plural": null
     },
@@ -6478,6 +6662,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "OCR requires tesseract",
+      "msgid_plural": null
+    },
+    {
+      "language": "da",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate requires the tesseract osd language data",
       "msgid_plural": null
     },
     {
@@ -7197,6 +7389,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
+    },
+    {
+      "language": "da",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No profile",
+      "msgid_plural": null
+    },
+    {
+      "language": "da",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Delete",
       "msgid_plural": null
     },
@@ -7214,38 +7422,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Hide the selected device from the device list",
-      "msgid_plural": null
-    },
-    {
-      "language": "da",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "pel",
-      "msgid_plural": null
-    },
-    {
-      "language": "da",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "bit",
-      "msgid_plural": null
-    },
-    {
-      "language": "da",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "mm",
-      "msgid_plural": null
-    },
-    {
-      "language": "da",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "μs",
       "msgid_plural": null
     },
     {
@@ -7302,6 +7478,62 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Editing scan profile \"%s\"",
+      "msgid_plural": null
+    },
+    {
+      "language": "da",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "pel",
+      "msgid_plural": null
+    },
+    {
+      "language": "da",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "bit",
+      "msgid_plural": null
+    },
+    {
+      "language": "da",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "mm",
+      "msgid_plural": null
+    },
+    {
+      "language": "da",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "μs",
+      "msgid_plural": null
+    },
+    {
+      "language": "da",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "On",
+      "msgid_plural": null
+    },
+    {
+      "language": "da",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Off",
+      "msgid_plural": null
+    },
+    {
+      "language": "da",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Number of pages",
       "msgid_plural": null
     },
     {
@@ -7510,6 +7742,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Unknown Tesseract option: %(variable)s",
+      "msgid_plural": null
+    },
+    {
+      "language": "da",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Checking the orientation of page %(current)i of %(total)i",
       "msgid_plural": null
     },
     {
@@ -8309,6 +8549,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Auto-rotate pages",
+      "msgid_plural": null
+    },
+    {
+      "language": "da",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
+      "msgid_plural": null
+    },
+    {
+      "language": "da",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Process with user-defined tool",
       "msgid_plural": null
     },
@@ -8717,7 +8973,23 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%",
+      "msgid_plural": null
+    },
+    {
+      "language": "da",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Writing page",
+      "msgid_plural": null
+    },
+    {
+      "language": "da",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged",
       "msgid_plural": null
     },
     {
@@ -9133,6 +9405,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "_Auto-rotate",
+      "msgid_plural": null
+    },
+    {
+      "language": "da",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "_Split",
       "msgid_plural": null
     },
@@ -9310,6 +9590,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "OCR requires tesseract",
+      "msgid_plural": null
+    },
+    {
+      "language": "de",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate requires the tesseract osd language data",
       "msgid_plural": null
     },
     {
@@ -9631,6 +9919,14 @@
       "msgctxt": null,
       "msgid": "Quality",
       "msgid_plural": null
+    },
+    {
+      "language": "de",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
     },
     {
       "language": "de",
@@ -9917,6 +10213,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Checking the orientation of page %(current)i of %(total)i",
+      "msgid_plural": null
+    },
+    {
+      "language": "de",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Import hOCR",
       "msgid_plural": null
     },
@@ -10429,6 +10733,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Auto-rotate pages",
+      "msgid_plural": null
+    },
+    {
+      "language": "de",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
+      "msgid_plural": null
+    },
+    {
+      "language": "de",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Warning: unable to use %(configured)s for temporary storage. Defaulting to %(default)s instead.",
       "msgid_plural": null
     },
@@ -10749,6 +11069,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged",
+      "msgid_plural": null
+    },
+    {
+      "language": "de",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Ink strength",
       "msgid_plural": null
     },
@@ -10942,6 +11270,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "_Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "de",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Auto-rotate",
       "msgid_plural": null
     },
     {
@@ -11182,6 +11518,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "OCR requires tesseract",
+      "msgid_plural": null
+    },
+    {
+      "language": "el",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate requires the tesseract osd language data",
       "msgid_plural": null
     },
     {
@@ -12061,6 +12405,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
+    },
+    {
+      "language": "el",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No profile",
+      "msgid_plural": null
+    },
+    {
+      "language": "el",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Delete",
       "msgid_plural": null
     },
@@ -12086,38 +12446,6 @@
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "Error: unknown device: %s",
-      "msgid_plural": null
-    },
-    {
-      "language": "el",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "pel",
-      "msgid_plural": null
-    },
-    {
-      "language": "el",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "bit",
-      "msgid_plural": null
-    },
-    {
-      "language": "el",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "mm",
-      "msgid_plural": null
-    },
-    {
-      "language": "el",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "μs",
       "msgid_plural": null
     },
     {
@@ -12174,6 +12502,62 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Editing scan profile \"%s\"",
+      "msgid_plural": null
+    },
+    {
+      "language": "el",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "pel",
+      "msgid_plural": null
+    },
+    {
+      "language": "el",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "bit",
+      "msgid_plural": null
+    },
+    {
+      "language": "el",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "mm",
+      "msgid_plural": null
+    },
+    {
+      "language": "el",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "μs",
+      "msgid_plural": null
+    },
+    {
+      "language": "el",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "On",
+      "msgid_plural": null
+    },
+    {
+      "language": "el",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Off",
+      "msgid_plural": null
+    },
+    {
+      "language": "el",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Number of pages",
       "msgid_plural": null
     },
     {
@@ -12382,6 +12766,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Unknown Tesseract option: %(variable)s",
+      "msgid_plural": null
+    },
+    {
+      "language": "el",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Checking the orientation of page %(current)i of %(total)i",
       "msgid_plural": null
     },
     {
@@ -13237,6 +13629,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Auto-rotate pages",
+      "msgid_plural": null
+    },
+    {
+      "language": "el",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
+      "msgid_plural": null
+    },
+    {
+      "language": "el",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Process with user-defined tool",
       "msgid_plural": null
     },
@@ -13653,7 +14061,23 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%",
+      "msgid_plural": null
+    },
+    {
+      "language": "el",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Writing page",
+      "msgid_plural": null
+    },
+    {
+      "language": "el",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged",
       "msgid_plural": null
     },
     {
@@ -14085,6 +14509,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "_Auto-rotate",
+      "msgid_plural": null
+    },
+    {
+      "language": "el",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "_Split",
       "msgid_plural": null
     },
@@ -14326,6 +14758,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "OCR requires tesseract",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_GB",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate requires the tesseract osd language data",
       "msgid_plural": null
     },
     {
@@ -14717,6 +15157,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
+    },
+    {
+      "language": "en_GB",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No profile",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_GB",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Delete",
       "msgid_plural": null
     },
@@ -14766,6 +15222,30 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Apply",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_GB",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "On",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_GB",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Off",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_GB",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Number of pages",
       "msgid_plural": null
     },
     {
@@ -14958,6 +15438,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Unknown Tesseract option: %(variable)s",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_GB",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Checking the orientation of page %(current)i of %(total)i",
       "msgid_plural": null
     },
     {
@@ -15629,6 +16117,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Auto-rotate pages",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_GB",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_GB",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Warning: unable to use %(configured)s for temporary storage. Defaulting to %(default)s instead.",
       "msgid_plural": null
     },
@@ -15989,6 +16493,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_GB",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Ink strength",
       "msgid_plural": null
     },
@@ -16286,6 +16798,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "_Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_GB",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Auto-rotate",
       "msgid_plural": null
     },
     {
@@ -16622,6 +17142,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "OCR requires tesseract",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_US",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate requires the tesseract osd language data",
       "msgid_plural": null
     },
     {
@@ -18285,6 +18813,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
+    },
+    {
+      "language": "en_US",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Manual",
       "msgid_plural": null
     },
@@ -18294,6 +18830,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Scan profiles",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_US",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No profile",
       "msgid_plural": null
     },
     {
@@ -18366,38 +18910,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Error: unknown device: %s",
-      "msgid_plural": null
-    },
-    {
-      "language": "en_US",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "pel",
-      "msgid_plural": null
-    },
-    {
-      "language": "en_US",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "bit",
-      "msgid_plural": null
-    },
-    {
-      "language": "en_US",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "mm",
-      "msgid_plural": null
-    },
-    {
-      "language": "en_US",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "μs",
       "msgid_plural": null
     },
     {
@@ -18494,6 +19006,62 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Editing scan profile \"%s\"",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_US",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "pel",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_US",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "bit",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_US",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "mm",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_US",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "μs",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_US",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "On",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_US",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Off",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_US",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Number of pages",
       "msgid_plural": null
     },
     {
@@ -18702,6 +19270,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Unknown Tesseract option: %(variable)s",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_US",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Checking the orientation of page %(current)i of %(total)i",
       "msgid_plural": null
     },
     {
@@ -19757,6 +20333,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Error adding the metadata to the DjVu: %(detail)s",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_US",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Error converting TIFF to PS: %s",
       "msgid_plural": null
     },
@@ -19886,6 +20470,22 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Rotate odd pages by the chosen angle and even pages by that angle plus 180 degrees. Use when scanning a book where every sheet is aligned to the same edge, so the back of each sheet is rotated 180 degrees relative to its front.",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_US",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate pages",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_US",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
       "msgid_plural": null
     },
     {
@@ -20365,7 +20965,23 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_US",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Writing page",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_US",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged",
       "msgid_plural": null
     },
     {
@@ -21181,6 +21797,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Pas_te",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_US",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "_Email as PDF",
       "msgid_plural": null
     },
@@ -21534,6 +22158,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "_Unsharp Mask",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_US",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Auto-rotate",
       "msgid_plural": null
     },
     {
@@ -21909,6 +22541,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Auto-rotate requires the tesseract osd language data",
+      "msgid_plural": null
+    },
+    {
+      "language": "es",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "PDF encryption requires qpdf",
       "msgid_plural": null
     },
@@ -22269,6 +22909,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
+    },
+    {
+      "language": "es",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No profile",
+      "msgid_plural": null
+    },
+    {
+      "language": "es",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Delete",
       "msgid_plural": null
     },
@@ -22318,6 +22974,30 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Apply",
+      "msgid_plural": null
+    },
+    {
+      "language": "es",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "On",
+      "msgid_plural": null
+    },
+    {
+      "language": "es",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Off",
+      "msgid_plural": null
+    },
+    {
+      "language": "es",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Number of pages",
       "msgid_plural": null
     },
     {
@@ -22510,6 +23190,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Unknown Tesseract option: %(variable)s",
+      "msgid_plural": null
+    },
+    {
+      "language": "es",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Checking the orientation of page %(current)i of %(total)i",
       "msgid_plural": null
     },
     {
@@ -23085,6 +23773,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Auto-rotate pages",
+      "msgid_plural": null
+    },
+    {
+      "language": "es",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
+      "msgid_plural": null
+    },
+    {
+      "language": "es",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Warning: unable to use %(configured)s for temporary storage. Defaulting to %(default)s instead.",
       "msgid_plural": null
     },
@@ -23445,6 +24149,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged",
+      "msgid_plural": null
+    },
+    {
+      "language": "es",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Ink strength",
       "msgid_plural": null
     },
@@ -23669,6 +24381,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "_Auto-rotate",
+      "msgid_plural": null
+    },
+    {
+      "language": "es",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Open images",
       "msgid_plural": null
     },
@@ -23886,6 +24606,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "OCR requires tesseract",
+      "msgid_plural": null
+    },
+    {
+      "language": "eu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate requires the tesseract osd language data",
       "msgid_plural": null
     },
     {
@@ -24629,6 +25357,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
+    },
+    {
+      "language": "eu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No profile",
+      "msgid_plural": null
+    },
+    {
+      "language": "eu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Delete",
       "msgid_plural": null
     },
@@ -24646,38 +25390,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Hide the selected device from the device list",
-      "msgid_plural": null
-    },
-    {
-      "language": "eu",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "pel",
-      "msgid_plural": null
-    },
-    {
-      "language": "eu",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "bit",
-      "msgid_plural": null
-    },
-    {
-      "language": "eu",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "mm",
-      "msgid_plural": null
-    },
-    {
-      "language": "eu",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "μs",
       "msgid_plural": null
     },
     {
@@ -24734,6 +25446,62 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Editing scan profile \"%s\"",
+      "msgid_plural": null
+    },
+    {
+      "language": "eu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "pel",
+      "msgid_plural": null
+    },
+    {
+      "language": "eu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "bit",
+      "msgid_plural": null
+    },
+    {
+      "language": "eu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "mm",
+      "msgid_plural": null
+    },
+    {
+      "language": "eu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "μs",
+      "msgid_plural": null
+    },
+    {
+      "language": "eu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "On",
+      "msgid_plural": null
+    },
+    {
+      "language": "eu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Off",
+      "msgid_plural": null
+    },
+    {
+      "language": "eu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Number of pages",
       "msgid_plural": null
     },
     {
@@ -24942,6 +25710,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Unknown Tesseract option: %(variable)s",
+      "msgid_plural": null
+    },
+    {
+      "language": "eu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Checking the orientation of page %(current)i of %(total)i",
       "msgid_plural": null
     },
     {
@@ -25749,6 +26525,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Auto-rotate pages",
+      "msgid_plural": null
+    },
+    {
+      "language": "eu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
+      "msgid_plural": null
+    },
+    {
+      "language": "eu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Process with user-defined tool",
       "msgid_plural": null
     },
@@ -26157,7 +26949,23 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%",
+      "msgid_plural": null
+    },
+    {
+      "language": "eu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Writing page",
+      "msgid_plural": null
+    },
+    {
+      "language": "eu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged",
       "msgid_plural": null
     },
     {
@@ -26573,6 +27381,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "_Auto-rotate",
+      "msgid_plural": null
+    },
+    {
+      "language": "eu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "_Split",
       "msgid_plural": null
     },
@@ -26894,6 +27710,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "OCR requires tesseract",
+      "msgid_plural": null
+    },
+    {
+      "language": "fa",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate requires the tesseract osd language data",
       "msgid_plural": null
     },
     {
@@ -28514,6 +29338,14 @@
     },
     {
       "language": "fa",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
+    },
+    {
+      "language": "fa",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
@@ -28526,6 +29358,14 @@
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "Scan profiles",
+      "msgid_plural": null
+    },
+    {
+      "language": "fa",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No profile",
       "msgid_plural": null
     },
     {
@@ -28590,38 +29430,6 @@
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "Error: unknown device: %s",
-      "msgid_plural": null
-    },
-    {
-      "language": "fa",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "pel",
-      "msgid_plural": null
-    },
-    {
-      "language": "fa",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "bit",
-      "msgid_plural": null
-    },
-    {
-      "language": "fa",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "mm",
-      "msgid_plural": null
-    },
-    {
-      "language": "fa",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "μs",
       "msgid_plural": null
     },
     {
@@ -28718,6 +29526,62 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Editing scan profile \"%s\"",
+      "msgid_plural": null
+    },
+    {
+      "language": "fa",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "pel",
+      "msgid_plural": null
+    },
+    {
+      "language": "fa",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "bit",
+      "msgid_plural": null
+    },
+    {
+      "language": "fa",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "mm",
+      "msgid_plural": null
+    },
+    {
+      "language": "fa",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "μs",
+      "msgid_plural": null
+    },
+    {
+      "language": "fa",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "On",
+      "msgid_plural": null
+    },
+    {
+      "language": "fa",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Off",
+      "msgid_plural": null
+    },
+    {
+      "language": "fa",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Number of pages",
       "msgid_plural": null
     },
     {
@@ -28926,6 +29790,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Unknown Tesseract option: %(variable)s",
+      "msgid_plural": null
+    },
+    {
+      "language": "fa",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Checking the orientation of page %(current)i of %(total)i",
       "msgid_plural": null
     },
     {
@@ -30122,6 +30994,22 @@
     },
     {
       "language": "fa",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate pages",
+      "msgid_plural": null
+    },
+    {
+      "language": "fa",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
+      "msgid_plural": null
+    },
+    {
+      "language": "fa",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
@@ -30597,7 +31485,23 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%",
+      "msgid_plural": null
+    },
+    {
+      "language": "fa",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Writing page",
+      "msgid_plural": null
+    },
+    {
+      "language": "fa",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged",
       "msgid_plural": null
     },
     {
@@ -31706,6 +32610,14 @@
     },
     {
       "language": "fa",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Auto-rotate",
+      "msgid_plural": null
+    },
+    {
+      "language": "fa",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
@@ -32014,6 +32926,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "OCR requires tesseract",
+      "msgid_plural": null
+    },
+    {
+      "language": "fi",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate requires the tesseract osd language data",
       "msgid_plural": null
     },
     {
@@ -32333,6 +33253,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
+    },
+    {
+      "language": "fi",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No profile",
+      "msgid_plural": null
+    },
+    {
+      "language": "fi",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Delete",
       "msgid_plural": null
     },
@@ -32382,6 +33318,30 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Apply",
+      "msgid_plural": null
+    },
+    {
+      "language": "fi",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "On",
+      "msgid_plural": null
+    },
+    {
+      "language": "fi",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Off",
+      "msgid_plural": null
+    },
+    {
+      "language": "fi",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Number of pages",
       "msgid_plural": null
     },
     {
@@ -32574,6 +33534,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Unknown Tesseract option: %(variable)s",
+      "msgid_plural": null
+    },
+    {
+      "language": "fi",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Checking the orientation of page %(current)i of %(total)i",
       "msgid_plural": null
     },
     {
@@ -33077,6 +34045,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Auto-rotate pages",
+      "msgid_plural": null
+    },
+    {
+      "language": "fi",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
+      "msgid_plural": null
+    },
+    {
+      "language": "fi",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Warning: unable to use %(configured)s for temporary storage. Defaulting to %(default)s instead.",
       "msgid_plural": null
     },
@@ -33389,6 +34373,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged",
+      "msgid_plural": null
+    },
+    {
+      "language": "fi",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Ink strength",
       "msgid_plural": null
     },
@@ -33574,6 +34566,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "_Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "fi",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Auto-rotate",
       "msgid_plural": null
     },
     {
@@ -33782,6 +34782,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "OCR requires tesseract",
+      "msgid_plural": null
+    },
+    {
+      "language": "fr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate requires the tesseract osd language data",
       "msgid_plural": null
     },
     {
@@ -34557,6 +35565,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
+    },
+    {
+      "language": "fr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No profile",
+      "msgid_plural": null
+    },
+    {
+      "language": "fr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Delete",
       "msgid_plural": null
     },
@@ -34574,14 +35598,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Hide the selected device from the device list",
-      "msgid_plural": null
-    },
-    {
-      "language": "fr",
-      "category": "model-changed",
-      "reason": "model-changed with no human text",
-      "msgctxt": null,
-      "msgid": "pel",
       "msgid_plural": null
     },
     {
@@ -34638,6 +35654,38 @@
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "Editing scan profile \"%s\"",
+      "msgid_plural": null
+    },
+    {
+      "language": "fr",
+      "category": "model-changed",
+      "reason": "model-changed with no human text",
+      "msgctxt": null,
+      "msgid": "pel",
+      "msgid_plural": null
+    },
+    {
+      "language": "fr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "On",
+      "msgid_plural": null
+    },
+    {
+      "language": "fr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Off",
+      "msgid_plural": null
+    },
+    {
+      "language": "fr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Number of pages",
       "msgid_plural": null
     },
     {
@@ -34838,6 +35886,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Unknown Tesseract option: %(variable)s",
+      "msgid_plural": null
+    },
+    {
+      "language": "fr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Checking the orientation of page %(current)i of %(total)i",
       "msgid_plural": null
     },
     {
@@ -35477,6 +36533,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Auto-rotate pages",
+      "msgid_plural": null
+    },
+    {
+      "language": "fr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
+      "msgid_plural": null
+    },
+    {
+      "language": "fr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Warning: unable to use %(configured)s for temporary storage. Defaulting to %(default)s instead.",
       "msgid_plural": null
     },
@@ -35853,6 +36925,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged",
+      "msgid_plural": null
+    },
+    {
+      "language": "fr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Ink strength",
       "msgid_plural": null
     },
@@ -36157,6 +37237,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "_Auto-rotate",
+      "msgid_plural": null
+    },
+    {
+      "language": "fr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Open images",
       "msgid_plural": null
     },
@@ -36358,6 +37446,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "OCR requires tesseract",
+      "msgid_plural": null
+    },
+    {
+      "language": "gl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate requires the tesseract osd language data",
       "msgid_plural": null
     },
     {
@@ -37093,6 +38189,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
+    },
+    {
+      "language": "gl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No profile",
+      "msgid_plural": null
+    },
+    {
+      "language": "gl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Delete",
       "msgid_plural": null
     },
@@ -37110,22 +38222,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Hide the selected device from the device list",
-      "msgid_plural": null
-    },
-    {
-      "language": "gl",
-      "category": "model-changed",
-      "reason": "model-changed with no human text",
-      "msgctxt": null,
-      "msgid": "pel",
-      "msgid_plural": null
-    },
-    {
-      "language": "gl",
-      "category": "model-changed",
-      "reason": "model-changed with no human text",
-      "msgctxt": null,
-      "msgid": "bit",
       "msgid_plural": null
     },
     {
@@ -37182,6 +38278,46 @@
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "Editing scan profile \"%s\"",
+      "msgid_plural": null
+    },
+    {
+      "language": "gl",
+      "category": "model-changed",
+      "reason": "model-changed with no human text",
+      "msgctxt": null,
+      "msgid": "pel",
+      "msgid_plural": null
+    },
+    {
+      "language": "gl",
+      "category": "model-changed",
+      "reason": "model-changed with no human text",
+      "msgctxt": null,
+      "msgid": "bit",
+      "msgid_plural": null
+    },
+    {
+      "language": "gl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "On",
+      "msgid_plural": null
+    },
+    {
+      "language": "gl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Off",
+      "msgid_plural": null
+    },
+    {
+      "language": "gl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Number of pages",
       "msgid_plural": null
     },
     {
@@ -37390,6 +38526,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Unknown Tesseract option: %(variable)s",
+      "msgid_plural": null
+    },
+    {
+      "language": "gl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Checking the orientation of page %(current)i of %(total)i",
       "msgid_plural": null
     },
     {
@@ -38130,6 +39274,22 @@
     },
     {
       "language": "gl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate pages",
+      "msgid_plural": null
+    },
+    {
+      "language": "gl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
+      "msgid_plural": null
+    },
+    {
+      "language": "gl",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
@@ -38533,6 +39693,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged",
+      "msgid_plural": null
+    },
+    {
+      "language": "gl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Ink strength",
       "msgid_plural": null
     },
@@ -38821,6 +39989,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "_Auto-rotate",
+      "msgid_plural": null
+    },
+    {
+      "language": "gl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Open images",
       "msgid_plural": null
     },
@@ -39102,6 +40278,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "OCR requires tesseract",
+      "msgid_plural": null
+    },
+    {
+      "language": "he",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate requires the tesseract osd language data",
       "msgid_plural": null
     },
     {
@@ -40506,6 +41690,14 @@
     },
     {
       "language": "he",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
+    },
+    {
+      "language": "he",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
@@ -40518,6 +41710,14 @@
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "Scan profiles",
+      "msgid_plural": null
+    },
+    {
+      "language": "he",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No profile",
       "msgid_plural": null
     },
     {
@@ -40582,38 +41782,6 @@
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "Error: unknown device: %s",
-      "msgid_plural": null
-    },
-    {
-      "language": "he",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "pel",
-      "msgid_plural": null
-    },
-    {
-      "language": "he",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "bit",
-      "msgid_plural": null
-    },
-    {
-      "language": "he",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "mm",
-      "msgid_plural": null
-    },
-    {
-      "language": "he",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "μs",
       "msgid_plural": null
     },
     {
@@ -40710,6 +41878,62 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Editing scan profile \"%s\"",
+      "msgid_plural": null
+    },
+    {
+      "language": "he",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "pel",
+      "msgid_plural": null
+    },
+    {
+      "language": "he",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "bit",
+      "msgid_plural": null
+    },
+    {
+      "language": "he",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "mm",
+      "msgid_plural": null
+    },
+    {
+      "language": "he",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "μs",
+      "msgid_plural": null
+    },
+    {
+      "language": "he",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "On",
+      "msgid_plural": null
+    },
+    {
+      "language": "he",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Off",
+      "msgid_plural": null
+    },
+    {
+      "language": "he",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Number of pages",
       "msgid_plural": null
     },
     {
@@ -40918,6 +42142,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Unknown Tesseract option: %(variable)s",
+      "msgid_plural": null
+    },
+    {
+      "language": "he",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Checking the orientation of page %(current)i of %(total)i",
       "msgid_plural": null
     },
     {
@@ -42066,6 +43298,22 @@
     },
     {
       "language": "he",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate pages",
+      "msgid_plural": null
+    },
+    {
+      "language": "he",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
+      "msgid_plural": null
+    },
+    {
+      "language": "he",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
@@ -42533,7 +43781,23 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%",
+      "msgid_plural": null
+    },
+    {
+      "language": "he",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Writing page",
+      "msgid_plural": null
+    },
+    {
+      "language": "he",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged",
       "msgid_plural": null
     },
     {
@@ -43085,6 +44349,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "_Auto-rotate",
+      "msgid_plural": null
+    },
+    {
+      "language": "he",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "_Split",
       "msgid_plural": null
     },
@@ -43406,6 +44678,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "OCR requires tesseract",
+      "msgid_plural": null
+    },
+    {
+      "language": "hr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate requires the tesseract osd language data",
       "msgid_plural": null
     },
     {
@@ -44738,10 +46018,26 @@
     },
     {
       "language": "hr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
+    },
+    {
+      "language": "hr",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "Manual",
+      "msgid_plural": null
+    },
+    {
+      "language": "hr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No profile",
       "msgid_plural": null
     },
     {
@@ -44774,38 +46070,6 @@
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "Error: unknown device: %s",
-      "msgid_plural": null
-    },
-    {
-      "language": "hr",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "pel",
-      "msgid_plural": null
-    },
-    {
-      "language": "hr",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "bit",
-      "msgid_plural": null
-    },
-    {
-      "language": "hr",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "mm",
-      "msgid_plural": null
-    },
-    {
-      "language": "hr",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "μs",
       "msgid_plural": null
     },
     {
@@ -44894,6 +46158,62 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Editing scan profile \"%s\"",
+      "msgid_plural": null
+    },
+    {
+      "language": "hr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "pel",
+      "msgid_plural": null
+    },
+    {
+      "language": "hr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "bit",
+      "msgid_plural": null
+    },
+    {
+      "language": "hr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "mm",
+      "msgid_plural": null
+    },
+    {
+      "language": "hr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "μs",
+      "msgid_plural": null
+    },
+    {
+      "language": "hr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "On",
+      "msgid_plural": null
+    },
+    {
+      "language": "hr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Off",
+      "msgid_plural": null
+    },
+    {
+      "language": "hr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Number of pages",
       "msgid_plural": null
     },
     {
@@ -45102,6 +46422,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Unknown Tesseract option: %(variable)s",
+      "msgid_plural": null
+    },
+    {
+      "language": "hr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Checking the orientation of page %(current)i of %(total)i",
       "msgid_plural": null
     },
     {
@@ -46234,6 +47562,22 @@
     },
     {
       "language": "hr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate pages",
+      "msgid_plural": null
+    },
+    {
+      "language": "hr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
+      "msgid_plural": null
+    },
+    {
+      "language": "hr",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
@@ -46693,7 +48037,23 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%",
+      "msgid_plural": null
+    },
+    {
+      "language": "hr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Writing page",
+      "msgid_plural": null
+    },
+    {
+      "language": "hr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged",
       "msgid_plural": null
     },
     {
@@ -47565,6 +48925,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "_Auto-rotate",
+      "msgid_plural": null
+    },
+    {
+      "language": "hr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "_Split",
       "msgid_plural": null
     },
@@ -47734,6 +49102,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "OCR requires tesseract",
+      "msgid_plural": null
+    },
+    {
+      "language": "hu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate requires the tesseract osd language data",
       "msgid_plural": null
     },
     {
@@ -48037,6 +49413,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
+    },
+    {
+      "language": "hu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No profile",
+      "msgid_plural": null
+    },
+    {
+      "language": "hu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Delete",
       "msgid_plural": null
     },
@@ -48086,6 +49478,30 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Apply",
+      "msgid_plural": null
+    },
+    {
+      "language": "hu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "On",
+      "msgid_plural": null
+    },
+    {
+      "language": "hu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Off",
+      "msgid_plural": null
+    },
+    {
+      "language": "hu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Number of pages",
       "msgid_plural": null
     },
     {
@@ -48278,6 +49694,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Unknown Tesseract option: %(variable)s",
+      "msgid_plural": null
+    },
+    {
+      "language": "hu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Checking the orientation of page %(current)i of %(total)i",
       "msgid_plural": null
     },
     {
@@ -48781,6 +50205,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Auto-rotate pages",
+      "msgid_plural": null
+    },
+    {
+      "language": "hu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
+      "msgid_plural": null
+    },
+    {
+      "language": "hu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Warning: unable to use %(configured)s for temporary storage. Defaulting to %(default)s instead.",
       "msgid_plural": null
     },
@@ -49101,6 +50541,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged",
+      "msgid_plural": null
+    },
+    {
+      "language": "hu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Ink strength",
       "msgid_plural": null
     },
@@ -49286,6 +50734,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "_Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "hu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Auto-rotate",
       "msgid_plural": null
     },
     {
@@ -50237,22 +51693,6 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
-      "msgid": "mm",
-      "msgid_plural": null
-    },
-    {
-      "language": "ie",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "μs",
-      "msgid_plural": null
-    },
-    {
-      "language": "ie",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
       "msgid": "Paper size",
       "msgid_plural": null
     },
@@ -50262,6 +51702,22 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Apply",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "mm",
+      "msgid_plural": null
+    },
+    {
+      "language": "ie",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "μs",
       "msgid_plural": null
     },
     {
@@ -51461,6 +52917,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Auto-rotate requires the tesseract osd language data",
+      "msgid_plural": null
+    },
+    {
+      "language": "it",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "PDF encryption requires qpdf",
       "msgid_plural": null
     },
@@ -51837,6 +53301,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
+    },
+    {
+      "language": "it",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No profile",
+      "msgid_plural": null
+    },
+    {
+      "language": "it",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Delete",
       "msgid_plural": null
     },
@@ -51854,22 +53334,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Hide the selected device from the device list",
-      "msgid_plural": null
-    },
-    {
-      "language": "it",
-      "category": "model-changed",
-      "reason": "model-changed with no human text",
-      "msgctxt": null,
-      "msgid": "pel",
-      "msgid_plural": null
-    },
-    {
-      "language": "it",
-      "category": "model-changed",
-      "reason": "model-changed with no human text",
-      "msgctxt": null,
-      "msgid": "μs",
       "msgid_plural": null
     },
     {
@@ -51902,6 +53366,46 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Apply",
+      "msgid_plural": null
+    },
+    {
+      "language": "it",
+      "category": "model-changed",
+      "reason": "model-changed with no human text",
+      "msgctxt": null,
+      "msgid": "pel",
+      "msgid_plural": null
+    },
+    {
+      "language": "it",
+      "category": "model-changed",
+      "reason": "model-changed with no human text",
+      "msgctxt": null,
+      "msgid": "μs",
+      "msgid_plural": null
+    },
+    {
+      "language": "it",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "On",
+      "msgid_plural": null
+    },
+    {
+      "language": "it",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Off",
+      "msgid_plural": null
+    },
+    {
+      "language": "it",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Number of pages",
       "msgid_plural": null
     },
     {
@@ -52110,6 +53614,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Unknown Tesseract option: %(variable)s",
+      "msgid_plural": null
+    },
+    {
+      "language": "it",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Checking the orientation of page %(current)i of %(total)i",
       "msgid_plural": null
     },
     {
@@ -52701,6 +54213,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Auto-rotate pages",
+      "msgid_plural": null
+    },
+    {
+      "language": "it",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
+      "msgid_plural": null
+    },
+    {
+      "language": "it",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Warning: unable to use %(configured)s for temporary storage. Defaulting to %(default)s instead.",
       "msgid_plural": null
     },
@@ -53085,6 +54613,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged",
+      "msgid_plural": null
+    },
+    {
+      "language": "it",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Ink strength",
       "msgid_plural": null
     },
@@ -53389,6 +54925,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "_Auto-rotate",
+      "msgid_plural": null
+    },
+    {
+      "language": "it",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Open images",
       "msgid_plural": null
     },
@@ -53487,6 +55031,14 @@
       "msgctxt": null,
       "msgid": "Annotations",
       "msgid_plural": null
+    },
+    {
+      "language": "ja",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(mb)dMb free in %(name)s.",
+      "msgid_plural": "%(mb)dMb free in %(name)s."
     },
     {
       "language": "ja",
@@ -53614,6 +55166,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "OCR requires tesseract",
+      "msgid_plural": null
+    },
+    {
+      "language": "ja",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate requires the tesseract osd language data",
       "msgid_plural": null
     },
     {
@@ -54581,6 +56141,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
+    },
+    {
+      "language": "ja",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No profile",
+      "msgid_plural": null
+    },
+    {
+      "language": "ja",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Delete",
       "msgid_plural": null
     },
@@ -54606,38 +56182,6 @@
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "Error: unknown device: %s",
-      "msgid_plural": null
-    },
-    {
-      "language": "ja",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "pel",
-      "msgid_plural": null
-    },
-    {
-      "language": "ja",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "bit",
-      "msgid_plural": null
-    },
-    {
-      "language": "ja",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "mm",
-      "msgid_plural": null
-    },
-    {
-      "language": "ja",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "μs",
       "msgid_plural": null
     },
     {
@@ -54702,6 +56246,62 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Editing scan profile \"%s\"",
+      "msgid_plural": null
+    },
+    {
+      "language": "ja",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "pel",
+      "msgid_plural": null
+    },
+    {
+      "language": "ja",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "bit",
+      "msgid_plural": null
+    },
+    {
+      "language": "ja",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "mm",
+      "msgid_plural": null
+    },
+    {
+      "language": "ja",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "μs",
+      "msgid_plural": null
+    },
+    {
+      "language": "ja",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "On",
+      "msgid_plural": null
+    },
+    {
+      "language": "ja",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Off",
+      "msgid_plural": null
+    },
+    {
+      "language": "ja",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Number of pages",
       "msgid_plural": null
     },
     {
@@ -54910,6 +56510,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Unknown Tesseract option: %(variable)s",
+      "msgid_plural": null
+    },
+    {
+      "language": "ja",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Checking the orientation of page %(current)i of %(total)i",
       "msgid_plural": null
     },
     {
@@ -55778,6 +57386,22 @@
     },
     {
       "language": "ja",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate pages",
+      "msgid_plural": null
+    },
+    {
+      "language": "ja",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
+      "msgid_plural": null
+    },
+    {
+      "language": "ja",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
@@ -56197,7 +57821,23 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%",
+      "msgid_plural": null
+    },
+    {
+      "language": "ja",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Writing page",
+      "msgid_plural": null
+    },
+    {
+      "language": "ja",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged",
       "msgid_plural": null
     },
     {
@@ -56989,6 +58629,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "_Auto-rotate",
+      "msgid_plural": null
+    },
+    {
+      "language": "ja",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "_Split",
       "msgid_plural": null
     },
@@ -57270,6 +58918,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "OCR requires tesseract",
+      "msgid_plural": null
+    },
+    {
+      "language": "ko",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate requires the tesseract osd language data",
       "msgid_plural": null
     },
     {
@@ -58538,6 +60194,14 @@
     },
     {
       "language": "ko",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
+    },
+    {
+      "language": "ko",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
@@ -58550,6 +60214,14 @@
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "Scan profiles",
+      "msgid_plural": null
+    },
+    {
+      "language": "ko",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No profile",
       "msgid_plural": null
     },
     {
@@ -58582,38 +60254,6 @@
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "Error: unknown device: %s",
-      "msgid_plural": null
-    },
-    {
-      "language": "ko",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "pel",
-      "msgid_plural": null
-    },
-    {
-      "language": "ko",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "bit",
-      "msgid_plural": null
-    },
-    {
-      "language": "ko",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "mm",
-      "msgid_plural": null
-    },
-    {
-      "language": "ko",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "μs",
       "msgid_plural": null
     },
     {
@@ -58694,6 +60334,62 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Editing scan profile \"%s\"",
+      "msgid_plural": null
+    },
+    {
+      "language": "ko",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "pel",
+      "msgid_plural": null
+    },
+    {
+      "language": "ko",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "bit",
+      "msgid_plural": null
+    },
+    {
+      "language": "ko",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "mm",
+      "msgid_plural": null
+    },
+    {
+      "language": "ko",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "μs",
+      "msgid_plural": null
+    },
+    {
+      "language": "ko",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "On",
+      "msgid_plural": null
+    },
+    {
+      "language": "ko",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Off",
+      "msgid_plural": null
+    },
+    {
+      "language": "ko",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Number of pages",
       "msgid_plural": null
     },
     {
@@ -58902,6 +60598,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Unknown Tesseract option: %(variable)s",
+      "msgid_plural": null
+    },
+    {
+      "language": "ko",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Checking the orientation of page %(current)i of %(total)i",
       "msgid_plural": null
     },
     {
@@ -59954,6 +61658,22 @@
     },
     {
       "language": "ko",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate pages",
+      "msgid_plural": null
+    },
+    {
+      "language": "ko",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
+      "msgid_plural": null
+    },
+    {
+      "language": "ko",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
@@ -60405,7 +62125,23 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%",
+      "msgid_plural": null
+    },
+    {
+      "language": "ko",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Writing page",
+      "msgid_plural": null
+    },
+    {
+      "language": "ko",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged",
       "msgid_plural": null
     },
     {
@@ -61290,6 +63026,14 @@
     },
     {
       "language": "ko",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Auto-rotate",
+      "msgid_plural": null
+    },
+    {
+      "language": "ko",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
@@ -61622,6 +63366,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "OCR requires tesseract",
+      "msgid_plural": null
+    },
+    {
+      "language": "nb",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate requires the tesseract osd language data",
       "msgid_plural": null
     },
     {
@@ -62693,6 +64445,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
+    },
+    {
+      "language": "nb",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No profile",
+      "msgid_plural": null
+    },
+    {
+      "language": "nb",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Delete",
       "msgid_plural": null
     },
@@ -62718,38 +64486,6 @@
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "Error: unknown device: %s",
-      "msgid_plural": null
-    },
-    {
-      "language": "nb",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "pel",
-      "msgid_plural": null
-    },
-    {
-      "language": "nb",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "bit",
-      "msgid_plural": null
-    },
-    {
-      "language": "nb",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "mm",
-      "msgid_plural": null
-    },
-    {
-      "language": "nb",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "μs",
       "msgid_plural": null
     },
     {
@@ -62814,6 +64550,62 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Editing scan profile \"%s\"",
+      "msgid_plural": null
+    },
+    {
+      "language": "nb",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "pel",
+      "msgid_plural": null
+    },
+    {
+      "language": "nb",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "bit",
+      "msgid_plural": null
+    },
+    {
+      "language": "nb",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "mm",
+      "msgid_plural": null
+    },
+    {
+      "language": "nb",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "μs",
+      "msgid_plural": null
+    },
+    {
+      "language": "nb",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "On",
+      "msgid_plural": null
+    },
+    {
+      "language": "nb",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Off",
+      "msgid_plural": null
+    },
+    {
+      "language": "nb",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Number of pages",
       "msgid_plural": null
     },
     {
@@ -63022,6 +64814,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Unknown Tesseract option: %(variable)s",
+      "msgid_plural": null
+    },
+    {
+      "language": "nb",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Checking the orientation of page %(current)i of %(total)i",
       "msgid_plural": null
     },
     {
@@ -63965,6 +65765,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Auto-rotate pages",
+      "msgid_plural": null
+    },
+    {
+      "language": "nb",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
+      "msgid_plural": null
+    },
+    {
+      "language": "nb",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Process with user-defined tool",
       "msgid_plural": null
     },
@@ -64381,7 +66197,23 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%",
+      "msgid_plural": null
+    },
+    {
+      "language": "nb",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Writing page",
+      "msgid_plural": null
+    },
+    {
+      "language": "nb",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged",
       "msgid_plural": null
     },
     {
@@ -64909,6 +66741,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "_Auto-rotate",
+      "msgid_plural": null
+    },
+    {
+      "language": "nb",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "_Split",
       "msgid_plural": null
     },
@@ -65206,6 +67046,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "OCR requires tesseract",
+      "msgid_plural": null
+    },
+    {
+      "language": "nl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate requires the tesseract osd language data",
       "msgid_plural": null
     },
     {
@@ -66077,6 +67925,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
+    },
+    {
+      "language": "nl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No profile",
+      "msgid_plural": null
+    },
+    {
+      "language": "nl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Delete",
       "msgid_plural": null
     },
@@ -66102,38 +67966,6 @@
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "Error: unknown device: %s",
-      "msgid_plural": null
-    },
-    {
-      "language": "nl",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "pel",
-      "msgid_plural": null
-    },
-    {
-      "language": "nl",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "bit",
-      "msgid_plural": null
-    },
-    {
-      "language": "nl",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "mm",
-      "msgid_plural": null
-    },
-    {
-      "language": "nl",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "μs",
       "msgid_plural": null
     },
     {
@@ -66190,6 +68022,62 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Editing scan profile \"%s\"",
+      "msgid_plural": null
+    },
+    {
+      "language": "nl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "pel",
+      "msgid_plural": null
+    },
+    {
+      "language": "nl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "bit",
+      "msgid_plural": null
+    },
+    {
+      "language": "nl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "mm",
+      "msgid_plural": null
+    },
+    {
+      "language": "nl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "μs",
+      "msgid_plural": null
+    },
+    {
+      "language": "nl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "On",
+      "msgid_plural": null
+    },
+    {
+      "language": "nl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Off",
+      "msgid_plural": null
+    },
+    {
+      "language": "nl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Number of pages",
       "msgid_plural": null
     },
     {
@@ -66398,6 +68286,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Unknown Tesseract option: %(variable)s",
+      "msgid_plural": null
+    },
+    {
+      "language": "nl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Checking the orientation of page %(current)i of %(total)i",
       "msgid_plural": null
     },
     {
@@ -67277,6 +69173,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Auto-rotate pages",
+      "msgid_plural": null
+    },
+    {
+      "language": "nl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
+      "msgid_plural": null
+    },
+    {
+      "language": "nl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Process with user-defined tool",
       "msgid_plural": null
     },
@@ -67685,7 +69597,23 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%",
+      "msgid_plural": null
+    },
+    {
+      "language": "nl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Writing page",
+      "msgid_plural": null
+    },
+    {
+      "language": "nl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged",
       "msgid_plural": null
     },
     {
@@ -68117,6 +70045,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "_Auto-rotate",
+      "msgid_plural": null
+    },
+    {
+      "language": "nl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "_Split",
       "msgid_plural": null
     },
@@ -68398,6 +70334,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "OCR requires tesseract",
+      "msgid_plural": null
+    },
+    {
+      "language": "oc",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate requires the tesseract osd language data",
       "msgid_plural": null
     },
     {
@@ -70034,6 +71978,14 @@
     },
     {
       "language": "oc",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
+    },
+    {
+      "language": "oc",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
@@ -70046,6 +71998,14 @@
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "Scan profiles",
+      "msgid_plural": null
+    },
+    {
+      "language": "oc",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No profile",
       "msgid_plural": null
     },
     {
@@ -70110,38 +72070,6 @@
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "Error: unknown device: %s",
-      "msgid_plural": null
-    },
-    {
-      "language": "oc",
-      "category": "model-changed",
-      "reason": "model-changed with no human text",
-      "msgctxt": null,
-      "msgid": "pel",
-      "msgid_plural": null
-    },
-    {
-      "language": "oc",
-      "category": "model-changed",
-      "reason": "model-changed with no human text",
-      "msgctxt": null,
-      "msgid": "bit",
-      "msgid_plural": null
-    },
-    {
-      "language": "oc",
-      "category": "model-changed",
-      "reason": "model-changed with no human text",
-      "msgctxt": null,
-      "msgid": "mm",
-      "msgid_plural": null
-    },
-    {
-      "language": "oc",
-      "category": "model-changed",
-      "reason": "model-changed with no human text",
-      "msgctxt": null,
-      "msgid": "μs",
       "msgid_plural": null
     },
     {
@@ -70238,6 +72166,62 @@
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "Editing scan profile \"%s\"",
+      "msgid_plural": null
+    },
+    {
+      "language": "oc",
+      "category": "model-changed",
+      "reason": "model-changed with no human text",
+      "msgctxt": null,
+      "msgid": "pel",
+      "msgid_plural": null
+    },
+    {
+      "language": "oc",
+      "category": "model-changed",
+      "reason": "model-changed with no human text",
+      "msgctxt": null,
+      "msgid": "bit",
+      "msgid_plural": null
+    },
+    {
+      "language": "oc",
+      "category": "model-changed",
+      "reason": "model-changed with no human text",
+      "msgctxt": null,
+      "msgid": "mm",
+      "msgid_plural": null
+    },
+    {
+      "language": "oc",
+      "category": "model-changed",
+      "reason": "model-changed with no human text",
+      "msgctxt": null,
+      "msgid": "μs",
+      "msgid_plural": null
+    },
+    {
+      "language": "oc",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "On",
+      "msgid_plural": null
+    },
+    {
+      "language": "oc",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Off",
+      "msgid_plural": null
+    },
+    {
+      "language": "oc",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Number of pages",
       "msgid_plural": null
     },
     {
@@ -70446,6 +72430,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Unknown Tesseract option: %(variable)s",
+      "msgid_plural": null
+    },
+    {
+      "language": "oc",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Checking the orientation of page %(current)i of %(total)i",
       "msgid_plural": null
     },
     {
@@ -71610,6 +73602,22 @@
     },
     {
       "language": "oc",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate pages",
+      "msgid_plural": null
+    },
+    {
+      "language": "oc",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
+      "msgid_plural": null
+    },
+    {
+      "language": "oc",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
@@ -72082,10 +74090,26 @@
     },
     {
       "language": "oc",
+      "category": "model-changed",
+      "reason": "model-changed with no human text",
+      "msgctxt": null,
+      "msgid": "%",
+      "msgid_plural": null
+    },
+    {
+      "language": "oc",
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Writing page",
+      "msgid_plural": null
+    },
+    {
+      "language": "oc",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged",
       "msgid_plural": null
     },
     {
@@ -73130,6 +75154,14 @@
     },
     {
       "language": "oc",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Auto-rotate",
+      "msgid_plural": null
+    },
+    {
+      "language": "oc",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
@@ -73494,6 +75526,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "OCR requires tesseract",
+      "msgid_plural": null
+    },
+    {
+      "language": "pl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate requires the tesseract osd language data",
       "msgid_plural": null
     },
     {
@@ -74309,6 +76349,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
+    },
+    {
+      "language": "pl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No profile",
+      "msgid_plural": null
+    },
+    {
+      "language": "pl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Delete",
       "msgid_plural": null
     },
@@ -74326,38 +76382,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Hide the selected device from the device list",
-      "msgid_plural": null
-    },
-    {
-      "language": "pl",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "pel",
-      "msgid_plural": null
-    },
-    {
-      "language": "pl",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "bit",
-      "msgid_plural": null
-    },
-    {
-      "language": "pl",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "mm",
-      "msgid_plural": null
-    },
-    {
-      "language": "pl",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "μs",
       "msgid_plural": null
     },
     {
@@ -74414,6 +76438,62 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Editing scan profile \"%s\"",
+      "msgid_plural": null
+    },
+    {
+      "language": "pl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "pel",
+      "msgid_plural": null
+    },
+    {
+      "language": "pl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "bit",
+      "msgid_plural": null
+    },
+    {
+      "language": "pl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "mm",
+      "msgid_plural": null
+    },
+    {
+      "language": "pl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "μs",
+      "msgid_plural": null
+    },
+    {
+      "language": "pl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "On",
+      "msgid_plural": null
+    },
+    {
+      "language": "pl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Off",
+      "msgid_plural": null
+    },
+    {
+      "language": "pl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Number of pages",
       "msgid_plural": null
     },
     {
@@ -74622,6 +76702,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Unknown Tesseract option: %(variable)s",
+      "msgid_plural": null
+    },
+    {
+      "language": "pl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Checking the orientation of page %(current)i of %(total)i",
       "msgid_plural": null
     },
     {
@@ -75453,6 +77541,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Auto-rotate pages",
+      "msgid_plural": null
+    },
+    {
+      "language": "pl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
+      "msgid_plural": null
+    },
+    {
+      "language": "pl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Process with user-defined tool",
       "msgid_plural": null
     },
@@ -75869,7 +77973,23 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%",
+      "msgid_plural": null
+    },
+    {
+      "language": "pl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Writing page",
+      "msgid_plural": null
+    },
+    {
+      "language": "pl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged",
       "msgid_plural": null
     },
     {
@@ -76309,6 +78429,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "_Auto-rotate",
+      "msgid_plural": null
+    },
+    {
+      "language": "pl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "_Split",
       "msgid_plural": null
     },
@@ -76598,6 +78726,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "OCR requires tesseract",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate requires the tesseract osd language data",
       "msgid_plural": null
     },
     {
@@ -77802,10 +79938,26 @@
     },
     {
       "language": "pt",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
+    },
+    {
+      "language": "pt",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "Scan profiles",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No profile",
       "msgid_plural": null
     },
     {
@@ -77838,38 +79990,6 @@
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "Error: unknown device: %s",
-      "msgid_plural": null
-    },
-    {
-      "language": "pt",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "pel",
-      "msgid_plural": null
-    },
-    {
-      "language": "pt",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "bit",
-      "msgid_plural": null
-    },
-    {
-      "language": "pt",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "mm",
-      "msgid_plural": null
-    },
-    {
-      "language": "pt",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "μs",
       "msgid_plural": null
     },
     {
@@ -77958,6 +80078,62 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Editing scan profile \"%s\"",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "pel",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "bit",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "mm",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "μs",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "On",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Off",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Number of pages",
       "msgid_plural": null
     },
     {
@@ -78166,6 +80342,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Unknown Tesseract option: %(variable)s",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Checking the orientation of page %(current)i of %(total)i",
       "msgid_plural": null
     },
     {
@@ -79298,6 +81482,22 @@
     },
     {
       "language": "pt",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate pages",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
@@ -79757,7 +81957,23 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Writing page",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged",
       "msgid_plural": null
     },
     {
@@ -80533,6 +82749,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "_Auto-rotate",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "_Split",
       "msgid_plural": null
     },
@@ -80790,6 +83014,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "OCR requires tesseract",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt_BR",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate requires the tesseract osd language data",
       "msgid_plural": null
     },
     {
@@ -81781,6 +84013,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
+    },
+    {
+      "language": "pt_BR",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No profile",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt_BR",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Delete",
       "msgid_plural": null
     },
@@ -81806,38 +84054,6 @@
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "Error: unknown device: %s",
-      "msgid_plural": null
-    },
-    {
-      "language": "pt_BR",
-      "category": "model-changed",
-      "reason": "model-changed with no human text",
-      "msgctxt": null,
-      "msgid": "pel",
-      "msgid_plural": null
-    },
-    {
-      "language": "pt_BR",
-      "category": "model-changed",
-      "reason": "model-changed with no human text",
-      "msgctxt": null,
-      "msgid": "bit",
-      "msgid_plural": null
-    },
-    {
-      "language": "pt_BR",
-      "category": "model-changed",
-      "reason": "model-changed with no human text",
-      "msgctxt": null,
-      "msgid": "mm",
-      "msgid_plural": null
-    },
-    {
-      "language": "pt_BR",
-      "category": "model-changed",
-      "reason": "model-changed with no human text",
-      "msgctxt": null,
-      "msgid": "μs",
       "msgid_plural": null
     },
     {
@@ -81894,6 +84110,62 @@
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "Editing scan profile \"%s\"",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt_BR",
+      "category": "model-changed",
+      "reason": "model-changed with no human text",
+      "msgctxt": null,
+      "msgid": "pel",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt_BR",
+      "category": "model-changed",
+      "reason": "model-changed with no human text",
+      "msgctxt": null,
+      "msgid": "bit",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt_BR",
+      "category": "model-changed",
+      "reason": "model-changed with no human text",
+      "msgctxt": null,
+      "msgid": "mm",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt_BR",
+      "category": "model-changed",
+      "reason": "model-changed with no human text",
+      "msgctxt": null,
+      "msgid": "μs",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt_BR",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "On",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt_BR",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Off",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt_BR",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Number of pages",
       "msgid_plural": null
     },
     {
@@ -82102,6 +84374,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Unknown Tesseract option: %(variable)s",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt_BR",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Checking the orientation of page %(current)i of %(total)i",
       "msgid_plural": null
     },
     {
@@ -82826,6 +85106,22 @@
     },
     {
       "language": "pt_BR",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate pages",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt_BR",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt_BR",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
@@ -83218,10 +85514,26 @@
     },
     {
       "language": "pt_BR",
+      "category": "model-changed",
+      "reason": "model-changed with no human text",
+      "msgctxt": null,
+      "msgid": "%",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt_BR",
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Writing page",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt_BR",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged",
       "msgid_plural": null
     },
     {
@@ -83597,6 +85909,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "_Auto-rotate",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt_BR",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Open images",
       "msgid_plural": null
     },
@@ -83766,6 +86086,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "OCR requires tesseract",
+      "msgid_plural": null
+    },
+    {
+      "language": "ru",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate requires the tesseract osd language data",
       "msgid_plural": null
     },
     {
@@ -84077,6 +86405,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
+    },
+    {
+      "language": "ru",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No profile",
+      "msgid_plural": null
+    },
+    {
+      "language": "ru",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Delete",
       "msgid_plural": null
     },
@@ -84126,6 +86470,30 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Apply",
+      "msgid_plural": null
+    },
+    {
+      "language": "ru",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "On",
+      "msgid_plural": null
+    },
+    {
+      "language": "ru",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Off",
+      "msgid_plural": null
+    },
+    {
+      "language": "ru",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Number of pages",
       "msgid_plural": null
     },
     {
@@ -84318,6 +86686,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Unknown Tesseract option: %(variable)s",
+      "msgid_plural": null
+    },
+    {
+      "language": "ru",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Checking the orientation of page %(current)i of %(total)i",
       "msgid_plural": null
     },
     {
@@ -84821,6 +87197,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Auto-rotate pages",
+      "msgid_plural": null
+    },
+    {
+      "language": "ru",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
+      "msgid_plural": null
+    },
+    {
+      "language": "ru",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Warning: unable to use %(configured)s for temporary storage. Defaulting to %(default)s instead.",
       "msgid_plural": null
     },
@@ -85141,6 +87533,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged",
+      "msgid_plural": null
+    },
+    {
+      "language": "ru",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Ink strength",
       "msgid_plural": null
     },
@@ -85333,6 +87733,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "_Auto-rotate",
+      "msgid_plural": null
+    },
+    {
+      "language": "ru",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Open images",
       "msgid_plural": null
     },
@@ -85502,6 +87910,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "OCR requires tesseract",
+      "msgid_plural": null
+    },
+    {
+      "language": "sk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate requires the tesseract osd language data",
       "msgid_plural": null
     },
     {
@@ -85973,6 +88389,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
+    },
+    {
+      "language": "sk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No profile",
+      "msgid_plural": null
+    },
+    {
+      "language": "sk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Delete",
       "msgid_plural": null
     },
@@ -85990,22 +88422,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Hide the selected device from the device list",
-      "msgid_plural": null
-    },
-    {
-      "language": "sk",
-      "category": "model-changed",
-      "reason": "model-changed with no human text",
-      "msgctxt": null,
-      "msgid": "pel",
-      "msgid_plural": null
-    },
-    {
-      "language": "sk",
-      "category": "model-changed",
-      "reason": "model-changed with no human text",
-      "msgctxt": null,
-      "msgid": "bit",
       "msgid_plural": null
     },
     {
@@ -86038,6 +88454,46 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Apply",
+      "msgid_plural": null
+    },
+    {
+      "language": "sk",
+      "category": "model-changed",
+      "reason": "model-changed with no human text",
+      "msgctxt": null,
+      "msgid": "pel",
+      "msgid_plural": null
+    },
+    {
+      "language": "sk",
+      "category": "model-changed",
+      "reason": "model-changed with no human text",
+      "msgctxt": null,
+      "msgid": "bit",
+      "msgid_plural": null
+    },
+    {
+      "language": "sk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "On",
+      "msgid_plural": null
+    },
+    {
+      "language": "sk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Off",
+      "msgid_plural": null
+    },
+    {
+      "language": "sk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Number of pages",
       "msgid_plural": null
     },
     {
@@ -86230,6 +88686,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Unknown Tesseract option: %(variable)s",
+      "msgid_plural": null
+    },
+    {
+      "language": "sk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Checking the orientation of page %(current)i of %(total)i",
       "msgid_plural": null
     },
     {
@@ -86749,6 +89213,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Auto-rotate pages",
+      "msgid_plural": null
+    },
+    {
+      "language": "sk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
+      "msgid_plural": null
+    },
+    {
+      "language": "sk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Warning: unable to use %(configured)s for temporary storage. Defaulting to %(default)s instead.",
       "msgid_plural": null
     },
@@ -87125,6 +89605,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged",
+      "msgid_plural": null
+    },
+    {
+      "language": "sk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Ink strength",
       "msgid_plural": null
     },
@@ -87310,6 +89798,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "_Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "sk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Auto-rotate",
       "msgid_plural": null
     },
     {
@@ -87574,6 +90070,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "OCR requires tesseract",
+      "msgid_plural": null
+    },
+    {
+      "language": "sl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate requires the tesseract osd language data",
       "msgid_plural": null
     },
     {
@@ -88666,10 +91170,26 @@
     },
     {
       "language": "sl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
+    },
+    {
+      "language": "sl",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "Scan profiles",
+      "msgid_plural": null
+    },
+    {
+      "language": "sl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No profile",
       "msgid_plural": null
     },
     {
@@ -88702,38 +91222,6 @@
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "Error: unknown device: %s",
-      "msgid_plural": null
-    },
-    {
-      "language": "sl",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "pel",
-      "msgid_plural": null
-    },
-    {
-      "language": "sl",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "bit",
-      "msgid_plural": null
-    },
-    {
-      "language": "sl",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "mm",
-      "msgid_plural": null
-    },
-    {
-      "language": "sl",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "μs",
       "msgid_plural": null
     },
     {
@@ -88798,6 +91286,62 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Editing scan profile \"%s\"",
+      "msgid_plural": null
+    },
+    {
+      "language": "sl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "pel",
+      "msgid_plural": null
+    },
+    {
+      "language": "sl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "bit",
+      "msgid_plural": null
+    },
+    {
+      "language": "sl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "mm",
+      "msgid_plural": null
+    },
+    {
+      "language": "sl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "μs",
+      "msgid_plural": null
+    },
+    {
+      "language": "sl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "On",
+      "msgid_plural": null
+    },
+    {
+      "language": "sl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Off",
+      "msgid_plural": null
+    },
+    {
+      "language": "sl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Number of pages",
       "msgid_plural": null
     },
     {
@@ -89006,6 +91550,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Unknown Tesseract option: %(variable)s",
+      "msgid_plural": null
+    },
+    {
+      "language": "sl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Checking the orientation of page %(current)i of %(total)i",
       "msgid_plural": null
     },
     {
@@ -89957,6 +92509,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Auto-rotate pages",
+      "msgid_plural": null
+    },
+    {
+      "language": "sl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
+      "msgid_plural": null
+    },
+    {
+      "language": "sl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Process with user-defined tool",
       "msgid_plural": null
     },
@@ -90365,7 +92933,23 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%",
+      "msgid_plural": null
+    },
+    {
+      "language": "sl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Writing page",
+      "msgid_plural": null
+    },
+    {
+      "language": "sl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged",
       "msgid_plural": null
     },
     {
@@ -90861,6 +93445,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "_Auto-rotate",
+      "msgid_plural": null
+    },
+    {
+      "language": "sl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "_Split",
       "msgid_plural": null
     },
@@ -91150,6 +93742,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "OCR requires tesseract",
+      "msgid_plural": null
+    },
+    {
+      "language": "sv",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate requires the tesseract osd language data",
       "msgid_plural": null
     },
     {
@@ -92077,6 +94677,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
+    },
+    {
+      "language": "sv",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No profile",
+      "msgid_plural": null
+    },
+    {
+      "language": "sv",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Delete",
       "msgid_plural": null
     },
@@ -92094,38 +94710,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Hide the selected device from the device list",
-      "msgid_plural": null
-    },
-    {
-      "language": "sv",
-      "category": "model-changed",
-      "reason": "model-changed with no human text",
-      "msgctxt": null,
-      "msgid": "pel",
-      "msgid_plural": null
-    },
-    {
-      "language": "sv",
-      "category": "model-changed",
-      "reason": "model-changed with no human text",
-      "msgctxt": null,
-      "msgid": "bit",
-      "msgid_plural": null
-    },
-    {
-      "language": "sv",
-      "category": "model-changed",
-      "reason": "model-changed with no human text",
-      "msgctxt": null,
-      "msgid": "mm",
-      "msgid_plural": null
-    },
-    {
-      "language": "sv",
-      "category": "model-changed",
-      "reason": "model-changed with no human text",
-      "msgctxt": null,
-      "msgid": "μs",
       "msgid_plural": null
     },
     {
@@ -92182,6 +94766,62 @@
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "Editing scan profile \"%s\"",
+      "msgid_plural": null
+    },
+    {
+      "language": "sv",
+      "category": "model-changed",
+      "reason": "model-changed with no human text",
+      "msgctxt": null,
+      "msgid": "pel",
+      "msgid_plural": null
+    },
+    {
+      "language": "sv",
+      "category": "model-changed",
+      "reason": "model-changed with no human text",
+      "msgctxt": null,
+      "msgid": "bit",
+      "msgid_plural": null
+    },
+    {
+      "language": "sv",
+      "category": "model-changed",
+      "reason": "model-changed with no human text",
+      "msgctxt": null,
+      "msgid": "mm",
+      "msgid_plural": null
+    },
+    {
+      "language": "sv",
+      "category": "model-changed",
+      "reason": "model-changed with no human text",
+      "msgctxt": null,
+      "msgid": "μs",
+      "msgid_plural": null
+    },
+    {
+      "language": "sv",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "On",
+      "msgid_plural": null
+    },
+    {
+      "language": "sv",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Off",
+      "msgid_plural": null
+    },
+    {
+      "language": "sv",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Number of pages",
       "msgid_plural": null
     },
     {
@@ -92390,6 +95030,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Unknown Tesseract option: %(variable)s",
+      "msgid_plural": null
+    },
+    {
+      "language": "sv",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Checking the orientation of page %(current)i of %(total)i",
       "msgid_plural": null
     },
     {
@@ -93226,6 +95874,22 @@
     },
     {
       "language": "sv",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate pages",
+      "msgid_plural": null
+    },
+    {
+      "language": "sv",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
+      "msgid_plural": null
+    },
+    {
+      "language": "sv",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
@@ -93602,10 +96266,26 @@
     },
     {
       "language": "sv",
+      "category": "model-changed",
+      "reason": "model-changed with no human text",
+      "msgctxt": null,
+      "msgid": "%",
+      "msgid_plural": null
+    },
+    {
+      "language": "sv",
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Writing page",
+      "msgid_plural": null
+    },
+    {
+      "language": "sv",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged",
       "msgid_plural": null
     },
     {
@@ -94018,6 +96698,14 @@
     },
     {
       "language": "sv",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Auto-rotate",
+      "msgid_plural": null
+    },
+    {
+      "language": "sv",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
@@ -94222,6 +96910,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "OCR requires tesseract",
+      "msgid_plural": null
+    },
+    {
+      "language": "tr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate requires the tesseract osd language data",
       "msgid_plural": null
     },
     {
@@ -94653,6 +97349,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
+    },
+    {
+      "language": "tr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No profile",
+      "msgid_plural": null
+    },
+    {
+      "language": "tr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Delete",
       "msgid_plural": null
     },
@@ -94702,6 +97414,30 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Apply",
+      "msgid_plural": null
+    },
+    {
+      "language": "tr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "On",
+      "msgid_plural": null
+    },
+    {
+      "language": "tr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Off",
+      "msgid_plural": null
+    },
+    {
+      "language": "tr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Number of pages",
       "msgid_plural": null
     },
     {
@@ -94894,6 +97630,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Unknown Tesseract option: %(variable)s",
+      "msgid_plural": null
+    },
+    {
+      "language": "tr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Checking the orientation of page %(current)i of %(total)i",
       "msgid_plural": null
     },
     {
@@ -95525,6 +98269,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Auto-rotate pages",
+      "msgid_plural": null
+    },
+    {
+      "language": "tr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
+      "msgid_plural": null
+    },
+    {
+      "language": "tr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Warning: unable to use %(configured)s for temporary storage. Defaulting to %(default)s instead.",
       "msgid_plural": null
     },
@@ -95885,6 +98645,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged",
+      "msgid_plural": null
+    },
+    {
+      "language": "tr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Ink strength",
       "msgid_plural": null
     },
@@ -96205,6 +98973,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "_Auto-rotate",
+      "msgid_plural": null
+    },
+    {
+      "language": "tr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Open images",
       "msgid_plural": null
     },
@@ -96358,6 +99134,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "OCR requires tesseract",
+      "msgid_plural": null
+    },
+    {
+      "language": "uk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate requires the tesseract osd language data",
       "msgid_plural": null
     },
     {
@@ -96677,6 +99461,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
+    },
+    {
+      "language": "uk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No profile",
+      "msgid_plural": null
+    },
+    {
+      "language": "uk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Delete",
       "msgid_plural": null
     },
@@ -96726,6 +99526,30 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Apply",
+      "msgid_plural": null
+    },
+    {
+      "language": "uk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "On",
+      "msgid_plural": null
+    },
+    {
+      "language": "uk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Off",
+      "msgid_plural": null
+    },
+    {
+      "language": "uk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Number of pages",
       "msgid_plural": null
     },
     {
@@ -96918,6 +99742,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Unknown Tesseract option: %(variable)s",
+      "msgid_plural": null
+    },
+    {
+      "language": "uk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Checking the orientation of page %(current)i of %(total)i",
       "msgid_plural": null
     },
     {
@@ -97421,6 +100253,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Auto-rotate pages",
+      "msgid_plural": null
+    },
+    {
+      "language": "uk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
+      "msgid_plural": null
+    },
+    {
+      "language": "uk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Warning: unable to use %(configured)s for temporary storage. Defaulting to %(default)s instead.",
       "msgid_plural": null
     },
@@ -97741,6 +100589,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged",
+      "msgid_plural": null
+    },
+    {
+      "language": "uk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Ink strength",
       "msgid_plural": null
     },
@@ -97926,6 +100782,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "_Reduce Colours",
+      "msgid_plural": null
+    },
+    {
+      "language": "uk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Auto-rotate",
       "msgid_plural": null
     },
     {
@@ -98174,6 +101038,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "OCR requires tesseract",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_CN",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate requires the tesseract osd language data",
       "msgid_plural": null
     },
     {
@@ -99197,6 +102069,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
+    },
+    {
+      "language": "zh_CN",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No profile",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_CN",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Delete",
       "msgid_plural": null
     },
@@ -99222,38 +102110,6 @@
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "Error: unknown device: %s",
-      "msgid_plural": null
-    },
-    {
-      "language": "zh_CN",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "pel",
-      "msgid_plural": null
-    },
-    {
-      "language": "zh_CN",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "bit",
-      "msgid_plural": null
-    },
-    {
-      "language": "zh_CN",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "mm",
-      "msgid_plural": null
-    },
-    {
-      "language": "zh_CN",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "μs",
       "msgid_plural": null
     },
     {
@@ -99318,6 +102174,62 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Editing scan profile \"%s\"",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_CN",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "pel",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_CN",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "bit",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_CN",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "mm",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_CN",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "μs",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_CN",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "On",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_CN",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Off",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_CN",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Number of pages",
       "msgid_plural": null
     },
     {
@@ -99526,6 +102438,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Unknown Tesseract option: %(variable)s",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_CN",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Checking the orientation of page %(current)i of %(total)i",
       "msgid_plural": null
     },
     {
@@ -100378,6 +103298,22 @@
     },
     {
       "language": "zh_CN",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate pages",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_CN",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_CN",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
@@ -100805,7 +103741,23 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_CN",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Writing page",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_CN",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged",
       "msgid_plural": null
     },
     {
@@ -101309,6 +104261,14 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "_Auto-rotate",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_CN",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "_Split",
       "msgid_plural": null
     },
@@ -101646,6 +104606,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "OCR requires tesseract",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_TW",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate requires the tesseract osd language data",
       "msgid_plural": null
     },
     {
@@ -103074,6 +106042,14 @@
     },
     {
       "language": "zh_TW",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
+    },
+    {
+      "language": "zh_TW",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
@@ -103086,6 +106062,14 @@
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "Scan profiles",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_TW",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No profile",
       "msgid_plural": null
     },
     {
@@ -103126,38 +106110,6 @@
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "Error: unknown device: %s",
-      "msgid_plural": null
-    },
-    {
-      "language": "zh_TW",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "pel",
-      "msgid_plural": null
-    },
-    {
-      "language": "zh_TW",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "bit",
-      "msgid_plural": null
-    },
-    {
-      "language": "zh_TW",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "mm",
-      "msgid_plural": null
-    },
-    {
-      "language": "zh_TW",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "μs",
       "msgid_plural": null
     },
     {
@@ -103246,6 +106198,62 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Editing scan profile \"%s\"",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_TW",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "pel",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_TW",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "bit",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_TW",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "mm",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_TW",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "μs",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_TW",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "On",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_TW",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Off",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_TW",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Number of pages",
       "msgid_plural": null
     },
     {
@@ -103454,6 +106462,14 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Unknown Tesseract option: %(variable)s",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_TW",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Checking the orientation of page %(current)i of %(total)i",
       "msgid_plural": null
     },
     {
@@ -104618,6 +107634,22 @@
     },
     {
       "language": "zh_TW",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate pages",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_TW",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_TW",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
@@ -105085,7 +108117,23 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "%",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_TW",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Writing page",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_TW",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged",
       "msgid_plural": null
     },
     {
@@ -106182,6 +109230,14 @@
       "reason": "model-changed with no human text",
       "msgctxt": null,
       "msgid": "_Unsharp Mask",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_TW",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "_Auto-rotate",
       "msgid_plural": null
     },
     {
@@ -106394,6 +109450,6 @@
     }
   ],
   "notes": [
-    "The planning estimate of 13,615 shipped, 2,240 model-added and 1,467 model-changed covered the catalogs with a pre-2026 snapshot. The measured snapshot-covered total is 21976 with 9063 model-added and 3271 model-changed; the remaining difference is a boundary in the estimate, not an unaccounted entry. The report also measures 679 entries in en_US and 247 entries in ie, which have no snapshot, so the grand total is 22902."
+    "The planning estimate of 13,615 shipped, 2,240 model-added and 1,467 model-changed covered the catalogs with a pre-2026 snapshot. The measured snapshot-covered total is 22356 with 9427 model-added and 3275 model-changed; the remaining difference is a boundary in the estimate, not an unaccounted entry. The report also measures 693 entries in en_US and 247 entries in ie, which have no snapshot, so the grand total is 23296."
   ]
 }

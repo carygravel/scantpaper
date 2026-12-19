@@ -58,115 +58,115 @@ msgstr ""
 msgid "A GUI to aid the scan-to-PDF process"
 msgstr ""
 
-#: app_window.py:757
+#: app_window.py:765
 msgid "Warning: missing packages"
 msgstr "Внимание: липсващи пакети"
 
-#: app_window.py:833
+#: app_window.py:841
 msgid "Image"
 msgstr "Изображение"
 
-#: app_window.py:834 layer.py:197
+#: app_window.py:842 layer.py:197
 #, fuzzy
 msgid "Text layer"
 msgstr "Текстов слой"
 
-#: app_window.py:836
+#: app_window.py:844
 #, fuzzy
 msgid "Annotations"
 msgstr "Анотации"
 
-#: app_window.py:1262
+#: app_window.py:1275
 #, python-format
 msgid "%(mb)dMb free in %(name)s."
 msgid_plural "%(mb)dMb free in %(name)s."
 msgstr[0] ""
 msgstr[1] ""
 
-#: app_window.py:1290 helpers.py:531
+#: app_window.py:1303 helpers.py:520
 #, fuzzy
 msgid "Messages"
 msgstr "Съобщения"
 
-#: app_window.py:1373
+#: app_window.py:1386
 #, fuzzy
 msgid "Error opening the last device used."
 msgstr "Грешка при отваряне на последното използвано устройство."
 
-#: app_window.py:1375
+#: app_window.py:1388
 #, fuzzy
 msgid "There was an error opening the last device used."
 msgstr "Възникна грешка при отваряне на последното използвано устройство."
 
-#: app_window.py:1378
+#: app_window.py:1391
 #, fuzzy
 msgid "Whoops! I forgot to turn it on. Try again now."
 msgstr "Опа! Забравих да го включа. Опитайте отново сега."
 
-#: app_window.py:1384 dialog/scan.py:535
+#: app_window.py:1397 dialog/scan.py:550
 #, fuzzy
 msgid "Rescan for devices"
 msgstr "Повторно сканиране за устройства"
 
-#: app_window.py:1387
+#: app_window.py:1400
 #, fuzzy
 msgid "Restart scantpaper."
 msgstr "Рестартирайте scantpaper."
 
-#: app_window.py:1391
+#: app_window.py:1404
 #, fuzzy
 msgid "Just ignore the error. I don't need the scanner yet."
 msgstr "Просто игнорирайте грешката. Все още не ми трябва скенерът."
 
-#: app_window.py:1395 dialog/preferences.py:189
+#: app_window.py:1408 dialog/preferences.py:189
 #, fuzzy
 msgid "Cache device list"
 msgstr "Кеширане на списъка с устройства"
 
-#: app_window.py:1398 dialog/__init__.py:275 session_mixins.py:525
+#: app_window.py:1411 dialog/__init__.py:275 session_mixins.py:527
 msgid "Don't show this message again"
 msgstr "Това съобщение да не се показва повече"
 
-#: basedocument.py:48
+#: basedocument.py:54
 #, fuzzy
 msgid "Thumbnails"
 msgstr "Миниатюри"
 
-#: basedocument.py:924
+#: basedocument.py:932
 #, fuzzy
 msgid "No pages to process"
 msgstr "Няма страници за обработка"
 
-#: basedocument.py:928
+#: basedocument.py:936
 #, fuzzy
 msgid "No pages selected"
 msgstr "Не са избрани страници"
 
-#: config.py:119
+#: config.py:120
 #, fuzzy
 msgid "A3"
 msgstr "A3"
 
-#: config.py:125
+#: config.py:126
 msgid "A4"
 msgstr "A4"
 
-#: config.py:131
+#: config.py:132
 msgid "US Letter"
 msgstr "Писмо (САЩ)"
 
-#: config.py:137
+#: config.py:138
 msgid "US Legal"
 msgstr "Юридически формуляр (САЩ)"
 
-#: config.py:282
+#: config.py:283
 #, python-format
 msgid ""
 "The setting %(key)s is %(value)r and cannot be used as %(type)s, so it has "
 "been left unchanged."
 msgstr ""
 
-#: config.py:318
+#: config.py:319
 #, python-format
 msgid ""
 "The settings file %(filename)s could not be read in full. These settings "
@@ -174,7 +174,7 @@ msgid ""
 " has been saved as %(backup)s."
 msgstr ""
 
-#: config.py:329
+#: config.py:330
 #, python-format
 msgid ""
 "The settings file %(filename)s could not be read, so all settings have been "
@@ -182,43 +182,47 @@ msgid ""
 "%(backup)s."
 msgstr ""
 
-#: dependencies.py:166 tests/test_app_window.py:956
+#: dependencies.py:172 tests/test_app_window.py:1004
 #, fuzzy
 msgid "Save image and Save as PDF both require imagemagick"
 msgstr ""
 "За запазване на изображението и запазване като PDF е необходимо imagemagick"
 
-#: dependencies.py:172
+#: dependencies.py:178
 #, fuzzy
 msgid "Save image requires libtiff"
 msgstr "За запазване на изображението е необходим libtiff"
 
-#: dependencies.py:178 tests/test_app_window.py:957
+#: dependencies.py:184 tests/test_app_window.py:1005
 #, fuzzy
 msgid "Save as DjVu requires djvulibre-bin"
 msgstr "За запазване като DjVu е необходим djvulibre-bin"
 
-#: dependencies.py:186
+#: dependencies.py:192
 #, fuzzy
 msgid "Email as PDF requires xdg-email"
 msgstr "За изпращане като PDF по имейл е необходим xdg-email"
 
-#: dependencies.py:189 tests/test_app_window.py:958
+#: dependencies.py:195 tests/test_app_window.py:1006
 #, fuzzy
 msgid "unpaper missing"
 msgstr "Липсва unpaper"
 
-#: dependencies.py:191 tests/test_app_window.py:959
+#: dependencies.py:197 tests/test_app_window.py:1007
 #, fuzzy
 msgid "OCR requires tesseract"
 msgstr "OCR изисква tesseract"
 
-#: dependencies.py:196 tests/test_app_window.py:960
+#: dependencies.py:202 docthread.py:1955 tests/test_app_window.py:1043
+msgid "Auto-rotate requires the tesseract osd language data"
+msgstr ""
+
+#: dependencies.py:208 tests/test_app_window.py:1008
 #, fuzzy
 msgid "PDF encryption requires qpdf"
 msgstr "Шифроването на PDF изисква qpdf"
 
-#: dependencies.py:202 tests/test_app_window.py:961
+#: dependencies.py:214 tests/test_app_window.py:1009
 msgid "JBIG2 PDF compression requires jbig2"
 msgstr ""
 
@@ -266,7 +270,7 @@ msgstr "Съобщение"
 msgid "Hide"
 msgstr "Скриване"
 
-#: dialog/__init__.py:284 dialog/scan.py:503 dialog/tesseractparams.py:90
+#: dialog/__init__.py:284 dialog/scan.py:518 dialog/tesseractparams.py:90
 msgid "_Close"
 msgstr ""
 
@@ -344,7 +348,7 @@ msgstr "Височината на изрязването."
 msgid "Crop"
 msgstr "Изрязване"
 
-#: dialog/crop.py:161 tools_menu_mixins.py:362
+#: dialog/crop.py:161 tools_menu_mixins.py:406
 #, fuzzy
 msgid "pixels"
 msgstr "пиксела"
@@ -364,21 +368,21 @@ msgid "Pages are matched to the hOCR pages in order."
 msgstr ""
 
 #: dialog/importhocr.py:62 dialog/preferences.py:84 dialog/save.py:888
-#: edit_menu_mixins.py:124 layer.py:256 scan_menu_item_mixins.py:455
-#: tests/test_dialog_buttons.py:53 tools_menu_mixins.py:726
-#: tools_menu_mixins.py:797 tools_menu_mixins.py:900 tools_menu_mixins.py:1066
+#: edit_menu_mixins.py:124 layer.py:256 scan_menu_item_mixins.py:479
+#: tests/test_dialog_buttons.py:53 tools_menu_mixins.py:770
+#: tools_menu_mixins.py:841 tools_menu_mixins.py:946 tools_menu_mixins.py:1112
 #, fuzzy
 msgid "_OK"
 msgstr "_ОК"
 
 #: dialog/importhocr.py:62 dialog/preferences.py:84 dialog/save.py:889
 #: edit_menu_mixins.py:124 file_menu_mixins.py:410 layer.py:259 progress.py:43
-#: scan_menu_item_mixins.py:456 session_mixins.py:174
-#: tests/test_dialog_buttons.py:53 tools_menu_mixins.py:167
-#: tools_menu_mixins.py:233 tools_menu_mixins.py:303 tools_menu_mixins.py:341
-#: tools_menu_mixins.py:444 tools_menu_mixins.py:486 tools_menu_mixins.py:619
-#: tools_menu_mixins.py:726 tools_menu_mixins.py:797 tools_menu_mixins.py:900
-#: tools_menu_mixins.py:1066
+#: scan_menu_item_mixins.py:480 session_mixins.py:176
+#: tests/test_dialog_buttons.py:53 tools_menu_mixins.py:211
+#: tools_menu_mixins.py:277 tools_menu_mixins.py:347 tools_menu_mixins.py:385
+#: tools_menu_mixins.py:488 tools_menu_mixins.py:530 tools_menu_mixins.py:663
+#: tools_menu_mixins.py:770 tools_menu_mixins.py:841 tools_menu_mixins.py:946
+#: tools_menu_mixins.py:1112
 #, fuzzy
 msgid "_Cancel"
 msgstr "_Отказ"
@@ -387,8 +391,8 @@ msgstr "_Отказ"
 msgid "Open hOCR file"
 msgstr ""
 
-#: dialog/importhocr.py:74 dialog/preferences.py:284 dialog/scan.py:1202
-#: dialog/scan.py:1706 dialog/scan.py:1733 dialog/scan.py:1774
+#: dialog/importhocr.py:74 dialog/preferences.py:284 dialog/scan.py:1226
+#: dialog/scan.py:1756 dialog/scan.py:1783 dialog/scan.py:1824
 #: file_menu_mixins.py:117 file_menu_mixins.py:172 file_menu_mixins.py:504
 #: file_menu_mixins.py:826 postprocess_controls.py:715
 #, fuzzy
@@ -404,61 +408,62 @@ msgstr ""
 msgid "hOCR files"
 msgstr "hOCR файлове"
 
-#: dialog/pagecontrols.py:231
+#: dialog/pagecontrols.py:232
 #, fuzzy
 msgid "Page Options"
 msgstr "Опции за страницата"
 
-#: dialog/pagecontrols.py:245
+#: dialog/pagecontrols.py:246
 #, fuzzy
 msgid "# Pages"
 msgstr "# Страници"
 
-#: dialog/pagecontrols.py:256 pagerange.py:48
+#: dialog/pagecontrols.py:257 pagerange.py:44
 #, fuzzy
 msgid "All"
 msgstr "Всички"
 
-#: dialog/pagecontrols.py:257
+#: dialog/pagecontrols.py:258 dialog/scan.py:1946
+#: tests/test_dialog_scan.py:437
 #, fuzzy
 msgid "Scan all pages"
 msgstr "Сканиране на всички страници"
 
-#: dialog/pagecontrols.py:268 dialog/pagecontrols.py:273
+#: dialog/pagecontrols.py:269 dialog/pagecontrols.py:274
 #, fuzzy
 msgid "Set number of pages to scan"
 msgstr "Задаване на броя на страниците за сканиране"
 
-#: dialog/pagecontrols.py:277
+#: dialog/pagecontrols.py:278
 msgid "No page limit: scanning continues until you cancel."
 msgstr ""
 
-#: dialog/pagecontrols.py:311
+#: dialog/pagecontrols.py:312
 #, fuzzy
 msgid "Extended page numbering"
 msgstr "Разширено номериране на страници"
 
-#: dialog/pagecontrols.py:324
+#: dialog/pagecontrols.py:325
 #, fuzzy
 msgid "Page number"
 msgstr "Номер на страница"
 
-#: dialog/pagecontrols.py:334
+#: dialog/pagecontrols.py:335
 #, fuzzy
 msgid "Insert before page N"
 msgstr "Вмъкване преди страница N"
 
-#: dialog/pagecontrols.py:337
+#: dialog/pagecontrols.py:338
 #, fuzzy
 msgid "Page number before which scans will be inserted"
 msgstr "Номер на страницата, преди която ще бъдат вмъкнати сканиранията"
 
-#: dialog/pagecontrols.py:348
+#: dialog/pagecontrols.py:349
 #, fuzzy
 msgid "Position advance"
 msgstr "Придвижване на позицията"
 
-#: dialog/pagecontrols.py:352
+#: dialog/pagecontrols.py:353
 #, fuzzy
 msgid ""
 "Position advance for each subsequent scan (0 = keep inserting before the "
@@ -467,47 +472,47 @@ msgstr ""
 "Придвижване на позицията за всяко следващо сканиране (0 = продължаване на "
 "вмъкването преди същата страница)"
 
-#: dialog/pagecontrols.py:368
+#: dialog/pagecontrols.py:369
 #, fuzzy
 msgid "Source document"
 msgstr "Изходен документ"
 
-#: dialog/pagecontrols.py:377
+#: dialog/pagecontrols.py:378
 #, fuzzy
 msgid "Single sided"
 msgstr "Едностранно"
 
-#: dialog/pagecontrols.py:378
+#: dialog/pagecontrols.py:379
 #, fuzzy
 msgid "Source document is single-sided"
 msgstr "Изходният документ е едностранен"
 
-#: dialog/pagecontrols.py:385
+#: dialog/pagecontrols.py:386
 #, fuzzy
 msgid "Double sided"
 msgstr "Двустранно"
 
-#: dialog/pagecontrols.py:387
+#: dialog/pagecontrols.py:388
 #, fuzzy
 msgid "Source document is double-sided"
 msgstr "Изходният документ е двустранен"
 
-#: dialog/pagecontrols.py:393
+#: dialog/pagecontrols.py:394
 #, fuzzy
 msgid "Side to scan"
 msgstr "Страна за сканиране"
 
-#: dialog/pagecontrols.py:396
+#: dialog/pagecontrols.py:397
 #, fuzzy
 msgid "Facing"
 msgstr "Лицева"
 
-#: dialog/pagecontrols.py:396
+#: dialog/pagecontrols.py:397
 #, fuzzy
 msgid "Reverse"
 msgstr "Обратна"
 
-#: dialog/pagecontrols.py:401
+#: dialog/pagecontrols.py:402
 #, fuzzy
 msgid "Sets which side of a double-sided document is scanned"
 msgstr "Задава коя страна на двустранен документ се сканира"
@@ -743,8 +748,8 @@ msgstr "Временна директория"
 msgid "Select temporary directory"
 msgstr "Избор на временна директория"
 
-#: dialog/preferences.py:286 dialog/scan.py:1706 dialog/scan.py:1731
-#: dialog/scan.py:1774 file_menu_mixins.py:170 file_menu_mixins.py:506
+#: dialog/preferences.py:286 dialog/scan.py:1756 dialog/scan.py:1781
+#: dialog/scan.py:1824 file_menu_mixins.py:170 file_menu_mixins.py:506
 #: postprocess_controls.py:717
 #, fuzzy
 msgid "OK"
@@ -824,8 +829,8 @@ msgstr "Добавяне на OCR изхода в края на текстови
 msgid "Manage user-defined tools"
 msgstr "Управление на дефинирани от потребителя инструменти"
 
-#: dialog/preferences.py:370 tests/test_icon_buttons.py:193
-#: tests/test_icon_buttons.py:194
+#: dialog/preferences.py:370 tests/test_icon_buttons.py:197
+#: tests/test_icon_buttons.py:198
 msgid "Add a user-defined tool"
 msgstr ""
 
@@ -879,71 +884,71 @@ msgstr "Моля, проверете дали командата е инстал
 msgid "User-defined tool not found"
 msgstr "Дефинираният от потребителя инструмент не е намерен"
 
-#: dialog/sane.py:90
+#: dialog/sane.py:95
 #, fuzzy
 msgid "Fetching list of devices"
 msgstr "Извличане на списъка с устройства"
 
-#: dialog/sane.py:109 scan_menu_item_mixins.py:93
+#: dialog/sane.py:114 scan_menu_item_mixins.py:94
 #, fuzzy
 msgid "No devices found"
 msgstr "Не са намерени устройства"
 
-#: dialog/sane.py:153
+#: dialog/sane.py:158
 #, fuzzy
 msgid "Opening device"
 msgstr "Отваряне на устройството"
 
-#: dialog/sane.py:167
+#: dialog/sane.py:172
 #, fuzzy
 msgid "Error opening device: "
 msgstr "Грешка при отваряне на устройството: "
 
-#: dialog/sane.py:176 dialog/sane.py:540
+#: dialog/sane.py:181 dialog/sane.py:565
 #, fuzzy
 msgid "Retrieving options"
 msgstr "Извличане на опциите"
 
-#: dialog/sane.py:196 dialog/sane.py:554
+#: dialog/sane.py:201 dialog/sane.py:579
 #, fuzzy
 msgid "Error retrieving scanner options: "
 msgstr "Грешка при извличане на опциите на скенера: "
 
-#: dialog/sane.py:246
+#: dialog/sane.py:252
 #, fuzzy
 msgid "Scan Options"
 msgstr "Опции за сканиране"
 
-#: dialog/sane.py:330
+#: dialog/sane.py:335
 #, python-format
 msgid ""
 "Ignoring scan option '%(name)s', minimum range (%(minimum)s) > maximum "
 "(%(maximum)s)"
 msgstr ""
 
-#: dialog/sane.py:494
-#, fuzzy, python-format
+#: dialog/sane.py:519
+#, python-format, fuzzy
 msgid "Setting option %s"
 msgstr "Задаване на опция %s"
 
-#: dialog/sane.py:513
+#: dialog/sane.py:538
 #, fuzzy
 msgid "Error setting option: "
 msgstr "Грешка при задаване на опцията: "
 
-#: dialog/sane.py:592
+#: dialog/sane.py:619
 #, fuzzy
 msgid "Must scan facing pages first"
 msgstr "Първо трябва да сканирате лицевите страници"
 
-#: dialog/sane.py:640 tests/test_0610_dialog_scan_sane.py:1914
-#: tests/test_0610_dialog_scan_sane.py:1979
+#: dialog/sane.py:667 tests/test_0610_dialog_scan_sane.py:2068
+#: tests/test_0610_dialog_scan_sane.py:2133
 msgid ""
 "Scanner did not deliver the requested 1-bit output; the page has been "
 "converted to black-and-white"
 msgstr ""
 
-#: dialog/sane.py:753
+#: dialog/sane.py:780
 msgid ""
 "The scanner did not respond to cancel. Reconnect the scanner or choose "
 "another device."
@@ -1035,7 +1040,7 @@ msgstr "hOCR"
 msgid "hOCR markup language"
 msgstr "Език за маркиране hOCR"
 
-#: dialog/save.py:43 session_mixins.py:183
+#: dialog/save.py:43 session_mixins.py:185
 #, fuzzy
 msgid "Session"
 msgstr "Сесия"
@@ -1075,7 +1080,7 @@ msgstr "DjVu"
 msgid "Deja Vu"
 msgstr "Deja Vu"
 
-#: dialog/save.py:51 tesseract.py:197
+#: dialog/save.py:51 tesseract.py:201
 msgid "Automatic"
 msgstr "автоматично"
 
@@ -1230,8 +1235,8 @@ msgstr "Задаване на дата и час"
 msgid "Year-Month-Day"
 msgstr "година-месец-ден"
 
-#: dialog/save.py:429 tests/test_icon_buttons.py:209
-#: tests/test_icon_buttons.py:210
+#: dialog/save.py:429 tests/test_icon_buttons.py:213
+#: tests/test_icon_buttons.py:214
 #, fuzzy
 msgid "Select date with calendar"
 msgstr "Избор на дата с календар"
@@ -1293,7 +1298,8 @@ msgstr "Шифроване на PDF"
 msgid "Downsample to"
 msgstr "Намаляване на честотата на дискретизация до"
 
-#: dialog/save.py:831 dialog/scan.py:772
+#: dialog/save.py:831 dialog/scan.py:1871 tests/test_dialog_scan.py:337
+#: tests/test_dialog_scan.py:396 tests/test_dialog_scan.py:411
 #, fuzzy
 msgid "ppi"
 msgstr "ppi"
@@ -1308,92 +1314,85 @@ msgstr "Задаване на парола"
 msgid "User password"
 msgstr "Парола на потребителя"
 
-#: dialog/scan.py:246 dialog/scan.py:675 dialog/scan.py:801 dialog/scan.py:821
-#: dialog/scan.py:1052
+#: dialog/scan.py:124
+#, python-format, fuzzy
+msgid "%(count)d value"
+msgid_plural "%(count)d values"
+msgstr[0] ""
+msgstr[1] ""
+
+#: dialog/scan.py:261 dialog/scan.py:690 dialog/scan.py:812 dialog/scan.py:832
+#: dialog/scan.py:1076 dialog/scan.py:1942 tests/test_dialog_scan.py:434
+#: tests/test_dialog_scan.py:435
 #, fuzzy
 msgid "Manual"
 msgstr "Ръчно"
 
-#: dialog/scan.py:457 tests/test_icon_buttons.py:112
+#: dialog/scan.py:472 tests/test_icon_buttons.py:113
 #, fuzzy
 msgid "Scan profiles"
 msgstr "Профили за сканиране"
 
-#: dialog/scan.py:481 file_menu_mixins.py:344 file_menu_mixins.py:828
-#: tests/test_icon_buttons.py:117 app.ui:88 app.ui:209 app.ui:503
+#: dialog/scan.py:478 tests/test_dialog_scan.py:1227
+#: tests/test_dialog_scan.py:1244
+msgid "No profile"
+msgstr ""
+
+#: dialog/scan.py:496 file_menu_mixins.py:344 file_menu_mixins.py:828
+#: tests/test_icon_buttons.py:118 app.ui:88 app.ui:209 app.ui:507
 msgid "Save"
 msgstr "Запис"
 
-#: dialog/scan.py:488 dialog/scan.py:802 dialog/scan.py:819
-#: tests/test_icon_buttons.py:118
+#: dialog/scan.py:503 dialog/scan.py:813 dialog/scan.py:830
+#: tests/test_icon_buttons.py:119
 #, fuzzy
 msgid "Edit"
 msgstr "Редактиране"
 
-#: dialog/scan.py:495 tests/test_icon_buttons.py:119
+#: dialog/scan.py:510 tests/test_icon_buttons.py:120
 #, fuzzy
 msgid "Delete"
 msgstr "_Изтриване"
 
-#: dialog/scan.py:503
+#: dialog/scan.py:518
 #, fuzzy
 msgid "Scan"
 msgstr "Сканиране"
 
-#: dialog/scan.py:532
+#: dialog/scan.py:547
 #, fuzzy
 msgid "Device"
 msgstr "Устройство"
 
-#: dialog/scan.py:560
+#: dialog/scan.py:575
 #, fuzzy
 msgid "Sets the device to be used for the scan"
 msgstr "Задава устройството, което да се използва за сканирането"
 
-#: dialog/scan.py:563
+#: dialog/scan.py:578
 msgid "Blacklist this device"
 msgstr ""
 
-#: dialog/scan.py:565
+#: dialog/scan.py:580
 msgid "Hide the selected device from the device list"
 msgstr ""
 
-#: dialog/scan.py:707
-#, fuzzy, python-format
+#: dialog/scan.py:722
+#, python-format, fuzzy
 msgid "Error: unknown device: %s"
 msgstr "Грешка: неизвестно устройство: %s"
 
-#: dialog/scan.py:769
-#, fuzzy
-msgid "pel"
-msgstr "pel"
-
-#: dialog/scan.py:770
-#, fuzzy
-msgid "bit"
-msgstr "bit"
-
-#: dialog/scan.py:771
-#, fuzzy
-msgid "mm"
-msgstr "mm"
-
-#: dialog/scan.py:774
-#, fuzzy
-msgid "μs"
-msgstr "μs"
-
-#: dialog/scan.py:798
+#: dialog/scan.py:809 dialog/scan.py:1930 tests/test_dialog_scan.py:429
 #, fuzzy
 msgid "Paper size"
 msgstr "Размер на хартията"
 
-#: dialog/scan.py:803
+#: dialog/scan.py:814
 #, fuzzy
 msgid "Selects or edits the paper size"
 msgstr "Избира или редактира размера на хартията"
 
-#: dialog/scan.py:882
+#: dialog/scan.py:893
 #, python-format
 msgid ""
 "Reload recursion limit (%(limit)d) exceeded: %(reloads)d reloads for "
@@ -1401,25 +1400,25 @@ msgid ""
 "reproducing the problem."
 msgstr ""
 
-#: dialog/scan.py:1143
+#: dialog/scan.py:1167
 #, fuzzy
 msgid "Edit paper size"
 msgstr "Редактиране на размера на хартията"
 
-#: dialog/scan.py:1153 tests/test_icon_buttons.py:141
+#: dialog/scan.py:1177 tests/test_icon_buttons.py:142
 msgid "Add a paper size"
 msgstr ""
 
-#: dialog/scan.py:1157 tests/test_icon_buttons.py:141
+#: dialog/scan.py:1181 tests/test_icon_buttons.py:142
 msgid "Remove the selected paper size"
 msgstr ""
 
-#: dialog/scan.py:1172
+#: dialog/scan.py:1196
 #, fuzzy
 msgid "Apply"
 msgstr "Прилагане"
 
-#: dialog/scan.py:1190
+#: dialog/scan.py:1214
 #, fuzzy
 msgid ""
 "The following paper sizes are too big to be scanned by the selected device:"
@@ -1427,50 +1426,84 @@ msgstr ""
 "Следните размери на хартията са твърде големи, за да бъдат сканирани от "
 "избраното устройство:"
 
-#: dialog/scan.py:1701 dialog/scan.py:1711 tests/test_06099_dialog_scan.py:677
-#: tests/test_06099_dialog_scan.py:708
+#: dialog/scan.py:1751 dialog/scan.py:1761 tests/test_06099_dialog_scan.py:882
+#: tests/test_06099_dialog_scan.py:913
 #: tests/test_0621_dialog_scan_edit_save.py:119
 #, fuzzy
 msgid "Name of scan profile"
 msgstr "Име на профила за сканиране"
 
-#: dialog/scan.py:1724 tests/test_0621_dialog_scan_edit_save.py:120
-#, fuzzy, python-format
+#: dialog/scan.py:1774 tests/test_0621_dialog_scan_edit_save.py:120
+#, python-format, fuzzy
 msgid "Profile '%s' exists. Overwrite?"
 msgstr "Профилът '%s' съществува. Да се презапише ли?"
 
-#: dialog/scan.py:1761
+#: dialog/scan.py:1811
 #, fuzzy
 msgid "Editing current scan options"
 msgstr "Редактиране на текущите опции за сканиране"
 
-#: dialog/scan.py:1765
-#, fuzzy, python-format
+#: dialog/scan.py:1815
+#, python-format, fuzzy
 msgid "Editing scan profile \"%s\""
 msgstr "Редактиране на профила за сканиране \"%s\""
 
-#: dialog/scan.py:1827
+#: dialog/scan.py:1868 tests/test_dialog_scan.py:338
+#, fuzzy
+msgid "pel"
+msgstr "pel"
+
+#: dialog/scan.py:1869 tests/test_dialog_scan.py:339
+#, fuzzy
+msgid "bit"
+msgstr "bit"
+
+#: dialog/scan.py:1870 tests/test_dialog_scan.py:336
+#: tests/test_dialog_scan.py:402
+#, fuzzy
+msgid "mm"
+msgstr "mm"
+
+#: dialog/scan.py:1873 tests/test_dialog_scan.py:341
+#, fuzzy
+msgid "μs"
+msgstr "μs"
+
+#: dialog/scan.py:1902 dialog/scan.py:1917 tests/test_dialog_scan.py:387
+#: tests/test_dialog_scan.py:419
+msgid "On"
+msgstr ""
+
+#: dialog/scan.py:1902 dialog/scan.py:1917 tests/test_dialog_scan.py:390
+msgid "Off"
+msgstr ""
+
+#: dialog/scan.py:1931 tests/test_dialog_scan.py:430
+msgid "Number of pages"
+msgstr ""
+
+#: dialog/scan.py:1998
 #, fuzzy
 msgid "Backend options"
 msgstr "Опции на бекенда"
 
-#: dialog/scan.py:1828
+#: dialog/scan.py:1999
 #, fuzzy
 msgid "Frontend options"
 msgstr "Опции на фронтенда"
 
-#: dialog/scan.py:1845 dialog/scan.py:1868 tests/test_icon_buttons.py:169
-#: tests/test_icon_buttons.py:170
+#: dialog/scan.py:2011 dialog/scan.py:2034 tests/test_icon_buttons.py:173
+#: tests/test_icon_buttons.py:174
 #, python-format
 msgid "Remove %(option)s from the profile"
 msgstr ""
 
-#: dialog/scan.py:1895
+#: dialog/scan.py:2054
 #, python-format
 msgid "Scanning page %(current)d of %(total)d"
 msgstr ""
 
-#: dialog/scan.py:1899
+#: dialog/scan.py:2058
 #, python-format
 msgid "Scanning page %(current)d"
 msgstr ""
@@ -1483,7 +1516,7 @@ msgstr ""
 msgid "Filter parameters"
 msgstr ""
 
-#: dialog/tesseractparams.py:67 postprocess_controls.py:697 tesseract.py:213
+#: dialog/tesseractparams.py:67 postprocess_controls.py:697 tesseract.py:217
 msgid "Default"
 msgstr ""
 
@@ -1510,70 +1543,75 @@ msgstr ""
 msgid "No parameters match"
 msgstr ""
 
-#: docthread.py:1296
+#: docthread.py:1298
 #, python-format
 msgid "Error reading hOCR file %(path)s: %(error)s"
 msgstr ""
 
-#: docthread.py:1304
+#: docthread.py:1306
 #, python-format
 msgid "Error parsing hOCR file %(path)s: %(error)s"
 msgstr ""
 
-#: docthread.py:1310
+#: docthread.py:1312
 msgid "The file contains no hOCR pages."
 msgstr ""
 
-#: docthread.py:1323
+#: docthread.py:1325
 #, python-format
 msgid ""
 "The hOCR file contains %(found)i pages, but %(expected)i pages are selected."
 msgstr ""
 
-#: docthread.py:1333
+#: docthread.py:1335
 #, python-format
 msgid "Checking hOCR page %(current)i of %(total)i"
 msgstr ""
 
-#: docthread.py:1341
+#: docthread.py:1343
 #, python-format
 msgid "The hOCR page for page %(page)i has no page box."
 msgstr ""
 
-#: docthread.py:1353
+#: docthread.py:1355
 #, python-format
 msgid ""
 "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the"
 " page is %(width)ix%(height)i."
 msgstr ""
 
-#: docthread.py:1377
+#: docthread.py:1379
 msgid "No pages selected for hOCR import."
 msgstr ""
 
-#: docthread.py:1396
+#: docthread.py:1398
 #, python-format
 msgid "Importing hOCR page %(current)i of %(total)i"
 msgstr ""
 
-#: docthread.py:1537
+#: docthread.py:1544
 #, python-format
 msgid "Analysing page %(current)i of %(total)i"
 msgstr ""
 
-#: docthread.py:1848
+#: docthread.py:1850
 #, fuzzy
 msgid "No tesseract language specified"
 msgstr "Не е зададен език за tesseract"
 
-#: docthread.py:1880
+#: docthread.py:1882
 #, python-format
 msgid "Failed to initialise OCR with the %(mode)s engine mode: %(error)s"
 msgstr ""
 
-#: docthread.py:1892 postprocess_controls.py:605
+#: docthread.py:1894 postprocess_controls.py:605
 #, python-format
 msgid "Unknown Tesseract option: %(variable)s"
+msgstr ""
+
+#: docthread.py:1966
+#, python-format
+msgid "Checking the orientation of page %(current)i of %(total)i"
 msgstr ""
 
 #: document.py:111
@@ -1643,7 +1681,7 @@ msgid "Last page to extract"
 msgstr "Последна страница, която да бъде извлечена"
 
 #: file_menu_mixins.py:201
-#, fuzzy, python-format
+#, python-format, fuzzy
 msgid "Enter user password for PDF %s"
 msgstr "Въведете паролата на потребителя за PDF %s"
 
@@ -1657,7 +1695,7 @@ msgid "Post-save hook"
 msgstr "Действие след запазване"
 
 #: file_menu_mixins.py:377
-#, fuzzy, python-format
+#, python-format, fuzzy
 msgid ""
 "Run command on saved file. The available commands are those user-defined "
 "tools that do not specify %o"
@@ -1740,7 +1778,7 @@ msgid "Error saving %(filename)s: %(error)s"
 msgstr ""
 
 #: file_menu_mixins.py:619
-#, fuzzy, python-format
+#, python-format, fuzzy
 msgid "Directory %s is read-only"
 msgstr "Директорията %s е само за четене"
 
@@ -1755,7 +1793,7 @@ msgid "Image filename"
 msgstr "Име на файла с изображението"
 
 #: file_menu_mixins.py:881
-#, fuzzy, python-format
+#, python-format, fuzzy
 msgid "This operation would overwrite %s"
 msgstr "Тази операция би презаписала %s"
 
@@ -1769,7 +1807,7 @@ msgstr ""
 "Наистина ли искате да излезете?"
 
 #: importthread.py:100
-#, fuzzy, python-format
+#, python-format, fuzzy
 msgid "File %s not found"
 msgstr "Файлът %s не е намерен"
 
@@ -1779,12 +1817,12 @@ msgid "Error getting file info for %(path)s: %(error)s"
 msgstr ""
 
 #: importthread.py:112
-#, fuzzy, python-format
+#, python-format, fuzzy
 msgid "Error importing zero-length file %s."
 msgstr "Грешка при импортиране на файл с нулева дължина %s."
 
 #: importthread.py:150 importthread.py:193
-#, fuzzy, python-format
+#, python-format, fuzzy
 msgid "Please install djvulibre-bin in order to open DjVu files: %s"
 msgstr "Моля, инсталирайте djvulibre-bin, за да отваряте DjVu файлове: %s"
 
@@ -1794,7 +1832,7 @@ msgid "Unknown DjVu file structure. Please contact the author."
 msgstr "Неизвестна структура на DjVu файл. Моля, свържете се с автора."
 
 #: importthread.py:281
-#, fuzzy, python-format
+#, python-format, fuzzy
 msgid "Please install libtiff-tools in order to open TIFF files: %s"
 msgstr "Моля, инсталирайте libtiff-tools, за да отваряте TIFF файлове: %s"
 
@@ -1940,7 +1978,7 @@ msgstr ""
 msgid "Draw or select a rectangle before adding"
 msgstr ""
 
-#: pagerange.py:47
+#: pagerange.py:43
 #, fuzzy
 msgid "Selected"
 msgstr "Избрано"
@@ -2058,7 +2096,7 @@ msgstr ""
 "Прилагане на праг към изображението преди извършване на OCR. Това засяга "
 "само изображението, подадено на OCR двигателя, а не съхраненото изображение."
 
-#: postprocess_controls.py:520 tools_menu_mixins.py:132
+#: postprocess_controls.py:520 tools_menu_mixins.py:176
 #, fuzzy
 msgid ""
 "Pixels that differ from the paper colour by more than this percentage are "
@@ -2200,7 +2238,7 @@ msgid "Writing page %(current)i of %(total)i"
 msgstr ""
 
 #: savethread.py:513
-#, fuzzy, python-format
+#, python-format, fuzzy
 msgid ""
 "The estimated PDF size (%.1f GiB) exceeds 2 GiB. Please save fewer pages."
 msgstr ""
@@ -2218,7 +2256,7 @@ msgid "Converting to PS"
 msgstr "Конвертиране в PS"
 
 #: savethread.py:599
-#, fuzzy, python-format
+#, python-format, fuzzy
 msgid "Error converting PDF to PS: %s"
 msgstr "Грешка при конвертиране на PDF в PS: %s"
 
@@ -2228,7 +2266,7 @@ msgid "Merging DjVu"
 msgstr "Сливане на DjVu"
 
 #: savethread.py:651
-#, fuzzy, python-format
+#, python-format, fuzzy
 msgid "Error merging DjVu: %s"
 msgstr "Грешка при сливане на DjVu: %s"
 
@@ -2248,7 +2286,7 @@ msgid "Error adding the metadata to the DjVu: %(detail)s"
 msgstr ""
 
 #: savethread.py:786
-#, fuzzy, python-format
+#, python-format, fuzzy
 msgid "Error converting TIFF to PS: %s"
 msgstr "Грешка при конвертиране на TIFF в PS: %s"
 
@@ -2256,7 +2294,7 @@ msgstr "Грешка при конвертиране на TIFF в PS: %s"
 msgid "Error copying page"
 msgstr "Грешка при копирането на страницата"
 
-#: savethread.py:1005 tools_menu_mixins.py:916
+#: savethread.py:1005 tools_menu_mixins.py:962
 #, python-format
 msgid ""
 "Batch mode cannot be used with '%(tool)s' because it uses %(variable)s. Run "
@@ -2280,12 +2318,12 @@ msgid "Error running '%(tool)s': %(error)s."
 msgstr ""
 
 #: savethread.py:1379
-#, fuzzy, python-format
+#, python-format, fuzzy
 msgid "Error prepending PDF: %s"
 msgstr "Грешка при представяне на PDF: %s"
 
 #: savethread.py:1387
-#, fuzzy, python-format
+#, python-format, fuzzy
 msgid "Error appending PDF: %s"
 msgstr "Грешка при добавяне на PDF: %s"
 
@@ -2295,43 +2333,43 @@ msgid "Error creating backup of PDF"
 msgstr "Грешка при създаване на резервно копие на PDF"
 
 #: savethread.py:1470
-#, fuzzy, python-format
+#, python-format, fuzzy
 msgid "Error encrypting PDF: %s"
 msgstr "Грешка при шифроване на PDF: %s"
 
-#: scan_menu_item_mixins.py:118
+#: scan_menu_item_mixins.py:119
 #, fuzzy
 msgid "Really cache libusb device names?"
 msgstr "Наистина ли да се кешират имената на libusb устройства?"
 
-#: scan_menu_item_mixins.py:122
+#: scan_menu_item_mixins.py:123
 #, fuzzy
 msgid ""
 "Caching the device list with libusb devices is not recommended, as they can "
 "change between reboots. Cache them anyway?"
 msgstr ""
 
-#: scan_menu_item_mixins.py:127
+#: scan_menu_item_mixins.py:128
 #, fuzzy
 msgid "Don't ask again"
 msgstr ""
 
-#: scan_menu_item_mixins.py:176
+#: scan_menu_item_mixins.py:177
 #, fuzzy
 msgid "Scan Document"
 msgstr "Сканиране на документ"
 
-#: scan_menu_item_mixins.py:291
+#: scan_menu_item_mixins.py:292
 #, fuzzy
 msgid "Postprocessing"
 msgstr "Постобработка"
 
-#: scan_menu_item_mixins.py:400
+#: scan_menu_item_mixins.py:406
 #, fuzzy
 msgid "Alternate rotation every 2nd page"
 msgstr "Редуване на завъртането на всяка 2-ра страница"
 
-#: scan_menu_item_mixins.py:403
+#: scan_menu_item_mixins.py:409
 #, fuzzy
 msgid ""
 "Rotate odd pages by the chosen angle and even pages by that angle plus 180 "
@@ -2344,271 +2382,281 @@ msgstr ""
 " е подравнен към същия ръб, така че гърбът на всеки лист е завъртян на 180 "
 "градуса спрямо лицевата му страна."
 
-#: scan_menu_item_mixins.py:425
+#: scan_menu_item_mixins.py:430
+msgid "Auto-rotate pages"
+msgstr ""
+
+#: scan_menu_item_mixins.py:433
+msgid ""
+"Rotate scanned pages upright using Tesseract orientation detection. Pages "
+"whose orientation is not clear are left as scanned."
+msgstr ""
+
+#: scan_menu_item_mixins.py:449
 #, fuzzy
 msgid "Clean up images"
 msgstr "Почистване на изображения"
 
-#: scan_menu_item_mixins.py:426
+#: scan_menu_item_mixins.py:450
 msgid "Clean up scanned images with unpaper"
 msgstr "Почистване на сканираните страници с unpaper"
 
-#: scan_menu_item_mixins.py:435
+#: scan_menu_item_mixins.py:459
 #, fuzzy
 msgid "Options"
 msgstr "Опции"
 
-#: scan_menu_item_mixins.py:436
+#: scan_menu_item_mixins.py:460
 #, fuzzy
 msgid "Set unpaper options"
 msgstr "Задаване на опции на unpaper"
 
-#: scan_menu_item_mixins.py:445
+#: scan_menu_item_mixins.py:469
 #, fuzzy
 msgid "unpaper options"
 msgstr "Опции на unpaper"
 
-#: scan_menu_item_mixins.py:468
+#: scan_menu_item_mixins.py:492
 #, fuzzy
 msgid "Process with user-defined tool"
 msgstr "Обработка с дефиниран от потребителя инструмент"
 
-#: scan_menu_item_mixins.py:469
+#: scan_menu_item_mixins.py:493
 #, fuzzy
 msgid "Process scanned images with user-defined tool"
 msgstr ""
 "Обработка на сканирани изображения с дефиниран от потребителя инструмент"
 
-#: session_mixins.py:85
+#: session_mixins.py:87
 #, python-format
 msgid ""
 "Warning: unable to use %(configured)s for temporary storage. Defaulting to "
 "%(default)s instead."
 msgstr ""
 
-#: session_mixins.py:164
+#: session_mixins.py:166
 #, fuzzy
 msgid "No crashed sessions found."
 msgstr ""
 
-#: session_mixins.py:170
+#: session_mixins.py:172
 #, fuzzy
 msgid "Crashed sessions"
 msgstr ""
 
-#: session_mixins.py:175
+#: session_mixins.py:177
 #, fuzzy
 msgid "_Discard"
 msgstr ""
 
-#: session_mixins.py:176
+#: session_mixins.py:178
 #, fuzzy
 msgid "_Restore"
 msgstr ""
 
-#: session_mixins.py:179
+#: session_mixins.py:181
 #, fuzzy
 msgid "Restore or discard a crashed session"
 msgstr ""
 
-#: session_mixins.py:208
+#: session_mixins.py:210
 #, fuzzy
 msgid ""
 "Some pages have not been saved.\n"
 "Do you really want to restore a crashed session?"
 msgstr ""
 
-#: session_mixins.py:243
+#: session_mixins.py:245
 #, fuzzy
 msgid "Restore file"
 msgstr ""
 
-#: session_mixins.py:259
+#: session_mixins.py:261
 #, python-format
 msgid "Discard %(count)d crashed session?"
 msgid_plural "Discard %(count)d crashed sessions?"
 msgstr[0] ""
 msgstr[1] ""
 
-#: session_mixins.py:281
+#: session_mixins.py:283
 #, python-format
 msgid "Could not remove %(count)d crashed session."
 msgid_plural "Could not remove %(count)d crashed sessions."
 msgstr[0] ""
 msgstr[1] ""
 
-#: session_mixins.py:302
+#: session_mixins.py:304
 msgid "GraphicsMagick is being used in ImageMagick compatibility mode."
 msgstr "GraphicsMagick се използва в режим на съвместимост с ImageMagick."
 
-#: session_mixins.py:304
+#: session_mixins.py:306
 msgid "Whilst this might work, it is not currently supported."
 msgstr "Макар това да може да работи, засега не се поддържа."
 
-#: session_mixins.py:306
+#: session_mixins.py:308
 msgid "Please switch to ImageMagick in case of problems."
 msgstr "Моля използвайте  ImageMagick , ако се сблъсквате с грешки."
 
-#: session_mixins.py:319
+#: session_mixins.py:321
 msgid "Tesseract"
 msgstr "Tesseract"
 
-#: session_mixins.py:319
+#: session_mixins.py:321
 msgid "Process image with Tesseract."
 msgstr "Обработване на изображенията с Tesseract."
 
-#: session_mixins.py:331
+#: session_mixins.py:333
 #, fuzzy
 msgid "Finished scanning facing pages. Scan reverse pages?"
 msgstr ""
 "Сканирането на лицевите страници е завършено. Да се сканират ли обратните "
 "страници?"
 
-#: session_mixins.py:334
+#: session_mixins.py:336
 #, fuzzy
 msgid "Finished scanning reverse pages. Scan facing pages?"
 msgstr ""
 "Сканирането на обратните страници е завършено. Да се сканират ли лицевите "
 "страници?"
 
-#: tesseract.py:197
+#: tesseract.py:201
 msgid "Fully automatic page segmentation."
 msgstr ""
 
-#: tesseract.py:198
+#: tesseract.py:202
 msgid "Single column"
 msgstr ""
 
-#: tesseract.py:198
+#: tesseract.py:202
 msgid "A single column of text of variable sizes."
 msgstr ""
 
-#: tesseract.py:199
+#: tesseract.py:203
 msgid "Single block"
 msgstr ""
 
-#: tesseract.py:199
+#: tesseract.py:203
 msgid "A single uniform block of text."
 msgstr ""
 
-#: tesseract.py:200
+#: tesseract.py:204
 msgid "Single line"
 msgstr ""
 
-#: tesseract.py:200
+#: tesseract.py:204
 msgid "The image is a single text line."
 msgstr ""
 
-#: tesseract.py:201
+#: tesseract.py:205
 msgid "Single word"
 msgstr ""
 
-#: tesseract.py:201
+#: tesseract.py:205
 msgid "The image is a single word."
 msgstr ""
 
-#: tesseract.py:202
+#: tesseract.py:206
 msgid "Single character"
 msgstr ""
 
-#: tesseract.py:202
+#: tesseract.py:206
 msgid "The image is a single character."
 msgstr ""
 
-#: tesseract.py:203
+#: tesseract.py:207
 msgid "Sparse text"
 msgstr ""
 
-#: tesseract.py:203
+#: tesseract.py:207
 msgid "Find as much text as possible, in no order."
 msgstr ""
 
-#: tesseract.py:204
+#: tesseract.py:208
 msgid "Raw line"
 msgstr ""
 
-#: tesseract.py:204
+#: tesseract.py:208
 msgid "A single line, without tesseract-specific hacks."
 msgstr ""
 
-#: tesseract.py:214
+#: tesseract.py:218
 msgid "LSTM only"
 msgstr ""
 
-#: tesseract.py:215
+#: tesseract.py:219
 msgid "Legacy"
 msgstr ""
 
-#: tesseract.py:216
+#: tesseract.py:220
 msgid "Combined"
-msgstr ""
-
-#: tesseract.py:262
-#, python-format
-msgid "The tessdata directory does not exist: %(path)s"
-msgstr ""
-
-#: tesseract.py:264
-#, python-format
-msgid "The tessdata path is not a directory: %(path)s"
 msgstr ""
 
 #: tesseract.py:266
 #, python-format
-msgid "The tessdata directory cannot be read: %(path)s"
+msgid "The tessdata directory does not exist: %(path)s"
+msgstr ""
+
+#: tesseract.py:268
+#, python-format
+msgid "The tessdata path is not a directory: %(path)s"
 msgstr ""
 
 #: tesseract.py:270
+#, python-format
+msgid "The tessdata directory cannot be read: %(path)s"
+msgstr ""
+
+#: tesseract.py:274
 #, python-format
 msgid ""
 "No Tesseract language data was found in the tessdata directory: %(path)s"
 msgstr ""
 
-#: tesseract.py:274
+#: tesseract.py:278
 #, python-format
 msgid "Did you mean %(path)s?"
 msgstr ""
 
-#: tesseract.py:324
+#: tesseract.py:328 tesseract.py:389
 #, fuzzy
 msgid "tessdata directory not found"
 msgstr "Директорията tessdata не е намерена"
 
-#: tesseract.py:390
+#: tesseract.py:457
 #, python-format
 msgid ""
 "'%(flag)s' is a Tesseract command-line option; this field accepts engine "
 "parameters in name=value form only."
 msgstr ""
 
-#: tesseract.py:395
+#: tesseract.py:462
 #, python-format
 msgid ""
 "'%(flag)s' is a Tesseract command-line option; use '%(variable)s=%(value)s' "
 "instead."
 msgstr ""
 
-#: tesseract.py:415 tesseract.py:422
+#: tesseract.py:482 tesseract.py:489
 #, python-format
 msgid "Invalid Tesseract option on line %(line)s: %(text)s"
 msgstr ""
 
-#: tesseract.py:437
+#: tesseract.py:504
 #, python-format
 msgid "%(variable)s names a file that does not exist: %(path)s"
 msgstr ""
 
-#: tesseract.py:442
+#: tesseract.py:509
 #, python-format
 msgid "%(variable)s names a file that cannot be read: %(path)s"
 msgstr ""
 
-#: tesseract.py:569 tesseract.py:583 tesseract.py:596
-#, fuzzy, python-format
+#: tesseract.py:636 tesseract.py:650 tesseract.py:663
+#, python-format, fuzzy
 msgid "You are using locale '%s'."
 msgstr "Използвате региона '%s'."
 
-#: tesseract.py:572
+#: tesseract.py:639
 #, fuzzy
 msgid ""
 "scantpaper does not currently know which tesseract language package would be"
@@ -2617,190 +2665,200 @@ msgstr ""
 "scantpaper в момента не знае кой езиков пакет на tesseract би бил необходим "
 "за този регион."
 
-#: tesseract.py:576
+#: tesseract.py:643
 #, fuzzy
 msgid "Please contact the developers to add support for that locale."
 msgstr ""
 "Моля, свържете се с разработчиците, за да добавите поддръжка за този регион."
 
-#: tesseract.py:587
+#: tesseract.py:654
 #, python-format
 msgid ""
 "Please install tesseract package 'tesseract-ocr-%(package)s' and restart "
 "scantpaper for OCR for %(language)s with tesseract."
 msgstr ""
 
-#: tesseract.py:598
-#, fuzzy, python-format
+#: tesseract.py:665
+#, python-format, fuzzy
 msgid "There is no tesseract package for %s"
 msgstr "Няма пакет на tesseract за %s"
 
-#: tesseract.py:600
+#: tesseract.py:667
 #, fuzzy
 msgid "If this is in error, please contact the scantpaper developers."
 msgstr "Ако това е грешка, моля, свържете се с разработчиците на scantpaper."
+
+#: tests/test_dialog_scan.py:340
+#, fuzzy
+msgid "%"
+msgstr "%"
 
 #: tests/test_savethread.py:1868
 #, fuzzy
 msgid "Writing page"
 msgstr "Запис на страница"
 
-#: tools_menu_mixins.py:115 tools_menu_mixins.py:374
+#: tools_menu_mixins.py:134
+#, python-format
+msgid "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged"
+msgstr ""
+
+#: tools_menu_mixins.py:159 tools_menu_mixins.py:418
 msgid "Threshold"
 msgstr "Праг"
 
-#: tools_menu_mixins.py:125
+#: tools_menu_mixins.py:169
 #, fuzzy
 msgid "Ink strength"
 msgstr "Интензитет на мастилото"
 
-#: tools_menu_mixins.py:166 tools_menu_mixins.py:232 tools_menu_mixins.py:302
-#: tools_menu_mixins.py:341 tools_menu_mixins.py:444 tools_menu_mixins.py:486
-#: tools_menu_mixins.py:609
+#: tools_menu_mixins.py:210 tools_menu_mixins.py:276 tools_menu_mixins.py:346
+#: tools_menu_mixins.py:385 tools_menu_mixins.py:488 tools_menu_mixins.py:530
+#: tools_menu_mixins.py:653
 msgid "_Apply"
 msgstr ""
 
-#: tools_menu_mixins.py:178
+#: tools_menu_mixins.py:222
 msgid "Reduce Colours"
 msgstr ""
 
-#: tools_menu_mixins.py:186
+#: tools_menu_mixins.py:230
 msgid "Colours"
 msgstr ""
 
-#: tools_menu_mixins.py:192
+#: tools_menu_mixins.py:236
 msgid ""
 "Reduce each page to at most this many colours. Fewer colours make smaller "
 "PDFs; 2, 4 and 16 colours are the most efficient choices."
 msgstr ""
 
-#: tools_menu_mixins.py:244
+#: tools_menu_mixins.py:288
 #, fuzzy
 msgid "Brightness / Contrast"
 msgstr "Яркост / Контраст"
 
-#: tools_menu_mixins.py:255
+#: tools_menu_mixins.py:299
 #, fuzzy
 msgid "Brightness"
 msgstr "Яркост"
 
-#: tools_menu_mixins.py:266
+#: tools_menu_mixins.py:310
 #, fuzzy
 msgid "Contrast"
 msgstr "Контраст"
 
-#: tools_menu_mixins.py:312
+#: tools_menu_mixins.py:356
 #, fuzzy
 msgid "Negate"
 msgstr "Негатив"
 
-#: tools_menu_mixins.py:349
+#: tools_menu_mixins.py:393
 #, fuzzy
 msgid "Unsharp mask"
 msgstr "Маска за нерезкост"
 
-#: tools_menu_mixins.py:360
+#: tools_menu_mixins.py:404
 #, fuzzy
 msgid "Radius"
 msgstr "Радиус"
 
-#: tools_menu_mixins.py:364
+#: tools_menu_mixins.py:408
 #, fuzzy
 msgid "Blur Radius."
 msgstr "Радиус на размиване."
 
-#: tools_menu_mixins.py:367
+#: tools_menu_mixins.py:411
 #, fuzzy
 msgid "Percentage"
 msgstr "Процент"
 
-#: tools_menu_mixins.py:371
+#: tools_menu_mixins.py:415
 #, fuzzy
 msgid "Unsharp strength, in percent."
 msgstr "Сила на нерезкостта, в проценти."
 
-#: tools_menu_mixins.py:379
+#: tools_menu_mixins.py:423
 #, fuzzy
 msgid ""
 "Threshold controls the minimum brightness change that will be sharpened."
 msgstr ""
 "Прагът контролира минималната промяна на яркостта, която ще бъде изострена."
 
-#: tools_menu_mixins.py:535
+#: tools_menu_mixins.py:579
 #, fuzzy
 msgid "Split"
 msgstr "Разделяне"
 
-#: tools_menu_mixins.py:544
+#: tools_menu_mixins.py:588
 #, fuzzy
 msgid "Direction"
 msgstr "Посока"
 
-#: tools_menu_mixins.py:549
+#: tools_menu_mixins.py:593
 #, fuzzy
 msgid "Vertically"
 msgstr "Вертикално"
 
-#: tools_menu_mixins.py:550
+#: tools_menu_mixins.py:594
 #, fuzzy
 msgid "Split the page vertically into left and right pages."
 msgstr "Разделяне на страницата вертикално на лява и дясна страница."
 
-#: tools_menu_mixins.py:554
+#: tools_menu_mixins.py:598
 #, fuzzy
 msgid "Horizontally"
 msgstr "Хоризонтално"
 
-#: tools_menu_mixins.py:555
+#: tools_menu_mixins.py:599
 #, fuzzy
 msgid "Split the page horizontally into top and bottom pages."
 msgstr "Разделяне на страницата хоризонтално на горна и долна страница."
 
-#: tools_menu_mixins.py:578
+#: tools_menu_mixins.py:622
 #, fuzzy
 msgid "Position"
 msgstr "Позиция"
 
-#: tools_menu_mixins.py:681
+#: tools_menu_mixins.py:725
 #, fuzzy
 msgid "unpaper"
 msgstr "unpaper"
 
-#: tools_menu_mixins.py:740
+#: tools_menu_mixins.py:784
 #, fuzzy
 msgid "OCR"
 msgstr "OCR"
 
-#: tools_menu_mixins.py:853
+#: tools_menu_mixins.py:899
 #, fuzzy
 msgid "User-defined tools"
 msgstr "Дефинирани от потребителя инструменти"
 
-#: tools_menu_mixins.py:862
+#: tools_menu_mixins.py:908
 #, fuzzy
 msgid "Selected tool"
 msgstr "Избран инструмент"
 
-#: tools_menu_mixins.py:866
+#: tools_menu_mixins.py:912
 msgid "Process selected pages at once"
 msgstr ""
 
-#: tools_menu_mixins.py:967
+#: tools_menu_mixins.py:1013
 #, fuzzy
 msgid "Email as PDF"
 msgstr "Изпращане като PDF по имейл"
 
-#: tools_menu_mixins.py:1046
+#: tools_menu_mixins.py:1092
 #, fuzzy
 msgid "Error creating email"
 msgstr "Грешка при създаване на имейла"
 
-#: tools_menu_mixins.py:1102
+#: tools_menu_mixins.py:1148
 #, fuzzy
 msgid "To aid the scan-to-PDF process"
 msgstr "За подпомагане на процеса от сканиране към PDF"
 
-#: tools_menu_mixins.py:1103
+#: tools_menu_mixins.py:1149
 #, fuzzy
 msgid "Copyright 2006--2026 Jeffrey Ratcliffe"
 msgstr "Авторски права 2006--2026 Jeffrey Ratcliffe"
@@ -3094,17 +3152,17 @@ msgstr "_Увеличение"
 msgid "Zoom _out"
 msgstr "_Умаляване"
 
-#: app.ui:42 app.ui:120 app.ui:386 app.ui:724 menu.ui:143
+#: app.ui:42 app.ui:120 app.ui:386 app.ui:728 menu.ui:143
 #, fuzzy
 msgid "Rotate 90° clockwise"
 msgstr "Завъртане на изображението на 90 градуса по часовниковата стрелка."
 
-#: app.ui:46 app.ui:124 app.ui:390 app.ui:714 menu.ui:147
+#: app.ui:46 app.ui:124 app.ui:390 app.ui:718 menu.ui:147
 #, fuzzy
 msgid "Rotate 180°"
 msgstr "Завъртане"
 
-#: app.ui:50 app.ui:128 app.ui:394 app.ui:704 menu.ui:151
+#: app.ui:50 app.ui:128 app.ui:394 app.ui:708 menu.ui:151
 #, fuzzy
 msgid "Rotate 90° anticlockwise"
 msgstr ""
@@ -3320,133 +3378,129 @@ msgstr "_Негативни цветове"
 msgid "_Unsharp Mask"
 msgstr "_Маска за увеличаване на рязкостта"
 
-#: app.ui:429 menu.ui:180
+#: app.ui:429
+msgid "_Auto-rotate"
+msgstr ""
+
+#: app.ui:433 menu.ui:180
 msgid "_Clean up"
 msgstr "_Почистване"
 
-#: app.ui:433 menu.ui:184
+#: app.ui:437 menu.ui:184
 #, fuzzy
 msgid "_Split"
 msgstr "Разделяне"
 
-#: app.ui:437 menu.ui:188
+#: app.ui:441 menu.ui:188
 msgid "_OCR"
 msgstr "_ОРЗ"
 
-#: app.ui:443 menu.ui:192
+#: app.ui:447 menu.ui:192
 #, fuzzy
 msgid "U_ser-defined"
 msgstr "Дефинирани от потребителя инструменти"
 
-#: app.ui:448 app.ui:451 menu.ui:198 menu.ui:201
+#: app.ui:452 app.ui:455 menu.ui:198 menu.ui:201
 msgid "_Help"
 msgstr "Помо_щ"
 
-#: app.ui:455 menu.ui:205
+#: app.ui:459 menu.ui:205
 msgid "_About"
 msgstr "_Относно"
 
-#: app.ui:473
+#: app.ui:477
 msgid "Clears all pages"
 msgstr "Изчистване на всички страници"
 
-#: app.ui:483
+#: app.ui:487
 #, fuzzy
 msgid "Open images"
 msgstr "Отваряне на изображение"
 
-#: app.ui:493
+#: app.ui:497
 msgid "Scan document"
 msgstr "Сканиране на документа"
 
-#: app.ui:513
+#: app.ui:517
 msgid "Attach as PDF to a new email"
 msgstr "Прикачване като PDF към ново е-писмо"
 
-#: app.ui:523
+#: app.ui:527
 #, fuzzy
 msgid "Print"
 msgstr "Печат"
 
-#: app.ui:536
+#: app.ui:540
 msgid "Undo"
 msgstr "Отмяна"
 
-#: app.ui:546
+#: app.ui:550
 msgid "Redo"
 msgstr "Повторение"
 
-#: app.ui:559
+#: app.ui:563
 msgid "Cut selection"
 msgstr "Отрязване на избраните"
 
-#: app.ui:569
+#: app.ui:573
 msgid "Copy selection"
 msgstr "Копиране на избраното"
 
-#: app.ui:579
+#: app.ui:583
 msgid "Paste selection"
 msgstr "Поставяне на избраното"
 
-#: app.ui:589
+#: app.ui:593
 msgid "Delete selected pages"
 msgstr "Изтриване на избраните страници"
 
-#: app.ui:602
+#: app.ui:606
 msgid "Select all pages"
 msgstr "Избор на всички страници"
 
-#: app.ui:615
+#: app.ui:619
 #, fuzzy
 msgid "Use the pan tool"
 msgstr "Използвай инструмента за придвижване"
 
-#: app.ui:626
+#: app.ui:630
 #, fuzzy
 msgid "Use the rectangular selection tool"
 msgstr "Използвай инструмента за правоъгълна селекция"
 
-#: app.ui:637
+#: app.ui:641
 #, fuzzy
 msgid "Use the combined select and pan tool"
 msgstr "Използвай комбинирания инструмент за избор и придвижване"
 
-#: app.ui:648
+#: app.ui:652
 msgid "Clear image selection"
 msgstr ""
 
-#: app.ui:661
+#: app.ui:665
 msgid "Zoom to 100%"
 msgstr "Мащаб 100%"
 
-#: app.ui:671
+#: app.ui:675
 msgid "Zoom to fit"
 msgstr "Напасване по екрана"
 
-#: app.ui:681
+#: app.ui:685
 msgid "Zoom in"
 msgstr "Увеличение"
 
-#: app.ui:691
+#: app.ui:695
 msgid "Zoom out"
 msgstr "Умаляване"
 
-#: app.ui:737
+#: app.ui:741
 #, fuzzy
 msgid "Crop selection"
 msgstr "Копиране на избраното"
 
-#: app.ui:750
+#: app.ui:754
 msgid "Quit"
 msgstr "Спиране на програмата"
-
-#, fuzzy
-#: dialog/scan.py:124
-#, python-format
-msgid "%(count)d value"
-msgid_plural "%(count)d values"
-msgstr[0] ""
-msgstr[1] ""
 
 #~ msgid "Cut"
 #~ msgstr "Из_рязване"
@@ -3631,10 +3685,6 @@ msgstr[1] ""
 
 #~ msgid "PPI"
 #~ msgstr "PPI"
-
-#, fuzzy
-#~ msgid "%"
-#~ msgstr "%"
 
 #, fuzzy
 #~ msgid "_Ok"

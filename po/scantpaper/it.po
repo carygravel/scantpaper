@@ -70,96 +70,96 @@ msgstr ""
 msgid "A GUI to aid the scan-to-PDF process"
 msgstr "Una GUI per aiutare nel processo di scansione in PDF"
 
-#: app_window.py:757
+#: app_window.py:765
 msgid "Warning: missing packages"
 msgstr "Attenzione: pacchetti mancanti"
 
-#: app_window.py:833
+#: app_window.py:841
 msgid "Image"
 msgstr "Immagine"
 
-#: app_window.py:834 layer.py:197
+#: app_window.py:842 layer.py:197
 msgid "Text layer"
 msgstr "Livello testo"
 
-#: app_window.py:836
+#: app_window.py:844
 msgid "Annotations"
 msgstr "Annotazioni"
 
-#: app_window.py:1262
+#: app_window.py:1275
 #, python-format
 msgid "%(mb)dMb free in %(name)s."
 msgid_plural "%(mb)dMb free in %(name)s."
 msgstr[0] "%(mb)dMb libero in %(name)s."
 msgstr[1] "%(mb)dMb liberi in %(name)s."
 
-#: app_window.py:1290 helpers.py:531
+#: app_window.py:1303 helpers.py:520
 msgid "Messages"
 msgstr "Messaggi"
 
-#: app_window.py:1373
+#: app_window.py:1386
 msgid "Error opening the last device used."
 msgstr "Errore durante l'apertura dell'ultimo dispositivo utilizzato."
 
-#: app_window.py:1375
+#: app_window.py:1388
 msgid "There was an error opening the last device used."
 msgstr ""
 "Si è verificato un errore durante l'apertura dell'ultimo dispositivo "
 "utilizzato."
 
-#: app_window.py:1378
+#: app_window.py:1391
 msgid "Whoops! I forgot to turn it on. Try again now."
 msgstr "Ops! Ho dimenticato di accenderlo. Riprova ora."
 
-#: app_window.py:1384 dialog/scan.py:535
+#: app_window.py:1397 dialog/scan.py:550
 msgid "Rescan for devices"
 msgstr "Rileva i dispositivi"
 
-#: app_window.py:1387
+#: app_window.py:1400
 msgid "Restart scantpaper."
 msgstr "Riavvia scantpaper."
 
-#: app_window.py:1391
+#: app_window.py:1404
 msgid "Just ignore the error. I don't need the scanner yet."
 msgstr "Ignora semplicemente l'errore. Non mi serve ancora lo scanner."
 
-#: app_window.py:1395 dialog/preferences.py:189
+#: app_window.py:1408 dialog/preferences.py:189
 msgid "Cache device list"
 msgstr "Elenco dispositivi cache"
 
-#: app_window.py:1398 dialog/__init__.py:275 session_mixins.py:525
+#: app_window.py:1411 dialog/__init__.py:275 session_mixins.py:527
 msgid "Don't show this message again"
 msgstr "Non mostrare più questo messaggio"
 
-#: basedocument.py:48
+#: basedocument.py:54
 msgid "Thumbnails"
 msgstr "Miniature"
 
-#: basedocument.py:924
+#: basedocument.py:932
 msgid "No pages to process"
 msgstr "Nessuna pagina da elaborare"
 
-#: basedocument.py:928
+#: basedocument.py:936
 msgid "No pages selected"
 msgstr "Nessuna pagina selezionata"
 
-#: config.py:119
+#: config.py:120
 msgid "A3"
 msgstr "A3"
 
-#: config.py:125
+#: config.py:126
 msgid "A4"
 msgstr "A4"
 
-#: config.py:131
+#: config.py:132
 msgid "US Letter"
 msgstr "Lettera USA"
 
-#: config.py:137
+#: config.py:138
 msgid "US Legal"
 msgstr "Legale USA"
 
-#: config.py:282
+#: config.py:283
 #, python-format
 msgid ""
 "The setting %(key)s is %(value)r and cannot be used as %(type)s, so it has "
@@ -168,7 +168,7 @@ msgstr ""
 "L'impostazione %(key)s è %(value)r e non può essere utilizzata come "
 "%(type)s, quindi è stata lasciata invariata."
 
-#: config.py:318
+#: config.py:319
 #, python-format
 msgid ""
 "The settings file %(filename)s could not be read in full. These settings "
@@ -180,7 +180,7 @@ msgstr ""
 "%(settings)s. Le restanti sono state riportate ai valori predefiniti. È "
 "stato salvato un backup come %(backup)s."
 
-#: config.py:329
+#: config.py:330
 #, python-format
 msgid ""
 "The settings file %(filename)s could not be read, so all settings have been "
@@ -191,35 +191,39 @@ msgstr ""
 "le impostazioni sono state ripristinate ai valori predefiniti. Un backup del"
 " file originale è stato salvato come %(backup)s."
 
-#: dependencies.py:166 tests/test_app_window.py:956
+#: dependencies.py:172 tests/test_app_window.py:1004
 msgid "Save image and Save as PDF both require imagemagick"
 msgstr "Salva immagine e Salva come PDF richiedono entrambi imagemagick"
 
-#: dependencies.py:172
+#: dependencies.py:178
 msgid "Save image requires libtiff"
 msgstr "Il salvataggio dell'immagine richiede libtiff"
 
-#: dependencies.py:178 tests/test_app_window.py:957
+#: dependencies.py:184 tests/test_app_window.py:1005
 msgid "Save as DjVu requires djvulibre-bin"
 msgstr "Salva come DjVu richiede djvulibre-bin"
 
-#: dependencies.py:186
+#: dependencies.py:192
 msgid "Email as PDF requires xdg-email"
 msgstr "Email come PDF richiede xdg-email"
 
-#: dependencies.py:189 tests/test_app_window.py:958
+#: dependencies.py:195 tests/test_app_window.py:1006
 msgid "unpaper missing"
 msgstr "unpaper mancante"
 
-#: dependencies.py:191 tests/test_app_window.py:959
+#: dependencies.py:197 tests/test_app_window.py:1007
 msgid "OCR requires tesseract"
 msgstr "OCR richiede tesseract"
 
-#: dependencies.py:196 tests/test_app_window.py:960
+#: dependencies.py:202 docthread.py:1955 tests/test_app_window.py:1043
+msgid "Auto-rotate requires the tesseract osd language data"
+msgstr "La rotazione automatica richiede i dati di lingua OSD di tesseract"
+
+#: dependencies.py:208 tests/test_app_window.py:1008
 msgid "PDF encryption requires qpdf"
 msgstr "La crittografia PDF richiede qpdf"
 
-#: dependencies.py:202 tests/test_app_window.py:961
+#: dependencies.py:214 tests/test_app_window.py:1009
 msgid "JBIG2 PDF compression requires jbig2"
 msgstr "La compressione PDF JBIG2 richiede jbig2"
 
@@ -259,7 +263,7 @@ msgstr "Messaggio"
 msgid "Hide"
 msgstr "Nascondi"
 
-#: dialog/__init__.py:284 dialog/scan.py:503 dialog/tesseractparams.py:90
+#: dialog/__init__.py:284 dialog/scan.py:518 dialog/tesseractparams.py:90
 msgid "_Close"
 msgstr "_Chiudi"
 
@@ -327,7 +331,7 @@ msgstr "Altezza del ritaglio"
 msgid "Crop"
 msgstr "Ritaglia"
 
-#: dialog/crop.py:161 tools_menu_mixins.py:362
+#: dialog/crop.py:161 tools_menu_mixins.py:406
 msgid "pixels"
 msgstr "pixel"
 
@@ -345,20 +349,20 @@ msgid "Pages are matched to the hOCR pages in order."
 msgstr "Le pagine vengono abbinate alle pagine hOCR in ordine."
 
 #: dialog/importhocr.py:62 dialog/preferences.py:84 dialog/save.py:888
-#: edit_menu_mixins.py:124 layer.py:256 scan_menu_item_mixins.py:455
-#: tests/test_dialog_buttons.py:53 tools_menu_mixins.py:726
-#: tools_menu_mixins.py:797 tools_menu_mixins.py:900 tools_menu_mixins.py:1066
+#: edit_menu_mixins.py:124 layer.py:256 scan_menu_item_mixins.py:479
+#: tests/test_dialog_buttons.py:53 tools_menu_mixins.py:770
+#: tools_menu_mixins.py:841 tools_menu_mixins.py:946 tools_menu_mixins.py:1112
 msgid "_OK"
 msgstr "_OK"
 
 #: dialog/importhocr.py:62 dialog/preferences.py:84 dialog/save.py:889
 #: edit_menu_mixins.py:124 file_menu_mixins.py:410 layer.py:259 progress.py:43
-#: scan_menu_item_mixins.py:456 session_mixins.py:174
-#: tests/test_dialog_buttons.py:53 tools_menu_mixins.py:167
-#: tools_menu_mixins.py:233 tools_menu_mixins.py:303 tools_menu_mixins.py:341
-#: tools_menu_mixins.py:444 tools_menu_mixins.py:486 tools_menu_mixins.py:619
-#: tools_menu_mixins.py:726 tools_menu_mixins.py:797 tools_menu_mixins.py:900
-#: tools_menu_mixins.py:1066
+#: scan_menu_item_mixins.py:480 session_mixins.py:176
+#: tests/test_dialog_buttons.py:53 tools_menu_mixins.py:211
+#: tools_menu_mixins.py:277 tools_menu_mixins.py:347 tools_menu_mixins.py:385
+#: tools_menu_mixins.py:488 tools_menu_mixins.py:530 tools_menu_mixins.py:663
+#: tools_menu_mixins.py:770 tools_menu_mixins.py:841 tools_menu_mixins.py:946
+#: tools_menu_mixins.py:1112
 msgid "_Cancel"
 msgstr "_Annulla"
 
@@ -366,8 +370,8 @@ msgstr "_Annulla"
 msgid "Open hOCR file"
 msgstr "Apri file hOCR"
 
-#: dialog/importhocr.py:74 dialog/preferences.py:284 dialog/scan.py:1202
-#: dialog/scan.py:1706 dialog/scan.py:1733 dialog/scan.py:1774
+#: dialog/importhocr.py:74 dialog/preferences.py:284 dialog/scan.py:1226
+#: dialog/scan.py:1756 dialog/scan.py:1783 dialog/scan.py:1824
 #: file_menu_mixins.py:117 file_menu_mixins.py:172 file_menu_mixins.py:504
 #: file_menu_mixins.py:826 postprocess_controls.py:715
 msgid "Cancel"
@@ -381,51 +385,52 @@ msgstr "Apri"
 msgid "hOCR files"
 msgstr "files OCR"
 
-#: dialog/pagecontrols.py:231
+#: dialog/pagecontrols.py:232
 msgid "Page Options"
 msgstr "Imposta pagina"
 
-#: dialog/pagecontrols.py:245
+#: dialog/pagecontrols.py:246
 msgid "# Pages"
 msgstr "# Pagine"
 
-#: dialog/pagecontrols.py:256 pagerange.py:48
+#: dialog/pagecontrols.py:257 pagerange.py:44
 msgid "All"
 msgstr "Tutto"
 
-#: dialog/pagecontrols.py:257
+#: dialog/pagecontrols.py:258 dialog/scan.py:1946
+#: tests/test_dialog_scan.py:437
 msgid "Scan all pages"
 msgstr "Acquisisci tutte le pagine"
 
-#: dialog/pagecontrols.py:268 dialog/pagecontrols.py:273
+#: dialog/pagecontrols.py:269 dialog/pagecontrols.py:274
 msgid "Set number of pages to scan"
 msgstr "Imposta il numero di pagine da acquisire"
 
-#: dialog/pagecontrols.py:277
+#: dialog/pagecontrols.py:278
 msgid "No page limit: scanning continues until you cancel."
 msgstr "Nessun limite di pagine: la scansione continua finché non annulli."
 
-#: dialog/pagecontrols.py:311
+#: dialog/pagecontrols.py:312
 msgid "Extended page numbering"
 msgstr "Numerazione pagina estesa"
 
-#: dialog/pagecontrols.py:324
+#: dialog/pagecontrols.py:325
 msgid "Page number"
 msgstr "Numero di pagina"
 
-#: dialog/pagecontrols.py:334
+#: dialog/pagecontrols.py:335
 msgid "Insert before page N"
 msgstr "Inserisci prima della pagina N"
 
-#: dialog/pagecontrols.py:337
+#: dialog/pagecontrols.py:338
 msgid "Page number before which scans will be inserted"
 msgstr "Numero di pagina prima del quale verranno inserite le scansioni"
 
-#: dialog/pagecontrols.py:348
+#: dialog/pagecontrols.py:349
 msgid "Position advance"
 msgstr "Avanzamento posizione"
 
-#: dialog/pagecontrols.py:352
+#: dialog/pagecontrols.py:353
 msgid ""
 "Position advance for each subsequent scan (0 = keep inserting before the "
 "same page)"
@@ -433,39 +438,39 @@ msgstr ""
 "Avanzamento di posizione per ogni scansione successiva (0 = continua a "
 "inserire prima della stessa pagina)"
 
-#: dialog/pagecontrols.py:368
+#: dialog/pagecontrols.py:369
 msgid "Source document"
 msgstr "Documento di origine"
 
-#: dialog/pagecontrols.py:377
+#: dialog/pagecontrols.py:378
 msgid "Single sided"
 msgstr "Faccia singola"
 
-#: dialog/pagecontrols.py:378
+#: dialog/pagecontrols.py:379
 msgid "Source document is single-sided"
 msgstr "Il documento di origine è a faccia singola"
 
-#: dialog/pagecontrols.py:385
+#: dialog/pagecontrols.py:386
 msgid "Double sided"
 msgstr "A doppia faccia"
 
-#: dialog/pagecontrols.py:387
+#: dialog/pagecontrols.py:388
 msgid "Source document is double-sided"
 msgstr "Il documento di origine è a doppia faccia"
 
-#: dialog/pagecontrols.py:393
+#: dialog/pagecontrols.py:394
 msgid "Side to scan"
 msgstr "Faccia da acquisire"
 
-#: dialog/pagecontrols.py:396
+#: dialog/pagecontrols.py:397
 msgid "Facing"
 msgstr "Fronte"
 
-#: dialog/pagecontrols.py:396
+#: dialog/pagecontrols.py:397
 msgid "Reverse"
 msgstr "Retro"
 
-#: dialog/pagecontrols.py:401
+#: dialog/pagecontrols.py:402
 msgid "Sets which side of a double-sided document is scanned"
 msgstr "Imposta quale faccia del documento viene acquisita"
 
@@ -665,8 +670,8 @@ msgstr "Cartella temporanea"
 msgid "Select temporary directory"
 msgstr "Seleziona directory temporanea"
 
-#: dialog/preferences.py:286 dialog/scan.py:1706 dialog/scan.py:1731
-#: dialog/scan.py:1774 file_menu_mixins.py:170 file_menu_mixins.py:506
+#: dialog/preferences.py:286 dialog/scan.py:1756 dialog/scan.py:1781
+#: dialog/scan.py:1824 file_menu_mixins.py:170 file_menu_mixins.py:506
 #: postprocess_controls.py:717
 msgid "OK"
 msgstr "OK"
@@ -732,8 +737,8 @@ msgstr "Scrivi l'output dell'OCR ala fine del buffer di testo"
 msgid "Manage user-defined tools"
 msgstr "Gestisci strumenti definiti dall'utente"
 
-#: dialog/preferences.py:370 tests/test_icon_buttons.py:193
-#: tests/test_icon_buttons.py:194
+#: dialog/preferences.py:370 tests/test_icon_buttons.py:197
+#: tests/test_icon_buttons.py:198
 msgid "Add a user-defined tool"
 msgstr "Aggiungi uno strumento definito dall'utente"
 
@@ -791,35 +796,35 @@ msgstr "Verifica che il comando sia installato e presente nel PATH."
 msgid "User-defined tool not found"
 msgstr "Strumento definito dall'utente non trovato"
 
-#: dialog/sane.py:90
+#: dialog/sane.py:95
 msgid "Fetching list of devices"
 msgstr "Acquisizione elenco dispositivi"
 
-#: dialog/sane.py:109 scan_menu_item_mixins.py:93
+#: dialog/sane.py:114 scan_menu_item_mixins.py:94
 msgid "No devices found"
 msgstr "Nessun dispositivo trovato"
 
-#: dialog/sane.py:153
+#: dialog/sane.py:158
 msgid "Opening device"
 msgstr "Aprendo la periferica"
 
-#: dialog/sane.py:167
+#: dialog/sane.py:172
 msgid "Error opening device: "
 msgstr "Errore durante l'apertura del dispositivo: "
 
-#: dialog/sane.py:176 dialog/sane.py:540
+#: dialog/sane.py:181 dialog/sane.py:565
 msgid "Retrieving options"
 msgstr "Recupero delle opzioni"
 
-#: dialog/sane.py:196 dialog/sane.py:554
+#: dialog/sane.py:201 dialog/sane.py:579
 msgid "Error retrieving scanner options: "
 msgstr "Errore nel recupero delle opzioni dello scanner: "
 
-#: dialog/sane.py:246
+#: dialog/sane.py:252
 msgid "Scan Options"
 msgstr "Impostazioni di scansione"
 
-#: dialog/sane.py:330
+#: dialog/sane.py:335
 #, python-format
 msgid ""
 "Ignoring scan option '%(name)s', minimum range (%(minimum)s) > maximum "
@@ -828,21 +833,21 @@ msgstr ""
 "Ignorando l'opzione di scansione '%(name)s', intervallo minimo (%(minimum)s)"
 " > massimo (%(maximum)s)"
 
-#: dialog/sane.py:494
+#: dialog/sane.py:519
 #, python-format
 msgid "Setting option %s"
 msgstr "Opzione di impostazione %s"
 
-#: dialog/sane.py:513
+#: dialog/sane.py:538
 msgid "Error setting option: "
 msgstr "Errore durante l'impostazione dell'opzione:"
 
-#: dialog/sane.py:592
+#: dialog/sane.py:619
 msgid "Must scan facing pages first"
 msgstr "Deve essere acquisito prima il fronte delle pagine"
 
-#: dialog/sane.py:640 tests/test_0610_dialog_scan_sane.py:1914
-#: tests/test_0610_dialog_scan_sane.py:1979
+#: dialog/sane.py:667 tests/test_0610_dialog_scan_sane.py:2068
+#: tests/test_0610_dialog_scan_sane.py:2133
 msgid ""
 "Scanner did not deliver the requested 1-bit output; the page has been "
 "converted to black-and-white"
@@ -850,7 +855,7 @@ msgstr ""
 "Lo scanner non ha fornito l'output a 1 bit richiesto; la pagina è stata "
 "convertita in bianco e nero"
 
-#: dialog/sane.py:753
+#: dialog/sane.py:780
 msgid ""
 "The scanner did not respond to cancel. Reconnect the scanner or choose "
 "another device."
@@ -930,7 +935,7 @@ msgstr "_OCR"
 msgid "hOCR markup language"
 msgstr "linguaggio con marcatori OCR"
 
-#: dialog/save.py:43 session_mixins.py:183
+#: dialog/save.py:43 session_mixins.py:185
 msgid "Session"
 msgstr "Sessione"
 
@@ -962,7 +967,7 @@ msgstr "DjVu"
 msgid "Deja Vu"
 msgstr "Deja Vu"
 
-#: dialog/save.py:51 tesseract.py:197
+#: dialog/save.py:51 tesseract.py:201
 msgid "Automatic"
 msgstr "Automatico"
 
@@ -1098,8 +1103,8 @@ msgstr "Specifica data e ora"
 msgid "Year-Month-Day"
 msgstr "Anno-Mese-Giorno"
 
-#: dialog/save.py:429 tests/test_icon_buttons.py:209
-#: tests/test_icon_buttons.py:210
+#: dialog/save.py:429 tests/test_icon_buttons.py:213
+#: tests/test_icon_buttons.py:214
 msgid "Select date with calendar"
 msgstr "Seleziona la data con il calendario"
 
@@ -1155,7 +1160,8 @@ msgstr "Crittografa PDF"
 msgid "Downsample to"
 msgstr "Riduzione risoluzione a"
 
-#: dialog/save.py:831 dialog/scan.py:772
+#: dialog/save.py:831 dialog/scan.py:1871 tests/test_dialog_scan.py:337
+#: tests/test_dialog_scan.py:396 tests/test_dialog_scan.py:411
 msgid "ppi"
 msgstr "ppi"
 
@@ -1167,79 +1173,76 @@ msgstr "Imposta password"
 msgid "User password"
 msgstr "Password utente"
 
-#: dialog/scan.py:246 dialog/scan.py:675 dialog/scan.py:801 dialog/scan.py:821
-#: dialog/scan.py:1052
+#: dialog/scan.py:124
+#, python-format
+msgid "%(count)d value"
+msgid_plural "%(count)d values"
+msgstr[0] "%(count)d valore"
+msgstr[1] "%(count)d valori"
+
+#: dialog/scan.py:261 dialog/scan.py:690 dialog/scan.py:812 dialog/scan.py:832
+#: dialog/scan.py:1076 dialog/scan.py:1942 tests/test_dialog_scan.py:434
+#: tests/test_dialog_scan.py:435
 msgid "Manual"
 msgstr "Manuale"
 
-#: dialog/scan.py:457 tests/test_icon_buttons.py:112
+#: dialog/scan.py:472 tests/test_icon_buttons.py:113
 msgid "Scan profiles"
 msgstr "Profili di scansione"
 
-#: dialog/scan.py:481 file_menu_mixins.py:344 file_menu_mixins.py:828
-#: tests/test_icon_buttons.py:117 app.ui:88 app.ui:209 app.ui:503
+#: dialog/scan.py:478 tests/test_dialog_scan.py:1227
+#: tests/test_dialog_scan.py:1244
+msgid "No profile"
+msgstr "Nessun profilo"
+
+#: dialog/scan.py:496 file_menu_mixins.py:344 file_menu_mixins.py:828
+#: tests/test_icon_buttons.py:118 app.ui:88 app.ui:209 app.ui:507
 msgid "Save"
 msgstr "Salva"
 
-#: dialog/scan.py:488 dialog/scan.py:802 dialog/scan.py:819
-#: tests/test_icon_buttons.py:118
+#: dialog/scan.py:503 dialog/scan.py:813 dialog/scan.py:830
+#: tests/test_icon_buttons.py:119
 msgid "Edit"
 msgstr "Modifica"
 
-#: dialog/scan.py:495 tests/test_icon_buttons.py:119
+#: dialog/scan.py:510 tests/test_icon_buttons.py:120
 msgid "Delete"
 msgstr "Elimina"
 
-#: dialog/scan.py:503
+#: dialog/scan.py:518
 msgid "Scan"
 msgstr "Acquisisci"
 
-#: dialog/scan.py:532
+#: dialog/scan.py:547
 msgid "Device"
 msgstr "Periferica"
 
-#: dialog/scan.py:560
+#: dialog/scan.py:575
 msgid "Sets the device to be used for the scan"
 msgstr "Seleziona la periferica da utilizzare  per l'acquisizione"
 
-#: dialog/scan.py:563
+#: dialog/scan.py:578
 msgid "Blacklist this device"
 msgstr "Aggiungi questo dispositivo alla lista nera"
 
-#: dialog/scan.py:565
+#: dialog/scan.py:580
 msgid "Hide the selected device from the device list"
 msgstr "Nascondi il dispositivo selezionato dall'elenco dei dispositivi"
 
-#: dialog/scan.py:707
+#: dialog/scan.py:722
 #, python-format
 msgid "Error: unknown device: %s"
 msgstr "Errore: dispositivo sconosciuto: %s"
 
-#: dialog/scan.py:769
-msgid "pel"
-msgstr "per il"
-
-#: dialog/scan.py:770
-msgid "bit"
-msgstr "bit"
-
-#: dialog/scan.py:771
-msgid "mm"
-msgstr "mm"
-
-#: dialog/scan.py:774
-msgid "μs"
-msgstr "μs"
-
-#: dialog/scan.py:798
+#: dialog/scan.py:809 dialog/scan.py:1930 tests/test_dialog_scan.py:429
 msgid "Paper size"
 msgstr "Dimensione carta"
 
-#: dialog/scan.py:803
+#: dialog/scan.py:814
 msgid "Selects or edits the paper size"
 msgstr "Consente la selezione o la modifica della dimensione del foglio"
 
-#: dialog/scan.py:882
+#: dialog/scan.py:893
 #, python-format
 msgid ""
 "Reload recursion limit (%(limit)d) exceeded: %(reloads)d reloads for "
@@ -1250,69 +1253,99 @@ msgstr ""
 "ricaricamenti per %(options)d opzioni di scansione. Segnala un bug, "
 "allegando un file di log che riproduca il problema."
 
-#: dialog/scan.py:1143
+#: dialog/scan.py:1167
 msgid "Edit paper size"
 msgstr "Modifica dimensione foglio"
 
-#: dialog/scan.py:1153 tests/test_icon_buttons.py:141
+#: dialog/scan.py:1177 tests/test_icon_buttons.py:142
 msgid "Add a paper size"
 msgstr "Aggiungi un formato carta"
 
-#: dialog/scan.py:1157 tests/test_icon_buttons.py:141
+#: dialog/scan.py:1181 tests/test_icon_buttons.py:142
 msgid "Remove the selected paper size"
 msgstr "Rimuovi il formato carta selezionato"
 
-#: dialog/scan.py:1172
+#: dialog/scan.py:1196
 msgid "Apply"
 msgstr "Applica"
 
-#: dialog/scan.py:1190
+#: dialog/scan.py:1214
 msgid ""
 "The following paper sizes are too big to be scanned by the selected device:"
 msgstr ""
 "Le seguenti dimensioni del foglio sono troppo grandi per essere scansionate "
 "dal dispositivo selezionato:"
 
-#: dialog/scan.py:1701 dialog/scan.py:1711 tests/test_06099_dialog_scan.py:677
-#: tests/test_06099_dialog_scan.py:708
+#: dialog/scan.py:1751 dialog/scan.py:1761 tests/test_06099_dialog_scan.py:882
+#: tests/test_06099_dialog_scan.py:913
 #: tests/test_0621_dialog_scan_edit_save.py:119
 msgid "Name of scan profile"
 msgstr "Nome del profilo di scansione"
 
-#: dialog/scan.py:1724 tests/test_0621_dialog_scan_edit_save.py:120
+#: dialog/scan.py:1774 tests/test_0621_dialog_scan_edit_save.py:120
 #, python-format
 msgid "Profile '%s' exists. Overwrite?"
 msgstr "Il profilo '%s' esiste.Sovrascrivere?"
 
-#: dialog/scan.py:1761
+#: dialog/scan.py:1811
 msgid "Editing current scan options"
 msgstr "Modifica delle opzioni di scansione correnti"
 
-#: dialog/scan.py:1765
+#: dialog/scan.py:1815
 #, python-format
 msgid "Editing scan profile \"%s\""
 msgstr "Modifica profilo di scansione \"%s\""
 
-#: dialog/scan.py:1827
+#: dialog/scan.py:1868 tests/test_dialog_scan.py:338
+msgid "pel"
+msgstr "per il"
+
+#: dialog/scan.py:1869 tests/test_dialog_scan.py:339
+msgid "bit"
+msgstr "bit"
+
+#: dialog/scan.py:1870 tests/test_dialog_scan.py:336
+#: tests/test_dialog_scan.py:402
+msgid "mm"
+msgstr "mm"
+
+#: dialog/scan.py:1873 tests/test_dialog_scan.py:341
+msgid "μs"
+msgstr "μs"
+
+#: dialog/scan.py:1902 dialog/scan.py:1917 tests/test_dialog_scan.py:387
+#: tests/test_dialog_scan.py:419
+msgid "On"
+msgstr "Attivo"
+
+#: dialog/scan.py:1902 dialog/scan.py:1917 tests/test_dialog_scan.py:390
+msgid "Off"
+msgstr "Spento"
+
+#: dialog/scan.py:1931 tests/test_dialog_scan.py:430
+msgid "Number of pages"
+msgstr "Numero di pagine"
+
+#: dialog/scan.py:1998
 msgid "Backend options"
 msgstr "Opzioni del backend"
 
-#: dialog/scan.py:1828
+#: dialog/scan.py:1999
 msgid "Frontend options"
 msgstr "Opzioni frontend"
 
-#: dialog/scan.py:1845 dialog/scan.py:1868 tests/test_icon_buttons.py:169
-#: tests/test_icon_buttons.py:170
+#: dialog/scan.py:2011 dialog/scan.py:2034 tests/test_icon_buttons.py:173
+#: tests/test_icon_buttons.py:174
 #, python-format
 msgid "Remove %(option)s from the profile"
 msgstr "Rimuovi %(option)s dal profilo"
 
-#: dialog/scan.py:1895
+#: dialog/scan.py:2054
 #, python-format
 msgid "Scanning page %(current)d of %(total)d"
 msgstr "Scansione della pagina %(current)d di %(total)d"
 
-#: dialog/scan.py:1899
+#: dialog/scan.py:2058
 #, python-format
 msgid "Scanning page %(current)d"
 msgstr "Scansione della pagina %(current)d"
@@ -1325,7 +1358,7 @@ msgstr "Parametri di Tesseract"
 msgid "Filter parameters"
 msgstr "Parametri di filtro"
 
-#: dialog/tesseractparams.py:67 postprocess_controls.py:697 tesseract.py:213
+#: dialog/tesseractparams.py:67 postprocess_controls.py:697 tesseract.py:217
 msgid "Default"
 msgstr "Predefinito"
 
@@ -1354,21 +1387,21 @@ msgstr "Impostato dal controllo %(control)s"
 msgid "No parameters match"
 msgstr "Nessun parametro corrisponde"
 
-#: docthread.py:1296
+#: docthread.py:1298
 #, python-format
 msgid "Error reading hOCR file %(path)s: %(error)s"
 msgstr "Errore durante la lettura del file hOCR %(path)s: %(error)s"
 
-#: docthread.py:1304
+#: docthread.py:1306
 #, python-format
 msgid "Error parsing hOCR file %(path)s: %(error)s"
 msgstr "Errore durante l'analisi del file hOCR %(path)s: %(error)s"
 
-#: docthread.py:1310
+#: docthread.py:1312
 msgid "The file contains no hOCR pages."
 msgstr "Il file non contiene pagine hOCR."
 
-#: docthread.py:1323
+#: docthread.py:1325
 #, python-format
 msgid ""
 "The hOCR file contains %(found)i pages, but %(expected)i pages are selected."
@@ -1376,17 +1409,17 @@ msgstr ""
 "Il file hOCR contiene %(found)i pagine, ma sono selezionate %(expected)i "
 "pagine."
 
-#: docthread.py:1333
+#: docthread.py:1335
 #, python-format
 msgid "Checking hOCR page %(current)i of %(total)i"
 msgstr "Controllo pagina hOCR %(current)i di %(total)i"
 
-#: docthread.py:1341
+#: docthread.py:1343
 #, python-format
 msgid "The hOCR page for page %(page)i has no page box."
 msgstr "La pagina hOCR per la pagina %(page)i non ha un riquadro di pagina."
 
-#: docthread.py:1353
+#: docthread.py:1355
 #, python-format
 msgid ""
 "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the"
@@ -1395,35 +1428,40 @@ msgstr ""
 "La pagina hOCR per la pagina %(page)i è %(found_width)ix%(found_height)i, ma"
 " la pagina è %(width)ix%(height)i."
 
-#: docthread.py:1377
+#: docthread.py:1379
 msgid "No pages selected for hOCR import."
 msgstr "Nessuna pagina selezionata per l'importazione hOCR."
 
-#: docthread.py:1396
+#: docthread.py:1398
 #, python-format
 msgid "Importing hOCR page %(current)i of %(total)i"
 msgstr "Importazione della pagina hOCR %(current)i di %(total)i"
 
-#: docthread.py:1537
+#: docthread.py:1544
 #, python-format
 msgid "Analysing page %(current)i of %(total)i"
 msgstr "Analisi della pagina %(current)i di %(total)i"
 
-#: docthread.py:1848
+#: docthread.py:1850
 msgid "No tesseract language specified"
 msgstr "Nessuna lingua tesseract specificata"
 
-#: docthread.py:1880
+#: docthread.py:1882
 #, python-format
 msgid "Failed to initialise OCR with the %(mode)s engine mode: %(error)s"
 msgstr ""
 "Impossibile inizializzare l'OCR con la modalità del motore %(mode)s: "
 "%(error)s"
 
-#: docthread.py:1892 postprocess_controls.py:605
+#: docthread.py:1894 postprocess_controls.py:605
 #, python-format
 msgid "Unknown Tesseract option: %(variable)s"
 msgstr "Opzione Tesseract sconosciuta: %(variable)s"
+
+#: docthread.py:1966
+#, python-format
+msgid "Checking the orientation of page %(current)i of %(total)i"
+msgstr "Controllo dell'orientamento della pagina %(current)i di %(total)i"
 
 #: document.py:111
 msgid "Error: cannot open a session file at the same time as another file."
@@ -1749,7 +1787,7 @@ msgstr "Zoom messa a fuoco: %(percent)d%%"
 msgid "Draw or select a rectangle before adding"
 msgstr "Disegna o seleziona un rettangolo prima di aggiungere"
 
-#: pagerange.py:47
+#: pagerange.py:43
 msgid "Selected"
 msgstr "Selezionati"
 
@@ -1845,7 +1883,7 @@ msgstr ""
 "Soglia dell'immagine prima di eseguire l'OCR. Ciò riguarda solo l'immagine "
 "trasmessa al motore OCR e non l'immagine memorizzata."
 
-#: postprocess_controls.py:520 tools_menu_mixins.py:132
+#: postprocess_controls.py:520 tools_menu_mixins.py:176
 msgid ""
 "Pixels that differ from the paper colour by more than this percentage are "
 "rendered black. Higher values only keep stronger marks."
@@ -2048,7 +2086,7 @@ msgstr "Errore durante la conversione di TIFF in PS: %s"
 msgid "Error copying page"
 msgstr "Errore nella copia della pagina"
 
-#: savethread.py:1005 tools_menu_mixins.py:916
+#: savethread.py:1005 tools_menu_mixins.py:962
 #, python-format
 msgid ""
 "Batch mode cannot be used with '%(tool)s' because it uses %(variable)s. Run "
@@ -2094,11 +2132,11 @@ msgstr "Errore durante la creazione del backup del PDF"
 msgid "Error encrypting PDF: %s"
 msgstr "Errore durante la crittografia del PDF: %s"
 
-#: scan_menu_item_mixins.py:118
+#: scan_menu_item_mixins.py:119
 msgid "Really cache libusb device names?"
 msgstr "Memorizzare davvero nella cache i nomi dei dispositivi libusb?"
 
-#: scan_menu_item_mixins.py:122
+#: scan_menu_item_mixins.py:123
 msgid ""
 "Caching the device list with libusb devices is not recommended, as they can "
 "change between reboots. Cache them anyway?"
@@ -2107,23 +2145,23 @@ msgstr ""
 "libusb non è consigliata, poiché possono cambiare tra un riavvio e l'altro. "
 "Memorizzarli comunque nella cache?"
 
-#: scan_menu_item_mixins.py:127
+#: scan_menu_item_mixins.py:128
 msgid "Don't ask again"
 msgstr "Non chiedere più"
 
-#: scan_menu_item_mixins.py:176
+#: scan_menu_item_mixins.py:177
 msgid "Scan Document"
 msgstr "Acquisisci il documento"
 
-#: scan_menu_item_mixins.py:291
+#: scan_menu_item_mixins.py:292
 msgid "Postprocessing"
 msgstr "Post-elaborazione"
 
-#: scan_menu_item_mixins.py:400
+#: scan_menu_item_mixins.py:406
 msgid "Alternate rotation every 2nd page"
 msgstr "Rotazione alternata ogni 2ª pagina"
 
-#: scan_menu_item_mixins.py:403
+#: scan_menu_item_mixins.py:409
 msgid ""
 "Rotate odd pages by the chosen angle and even pages by that angle plus 180 "
 "degrees. Use when scanning a book where every sheet is aligned to the same "
@@ -2135,35 +2173,48 @@ msgstr ""
 "allineato allo stesso bordo, così il retro di ogni foglio è ruotato di 180 "
 "gradi rispetto al fronte."
 
-#: scan_menu_item_mixins.py:425
+#: scan_menu_item_mixins.py:430
+msgid "Auto-rotate pages"
+msgstr "Rotazione automatica delle pagine"
+
+#: scan_menu_item_mixins.py:433
+msgid ""
+"Rotate scanned pages upright using Tesseract orientation detection. Pages "
+"whose orientation is not clear are left as scanned."
+msgstr ""
+"Ruota le pagine scansionate in posizione verticale utilizzando il "
+"rilevamento dell'orientamento di Tesseract. Le pagine il cui orientamento "
+"non è chiaro vengono lasciate come scansionate."
+
+#: scan_menu_item_mixins.py:449
 msgid "Clean up images"
 msgstr "Pulisci immagini"
 
-#: scan_menu_item_mixins.py:426
+#: scan_menu_item_mixins.py:450
 msgid "Clean up scanned images with unpaper"
 msgstr "Immagini scansionate migliorate con unpaper"
 
-#: scan_menu_item_mixins.py:435
+#: scan_menu_item_mixins.py:459
 msgid "Options"
 msgstr "Opzioni"
 
-#: scan_menu_item_mixins.py:436
+#: scan_menu_item_mixins.py:460
 msgid "Set unpaper options"
 msgstr "Imposta opzioni di unpaper"
 
-#: scan_menu_item_mixins.py:445
+#: scan_menu_item_mixins.py:469
 msgid "unpaper options"
 msgstr "opzioni di unpaper"
 
-#: scan_menu_item_mixins.py:468
+#: scan_menu_item_mixins.py:492
 msgid "Process with user-defined tool"
 msgstr "Elabora con lo strumento definito dall'utente"
 
-#: scan_menu_item_mixins.py:469
+#: scan_menu_item_mixins.py:493
 msgid "Process scanned images with user-defined tool"
 msgstr "Processa le immagini con strumenti definiti dall'utente"
 
-#: session_mixins.py:85
+#: session_mixins.py:87
 #, python-format
 msgid ""
 "Warning: unable to use %(configured)s for temporary storage. Defaulting to "
@@ -2172,27 +2223,27 @@ msgstr ""
 "Avviso: impossibile utilizzare %(configured)s per l'archiviazione "
 "temporanea. Verrà utilizzato %(default)s per impostazione predefinita."
 
-#: session_mixins.py:164
+#: session_mixins.py:166
 msgid "No crashed sessions found."
 msgstr "Nessuna sessione arrestata in modo anomalo trovata."
 
-#: session_mixins.py:170
+#: session_mixins.py:172
 msgid "Crashed sessions"
 msgstr "Sessioni arrestate in modo anomalo"
 
-#: session_mixins.py:175
+#: session_mixins.py:177
 msgid "_Discard"
 msgstr "_Scarta"
 
-#: session_mixins.py:176
+#: session_mixins.py:178
 msgid "_Restore"
 msgstr "_Ripristina"
 
-#: session_mixins.py:179
+#: session_mixins.py:181
 msgid "Restore or discard a crashed session"
 msgstr "Ripristina o scarta una sessione arrestata in modo anomalo"
 
-#: session_mixins.py:208
+#: session_mixins.py:210
 msgid ""
 "Some pages have not been saved.\n"
 "Do you really want to restore a crashed session?"
@@ -2200,18 +2251,18 @@ msgstr ""
 "Alcune pagine non sono state salvate.\n"
 "Vuoi davvero ripristinare una sessione arrestata in modo anomalo?"
 
-#: session_mixins.py:243
+#: session_mixins.py:245
 msgid "Restore file"
 msgstr "Ripristina file"
 
-#: session_mixins.py:259
+#: session_mixins.py:261
 #, python-format
 msgid "Discard %(count)d crashed session?"
 msgid_plural "Discard %(count)d crashed sessions?"
 msgstr[0] "Eliminare %(count)d sessione arrestata in modo anomalo?"
 msgstr[1] "Eliminare %(count)d sessioni arrestate in modo anomalo?"
 
-#: session_mixins.py:281
+#: session_mixins.py:283
 #, python-format
 msgid "Could not remove %(count)d crashed session."
 msgid_plural "Could not remove %(count)d crashed sessions."
@@ -2220,126 +2271,126 @@ msgstr[0] ""
 msgstr[1] ""
 "Impossibile rimuovere %(count)d sessioni arrestate in modo anomalo."
 
-#: session_mixins.py:302
+#: session_mixins.py:304
 msgid "GraphicsMagick is being used in ImageMagick compatibility mode."
 msgstr ""
 "GraphicsMagick viene utilizzato in modalità di compatibilità con "
 "ImageMagick."
 
-#: session_mixins.py:304
+#: session_mixins.py:306
 msgid "Whilst this might work, it is not currently supported."
 msgstr "Anche se questo potrebbe funzionare, al momento non è supportato."
 
-#: session_mixins.py:306
+#: session_mixins.py:308
 msgid "Please switch to ImageMagick in case of problems."
 msgstr "Passa a ImageMagick in caso di problemi."
 
-#: session_mixins.py:319
+#: session_mixins.py:321
 msgid "Tesseract"
 msgstr "Tesseract"
 
-#: session_mixins.py:319
+#: session_mixins.py:321
 msgid "Process image with Tesseract."
 msgstr "Elabora l'immagine con Tesseract."
 
-#: session_mixins.py:331
+#: session_mixins.py:333
 msgid "Finished scanning facing pages. Scan reverse pages?"
 msgstr ""
 "Scansione terminata delle pagine affiancate. Scansionare le pagine inverse?"
 
-#: session_mixins.py:334
+#: session_mixins.py:336
 msgid "Finished scanning reverse pages. Scan facing pages?"
 msgstr ""
 "Terminato la scansione di pagine inversa.Scansione delle pagine affiancate?"
 
-#: tesseract.py:197
+#: tesseract.py:201
 msgid "Fully automatic page segmentation."
 msgstr "Segmentazione della pagina completamente automatica."
 
-#: tesseract.py:198
+#: tesseract.py:202
 msgid "Single column"
 msgstr "Colonna singola"
 
-#: tesseract.py:198
+#: tesseract.py:202
 msgid "A single column of text of variable sizes."
 msgstr "Una singola colonna di testo di dimensioni variabili."
 
-#: tesseract.py:199
+#: tesseract.py:203
 msgid "Single block"
 msgstr "Blocco singolo"
 
-#: tesseract.py:199
+#: tesseract.py:203
 msgid "A single uniform block of text."
 msgstr "Un singolo blocco di testo uniforme."
 
-#: tesseract.py:200
+#: tesseract.py:204
 msgid "Single line"
 msgstr "Riga singola"
 
-#: tesseract.py:200
+#: tesseract.py:204
 msgid "The image is a single text line."
 msgstr "L'immagine è una singola riga di testo."
 
-#: tesseract.py:201
+#: tesseract.py:205
 msgid "Single word"
 msgstr "Parola singola"
 
-#: tesseract.py:201
+#: tesseract.py:205
 msgid "The image is a single word."
 msgstr "L'immagine è una singola parola."
 
-#: tesseract.py:202
+#: tesseract.py:206
 msgid "Single character"
 msgstr "Carattere singolo"
 
-#: tesseract.py:202
+#: tesseract.py:206
 msgid "The image is a single character."
 msgstr "L'immagine è un singolo carattere."
 
-#: tesseract.py:203
+#: tesseract.py:207
 msgid "Sparse text"
 msgstr "Testo sparso"
 
-#: tesseract.py:203
+#: tesseract.py:207
 msgid "Find as much text as possible, in no order."
 msgstr "Trova quanto più testo possibile, in nessun ordine."
 
-#: tesseract.py:204
+#: tesseract.py:208
 msgid "Raw line"
 msgstr "Riga grezza"
 
-#: tesseract.py:204
+#: tesseract.py:208
 msgid "A single line, without tesseract-specific hacks."
 msgstr "Una singola riga, senza hack specifici di tesseract."
 
-#: tesseract.py:214
+#: tesseract.py:218
 msgid "LSTM only"
 msgstr "Solo LSTM"
 
-#: tesseract.py:215
+#: tesseract.py:219
 msgid "Legacy"
 msgstr "Eredità"
 
-#: tesseract.py:216
+#: tesseract.py:220
 msgid "Combined"
 msgstr "Combinato"
 
-#: tesseract.py:262
+#: tesseract.py:266
 #, python-format
 msgid "The tessdata directory does not exist: %(path)s"
 msgstr "La directory tessdata non esiste: %(path)s"
 
-#: tesseract.py:264
+#: tesseract.py:268
 #, python-format
 msgid "The tessdata path is not a directory: %(path)s"
 msgstr "Il percorso di tessdata non è una directory: %(path)s"
 
-#: tesseract.py:266
+#: tesseract.py:270
 #, python-format
 msgid "The tessdata directory cannot be read: %(path)s"
 msgstr "Impossibile leggere la directory tessdata: %(path)s"
 
-#: tesseract.py:270
+#: tesseract.py:274
 #, python-format
 msgid ""
 "No Tesseract language data was found in the tessdata directory: %(path)s"
@@ -2347,16 +2398,16 @@ msgstr ""
 "Nessun dato linguistico di Tesseract è stato trovato nella directory "
 "tessdata: %(path)s"
 
-#: tesseract.py:274
+#: tesseract.py:278
 #, python-format
 msgid "Did you mean %(path)s?"
 msgstr "Intendevi %(path)s?"
 
-#: tesseract.py:324
+#: tesseract.py:328 tesseract.py:389
 msgid "tessdata directory not found"
 msgstr "Directory tessdata non trovata"
 
-#: tesseract.py:390
+#: tesseract.py:457
 #, python-format
 msgid ""
 "'%(flag)s' is a Tesseract command-line option; this field accepts engine "
@@ -2365,7 +2416,7 @@ msgstr ""
 "'%(flag)s' è un'opzione della riga di comando di Tesseract; questo campo "
 "accetta solo parametri del motore in formato nome=valore."
 
-#: tesseract.py:395
+#: tesseract.py:462
 #, python-format
 msgid ""
 "'%(flag)s' is a Tesseract command-line option; use '%(variable)s=%(value)s' "
@@ -2374,27 +2425,27 @@ msgstr ""
 "'%(flag)s' è un'opzione della riga di comando di Tesseract; usa invece "
 "'%(variable)s=%(value)s'."
 
-#: tesseract.py:415 tesseract.py:422
+#: tesseract.py:482 tesseract.py:489
 #, python-format
 msgid "Invalid Tesseract option on line %(line)s: %(text)s"
 msgstr "Opzione Tesseract non valida alla riga %(line)s: %(text)s"
 
-#: tesseract.py:437
+#: tesseract.py:504
 #, python-format
 msgid "%(variable)s names a file that does not exist: %(path)s"
 msgstr "%(variable)s indica un file che non esiste: %(path)s"
 
-#: tesseract.py:442
+#: tesseract.py:509
 #, python-format
 msgid "%(variable)s names a file that cannot be read: %(path)s"
 msgstr "%(variable)s indica un file che non può essere letto: %(path)s"
 
-#: tesseract.py:569 tesseract.py:583 tesseract.py:596
+#: tesseract.py:636 tesseract.py:650 tesseract.py:663
 #, python-format
 msgid "You are using locale '%s'."
 msgstr "Stai usando le impostazioni locali '%s'."
 
-#: tesseract.py:572
+#: tesseract.py:639
 msgid ""
 "scantpaper does not currently know which tesseract language package would be"
 " necessary for that locale."
@@ -2402,12 +2453,12 @@ msgstr ""
 "scantpaper attualmente non sa quale pacchetto linguistico di tesseract "
 "sarebbe necessario per quella locale."
 
-#: tesseract.py:576
+#: tesseract.py:643
 msgid "Please contact the developers to add support for that locale."
 msgstr ""
 "Contatta gli sviluppatori per aggiungere il supporto per quella lingua."
 
-#: tesseract.py:587
+#: tesseract.py:654
 #, python-format
 msgid ""
 "Please install tesseract package 'tesseract-ocr-%(package)s' and restart "
@@ -2416,42 +2467,52 @@ msgstr ""
 "Installa il pacchetto tesseract 'tesseract-ocr-%(package)s' e riavvia "
 "scantpaper per l'OCR in %(language)s con tesseract."
 
-#: tesseract.py:598
+#: tesseract.py:665
 #, python-format
 msgid "There is no tesseract package for %s"
 msgstr "Non esiste un pacchetto tesseract per %s"
 
-#: tesseract.py:600
+#: tesseract.py:667
 msgid "If this is in error, please contact the scantpaper developers."
 msgstr "Se si tratta di un errore, contatta gli sviluppatori di scantpaper."
+
+#: tests/test_dialog_scan.py:340
+msgid "%"
+msgstr "%"
 
 #: tests/test_savethread.py:1868
 msgid "Writing page"
 msgstr "Pagina di scrittura"
 
-#: tools_menu_mixins.py:115 tools_menu_mixins.py:374
+#: tools_menu_mixins.py:134
+#, python-format
+msgid "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged"
+msgstr ""
+"Rotazione automatica: %(rotated)i ruotate, %(unchanged)i lasciate invariate"
+
+#: tools_menu_mixins.py:159 tools_menu_mixins.py:418
 msgid "Threshold"
 msgstr "Soglia"
 
-#: tools_menu_mixins.py:125
+#: tools_menu_mixins.py:169
 msgid "Ink strength"
 msgstr "Intensità inchiostro"
 
-#: tools_menu_mixins.py:166 tools_menu_mixins.py:232 tools_menu_mixins.py:302
-#: tools_menu_mixins.py:341 tools_menu_mixins.py:444 tools_menu_mixins.py:486
-#: tools_menu_mixins.py:609
+#: tools_menu_mixins.py:210 tools_menu_mixins.py:276 tools_menu_mixins.py:346
+#: tools_menu_mixins.py:385 tools_menu_mixins.py:488 tools_menu_mixins.py:530
+#: tools_menu_mixins.py:653
 msgid "_Apply"
 msgstr "_Applica"
 
-#: tools_menu_mixins.py:178
+#: tools_menu_mixins.py:222
 msgid "Reduce Colours"
 msgstr "Riduci colori"
 
-#: tools_menu_mixins.py:186
+#: tools_menu_mixins.py:230
 msgid "Colours"
 msgstr "Colori"
 
-#: tools_menu_mixins.py:192
+#: tools_menu_mixins.py:236
 msgid ""
 "Reduce each page to at most this many colours. Fewer colours make smaller "
 "PDFs; 2, 4 and 16 colours are the most efficient choices."
@@ -2459,110 +2520,110 @@ msgstr ""
 "Riduci ogni pagina a questo numero massimo di colori. Meno colori producono "
 "PDF più piccoli; 2, 4 e 16 colori sono le scelte più efficienti."
 
-#: tools_menu_mixins.py:244
+#: tools_menu_mixins.py:288
 msgid "Brightness / Contrast"
 msgstr "Luminosità / Contrasto"
 
-#: tools_menu_mixins.py:255
+#: tools_menu_mixins.py:299
 msgid "Brightness"
 msgstr "Luminosità"
 
-#: tools_menu_mixins.py:266
+#: tools_menu_mixins.py:310
 msgid "Contrast"
 msgstr "Contrasto"
 
-#: tools_menu_mixins.py:312
+#: tools_menu_mixins.py:356
 msgid "Negate"
 msgstr "Negativo"
 
-#: tools_menu_mixins.py:349
+#: tools_menu_mixins.py:393
 msgid "Unsharp mask"
 msgstr "Maschera di contrasto"
 
-#: tools_menu_mixins.py:360
+#: tools_menu_mixins.py:404
 msgid "Radius"
 msgstr "Raggio"
 
-#: tools_menu_mixins.py:364
+#: tools_menu_mixins.py:408
 msgid "Blur Radius."
 msgstr "Raggio di sfocatura."
 
-#: tools_menu_mixins.py:367
+#: tools_menu_mixins.py:411
 msgid "Percentage"
 msgstr "Percentuale"
 
-#: tools_menu_mixins.py:371
+#: tools_menu_mixins.py:415
 msgid "Unsharp strength, in percent."
 msgstr "Intensità della maschera di contrasto, in percentuale."
 
-#: tools_menu_mixins.py:379
+#: tools_menu_mixins.py:423
 msgid ""
 "Threshold controls the minimum brightness change that will be sharpened."
 msgstr ""
 "La soglia controlla la variazione minima di luminosità che verrà "
 "nitidizzata."
 
-#: tools_menu_mixins.py:535
+#: tools_menu_mixins.py:579
 msgid "Split"
 msgstr "Dividi"
 
-#: tools_menu_mixins.py:544
+#: tools_menu_mixins.py:588
 msgid "Direction"
 msgstr "Direzione"
 
-#: tools_menu_mixins.py:549
+#: tools_menu_mixins.py:593
 msgid "Vertically"
 msgstr "Verticalmente"
 
-#: tools_menu_mixins.py:550
+#: tools_menu_mixins.py:594
 msgid "Split the page vertically into left and right pages."
 msgstr "Dividi la pagina verticalmente in pagine sinistra e destra."
 
-#: tools_menu_mixins.py:554
+#: tools_menu_mixins.py:598
 msgid "Horizontally"
 msgstr "Orizzontalmente"
 
-#: tools_menu_mixins.py:555
+#: tools_menu_mixins.py:599
 msgid "Split the page horizontally into top and bottom pages."
 msgstr "Dividi la pagina orizzontalmente in pagine superiore e inferiore."
 
-#: tools_menu_mixins.py:578
+#: tools_menu_mixins.py:622
 msgid "Position"
 msgstr "Posizione"
 
-#: tools_menu_mixins.py:681
+#: tools_menu_mixins.py:725
 msgid "unpaper"
 msgstr "unpaper"
 
-#: tools_menu_mixins.py:740
+#: tools_menu_mixins.py:784
 msgid "OCR"
 msgstr "OCR"
 
-#: tools_menu_mixins.py:853
+#: tools_menu_mixins.py:899
 msgid "User-defined tools"
 msgstr "Strumenti definiti dall'utente"
 
-#: tools_menu_mixins.py:862
+#: tools_menu_mixins.py:908
 msgid "Selected tool"
 msgstr "Strumento selezionato"
 
-#: tools_menu_mixins.py:866
+#: tools_menu_mixins.py:912
 msgid "Process selected pages at once"
 msgstr "Elabora le pagine selezionate contemporaneamente"
 
-#: tools_menu_mixins.py:967
+#: tools_menu_mixins.py:1013
 msgid "Email as PDF"
 msgstr "Email come PDF"
 
-#: tools_menu_mixins.py:1046
+#: tools_menu_mixins.py:1092
 msgid "Error creating email"
 msgstr "Errore nella creazione dell'e-mail"
 
-#: tools_menu_mixins.py:1102
+#: tools_menu_mixins.py:1148
 msgid "To aid the scan-to-PDF process"
 msgstr "Per aiutare il procedimento scan-to-PDF"
 
-#: tools_menu_mixins.py:1103
+#: tools_menu_mixins.py:1149
 msgid "Copyright 2006--2026 Jeffrey Ratcliffe"
 msgstr "Copyright 2006--2026 Jeffrey Ratcliffe"
 
@@ -2842,15 +2903,15 @@ msgstr "_Aumenta ingrandimento"
 msgid "Zoom _out"
 msgstr "_Riduci ingrandimento"
 
-#: app.ui:42 app.ui:120 app.ui:386 app.ui:724 menu.ui:143
+#: app.ui:42 app.ui:120 app.ui:386 app.ui:728 menu.ui:143
 msgid "Rotate 90° clockwise"
 msgstr "Ruota 90° in senso orario"
 
-#: app.ui:46 app.ui:124 app.ui:390 app.ui:714 menu.ui:147
+#: app.ui:46 app.ui:124 app.ui:390 app.ui:718 menu.ui:147
 msgid "Rotate 180°"
 msgstr "Ruota 180°"
 
-#: app.ui:50 app.ui:128 app.ui:394 app.ui:704 menu.ui:151
+#: app.ui:50 app.ui:128 app.ui:394 app.ui:708 menu.ui:151
 msgid "Rotate 90° anticlockwise"
 msgstr "Ruota 90° in senso antiorario"
 
@@ -2867,7 +2928,6 @@ msgid "Cop_y"
 msgstr "Copi_a"
 
 #: app.ui:70 app.ui:148
-#| msgid "Select Even"
 msgid "Pas_te"
 msgstr "_Incolla"
 
@@ -3051,124 +3111,121 @@ msgstr "_Negativo"
 msgid "_Unsharp Mask"
 msgstr "Maschera di _contrasto"
 
-#: app.ui:429 menu.ui:180
+#: app.ui:429
+msgid "_Auto-rotate"
+msgstr "_Rotazione automatica"
+
+#: app.ui:433 menu.ui:180
 msgid "_Clean up"
 msgstr "Pulis_ci"
 
-#: app.ui:433 menu.ui:184
+#: app.ui:437 menu.ui:184
 msgid "_Split"
 msgstr "_Dividi"
 
-#: app.ui:437 menu.ui:188
+#: app.ui:441 menu.ui:188
 msgid "_OCR"
 msgstr "_OCR"
 
-#: app.ui:443 menu.ui:192
+#: app.ui:447 menu.ui:192
 msgid "U_ser-defined"
 msgstr "Definito dall'U_tente"
 
-#: app.ui:448 app.ui:451 menu.ui:198 menu.ui:201
+#: app.ui:452 app.ui:455 menu.ui:198 menu.ui:201
 msgid "_Help"
 msgstr "A_iuto"
 
-#: app.ui:455 menu.ui:205
+#: app.ui:459 menu.ui:205
 msgid "_About"
 msgstr "Infom_azioni"
 
-#: app.ui:473
+#: app.ui:477
 msgid "Clears all pages"
 msgstr "Elimina tutte le pagine"
 
-#: app.ui:483
+#: app.ui:487
 msgid "Open images"
 msgstr "Apri immagini"
 
-#: app.ui:493
+#: app.ui:497
 msgid "Scan document"
 msgstr "Acquisisci il documento"
 
-#: app.ui:513
+#: app.ui:517
 msgid "Attach as PDF to a new email"
 msgstr "Allega come PDF a una nuova email"
 
-#: app.ui:523
+#: app.ui:527
 msgid "Print"
 msgstr "Stampa"
 
-#: app.ui:536
+#: app.ui:540
 msgid "Undo"
 msgstr "Annulla"
 
-#: app.ui:546
+#: app.ui:550
 msgid "Redo"
 msgstr "Ripete"
 
-#: app.ui:559
+#: app.ui:563
 msgid "Cut selection"
 msgstr "Taglia la selezione"
 
-#: app.ui:569
+#: app.ui:573
 msgid "Copy selection"
 msgstr "Copia la selezione"
 
-#: app.ui:579
+#: app.ui:583
 msgid "Paste selection"
 msgstr "Incolla la selezione"
 
-#: app.ui:589
+#: app.ui:593
 msgid "Delete selected pages"
 msgstr "Cancella le pagine selezionate"
 
-#: app.ui:602
+#: app.ui:606
 msgid "Select all pages"
 msgstr "Seleziona tutte le pagine"
 
-#: app.ui:615
+#: app.ui:619
 msgid "Use the pan tool"
 msgstr "Usa lo strumento panoramica"
 
-#: app.ui:626
+#: app.ui:630
 msgid "Use the rectangular selection tool"
 msgstr "Usa lo strumento di selezione rettangolare"
 
-#: app.ui:637
+#: app.ui:641
 msgid "Use the combined select and pan tool"
 msgstr "Usa lo strumento combinato di selezione e panoramica"
 
-#: app.ui:648
+#: app.ui:652
 msgid "Clear image selection"
 msgstr "Cancella selezione immagine"
 
-#: app.ui:661
+#: app.ui:665
 msgid "Zoom to 100%"
 msgstr "Ingrandisce al 100%"
 
-#: app.ui:671
+#: app.ui:675
 msgid "Zoom to fit"
 msgstr "Adatta alla finestra"
 
-#: app.ui:681
+#: app.ui:685
 msgid "Zoom in"
 msgstr "Aumenta l'ingrandimento"
 
-#: app.ui:691
+#: app.ui:695
 msgid "Zoom out"
 msgstr "Riduce l'ingrandimento"
 
-#: app.ui:737
+#: app.ui:741
 msgid "Crop selection"
 msgstr "Ritaglia selezionato"
 
-#: app.ui:750
+#: app.ui:754
 msgid "Quit"
 msgstr "Chiudi"
-
-#: dialog/scan.py:124
-#, python-format
-msgid "%(count)d value"
-msgid_plural "%(count)d values"
-msgstr[0] ""
-msgstr[1] ""
 
 #~ msgid "Pan"
 #~ msgstr "Pan"
@@ -3208,9 +3265,6 @@ msgstr[1] ""
 
 #~ msgid "PPI"
 #~ msgstr "PPI"
-
-#~ msgid "%"
-#~ msgstr "%"
 
 #~ msgid "_Ok"
 #~ msgstr "_OK"

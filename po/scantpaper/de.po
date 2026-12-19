@@ -216,7 +216,7 @@ msgstr "Für OCR wird tesseract benötigt"
 
 #: dependencies.py:202 docthread.py:1955 tests/test_app_window.py:1043
 msgid "Auto-rotate requires the tesseract osd language data"
-msgstr ""
+msgstr "Automatisches Drehen erfordert die Tesseract-OSD-Sprachdaten"
 
 #: dependencies.py:208 tests/test_app_window.py:1008
 msgid "PDF encryption requires qpdf"
@@ -1190,8 +1190,8 @@ msgstr "Benutzerpasswort"
 #, python-format
 msgid "%(count)d value"
 msgid_plural "%(count)d values"
-msgstr[0] ""
-msgstr[1] ""
+msgstr[0] "%(count)d Wert"
+msgstr[1] "%(count)d Werte"
 
 #: dialog/scan.py:261 dialog/scan.py:690 dialog/scan.py:812 dialog/scan.py:832
 #: dialog/scan.py:1076 dialog/scan.py:1942 tests/test_dialog_scan.py:434
@@ -1475,7 +1475,7 @@ msgstr "Unbekannte Tesseract-Option: %(variable)s"
 #: docthread.py:1966
 #, python-format
 msgid "Checking the orientation of page %(current)i of %(total)i"
-msgstr ""
+msgstr "Überprüfen der Ausrichtung von Seite %(current)i von %(total)i"
 
 #: document.py:111
 msgid "Error: cannot open a session file at the same time as another file."
@@ -2188,13 +2188,15 @@ msgstr ""
 
 #: scan_menu_item_mixins.py:430
 msgid "Auto-rotate pages"
-msgstr ""
+msgstr "Seiten automatisch drehen"
 
 #: scan_menu_item_mixins.py:433
 msgid ""
 "Rotate scanned pages upright using Tesseract orientation detection. Pages "
 "whose orientation is not clear are left as scanned."
 msgstr ""
+"Gescannte Seiten mithilfe der Tesseract-Ausrichtungserkennung aufrecht "
+"drehen. Seiten, deren Ausrichtung nicht eindeutig ist, bleiben wie gescannt."
 
 #: scan_menu_item_mixins.py:449
 msgid "Clean up images"
@@ -2496,6 +2498,7 @@ msgstr "Seite wird geschrieben"
 #, python-format
 msgid "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged"
 msgstr ""
+"Automatisch drehen: %(rotated)i gedreht, %(unchanged)i unverändert gelassen"
 
 #: tools_menu_mixins.py:159 tools_menu_mixins.py:418
 msgid "Threshold"
@@ -3122,7 +3125,7 @@ msgstr "_Unschärfemaske"
 
 #: app.ui:429
 msgid "_Auto-rotate"
-msgstr ""
+msgstr "_Automatisch drehen"
 
 #: app.ui:433 menu.ui:180
 msgid "_Clean up"
