@@ -1,4 +1,4 @@
-## 4.2.0 (unreleased)
+## 4.2.0 (2026-12-19)
 
 * Dragging a page in the thumbnail panel now moves the page you grabbed, even
   when another page is highlighted, instead of moving the highlighted page.
