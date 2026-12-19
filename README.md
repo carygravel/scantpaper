@@ -795,8 +795,8 @@ PYTHONPATH=src python3 -m scantpaper.app --debug
 
 ### Crashes with the Breeze GTK theme
 
-Kubuntu 26.04 and 26.10 ship GTK 4.22 and the Breeze GTK theme. Breeze gives
-the scrollbar and slider negative margins, which GTK reports as
+Kubuntu 26.04 and 26.10 ship GTK 4.22 and 4.24 with the Breeze GTK theme.
+Breeze gives the scrollbar and slider negative margins, which GTK reports as
 `GtkGizmo (slider) reported min width/height -2`; see KDE bugs
 [486766](https://bugs.kde.org/show_bug.cgi?id=486766) and
 [524251](https://bugs.kde.org/show_bug.cgi?id=524251). That warning is
@@ -808,7 +808,10 @@ ImageView was being snapshot. Its draw callback added and removed CSS classes
 on the widget itself, invalidating the style GTK had captured for the frame;
 the Canvas selection draw did the same. Scantpaper now paints those temporary
 styles from saved style-context state, so the crash no longer occurs with
-Breeze. If you use an older version, start scantpaper with the Adwaita theme:
+Breeze. The PPA builds for Ubuntu 26.04 (resolute) and 26.10 (stonking) also
+carry a `breeze-gtk` package with the upstream scrollbar minimum-size fix,
+which removes the separate `GtkGizmo` warning. If you use an older version,
+start scantpaper with the Adwaita theme:
 
 ```sh
 GTK_THEME=Adwaita scantpaper
@@ -828,9 +831,9 @@ versions) and select **Adwaita**. This applies whether scantpaper is started
 from a terminal or from the menu.
 
 An empty `GTK_THEME` does not select Adwaita: GTK treats an empty value as
-unset and uses the desktop's configured theme (Breeze), so the crash remains.
-Any non-empty value bypasses the desktop theme; use `Adwaita` rather than an
-arbitrary string.
+unset and uses the desktop's configured theme (Breeze), so the crash remains
+in older versions. Any non-empty value bypasses the desktop theme; use
+`Adwaita` rather than an arbitrary string.
 
 ---
 

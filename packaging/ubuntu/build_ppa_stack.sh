@@ -112,6 +112,18 @@ if [[ "$RELEASE" == resolute || "$RELEASE" == stonking ]]; then
     PACKAGES=("fpdf2|main/f/fpdf2|2.8.9-1|debian" "${PACKAGES[@]}")
 fi
 
+# The Breeze GTK themes shipped by resolute (6.6.4) and stonking (6.7.5)
+# trigger GTK's negative GtkGizmo minimum-size warning; carry the minimal
+# scrollbar backport from upstream b4ec02d8 until the archives ship it.
+case "$RELEASE" in
+    resolute) BREEZE_GTK_VERSION="6.6.4-0ubuntu1" ;;
+    stonking) BREEZE_GTK_VERSION="6.7.5-0ubuntu1" ;;
+    *) BREEZE_GTK_VERSION="" ;;
+esac
+if [[ -n "$BREEZE_GTK_VERSION" ]]; then
+    PACKAGES+=("breeze-gtk|universe/b/breeze-gtk|$BREEZE_GTK_VERSION|ubuntu")
+fi
+
 # ---------------------------------------------------------------------
 # debian/control editor.  Operations:
 #   strip             remove entries tagged <!nocheck> / <!nodoc>
@@ -495,6 +507,27 @@ customize_pillow-sane() {
     cp "$SCRIPT_DIR/python3-sane-snap-params-cache.patch" \
        "$1/debian/patches/python3-sane-snap-params-cache.patch"
     echo "python3-sane-snap-params-cache.patch" >> "$1/debian/patches/series"
+}
+
+# breeze-gtk is the binary package for the breeze-gtk source.  Resolute and
+# stonking carry the archive themes that trigger the negative GtkGizmo
+# minimum-size warning; keep the archive's full version and append +ppa so
+# the patched build outranks it and stays below a later upstream version.
+ppa_version_breeze-gtk() {
+    echo "$1+ppa${PPAREV}${RELEASE}"
+}
+
+ppa_changelog_breeze-gtk() {
+    echo "Backport the Breeze GTK scrollbar minimum-size fix from upstream commit b4ec02d8"
+}
+
+customize_breeze-gtk() {
+    # The archive source has no debian/patches directory; add the tracked
+    # scrollbar backport to the quilt series.
+    local patch_name="breeze-gtk-scrollbar-minimum-size.patch"
+    mkdir -p "$1/debian/patches"
+    cp "$SCRIPT_DIR/$patch_name" "$1/debian/patches/$patch_name"
+    echo "$patch_name" >> "$1/debian/patches/series"
 }
 
 customize_pdfminer() {
