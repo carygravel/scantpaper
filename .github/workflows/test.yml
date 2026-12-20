@@ -125,7 +125,8 @@ jobs:
             appstream desktop-file-utils djvulibre-bin file fonts-dejavu-core gettext \
             gir1.2-gtk-4.0 gobject-introspection imagemagick img2pdf jbig2 \
             libtiff-tools locales nodejs npm ocrmypdf poppler-utils \
-            python3-cysignals-bare python3-gi python3-gi-cairo python3-iso639 python3-pip \
+            python3-cysignals-bare python3-dateparser python3-gi python3-gi-cairo \
+            python3-iso639 python3-pip \
             python3-polib python3-sane python3-tesserocr python3-tomli qpdf \
             tesseract-ocr-eng tesseract-ocr-deu unpaper xauth xvfb
           locale-gen de_DE.UTF-8
@@ -197,7 +198,7 @@ jobs:
             gettext \
             gir1.2-gtk-4.0 gobject-introspection imagemagick img2pdf \
             jbig2 libtiff-tools ocrmypdf poppler-utils python3-cysignals-bare python3-gi python3-gi-cairo \
-            python3-iso639 python3-polib python3-sane python3-tesserocr \
+            python3-dateparser python3-iso639 python3-polib python3-sane python3-tesserocr \
             python3-tomli qpdf tesseract-ocr-eng tesseract-ocr-deu unpaper \
             xauth xvfb
           python3 -m pip install --upgrade pip
@@ -293,7 +294,7 @@ jobs:
             gettext \
             gir1.2-gtk-4.0 gobject-introspection imagemagick img2pdf \
             jbig2 libtiff-tools ocrmypdf poppler-utils python3-cysignals-bare python3-gi python3-gi-cairo \
-            python3-iso639 python3-polib python3-sane python3-tesserocr \
+            python3-dateparser python3-iso639 python3-polib python3-sane python3-tesserocr \
             python3-tomli qpdf tesseract-ocr-eng tesseract-ocr-deu unpaper \
             xauth xvfb
           python3 -m pip install --upgrade pip
@@ -347,7 +348,7 @@ jobs:
             gettext \
             gir1.2-gtk-4.0 gobject-introspection imagemagick img2pdf \
             libtiff-tools ocrmypdf poppler-utils python3-cysignals-bare python3-gi python3-gi-cairo \
-            python3-iso639 python3-polib python3-sane python3-tesserocr \
+            python3-dateparser python3-iso639 python3-polib python3-sane python3-tesserocr \
             python3-tomli qpdf tesseract-ocr-eng tesseract-ocr-deu unpaper \
             xauth xvfb
           python3 -m pip install --upgrade pip

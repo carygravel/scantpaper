@@ -274,6 +274,7 @@ jobs:
             pandoc \
             gettext \
             help2man \
+            python3-dateparser \
             python3-polib \
             appstream \
             ghostscript \
