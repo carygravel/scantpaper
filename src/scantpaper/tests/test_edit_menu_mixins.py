@@ -22,6 +22,9 @@ from gi.repository import Gtk  # noqa: E402
 _LOCAL_TZ = dt.datetime.now().astimezone().tzinfo
 
 
+pytestmark = pytest.mark.integration
+
+
 @pytest.fixture
 def mock_edit_window(
     mocker: pytest.MockerFixture,

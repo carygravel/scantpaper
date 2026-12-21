@@ -135,6 +135,7 @@ class BaseThread(threading.Thread):
         self._notify_r, self._notify_w = os.pipe()
         os.set_blocking(self._notify_r, False)
         os.set_blocking(self._notify_w, False)
+        self._cleanup_lock = threading.RLock()
         self.LiveThreads.add(self)
         self._io_watch_id: int | None = GLib.io_add_watch(
             self._notify_r, GLib.PRIORITY_DEFAULT, GLib.IO_IN, self._on_readable
@@ -147,22 +148,25 @@ class BaseThread(threading.Thread):
     def release_glib_sources(self) -> None:
         """Remove this thread's GLib io-watch and tick sources, if installed.
 
-        Idempotent. Normally called through GLib.idle_add() by
-        _release_sources() once the worker exits; tests also call it directly
-        so a lingering worker's sources cannot fire callbacks during a later
-        test.
+        Idempotent, and safe to call from either the worker or the main
+        thread.
         """
-        if self._io_watch_id is not None:
-            GLib.source_remove(self._io_watch_id)
-            self._io_watch_id = None
-        if self._tick_id is not None:
-            GLib.source_remove(self._tick_id)
-            self._tick_id = None
+        with self._cleanup_lock:
+            if self._io_watch_id is not None:
+                GLib.source_remove(self._io_watch_id)
+                self._io_watch_id = None
+            if self._tick_id is not None:
+                GLib.source_remove(self._tick_id)
+                self._tick_id = None
 
-    def _release_sources(self) -> None:
-        """Schedule removal of GLib sources and pipe FDs on the main thread."""
+    def release_resources(self) -> None:
+        """Release GLib sources, notification pipe descriptors, and registry entry.
 
-        def _cleanup() -> bool:
+        Idempotent. Does not rely on a later GLib main-loop iteration, so a
+        worker that has stopped leaves no sources, fds, or retained object
+        behind.
+        """
+        with self._cleanup_lock:
             self.release_glib_sources()
             for name in ("_notify_r", "_notify_w"):
                 fd = getattr(self, name)
@@ -170,26 +174,51 @@ class BaseThread(threading.Thread):
                     with contextlib.suppress(OSError):
                         os.close(fd)
                     setattr(self, name, None)
-            return cast("bool", (GLib.SOURCE_REMOVE))
+            self.LiveThreads.discard(self)
 
-        GLib.idle_add(_cleanup)
+    def _release_sources(self) -> None:
+        """Release worker resources without waiting for a GLib main loop."""
+        self.release_resources()
+
+    def _has_pending_callbacks(self) -> bool:
+        """Return whether a queued request still expects a main-loop callback."""
+        return any(
+            value is not None
+            for callbacks in self.callbacks.values()
+            for key, value in callbacks.items()
+            if key.endswith("_callback")
+        )
+
+    def _release_if_finished(self) -> None:
+        """Release resources once the worker has stopped and callbacks drained."""
+        if (
+            self.ident is not None
+            and not self.is_alive()
+            and not self._has_pending_callbacks()
+        ):
+            self._release_sources()
 
     def _notify(self) -> None:
         """Wake up the GLib main loop to process responses."""
-        if self._notify_w is None:
-            return
-        with contextlib.suppress(OSError):
-            os.write(self._notify_w, b"\x01")
+        with self._cleanup_lock:
+            if self._notify_w is None:
+                return
+            with contextlib.suppress(OSError):
+                os.write(self._notify_w, b"\x01")
 
     def _on_readable(self, _fd: int, _condition: int) -> bool:
         """React when the notification pipe is readable."""
-        # The io-watch is removed before _notify_r is closed, so it is an
-        # open fd for the whole lifetime of this handler.
-        try:
-            while True:
-                os.read(cast("int", self._notify_r), 1024)
-        except BlockingIOError:
-            pass
+        with self._cleanup_lock:
+            fd = self._notify_r
+            if fd is None:
+                return cast("bool", GLib.SOURCE_REMOVE)
+            try:
+                while True:
+                    os.read(fd, 1024)
+            except BlockingIOError:
+                pass
+            except OSError:
+                return cast("bool", GLib.SOURCE_REMOVE)
         # A failure here must not remove the pipe watch. Nothing else drains
         # the response queue on demand, so a source lost to an exception
         # strands every response that is already queued, and the request
@@ -304,7 +333,8 @@ class BaseThread(threading.Thread):
                     break
                 self.requests.task_done()
         finally:
-            self._release_sources()
+            if not self._has_pending_callbacks():
+                self._release_sources()
 
     def handler_wrapper(
         self, request: Request, handler: Callable[[Request], object]
@@ -507,5 +537,7 @@ class BaseThread(threading.Thread):
             else:  # finished, cancelled, error
                 del self.callbacks[uid]
                 self.num_completed_jobs += 1
+                self._release_if_finished()
                 return cast("bool", (GLib.SOURCE_REMOVE))
+        self._release_if_finished()
         return cast("bool", (GLib.SOURCE_CONTINUE))

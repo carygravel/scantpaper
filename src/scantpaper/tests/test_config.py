@@ -8,8 +8,9 @@ import pathlib
 import tempfile
 from datetime import datetime, timedelta, tzinfo
 from types import SimpleNamespace
-from typing import TYPE_CHECKING, cast
+from typing import cast
 
+import pytest
 from gi.repository import Gdk
 from typing_extensions import override
 
@@ -30,9 +31,6 @@ from scantpaper.config import (
 )
 from scantpaper.const import DEFAULT_FOCUS_ZOOM, DEFAULT_PALETTE_COLOURS
 from scantpaper.helpers import slurp
-
-if TYPE_CHECKING:
-    import pytest
 
 _LOCAL_TZ = datetime.now().astimezone().tzinfo
 
@@ -270,6 +268,7 @@ def test_config_string_conversion() -> None:
     pathlib.Path(rc).unlink()
 
 
+@pytest.mark.integration
 def test_config2(mocker: pytest.MockerFixture) -> None:
     """Test config helper functions."""
     rc = "test"

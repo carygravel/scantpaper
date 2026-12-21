@@ -5,12 +5,12 @@ from __future__ import annotations
 import locale
 import subprocess
 from pathlib import Path
-from typing import TYPE_CHECKING
+
+import pytest
 
 from scantpaper.djvu import embed_payload
 
-if TYPE_CHECKING:
-    import pytest
+pytestmark = pytest.mark.integration
 
 
 def _expression_path(cmd: list[str]) -> str:

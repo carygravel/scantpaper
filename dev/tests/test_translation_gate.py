@@ -3675,6 +3675,7 @@ def _tm_database(tmp_path: Path) -> Path:
     return db
 
 
+@pytest.mark.integration
 def test_evidence_ladder_has_all_three_classes(tmp_path: Path) -> None:
     """Unchanged, mechanical rebase and dominant TM each get their class."""
     db = _tm_database(tmp_path)
@@ -3693,6 +3694,7 @@ def test_evidence_ladder_has_all_three_classes(tmp_path: Path) -> None:
     assert GATE.classify_evidence("Delete", "de", "Entfernen", "Weg", tm_db=db) is None
 
 
+@pytest.mark.integration
 def test_tm_match_alone_does_not_approve(tmp_path: Path) -> None:
     """A dominant match without the gate's evidence is not an approval."""
     config = GATE.load_config(_write_config(tmp_path, _config_data()))
@@ -3712,6 +3714,7 @@ def test_tm_match_alone_does_not_approve(tmp_path: Path) -> None:
     assert decision.approved is False
 
 
+@pytest.mark.integration
 def test_dominant_tm_match_completes_the_evidence(tmp_path: Path) -> None:
     """A matching dominant TM entry yields tm-consensus, not machine-strong."""
     config = GATE.load_config(_write_config(tmp_path, _config_data()))

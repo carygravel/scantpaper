@@ -31,6 +31,9 @@ from gi.repository import Gio, GLib, Gtk  # noqa: E402
 _LOCAL_TZ = dt.datetime.now().astimezone().tzinfo
 
 
+pytestmark = pytest.mark.integration
+
+
 class MockSlist:
     """A mock class simulating a simple list for testing purposes."""
 

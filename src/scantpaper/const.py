@@ -178,6 +178,10 @@ APPLICATION_ID = 223562788
 USER_VERSION = 3
 
 
+# Sentinel telling a document operation to insert at the start of the list.
+INSERT_AT_START = "<start>"
+
+
 class Sided(str, Enum):
     """Whether the source document is single- or double-sided."""
 

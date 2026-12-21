@@ -76,10 +76,16 @@ This document provides essential context for anyone working on this project. Adh
     application is run with `PYTHONPATH=src python3 -m scantpaper.app`.
 -   **Testing:** Tests are written using the `pytest` framework. Run `pytest`
     from the repository root; tests run directly against the source tree via
-    `pythonpath = ["src"]`. The save-PDF codec path has two layers: a fast
-    layer covering the codec and compression decision logic and the conversion
-    bodies, and a real-toolchain canary marked `slow`. Deselect the canary
-    with `pytest -m "not slow"` and select it with `pytest -m slow`. The
+    `pythonpath = ["src"]`. Unmarked tests are fast unit tests that run
+    without a display, GTK windows or main loops, live worker threads, SQLite
+    sessions, external tools, or subprocesses. Tests needing any of those
+    facilities carry the `integration` marker. The default `pytest` command
+    runs both layers and enforces the coverage gate; the display-independent
+    fast lane is `pytest -m "not integration"` (it skips coverage). The
+    save-PDF codec path has two layers: a fast layer covering the codec and
+    compression decision logic and the conversion bodies, and a real-toolchain
+    canary marked `slow` and also `integration`. Deselect the canary with
+    `pytest -m "not slow"` and select it with `pytest -m slow`. The
     canary chooses its assertions from runtime probes (the OCRmyPDF version,
     whether a JBIG2 encoder is installed, and the Ghostscript version) rather
     than a hardcoded per-distribution table. Other end-to-end tests, such as

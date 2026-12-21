@@ -54,6 +54,7 @@ if TYPE_CHECKING:
     import os
 
 
+@pytest.mark.integration
 def test_page_construction_and_export(temp_pnm: object, temp_jpg: object) -> None:
     """Tests for Page class."""
     with pytest.raises(TypeError):
@@ -195,6 +196,7 @@ def test_page_construction_and_export(temp_pnm: object, temp_jpg: object) -> Non
         assert page.export_djvu_ann() is None, "export_djvu_ann() without bboxes"
 
 
+@pytest.mark.integration
 def test_page_resolution(temp_pnm: object) -> None:
     """Tests for Page class."""
     subprocess.run(
@@ -416,6 +418,7 @@ def test_get_pixbuf_error(mocker: pytest.MockerFixture) -> None:
     )
 
 
+@pytest.mark.integration
 def test_write_image_for_djvu() -> None:
     """Test write_image_for_djvu()."""
     with (
@@ -429,6 +432,7 @@ def test_write_image_for_djvu() -> None:
         )
 
 
+@pytest.mark.integration
 def test_write_image_for_tiff() -> None:
     """Test write_image_for_djvu()."""
     with (
@@ -1321,6 +1325,7 @@ def test_write_image_for_pdf_low_colour_jpeg_reencodes_as_palette() -> None:
 
 
 @pytest.mark.slow
+@pytest.mark.integration
 def test_spot_palette_page_is_indexed_flate(tmp_path: pathlib.Path) -> None:
     """A spot-colour form saves as indexed Flate with the spot in the palette."""
     page = Page(image_object=_spot_logo_form())
@@ -1350,6 +1355,7 @@ def test_spot_palette_page_is_indexed_flate(tmp_path: pathlib.Path) -> None:
 
 
 @pytest.mark.slow
+@pytest.mark.integration
 def test_jpeg_fallback_page_is_dct_encoded(tmp_path: pathlib.Path) -> None:
     """A 16-colour low-quality page embeds as JPEG, not indexed Flate."""
     page = Page(image_object=_sixteen_colour_noise())

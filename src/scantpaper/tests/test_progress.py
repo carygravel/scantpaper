@@ -6,6 +6,7 @@ from typing import TYPE_CHECKING, cast
 from unittest.mock import Mock
 
 import gi
+import pytest
 
 from scantpaper.basethread import ResponseType
 from scantpaper.progress import Progress
@@ -14,9 +15,10 @@ gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk  # noqa: E402
 
 if TYPE_CHECKING:
-    import pytest
-
     from scantpaper.basethread import Response
+
+
+pytestmark = pytest.mark.integration
 
 
 def test_progress_init() -> None:

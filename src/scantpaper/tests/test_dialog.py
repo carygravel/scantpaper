@@ -34,6 +34,9 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
 
+pytestmark = pytest.mark.integration
+
+
 def test_dialog() -> None:
     """Test dialog."""
     window = Gtk.Window()

@@ -6,6 +6,8 @@ import re
 import subprocess
 from typing import TYPE_CHECKING, Any, cast
 
+import pytest
+
 from scantpaper import config
 from scantpaper.const import A4_HEIGHT_MM, A4_WIDTH_MM, MM_PER_INCH
 from scantpaper.document import Document
@@ -15,6 +17,9 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
     from scantpaper.basethread import Response
+
+
+pytestmark = pytest.mark.integration
 
 
 def test_udt(

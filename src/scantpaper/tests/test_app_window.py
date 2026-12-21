@@ -30,7 +30,6 @@ if TYPE_CHECKING:
 
     from scantpaper.canvas import Canvas
     from scantpaper.imageview import ImageView
-    from scantpaper.loop_helpers import _MainLoopWrapper
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Graphene", "1.0")
@@ -43,6 +42,8 @@ from gi.repository import (  # noqa: E402
     Graphene,
     Gtk,
 )
+
+pytestmark = pytest.mark.integration
 
 
 class MockImageView(Gtk.DrawingArea):
@@ -1075,7 +1076,7 @@ def test_update_uimanager_no_pages_hide_email_dialog(
 
     assert not app_window._actions["email"].get_enabled()
     app_window._windowe.set_visible.assert_called_once()
-    assert app_window._windowe.set_visible.call_args.args == (False,)
+    assert app_window._windowe.set_visible.call_args.kwargs == {"visible": False}
 
 
 def test_update_uimanager_xdg_missing(app_window: ApplicationWindow) -> None:
@@ -1124,7 +1125,7 @@ def test_update_uimanager_ghost_ocr_and_hide_email(
 
     assert not app_window._actions["ocr"].get_enabled()
     app_window._windowe.set_visible.assert_called_once()
-    assert app_window._windowe.set_visible.call_args.args == (False,)
+    assert app_window._windowe.set_visible.call_args.kwargs == {"visible": False}
 
 
 def test_process_error_reopen(
@@ -2730,29 +2731,12 @@ def _real_layout_window(
     return app, win
 
 
-def _wait_until(
-    mainloop_with_timeout: Callable[[], _MainLoopWrapper], predicate: Callable[[], bool]
-) -> None:
-    """Pump the main loop until predicate() is true (bounded)."""
-    loop = mainloop_with_timeout()
-
-    def poll() -> bool:
-        if predicate():
-            loop.quit()
-            return cast("bool", GLib.SOURCE_REMOVE)
-        return cast("bool", GLib.SOURCE_CONTINUE)
-
-    GLib.timeout_add(10, poll)
-    GLib.timeout_add(2000, loop.quit)
-    loop.run()
-
-
 @pytest.mark.parametrize("viewer_tools", ["tabbed", "horizontal", "vertical"])
 def test_image_view_allocated_at_startup(
     mocker: pytest.MockerFixture,
     tmp_path: pathlib.Path,
     viewer_tools: str,
-    mainloop_with_timeout: Callable[[], _MainLoopWrapper],
+    wait_until: Callable[..., None],
 ) -> None:
     """The image area is allocated a usable share at startup in every mode.
 
@@ -2762,8 +2746,7 @@ def test_image_view_allocated_at_startup(
     """
     app, win = _real_layout_window(mocker, tmp_path, viewer_tools)
     try:
-        _wait_until(
-            mainloop_with_timeout,
+        wait_until(
             lambda: win.view.get_allocation().height > 100,
         )
 
@@ -2800,7 +2783,7 @@ def test_startup_tabbed_hides_bar_on_image_page(
 def test_edit_bar_lays_out_without_a_window_resize(
     mocker: pytest.MockerFixture,
     tmp_path: pathlib.Path,
-    mainloop_with_timeout: Callable[[], _MainLoopWrapper],
+    wait_until: Callable[..., None],
 ) -> None:
     """The edit bar appears inside the window as soon as its layer is shown.
 
@@ -2810,8 +2793,7 @@ def test_edit_bar_lays_out_without_a_window_resize(
     """
     app, win = _real_layout_window(mocker, tmp_path, "tabbed")
     try:
-        _wait_until(
-            mainloop_with_timeout,
+        wait_until(
             lambda: win.view.get_allocation().height > 100,
         )
         bar = win._edit_hbox
@@ -2823,8 +2805,7 @@ def test_edit_bar_lays_out_without_a_window_resize(
         )
 
         notebook.set_current_page(1)
-        _wait_until(
-            mainloop_with_timeout,
+        wait_until(
             lambda: (
                 win._text_editor.controls.get_visible()
                 and bar.get_allocation().height > 1
@@ -2838,8 +2819,7 @@ def test_edit_bar_lays_out_without_a_window_resize(
         assert box_height - notebook.get_allocation().height >= bar_height - 1
 
         notebook.set_current_page(0)
-        _wait_until(
-            mainloop_with_timeout,
+        wait_until(
             lambda: (
                 not win._text_editor.controls.get_visible()
                 and notebook.get_allocation().height == box_height
@@ -2848,8 +2828,7 @@ def test_edit_bar_lays_out_without_a_window_resize(
         assert bar.get_allocation().height <= 1, "bar releases its space"
 
         win._change_view_cb(win._actions["viewtype"], GLib.Variant("s", "vertical"))
-        _wait_until(
-            mainloop_with_timeout,
+        wait_until(
             lambda: (
                 win._text_editor.controls.get_visible()
                 and bar.get_allocation().height > 1
@@ -2860,10 +2839,11 @@ def test_edit_bar_lays_out_without_a_window_resize(
         assert bar_bottom <= box_height, "split view lays out the bar immediately"
 
         shown_height = bar.get_allocation().height
-        win.set_default_size(820, 620)
-        _wait_until(
-            mainloop_with_timeout,
-            lambda: win._view_box.get_allocation().height > box_height,
+        # Shrink inside an 800x600 screen: a larger size can be clamped by
+        # the virtual display, leaving the allocation unchanged.
+        win.set_default_size(700, 500)
+        wait_until(
+            lambda: win._view_box.get_allocation().height < box_height,
         )
         assert bar.get_allocation().height == shown_height, (
             "resizing leaves the bar at its natural height"
@@ -2905,7 +2885,7 @@ def _page_visible_on(canvas: Canvas) -> bool:
 def test_canvas_aligns_with_view_after_tab_switch(
     mocker: pytest.MockerFixture,
     tmp_path: pathlib.Path,
-    mainloop_with_timeout: Callable[[], _MainLoopWrapper],
+    wait_until: Callable[..., None],
 ) -> None:
     """A canvas shown after being hidden displays the region the view had.
 
@@ -2915,8 +2895,7 @@ def test_canvas_aligns_with_view_after_tab_switch(
     """
     app, win = _real_layout_window(mocker, tmp_path, "tabbed", mock_canvas=False)
     try:
-        _wait_until(
-            mainloop_with_timeout,
+        wait_until(
             lambda: win.view.get_allocation().height > 100,
         )
         # Display a page and mimic the layer editor giving the canvas the
@@ -2927,8 +2906,7 @@ def test_canvas_aligns_with_view_after_tab_switch(
         win.t_canvas.set_offset(offset.x, offset.y)
 
         win._vnotebook.set_current_page(1)
-        _wait_until(
-            mainloop_with_timeout,
+        wait_until(
             lambda: win.t_canvas.get_allocation().height > 100,
         )
 
@@ -2949,7 +2927,7 @@ def test_canvas_aligns_with_view_after_tab_switch(
 def test_canvas_page_visible_after_shrink_while_hidden(
     mocker: pytest.MockerFixture,
     tmp_path: pathlib.Path,
-    mainloop_with_timeout: Callable[[], _MainLoopWrapper],
+    wait_until: Callable[..., None],
 ) -> None:
     """Shrinking the window while a canvas is hidden cannot hide the page.
 
@@ -2959,8 +2937,7 @@ def test_canvas_page_visible_after_shrink_while_hidden(
     """
     app, win = _real_layout_window(mocker, tmp_path, "tabbed", mock_canvas=False)
     try:
-        _wait_until(
-            mainloop_with_timeout,
+        wait_until(
             lambda: win.view.get_allocation().height > 100,
         )
         win.view.set_pixbuf(_page_pixbuf(), zoom_to_fit=True)
@@ -2969,8 +2946,7 @@ def test_canvas_page_visible_after_shrink_while_hidden(
         # Show the canvas once so it holds a stale (large) allocation, then
         # hide it again.
         win._vnotebook.set_current_page(1)
-        _wait_until(
-            mainloop_with_timeout,
+        wait_until(
             lambda: win.t_canvas.get_allocation().height > 100,
         )
         win._vnotebook.set_current_page(0)
@@ -2979,16 +2955,14 @@ def test_canvas_page_visible_after_shrink_while_hidden(
         # against the shrunk allocation and pushes the new offset.
         visible_height = win.view.get_allocation().height
         win.set_default_size(800, 300)
-        _wait_until(
-            mainloop_with_timeout,
+        wait_until(
             lambda: win.view.get_allocation().height < visible_height - 50,
         )
 
         # Show the canvas: the page must be visible within the live,
         # smaller allocation.
         win._vnotebook.set_current_page(1)
-        _wait_until(
-            mainloop_with_timeout,
+        wait_until(
             lambda: (
                 win.t_canvas.get_allocation().height < visible_height - 50
                 and win.t_canvas.get_allocation().height > 0
@@ -3006,7 +2980,7 @@ def test_canvas_page_visible_after_shrink_while_hidden(
 def test_stale_saved_split_position_does_not_hide_canvas(
     mocker: pytest.MockerFixture,
     tmp_path: pathlib.Path,
-    mainloop_with_timeout: Callable[[], _MainLoopWrapper],
+    wait_until: Callable[..., None],
 ) -> None:
     """A saved split position from an older geometry cannot hide a pane.
 
@@ -3019,8 +2993,7 @@ def test_stale_saved_split_position_does_not_hide_canvas(
         mocker, tmp_path, "vertical", mock_canvas=False, split_panel_v=278
     )
     try:
-        _wait_until(
-            mainloop_with_timeout,
+        wait_until(
             lambda: (
                 win.view.get_allocation().height > 0
                 and win.t_canvas is not None

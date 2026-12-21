@@ -6,6 +6,7 @@ import subprocess
 from typing import TYPE_CHECKING, cast
 
 import gi
+import pytest
 from PIL import Image, ImageDraw
 
 from scantpaper import config
@@ -25,12 +26,12 @@ from scantpaper.unpaper import Unpaper, count_active_children
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    import pytest
-
     from scantpaper.basethread import Response
 
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk  # noqa: E402
+
+pytestmark = pytest.mark.integration
 
 
 def test_unpaper_program_version(mocker: pytest.MockerFixture) -> None:

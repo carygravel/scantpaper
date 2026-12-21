@@ -10,6 +10,8 @@ import sys
 from pathlib import Path
 from typing import TypedDict, cast
 
+import pytest
+
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 CHECK = REPO_ROOT / "dev" / "check_generated_instructions.py"
 
@@ -140,6 +142,7 @@ def _report(result: subprocess.CompletedProcess[str]) -> ReportJson:
     return cast("ReportJson", json.loads(result.stdout))
 
 
+@pytest.mark.integration
 def test_repository_change_fails_the_gate(tmp_path: Path) -> None:
     """A stale generated file inside the repository fails the push."""
     target = tmp_path / ".agents" / "skills" / "openspec" / "SKILL.md"
@@ -150,6 +153,7 @@ def test_repository_change_fails_the_gate(tmp_path: Path) -> None:
     assert "openspec update" in result.stdout
 
 
+@pytest.mark.integration
 def test_outside_repository_path_is_ignored(tmp_path: Path) -> None:
     """The CLI's own config lives in the user's home, not the repository."""
     outside = tmp_path.parent / "home" / "openspec" / "config.json"
@@ -159,6 +163,7 @@ def test_outside_repository_path_is_ignored(tmp_path: Path) -> None:
     assert "current" in result.stdout
 
 
+@pytest.mark.integration
 def test_home_relative_path_is_ignored(tmp_path: Path) -> None:
     """A clean HOME reports the CLI config with a leading tilde."""
     root = tmp_path / "repo"
@@ -171,6 +176,7 @@ def test_home_relative_path_is_ignored(tmp_path: Path) -> None:
     assert "current" in result.stdout
 
 
+@pytest.mark.integration
 def test_home_inside_the_repository_is_still_checked(tmp_path: Path) -> None:
     """Expanding a tilde must not become a blanket skip of home paths."""
     root = tmp_path / "repo"
@@ -182,6 +188,7 @@ def test_home_inside_the_repository_is_still_checked(tmp_path: Path) -> None:
     assert "~/page.md" in result.stdout
 
 
+@pytest.mark.integration
 def test_several_changes_are_all_named(tmp_path: Path) -> None:
     """Every stale file is reported, not just the first."""
     first = tmp_path / ".agents" / "skills" / "a" / "SKILL.md"
@@ -193,6 +200,7 @@ def test_several_changes_are_all_named(tmp_path: Path) -> None:
     assert str(second) in result.stdout
 
 
+@pytest.mark.integration
 def test_relative_path_resolves_against_the_root(tmp_path: Path) -> None:
     """A relative path belongs to the root, not to the process's directory."""
     stub = _stub(tmp_path, _plan((".agents/skills/openspec/SKILL.md", "update")))
@@ -201,6 +209,7 @@ def test_relative_path_resolves_against_the_root(tmp_path: Path) -> None:
     assert ".agents/skills/openspec/SKILL.md" in result.stdout
 
 
+@pytest.mark.integration
 def test_mixed_plan_only_fails_on_repository_paths(tmp_path: Path) -> None:
     """A home-directory entry does not mask a stale repository file."""
     inside = tmp_path / ".agents" / "skills" / "openspec" / "SKILL.md"
@@ -212,6 +221,7 @@ def test_mixed_plan_only_fails_on_repository_paths(tmp_path: Path) -> None:
     assert str(outside) not in result.stdout
 
 
+@pytest.mark.integration
 def test_clean_plan_passes(tmp_path: Path) -> None:
     """A plan with no changes leaves the push green."""
     result = _run(tmp_path)
@@ -219,6 +229,7 @@ def test_clean_plan_passes(tmp_path: Path) -> None:
     assert "current" in result.stdout
 
 
+@pytest.mark.integration
 def test_unreadable_cli_fails_loudly(tmp_path: Path) -> None:
     """A CLI that cannot produce a plan is not reported as current."""
     result = _run(tmp_path, openspec=_failing_stub(tmp_path))
@@ -226,6 +237,7 @@ def test_unreadable_cli_fails_loudly(tmp_path: Path) -> None:
     assert "[FAIL]" in result.stderr
 
 
+@pytest.mark.integration
 def test_missing_cli_fails_loudly(tmp_path: Path) -> None:
     """A CLI that is not installed is not reported as current."""
     result = _run(tmp_path, openspec=tmp_path / "definitely-not-openspec")
@@ -233,6 +245,7 @@ def test_missing_cli_fails_loudly(tmp_path: Path) -> None:
     assert "[FAIL]" in result.stderr
 
 
+@pytest.mark.integration
 def test_invalid_json_fails_loudly(tmp_path: Path) -> None:
     """A plan that is not JSON is not reported as current."""
     result = _run(tmp_path, openspec=_bad_plan_stub(tmp_path))
@@ -240,6 +253,7 @@ def test_invalid_json_fails_loudly(tmp_path: Path) -> None:
     assert "[FAIL]" in result.stderr
 
 
+@pytest.mark.integration
 def test_reported_failures_fail_loudly(tmp_path: Path) -> None:
     """A plan the CLI could not complete is not reported as current."""
     stub = _stub(tmp_path, _plan(failures=["cannot write .agents/skills"]))
@@ -248,6 +262,7 @@ def test_reported_failures_fail_loudly(tmp_path: Path) -> None:
     assert "[FAIL]" in result.stderr
 
 
+@pytest.mark.integration
 def test_json_report_names_the_stale_files(tmp_path: Path) -> None:
     """The machine-readable report carries the state, paths and actions."""
     target = tmp_path / ".agents" / "skills" / "openspec" / "SKILL.md"
@@ -260,6 +275,7 @@ def test_json_report_names_the_stale_files(tmp_path: Path) -> None:
     assert str(target) in report["summary"]
 
 
+@pytest.mark.integration
 def test_json_report_is_current_when_nothing_is_stale(tmp_path: Path) -> None:
     """A clean plan reports a current state."""
     result = _run(tmp_path, "--json")
@@ -269,6 +285,7 @@ def test_json_report_is_current_when_nothing_is_stale(tmp_path: Path) -> None:
     assert report["changes"] == []
 
 
+@pytest.mark.integration
 def test_matching_cli_version_is_judged(tmp_path: Path) -> None:
     """A CLI matching the pin produces a current or stale verdict."""
     result = _run(tmp_path, "--json")
@@ -279,6 +296,7 @@ def test_matching_cli_version_is_judged(tmp_path: Path) -> None:
     assert report["pinned"] == PIN
 
 
+@pytest.mark.integration
 def test_version_mismatch_is_unchecked(tmp_path: Path) -> None:
     """A CLI that is not the pin is not judged."""
     stub = _stub(tmp_path, _plan(), version="2.0.0")
@@ -294,6 +312,7 @@ def test_version_mismatch_is_unchecked(tmp_path: Path) -> None:
     assert "npm install -g" in report["summary"]
 
 
+@pytest.mark.integration
 def test_version_mismatch_human_output_does_not_claim_a_verdict(
     tmp_path: Path,
 ) -> None:
@@ -308,6 +327,7 @@ def test_version_mismatch_human_output_does_not_claim_a_verdict(
     assert "stale" not in result.stdout
 
 
+@pytest.mark.integration
 def test_missing_pin_file_fails_loudly(tmp_path: Path) -> None:
     """Without a pin there is no release to judge."""
     result = _run(tmp_path, pin=None)
@@ -316,6 +336,7 @@ def test_missing_pin_file_fails_loudly(tmp_path: Path) -> None:
     assert "pin file" in result.stderr
 
 
+@pytest.mark.integration
 def test_empty_pin_file_fails_loudly(tmp_path: Path) -> None:
     """An empty pin names no release."""
     result = _run(tmp_path, pin="\n")
@@ -324,6 +345,7 @@ def test_empty_pin_file_fails_loudly(tmp_path: Path) -> None:
     assert "is empty" in result.stderr
 
 
+@pytest.mark.integration
 def test_versionless_cli_fails_loudly(tmp_path: Path) -> None:
     """A CLI that reports no version cannot be compared with the pin."""
     result = _run(tmp_path, openspec=_versionless_stub(tmp_path))

@@ -19,16 +19,17 @@ if TYPE_CHECKING:
     from collections.abc import Callable, Generator
     from unittest.mock import MagicMock
 
-    from scantpaper.loop_helpers import _MainLoopWrapper
 
 gi.require_version("Gtk", "4.0")
 from gi.repository import (  # noqa: E402
-    GLib,
     GObject,
     Gtk,
 )
 
 _LOCAL_TZ = dt.datetime.now().astimezone().tzinfo
+
+
+pytestmark = pytest.mark.integration
 
 
 @pytest.fixture
@@ -84,35 +85,17 @@ def _trigger_apply(mock_dialog_instance: object) -> None:
     apply_cb()
 
 
-def _wait_until(
-    mainloop_with_timeout: Callable[[], _MainLoopWrapper],
-    predicate: Callable[[], bool],
-) -> None:
-    """Pump the main loop until predicate() is true (bounded)."""
-    loop = mainloop_with_timeout()
-
-    def poll() -> bool:
-        if predicate():
-            loop.quit()
-            return False
-        return True
-
-    GLib.timeout_add(10, poll)
-    GLib.timeout_add(2000, loop.quit)
-    loop.run()
-
-
 def test_wait_until_polls_until_predicate_is_true(
-    mainloop_with_timeout: Callable[[], _MainLoopWrapper],
+    wait_until: Callable[..., None],
 ) -> None:
-    """_wait_until keeps the timeout alive while the predicate is false."""
+    """The shared wait keeps polling while the predicate is false."""
     calls = []
 
     def predicate() -> bool:
         calls.append(True)
         return len(calls) > 1
 
-    _wait_until(mainloop_with_timeout, predicate)
+    wait_until(predicate)
 
     assert len(calls) >= 2
 
@@ -1008,7 +991,7 @@ def test_ocr_dialog_collapse_without_prior_expand_does_not_resize(
 def test_ocr_dialog_window_restores_height_after_collapse(
     mocker: pytest.MockerFixture,
     mock_tool_window: object,
-    mainloop_with_timeout: Callable[[], _MainLoopWrapper],
+    wait_until: Callable[..., None],
 ) -> None:
     """Collapsing the real expander restores the window height."""
     mocker.patch(
@@ -1042,8 +1025,7 @@ def test_ocr_dialog_window_restores_height_after_collapse(
     assert expander is not None
 
     natural_frame_height = frame.measure(Gtk.Orientation.VERTICAL, -1)[1]
-    _wait_until(
-        mainloop_with_timeout,
+    wait_until(
         lambda: (
             dialog.get_surface() is not None
             and dialog.get_surface().get_height() > 0
@@ -1056,13 +1038,11 @@ def test_ocr_dialog_window_restores_height_after_collapse(
     initial_frame_height = natural_frame_height
 
     expander.set_expanded(True)
-    _wait_until(
-        mainloop_with_timeout,
+    wait_until(
         lambda: dialog.get_surface().get_height() > initial_height,
     )
     expander.set_expanded(False)
-    _wait_until(
-        mainloop_with_timeout,
+    wait_until(
         lambda: dialog.get_surface().get_height() == initial_height,
     )
 

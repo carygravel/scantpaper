@@ -6,8 +6,13 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SCRIPT = REPO_ROOT / "dev" / "strip_remote_images.py"
+
+
+pytestmark = pytest.mark.integration
 
 
 def _run(html: str, tmp_path: Path) -> tuple[subprocess.CompletedProcess[str], str]:

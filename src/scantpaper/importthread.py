@@ -18,7 +18,7 @@ from scantpaper.basethread import (
     CancelledError,
     Request,
 )
-from scantpaper.helpers import exec_command, exec_command_run
+from scantpaper.helpers import Proc, exec_command, exec_command_run
 from scantpaper.i18n import _
 from scantpaper.page import Page
 
@@ -37,12 +37,34 @@ image_format = {
 PDFIMAGES_LIST_COLUMNS = 14
 
 
+class ToolBoundary:
+    """External-process boundary used by the import worker.
+
+    Tests substitute an instance of this class so import and save
+    orchestration can run synchronously without spawning tools.
+    """
+
+    def run(self, cmd: list[str], pidfile: TextIO | None = None) -> Proc:
+        """Run a command to completion and capture its output."""
+        return exec_command(cmd, pidfile)
+
+    def run_checked(
+        self,
+        cmd: str | list[str],
+        pidfile: TextIO | None = None,
+        **kwargs: object,
+    ) -> subprocess.CompletedProcess[str]:
+        """Run a command with subprocess.run-like options."""
+        return exec_command_run(cmd, pidfile, **cast("Any", kwargs))
+
+
 class Importhread(BaseThread):
     """subclass basethread for document."""
 
-    def __init__(self) -> None:
+    def __init__(self, tools: ToolBoundary | None = None) -> None:
         """Initialise the import worker."""
         BaseThread.__init__(self)
+        self.tools = ToolBoundary() if tools is None else tools
         self.lock = threading.Lock()
         self.running_pids = {}
         self.message = None
@@ -100,7 +122,7 @@ class Importhread(BaseThread):
             raise FileNotFoundError(_("File %s not found") % (path,))
 
         logger.info("Getting info for %s", path)
-        proc = exec_command(["file", "-Lb", path], pidfile)
+        proc = self.tools.run(["file", "-Lb", path], pidfile)
         if proc.stdout is None:
             raise RuntimeError(
                 _("Error getting file info for %(path)s: %(error)s")
@@ -144,7 +166,7 @@ class Importhread(BaseThread):
     ) -> None:
         """Get DjVu info."""
         # Dig out the number of pages
-        proc = exec_command(["djvudump", path], pidfile)
+        proc = self.tools.run(["djvudump", path], pidfile)
         if proc.stdout is None:
             raise RuntimeError(
                 _("Please install djvulibre-bin in order to open DjVu files: %s")
@@ -187,7 +209,7 @@ class Importhread(BaseThread):
         info["pages"] = pages
         info["path"] = path
         # Dig out the metadata
-        proc = exec_command(["djvused", path, "-e", "print-meta"], pidfile)
+        proc = self.tools.run(["djvused", path, "-e", "print-meta"], pidfile)
         if proc.stdout is None:
             raise RuntimeError(
                 _("Please install djvulibre-bin in order to open DjVu files: %s")
@@ -216,7 +238,7 @@ class Importhread(BaseThread):
             args.insert(3, password)
 
         try:
-            process = exec_command_run(
+            process = self.tools.run_checked(
                 args, pidfile, capture_output=True, text=True, check=True
             )
         except subprocess.CalledProcessError as err:
@@ -275,7 +297,7 @@ class Importhread(BaseThread):
     ) -> None:
         """Get TIFF info."""
         info["format"] = "Tagged Image File Format"
-        proc = exec_command(["tiffinfo", path], pidfile)
+        proc = self.tools.run(["tiffinfo", path], pidfile)
         if proc.stdout is None:
             raise RuntimeError(
                 _("Please install libtiff-tools in order to open TIFF files: %s")
@@ -347,7 +369,7 @@ class Importhread(BaseThread):
                     with tempfile.NamedTemporaryFile(
                         dir=args["dir"], suffix=".tif"
                     ) as tif:
-                        exec_command_run(
+                        self.tools.run_checked(
                             ["tiffcp", f"{args['info']['path']},{i}", tif.name],
                             args.get("pidfile"),
                             check=True,
@@ -405,7 +427,7 @@ class Importhread(BaseThread):
                     "total": args["last"] - args["first"] + 1,
                 }
                 with tempfile.NamedTemporaryFile(dir=args["dir"], suffix=".tif") as tif:
-                    exec_command_run(
+                    self.tools.run_checked(
                         [
                             "ddjvu",
                             "-format=tiff",
@@ -416,7 +438,7 @@ class Importhread(BaseThread):
                         args.get("pidfile"),
                         check=True,
                     )
-                    txt = exec_command_run(
+                    txt = self.tools.run_checked(
                         [
                             "djvused",
                             args["info"]["path"],
@@ -428,7 +450,7 @@ class Importhread(BaseThread):
                         capture_output=True,
                         text=True,
                     ).stdout
-                    ann = exec_command_run(
+                    ann = self.tools.run_checked(
                         [
                             "djvused",
                             args["info"]["path"],
@@ -483,7 +505,7 @@ class Importhread(BaseThread):
             for fname in pathlib.Path().glob("x-*"):
                 pathlib.Path(fname).unlink()
 
-            out = exec_command_run(
+            out = self.tools.run_checked(
                 _pdf_cmd_with_password(
                     [
                         "pdfimages",
@@ -504,7 +526,7 @@ class Importhread(BaseThread):
             entries = _parse_pdfimages_list(out)
 
             try:
-                exec_command_run(
+                self.tools.run_checked(
                     _pdf_cmd_with_password(
                         [
                             "pdfimages",
@@ -579,7 +601,7 @@ class Importhread(BaseThread):
         with tempfile.NamedTemporaryFile(
             mode="w+t", dir=args["dir"], suffix=".html"
         ) as html:
-            spo = exec_command_run(
+            spo = self.tools.run_checked(
                 _pdf_cmd_with_password(
                     [
                         "pdftotext",

@@ -2,15 +2,11 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
-
 import gi
+import pytest
 
 from scantpaper.dialog.tesseractparams import TesseractParametersDialog
 from scantpaper.tesseract import TesseractParameter
-
-if TYPE_CHECKING:
-    import pytest
 
 gi.require_version("Gdk", "4.0")
 gi.require_version("Gtk", "4.0")
@@ -29,6 +25,9 @@ MANAGED = {
     "tessedit_pageseg_mode": "Page segmentation mode",
     "tessedit_ocr_engine_mode": "OCR engine mode",
 }
+
+
+pytestmark = pytest.mark.integration
 
 
 def make_dialog(

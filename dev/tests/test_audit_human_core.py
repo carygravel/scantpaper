@@ -10,6 +10,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, cast
 
 import polib
+import pytest
 
 if TYPE_CHECKING:
     from types import ModuleType
@@ -104,6 +105,7 @@ def _multilingual_repository(
     return snapshot_id
 
 
+@pytest.mark.integration
 def test_audit_classifies_unchanged_changed_and_added(tmp_path: Path) -> None:
     """Every shipped entry lands in exactly one of the three classes."""
     snapshot_id = _repository(
@@ -131,6 +133,7 @@ def test_audit_classifies_unchanged_changed_and_added(tmp_path: Path) -> None:
     }
 
 
+@pytest.mark.integration
 def test_unchanged_entry_becomes_human_historical(tmp_path: Path) -> None:
     """Unchanged pre-2026 text is approved without a new reviewer."""
     snapshot_id = _repository(
@@ -141,6 +144,7 @@ def test_unchanged_entry_becomes_human_historical(tmp_path: Path) -> None:
     assert result.records[0]["provenance_class"] == "human-historical"
 
 
+@pytest.mark.integration
 def test_placeholder_rebase_is_approved_in_project(tmp_path: Path) -> None:
     """A placeholder-only fix of human text is an in-project rebase."""
     snapshot_id = _repository(
@@ -153,6 +157,7 @@ def test_placeholder_rebase_is_approved_in_project(tmp_path: Path) -> None:
     assert result.restored == []
 
 
+@pytest.mark.integration
 def test_defect_fix_waits_for_the_gate(tmp_path: Path) -> None:
     """A defect repair is kept but not approved without the gate."""
     snapshot_id = _repository(
@@ -166,6 +171,7 @@ def test_defect_fix_waits_for_the_gate(tmp_path: Path) -> None:
     assert result.records == []
 
 
+@pytest.mark.integration
 def test_gate_approval_keeps_a_defect_fix_as_machine_strong(tmp_path: Path) -> None:
     """The gate can promote a defect repair to a machine-strong approval."""
     snapshot_id = _repository(
@@ -184,6 +190,7 @@ def test_gate_approval_keeps_a_defect_fix_as_machine_strong(tmp_path: Path) -> N
     assert result.records[0]["deployment"] == "provider-a"
 
 
+@pytest.mark.integration
 def test_rewrite_restores_human_text_and_parks_the_variant(tmp_path: Path) -> None:
     """A non-mechanical model rewrite is reverted and kept for review."""
     snapshot_id = _repository(tmp_path, [("Open", "Öffnen")], [("Open", "Aufmachen")])
@@ -198,6 +205,7 @@ def test_rewrite_restores_human_text_and_parks_the_variant(tmp_path: Path) -> No
     assert evidence["model_variant"] == {"msgstr": "Aufmachen", "msgstr_plural": {}}
 
 
+@pytest.mark.integration
 def test_report_accounts_for_every_shipped_entry(tmp_path: Path) -> None:
     """Approved plus pending entries equal the shipped total."""
     snapshot_id = _repository(
@@ -212,6 +220,7 @@ def test_report_accounts_for_every_shipped_entry(tmp_path: Path) -> None:
     assert totals["shipped"] == len(result.entries)
 
 
+@pytest.mark.integration
 def test_apply_writes_a_valid_ledger_and_report(tmp_path: Path) -> None:
     """The CLI writes a loadable ledger and a deterministic report."""
     snapshot_id = _repository(
@@ -243,6 +252,7 @@ def test_apply_writes_a_valid_ledger_and_report(tmp_path: Path) -> None:
     assert json.loads(report.read_text(encoding="utf-8"))["totals"]["shipped"] == 1
 
 
+@pytest.mark.integration
 def test_scoped_report_merge_keeps_other_languages(tmp_path: Path) -> None:
     """A scoped audit replaces one block and leaves the rest intact."""
     snapshot_id = _multilingual_repository(
@@ -283,6 +293,7 @@ def test_scoped_report_merge_keeps_other_languages(tmp_path: Path) -> None:
     assert [item["msgid"] for item in de_pending] == ["Brand"]
 
 
+@pytest.mark.integration
 def test_scoped_report_merge_rebuilds_on_a_new_snapshot(tmp_path: Path) -> None:
     """Blocks from two snapshots are never merged."""
     snapshot_id = _repository(tmp_path, [("Keep", "Behalten")], [("Keep", "Behalten")])
@@ -302,6 +313,7 @@ def test_scoped_report_merge_rebuilds_on_a_new_snapshot(tmp_path: Path) -> None:
     assert "fr" not in merged["languages"]
 
 
+@pytest.mark.integration
 def test_scoped_apply_leaves_other_ledgers_untouched(tmp_path: Path) -> None:
     """Only the audited language's ledger file is rewritten."""
     snapshot_id = _multilingual_repository(

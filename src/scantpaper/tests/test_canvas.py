@@ -177,6 +177,7 @@ def get_bboxes_and_indices(
     return bboxes, [x[0] for x in words]
 
 
+@pytest.mark.integration
 def test_canvas_offset_setter_no_change() -> None:
     """Test offset setter when values don't change."""
     canvas_obj = Canvas()
@@ -211,6 +212,7 @@ def test_hsv2rgb_coverage() -> None:
     check_sector(300, 1, 0, 1)  # i=5 (magenta)
 
 
+@pytest.mark.integration
 def test_canvas_basics(rose_pnm: str) -> None:
     """Basic tests."""
     with tempfile.TemporaryDirectory() as dirname:
@@ -272,6 +274,7 @@ def test_canvas_basics(rose_pnm: str) -> None:
         assert canvas.get_last_bbox().text == "quick", "get_last_bbox after deletion"
 
 
+@pytest.mark.integration
 def test_canvas_basics2(rose_pnm: str) -> None:
     """Basic tests."""
     with tempfile.TemporaryDirectory() as dirname:
@@ -444,6 +447,7 @@ def test_canvas_basics2(rose_pnm: str) -> None:
         assert canvas.hocr() == expected, "updated hocr with HTML-escape characters"
 
 
+@pytest.mark.integration
 def test_canvas_clear_text(mocker: pytest.MockerFixture) -> None:
     """Test clearing text from canvas."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
@@ -459,6 +463,7 @@ def test_canvas_clear_text(mocker: pytest.MockerFixture) -> None:
     assert mock_queue_draw.called
 
 
+@pytest.mark.integration
 def test_hocr(rose_pnm: str) -> None:
     """Tests hocr export."""
     with tempfile.TemporaryDirectory() as dirname:
@@ -565,6 +570,7 @@ def test_hocr(rose_pnm: str) -> None:
         assert canvas.get_last_bbox() is None
 
 
+@pytest.mark.integration
 def test_bbox_text_placement(rose_pnm: str) -> None:
     """Test that hOCR text is placed correctly within its bounding box."""
     with tempfile.TemporaryDirectory() as dirname:
@@ -607,6 +613,7 @@ def test_bbox_text_placement(rose_pnm: str) -> None:
         assert bbox.text == "fox"
 
 
+@pytest.mark.integration
 def test_initialisation(mocker: pytest.MockerFixture) -> None:
     """Test initialisation."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
@@ -618,6 +625,7 @@ def test_initialisation(mocker: pytest.MockerFixture) -> None:
     assert canvas.min_confidence == 50, "min-confidence"
 
 
+@pytest.mark.integration
 def test_canvas_tool_mode_defaults_and_updates(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -630,6 +638,7 @@ def test_canvas_tool_mode_defaults_and_updates(
     assert canvas.tool_mode == DRAGGER_TOOL
 
 
+@pytest.mark.integration
 def test_drag_text_layer(mocker: pytest.MockerFixture) -> None:
     """Test dragging a text layer."""
     mock_display = mocker.patch("gi.repository.Gdk.Display.get_default")
@@ -666,6 +675,7 @@ def test_drag_text_layer(mocker: pytest.MockerFixture) -> None:
     assert canvas.get_offset().x == -10, "canvas has moved"
 
 
+@pytest.mark.integration
 def test_canvas_drag_cursor(mocker: pytest.MockerFixture) -> None:
     """Test that the cursor changes when dragging the canvas."""
     mock_display = mocker.patch("gi.repository.Gdk.Display.get_default")
@@ -720,6 +730,7 @@ def _routing_canvas(mocker: pytest.MockerFixture) -> Canvas:
         (SELECTORDRAGGER_TOOL, Gdk.BUTTON_SECONDARY, False, False),
     ],
 )
+@pytest.mark.integration
 def test_canvas_button_routing_follows_tool(
     mocker: pytest.MockerFixture,
     mode: str,
@@ -746,6 +757,7 @@ def test_canvas_button_routing_follows_tool(
     assert received == ([(10, 10, 10, 10)] if selects else [])
 
 
+@pytest.mark.integration
 def test_canvas_gesture_is_committed_at_press(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -783,6 +795,7 @@ def test_canvas_gesture_is_committed_at_press(
     assert received == [(10, 10, 10, 10)]
 
 
+@pytest.mark.integration
 def test_canvas_cursor_follows_tool(mocker: pytest.MockerFixture) -> None:
     """The cursor shows the active tool and clears off the page."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
@@ -831,6 +844,7 @@ def test_canvas_cursor_follows_tool(mocker: pytest.MockerFixture) -> None:
     set_cursor.assert_called_once_with(None)
 
 
+@pytest.mark.integration
 def test_canvas_hocr_empty(mocker: pytest.MockerFixture) -> None:
     """Test Canvas.hocr when empty."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
@@ -838,6 +852,7 @@ def test_canvas_hocr_empty(mocker: pytest.MockerFixture) -> None:
     assert canvas.hocr() == ""
 
 
+@pytest.mark.integration
 def test_canvas_hocr_header_uses_resolved_version(rose_pnm: str) -> None:
     """Canvas hOCR export reports the resolved version, not the Perl placeholder."""
     with tempfile.TemporaryDirectory() as dirname:
@@ -877,6 +892,7 @@ def test_canvas_hocr_header_uses_resolved_version(rose_pnm: str) -> None:
         assert "$Gscan2pdf::Canvas::VERSION" not in hocr
 
 
+@pytest.mark.integration
 def test_canvas_set_offset_clamping() -> None:
     """Test set_offset clamping logic."""
     canvas_obj = Canvas()
@@ -919,6 +935,7 @@ def test_canvas_set_offset_clamping() -> None:
     assert canvas_obj.offset.y == -100
 
 
+@pytest.mark.integration
 def test_canvas_scroll() -> None:
     """Test scroll event zooming."""
     canvas_obj = Canvas()
@@ -951,6 +968,7 @@ def test_canvas_scroll() -> None:
     assert canvas_obj.zoom == 1.0
 
 
+@pytest.mark.integration
 def test_canvas_get_bbox_at() -> None:
     """Test get_bbox_at."""
     canvas_obj = Canvas()
@@ -1028,6 +1046,7 @@ def test_list_iter_edge_cases() -> None:
         mock_logger.warning.assert_called()
 
 
+@pytest.mark.integration
 def test_bbox_methods_via_canvas() -> None:
     """Test Bbox methods by creating them on canvas."""
     # This avoids segfaults by letting Canvas manage hierarchy
@@ -1088,6 +1107,7 @@ def test_bbox_methods_via_canvas() -> None:
     assert child2.get_position_index() == 1
 
 
+@pytest.mark.integration
 def test_canvas_indices() -> None:
     """Test Canvas indices switching and manipulation."""
     canvas_obj = Canvas()
@@ -1138,6 +1158,7 @@ def test_canvas_indices() -> None:
         mock_confidence.set_index_by_bbox.assert_called_with(bbox, 90)
 
 
+@pytest.mark.integration
 def test_bbox_stack_index() -> None:
     """Test get_stack_index_by_position logic."""
     canvas_obj = Canvas()
@@ -1176,6 +1197,7 @@ def test_bbox_stack_index() -> None:
     assert idx == 1
 
 
+@pytest.mark.integration
 def test_add_box_callbacks() -> None:
     """Test add_box with callbacks and transformation."""
     canvas_obj = Canvas()
@@ -1209,6 +1231,7 @@ def test_add_box_callbacks() -> None:
     mock_edit.assert_called_once()
 
 
+@pytest.mark.integration
 def test_bbox_init_zero_width_text() -> None:
     """Test Bbox init with zero width text."""
     canvas_obj = Canvas()
@@ -1232,6 +1255,7 @@ def test_bbox_init_zero_width_text() -> None:
         assert bbox.text == "zerowidth"
 
 
+@pytest.mark.integration
 def test_tree_iter_navigation() -> None:
     """Test TreeIter navigation methods."""
     canvas_obj = Canvas()
@@ -1290,6 +1314,7 @@ def test_tree_iter_navigation() -> None:
         ti.next_word()
 
 
+@pytest.mark.integration
 def test_bbox_to_hocr_types() -> None:
     """Test Bbox.to_hocr with different types."""
     canvas_obj = Canvas()
@@ -1324,6 +1349,7 @@ def test_bbox_to_hocr_types() -> None:
     assert "<p" in hocr
 
 
+@pytest.mark.integration
 def test_canvas_event_handlers(mocker: pytest.MockerFixture) -> None:
     """Test Canvas event handlers for coverage."""
     mock_display = MagicMock(spec=Gdk.Display)
@@ -1351,6 +1377,7 @@ def test_canvas_event_handlers(mocker: pytest.MockerFixture) -> None:
     assert not canvas_obj.dragging
 
 
+@pytest.mark.integration
 def test_canvas_click_gesture_listens_to_any_button() -> None:
     """The canvas click gesture must receive non-primary buttons.
 
@@ -1373,6 +1400,7 @@ def test_canvas_click_gesture_listens_to_any_button() -> None:
     )
 
 
+@pytest.mark.integration
 def test_bbox_update_box_empty_text_does_not_delete() -> None:
     """Bbox.update_box is a data setter: it never deletes, whatever the text.
 
@@ -1431,6 +1459,7 @@ def test_list_iter_more() -> None:
     assert li.list[li.index][0] == bbox2
 
 
+@pytest.mark.integration
 def test_tree_iter_exceptions() -> None:
     """Test TreeIter exceptions."""
     # Init with non-Bbox
@@ -1461,6 +1490,7 @@ def test_tree_iter_exceptions() -> None:
         ti.previous_word()
 
 
+@pytest.mark.integration
 def test_bbox_update_box_full() -> None:
     """Test Bbox.update_box with more branches."""
     canvas_obj = Canvas()
@@ -1507,6 +1537,7 @@ def test_bbox_update_box_full() -> None:
     assert word2.get_centroid()[0] < word.get_centroid()[0]
 
 
+@pytest.mark.integration
 def test_canvas_set_text_full(rose_pnm: str) -> None:
     """Test Canvas.set_text with real-ish page."""
     with tempfile.TemporaryDirectory() as dirname:
@@ -1540,6 +1571,7 @@ def test_canvas_set_text_full(rose_pnm: str) -> None:
         assert canvas_obj.get_pixbuf_size() == {"width": 100, "height": 100}
 
 
+@pytest.mark.integration
 def test_canvas_set_offset_pixbuf_none() -> None:
     """Test Canvas.set_offset when pixbuf_size is None."""
     canvas_obj = Canvas()
@@ -1549,6 +1581,7 @@ def test_canvas_set_offset_pixbuf_none() -> None:
     assert canvas_obj.get_offset().x == 0
 
 
+@pytest.mark.integration
 def test_canvas_get_max_min_color_hsv() -> None:
     """Test color HSV getters."""
     canvas_obj = Canvas()
@@ -1558,6 +1591,7 @@ def test_canvas_get_max_min_color_hsv() -> None:
     assert "h" in hsv
 
 
+@pytest.mark.integration
 def test_set_text_empty_list() -> None:
     """Test set_text with an empty list clears the canvas."""
     canvas = Canvas()
@@ -1568,6 +1602,7 @@ def test_set_text_empty_list() -> None:
     callback.assert_called_once()
 
 
+@pytest.mark.integration
 def test_set_text_empty_generator() -> None:
     """Test set_text with an empty generator clears the canvas."""
     canvas = Canvas()
@@ -1584,6 +1619,7 @@ def test_set_text_empty_generator() -> None:
     )
 
 
+@pytest.mark.integration
 def test_set_text_empty_list_with_none_callback() -> None:
     """Test set_text with an empty list and finished_callback=None."""
     canvas = Canvas()
@@ -1593,6 +1629,7 @@ def test_set_text_empty_list_with_none_callback() -> None:
     canvas.clear_text.assert_called_once()
 
 
+@pytest.mark.integration
 def test_bbox_button_press_callback() -> None:
     """Test Bbox button_press_callback."""
     canvas_obj = Canvas()
@@ -1617,6 +1654,7 @@ def test_bbox_button_press_callback() -> None:
     mock_edit.assert_called_once()
 
 
+@pytest.mark.integration
 def test_bbox_walk_children() -> None:
     """Test Bbox.walk_children."""
     canvas_obj = Canvas()
@@ -1648,6 +1686,7 @@ def test_bbox_walk_children() -> None:
     assert word in visited
 
 
+@pytest.mark.integration
 def test_canvas_get_bbox_at_more() -> None:
     """Test Canvas.get_bbox_at."""
     canvas_obj = Canvas()
@@ -1678,6 +1717,7 @@ def test_canvas_get_bbox_at_more() -> None:
     assert res == line
 
 
+@pytest.mark.integration
 def test_bbox_to_hocr_more() -> None:
     """Test Bbox.to_hocr with extended properties."""
     canvas_obj = Canvas()
@@ -1701,6 +1741,7 @@ def test_bbox_to_hocr_more() -> None:
     assert "textangle 90" in hocr
 
 
+@pytest.mark.integration
 def test_add_box_textangle_serializes_and_round_trips() -> None:
     """A box added with a textangle is drawn/serialised and round-trips."""
     canvas_obj = Canvas()
@@ -1730,6 +1771,7 @@ def test_add_box_textangle_serializes_and_round_trips() -> None:
     assert angles == [90]
 
 
+@pytest.mark.integration
 def test_add_box_default_textangle_is_zero() -> None:
     """A box added without a textangle defaults to 0."""
     canvas_obj = Canvas()
@@ -1749,6 +1791,7 @@ def test_add_box_default_textangle_is_zero() -> None:
     assert word.textangle == 0
 
 
+@pytest.mark.integration
 def test_add_box_inherits_textangle_at_every_depth() -> None:
     """A new box inherits the accumulated textangle of its whole ancestor chain."""
     canvas_obj = Canvas()
@@ -1789,6 +1832,7 @@ def test_add_box_inherits_textangle_at_every_depth() -> None:
     assert word.transformation[0] == 90
 
 
+@pytest.mark.integration
 def test_add_box_unrotated_tree_has_no_inherited_angle() -> None:
     """With no ancestor rotation the inherited textangle stays zero."""
     canvas_obj = Canvas()
@@ -1814,6 +1858,7 @@ def test_add_box_unrotated_tree_has_no_inherited_angle() -> None:
     assert word.transformation[0] == 0
 
 
+@pytest.mark.integration
 def test_bbox_stack_index_coverage() -> None:
     """Test get_stack_index_by_position coverage and robust binary search."""
     canvas_obj = Canvas()
@@ -1859,6 +1904,7 @@ def test_bbox_stack_index_coverage() -> None:
     assert idx == 0
 
 
+@pytest.mark.integration
 def test_tree_iter_next_word_stop_iteration() -> None:
     """Test TreeIter.next_word() state restoration on StopIteration."""
     canvas_obj = Canvas()
@@ -1895,6 +1941,7 @@ def test_tree_iter_next_word_stop_iteration() -> None:
     assert ti._bbox == old_bbox
 
 
+@pytest.mark.integration
 def test_tree_iter_previous_word_same_node() -> None:
     """Test TreeIter.previous_word() when previous_bbox returns the same node."""
     canvas_obj = Canvas()
@@ -1945,6 +1992,7 @@ def test_list_iter_insert_before_position_warnings(
     )
 
 
+@pytest.mark.integration
 def test_bbox_get_position_index_more() -> None:
     """Test Bbox.get_position_index() coverage."""
     canvas_obj = Canvas()
@@ -2014,6 +2062,7 @@ def test_bbox_get_position_index_more() -> None:
         w2.get_position_index()
 
 
+@pytest.mark.integration
 def test_canvas_color_setters() -> None:
     """Test max_color and min_color setters update HSV properties."""
     canvas = Canvas()
@@ -2049,6 +2098,7 @@ def test_color_functions_coverage() -> None:
     assert res["h"] < 360.0
 
 
+@pytest.mark.integration
 def test_canvas_index_none() -> None:
     """Test set_index_by_bbox and set_other_index with a None bbox."""
     canvas = Canvas()
@@ -2065,6 +2115,7 @@ def test_canvas_index_none() -> None:
     assert canvas._current_index == "position"
 
 
+@pytest.mark.integration
 def test_canvas_add_box_with_transformation() -> None:
     """Test add_box with explicit transformation."""
     canvas = Canvas()
@@ -2091,6 +2142,7 @@ def test_canvas_add_box_with_transformation() -> None:
     assert bbox.transformation == trans
 
 
+@pytest.mark.integration
 def test_bbox_get_child_ordinal_not_found() -> None:
     """Test Bbox.get_child_ordinal() returns NOT_FOUND."""
     canvas = Canvas()
@@ -2135,6 +2187,7 @@ def test_list_iter_set_index_by_bbox_not_found() -> None:
     assert li.index == EMPTY_LIST
 
 
+@pytest.mark.integration
 def test_tree_iter_first_last_word() -> None:
     """Test TreeIter.first_word() and last_word() branches."""
     canvas = Canvas()
@@ -2241,6 +2294,7 @@ def create_test_page_with_words(num_words: int, words_per_line: int = 10) -> str
 
 
 @pytest.mark.slow
+@pytest.mark.integration
 def test_canvas_no_stack_overflow(rose_pnm: str) -> None:
     """Test that large pages don't cause stack overflow.
 
@@ -2274,6 +2328,7 @@ def test_canvas_no_stack_overflow(rose_pnm: str) -> None:
         assert len(canvas.confidence_index.list) == num_words
 
 
+@pytest.mark.integration
 def test_canvas_motion_no_dragging() -> None:
     """Moving the pointer while not dragging leaves the offset alone."""
     canvas = Canvas()
@@ -2283,6 +2338,7 @@ def test_canvas_motion_no_dragging() -> None:
     canvas.set_offset.assert_not_called()
 
 
+@pytest.mark.integration
 def test_bbox_connect_new_signal(mocker: pytest.MockerFixture) -> None:
     """Test Bbox.connect with a new signal name."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
@@ -2299,6 +2355,7 @@ def test_bbox_connect_new_signal(mocker: pytest.MockerFixture) -> None:
     assert "custom-signal" in page._callbacks
 
 
+@pytest.mark.integration
 def test_bbox_emit_callback(mocker: pytest.MockerFixture) -> None:
     """Test Bbox.emit invokes callback."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
@@ -2317,6 +2374,7 @@ def test_bbox_emit_callback(mocker: pytest.MockerFixture) -> None:
     callback.assert_called_once_with("arg1")
 
 
+@pytest.mark.integration
 def test_delete_box_both_position_index_stop(mocker: pytest.MockerFixture) -> None:
     """Test delete_box when position_index raises StopIteration on both next/previous."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
@@ -2341,6 +2399,7 @@ def test_delete_box_both_position_index_stop(mocker: pytest.MockerFixture) -> No
     word.delete_box()
 
 
+@pytest.mark.integration
 def test_draw_scene_pixbuf_none(mocker: pytest.MockerFixture) -> None:
     """Test _draw_scene returns early when pixbuf_size is None."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
@@ -2351,6 +2410,7 @@ def test_draw_scene_pixbuf_none(mocker: pytest.MockerFixture) -> None:
     canvas._draw_scene(ctx)
 
 
+@pytest.mark.integration
 def test_draw_bbox_full(mocker: pytest.MockerFixture) -> None:
     """Test _draw_bbox and _draw_tree covering multiple branches."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
@@ -2423,6 +2483,7 @@ def test_draw_bbox_full(mocker: pytest.MockerFixture) -> None:
     canvas._draw_tree(ctx, None)
 
 
+@pytest.mark.integration
 def test_hit_test_reference_error(mocker: pytest.MockerFixture) -> None:
     """Test _hit_test raises ReferenceError when pixbuf or root is None."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
@@ -2435,6 +2496,7 @@ def test_hit_test_reference_error(mocker: pytest.MockerFixture) -> None:
         canvas._hit_test(10, 10)
 
 
+@pytest.mark.integration
 def test_set_zoom_with_center_clamp(mocker: pytest.MockerFixture) -> None:
     """Test _set_zoom_with_center clamps to MAX_ZOOM."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
@@ -2449,6 +2511,7 @@ def test_set_zoom_with_center_clamp(mocker: pytest.MockerFixture) -> None:
     assert canvas.zoom == MAX_ZOOM
 
 
+@pytest.mark.integration
 def test_draw_bbox_none_confidence(mocker: pytest.MockerFixture) -> None:
     """Test _draw_bbox handles bbox with confidence=None (TypeError regression)."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
@@ -2479,6 +2542,7 @@ def test_draw_bbox_none_confidence(mocker: pytest.MockerFixture) -> None:
     canvas._draw_scene(ctx)
 
 
+@pytest.mark.integration
 def test_hit_test_with_valid_state(mocker: pytest.MockerFixture) -> None:
     """Test _hit_test with valid pixbuf_size and root_item."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
@@ -2508,6 +2572,7 @@ def test_hit_test_with_valid_state(mocker: pytest.MockerFixture) -> None:
     assert result is not None
 
 
+@pytest.mark.integration
 def test_hit_test_nonzero_offset(mocker: pytest.MockerFixture) -> None:
     """Test _hit_test with non-zero offset matches forward transform."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
@@ -2556,6 +2621,7 @@ def test_hit_test_nonzero_offset(mocker: pytest.MockerFixture) -> None:
         (0.5, 1.0, (10, 20, 30, 40), (60, 40)),
     ],
 )
+@pytest.mark.integration
 def test_hit_test_maps_widget_click_through_display_transform(
     mocker: pytest.MockerFixture,
     ratio: float,
@@ -2627,6 +2693,7 @@ def test_bbox_connect_duplicate_signal() -> None:
     assert len(bbox._callbacks["sig"]) == 2
 
 
+@pytest.mark.integration
 def test_bbox_get_position_index_non_bbox_parent(mocker: pytest.MockerFixture) -> None:
     """Test get_position_index traverses non-Bbox parents."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
@@ -2662,6 +2729,7 @@ def test_bbox_get_position_index_non_bbox_parent(mocker: pytest.MockerFixture) -
     assert idx == 0
 
 
+@pytest.mark.integration
 def test_bbox_walk_children_none_callback(mocker: pytest.MockerFixture) -> None:
     """Test walk_children with None callback."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
@@ -2683,6 +2751,7 @@ def test_bbox_walk_children_none_callback(mocker: pytest.MockerFixture) -> None:
     page.walk_children(None)
 
 
+@pytest.mark.integration
 def test_bbox_update_box_no_canvas(mocker: pytest.MockerFixture) -> None:
     """Test update_box when canvas is None (covers 302->305, 327->exit)."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
@@ -2706,6 +2775,7 @@ def test_bbox_update_box_no_canvas(mocker: pytest.MockerFixture) -> None:
     assert word.text == "new"
 
 
+@pytest.mark.integration
 def test_bbox_update_box_page_type_skips_bbox(mocker: pytest.MockerFixture) -> None:
     """Test update_box with type 'page' skips bbox update (covers 307->310)."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
@@ -2730,6 +2800,7 @@ def test_bbox_update_box_page_type_skips_bbox(mocker: pytest.MockerFixture) -> N
     assert page.bbox.x == 0
 
 
+@pytest.mark.integration
 def test_bbox_update_box_indices_out_of_range(mocker: pytest.MockerFixture) -> None:
     """Test update_box when indices are out of parent_children bounds."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
@@ -2762,6 +2833,7 @@ def test_bbox_delete_box_no_canvas() -> None:
     bbox.delete_box()
 
 
+@pytest.mark.integration
 def test_bbox_delete_box_parent_none_or_not_found(mocker: pytest.MockerFixture) -> None:
     """Test delete_box with parent None or self not found in children."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
@@ -2784,6 +2856,7 @@ def test_bbox_delete_box_parent_none_or_not_found(mocker: pytest.MockerFixture) 
     word.delete_box()
 
 
+@pytest.mark.integration
 def test_bbox_delete_box_self_not_in_children(mocker: pytest.MockerFixture) -> None:
     """Test delete_box when self is not found in parent_children."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
@@ -2826,6 +2899,7 @@ def test_bbox_to_hocr_falsy_bbox_or_type() -> None:
     assert bbox_no_type.to_hocr() == ""
 
 
+@pytest.mark.integration
 def test_get_color_for_confidence_lookup_exists(mocker: pytest.MockerFixture) -> None:
     """Test get_color_for_confidence when lookup table already built."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
@@ -2835,6 +2909,7 @@ def test_get_color_for_confidence_lookup_exists(mocker: pytest.MockerFixture) ->
     assert result == "#ff0000"
 
 
+@pytest.mark.integration
 def test_canvas_set_text_finished_with_rebuild_edge(
     mocker: pytest.MockerFixture, rose_pnm: str
 ) -> None:
@@ -2885,6 +2960,7 @@ def test_canvas_set_text_finished_with_rebuild_edge(
         callback_mock.assert_called_once()
 
 
+@pytest.mark.integration
 def test_canvas_draw_func(mocker: pytest.MockerFixture) -> None:
     """Test the GTK4 draw function handler."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
@@ -2899,6 +2975,7 @@ def test_canvas_draw_func(mocker: pytest.MockerFixture) -> None:
     canvas._draw_func(canvas, ctx, 1, 1)
 
 
+@pytest.mark.integration
 def test_draw_bbox_more_branches(mocker: pytest.MockerFixture) -> None:
     """Test _draw_bbox with a per-frame layout, no layout, zero ink, no rotation."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
@@ -2967,6 +3044,7 @@ def test_draw_bbox_more_branches(mocker: pytest.MockerFixture) -> None:
     canvas._draw_tree(ctx, None)
 
 
+@pytest.mark.integration
 def test_find_bbox_at_edge_cases(mocker: pytest.MockerFixture) -> None:
     """Test _find_bbox_at with item=None and child with bbox=None."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
@@ -2981,6 +3059,7 @@ def test_find_bbox_at_edge_cases(mocker: pytest.MockerFixture) -> None:
     assert result is None
 
 
+@pytest.mark.integration
 def test_boxed_text_no_callback(mocker: pytest.MockerFixture) -> None:
     """Test _boxed_text when finished_callback is falsy."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
@@ -3007,6 +3086,7 @@ def test_boxed_text_no_callback(mocker: pytest.MockerFixture) -> None:
     assert result == GLib.SOURCE_REMOVE
 
 
+@pytest.mark.integration
 def test_button_pressed_released_more(mocker: pytest.MockerFixture) -> None:
     """Test _button_pressed and _button_released edge cases."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
@@ -3039,6 +3119,7 @@ def test_button_pressed_released_more(mocker: pytest.MockerFixture) -> None:
     canvas._button_pressed(_gesture(1), 1, 50, 50)
 
 
+@pytest.mark.integration
 def test_canvas_draw_selection_rectangle(mocker: pytest.MockerFixture) -> None:
     """Dragging on empty space emits a selection-drawn rectangle in image coords."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
@@ -3069,6 +3150,7 @@ def test_canvas_draw_selection_rectangle(mocker: pytest.MockerFixture) -> None:
     assert received == [(10, 10, 30, 20)]
 
 
+@pytest.mark.integration
 def test_drag_in_container_whitespace_emits_selection(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -3090,6 +3172,7 @@ def test_drag_in_container_whitespace_emits_selection(
     assert received == [(400, 50, 50, 30)]
 
 
+@pytest.mark.integration
 def test_canvas_click_on_bbox_does_not_draw_selection(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -3127,6 +3210,7 @@ def test_canvas_click_on_bbox_does_not_draw_selection(
     assert not canvas._drawing
 
 
+@pytest.mark.integration
 def test_pan_tool_press_on_word_does_not_focus(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -3161,6 +3245,7 @@ def test_pan_tool_press_on_word_does_not_focus(
     assert canvas._drawing is False
 
 
+@pytest.mark.integration
 def test_container_press_does_not_focus_or_crash_in_confidence_order(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -3178,6 +3263,7 @@ def test_container_press_does_not_focus_or_crash_in_confidence_order(
     assert canvas._drawing
 
 
+@pytest.mark.integration
 def test_plain_click_in_container_whitespace_is_inert(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -3199,6 +3285,7 @@ def test_plain_click_in_container_whitespace_is_inert(
     assert not canvas._drawing
 
 
+@pytest.mark.integration
 def test_canvas_click_without_pixbuf_does_not_draw(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -3210,6 +3297,7 @@ def test_canvas_click_without_pixbuf_does_not_draw(
     assert not canvas._drawing
 
 
+@pytest.mark.integration
 def test_set_page_extent_allows_drag_without_layer(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -3244,6 +3332,7 @@ def test_set_page_extent_allows_drag_without_layer(
     assert received == [(10, 10, 30, 20)]
 
 
+@pytest.mark.integration
 def test_hocr_with_extent_and_empty_root_returns_empty(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -3254,6 +3343,7 @@ def test_hocr_with_extent_and_empty_root_returns_empty(
     assert canvas.hocr() == ""
 
 
+@pytest.mark.integration
 def test_canvas_selection_property_redraws(mocker: pytest.MockerFixture) -> None:
     """Setting the canvas selection stores it and schedules a redraw."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
@@ -3267,6 +3357,7 @@ def test_canvas_selection_property_redraws(mocker: pytest.MockerFixture) -> None
     qd.assert_called()
 
 
+@pytest.mark.integration
 def test_canvas_resolution_ratio_property_redraws(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -3288,6 +3379,7 @@ def test_canvas_resolution_ratio_property_redraws(
     qd.assert_not_called()
 
 
+@pytest.mark.integration
 def test_canvas_draw_scene_skips_degenerate_selection(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -3361,6 +3453,7 @@ def _canvas_selection_bounds(canvas: Canvas) -> tuple[int, int, int, int]:
 
 
 @pytest.mark.usefixtures("_selection_css")
+@pytest.mark.integration
 def test_canvas_selection_paints_with_rule() -> None:
     """The shipped .rubberband rule paints the canvas selection visibly."""
     plain = _render_canvas_scene(_rubberband_canvas(selection=False))
@@ -3386,6 +3479,7 @@ def _canvas_selection_center_pixel() -> tuple[int, int, int]:
 
 
 @pytest.mark.usefixtures("_selection_css")
+@pytest.mark.integration
 def test_canvas_selection_is_themeable() -> None:
     """A user .rubberband rule at higher priority overrides the default."""
     default_pixel = _canvas_selection_center_pixel()
@@ -3411,6 +3505,7 @@ def test_canvas_selection_is_themeable() -> None:
     )
 
 
+@pytest.mark.integration
 def test_canvas_draw_scene_renders_selection(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -3434,6 +3529,7 @@ def test_canvas_draw_scene_renders_selection(
         (2.0, 0, 0),
     ],
 )
+@pytest.mark.integration
 def test_canvas_selection_aligns_with_scene(
     mocker: pytest.MockerFixture, zoom: float, offset_x: float, offset_y: int
 ) -> None:
@@ -3475,6 +3571,7 @@ def test_canvas_selection_aligns_with_scene(
         (1.0, 2.0, (5.0, 10.0, 15.0, 20.0)),
     ],
 )
+@pytest.mark.integration
 def test_canvas_selection_matches_imageview_ratio_and_factor(
     mocker: pytest.MockerFixture,
     ratio: float,
@@ -3505,6 +3602,7 @@ def test_canvas_selection_matches_imageview_ratio_and_factor(
     assert calls == [expected]
 
 
+@pytest.mark.integration
 def test_canvas_widget_to_image_rect_is_inverse_transform(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -3521,6 +3619,7 @@ def test_canvas_widget_to_image_rect_is_inverse_transform(
     assert (rect.x, rect.y, rect.width, rect.height) == (10, 10, 60, 20)
 
 
+@pytest.mark.integration
 def test_canvas_draw_scene_renders_in_progress_drag(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -3548,6 +3647,7 @@ def test_list_iter_get_previous_bbox_at_zero() -> None:
     assert li.index == 0
 
 
+@pytest.mark.integration
 def test_tree_iter_non_bbox_children(mocker: pytest.MockerFixture) -> None:
     """Test TreeIter with non-Bbox children and siblings."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
@@ -3685,6 +3785,7 @@ def words_of(canvas: Canvas) -> list[str]:
     return list(walk(canvas.get_root_item()))
 
 
+@pytest.mark.integration
 def test_delete_word_absent_from_hocr_and_tree() -> None:
     """A deleted word leaves the scene graph and the serialised hOCR."""
     canvas = canvas_from_hocr(THREE_WORD_LINE_HOCR)
@@ -3703,6 +3804,7 @@ def test_delete_word_absent_from_hocr_and_tree() -> None:
     assert "CHARLIE" in hocr
 
 
+@pytest.mark.integration
 def test_delete_word_from_annotation_layer_absent_from_hocr() -> None:
     """A deleted annotation note leaves the tree and the serialised hOCR."""
     canvas = canvas_from_hocr("", ANNOTATION_LAYER_JSON)
@@ -3725,6 +3827,7 @@ def word_by_text(canvas: Canvas, text: str) -> Bbox:
     return {word.text: word for word in canvas._words_in_reading_order()}[text]
 
 
+@pytest.mark.integration
 def test_delete_last_word_of_line_leaves_no_empty_line() -> None:
     """Deleting the only word of a line removes the line itself."""
     canvas = canvas_from_hocr(TWO_LINE_HOCR)
@@ -3746,6 +3849,7 @@ def test_delete_last_word_of_line_leaves_no_empty_line() -> None:
     assert "BRAVO" in hocr
 
 
+@pytest.mark.integration
 def test_delete_every_word_keeps_page_geometry_only() -> None:
     """Emptying a page leaves the page box and no empty container elements."""
     canvas = canvas_from_hocr(TWO_LINE_HOCR)
@@ -3762,6 +3866,7 @@ def test_delete_every_word_keeps_page_geometry_only() -> None:
     assert "bbox 0 0 500 200" in hocr
 
 
+@pytest.mark.integration
 def test_changed_text_is_redrawn_on_next_frame(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -3799,6 +3904,7 @@ def test_changed_text_is_redrawn_on_next_frame(
     assert not hasattr(bbox, "pango_layout")
 
 
+@pytest.mark.integration
 def test_one_layout_is_reused_per_box_per_frame(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -3821,6 +3927,7 @@ def test_one_layout_is_reused_per_box_per_frame(
     assert first is second
 
 
+@pytest.mark.integration
 def test_forward_navigation_visits_only_survivors_in_position_order() -> None:
     """Position order skips deleted words and keeps reading order."""
     for order in ("confidence", "position"):
@@ -3846,6 +3953,7 @@ def test_forward_navigation_visits_only_survivors_in_position_order() -> None:
         )
 
 
+@pytest.mark.integration
 def test_hocr_round_trip_preserves_words() -> None:
     """Serialising and reparsing the canvas preserves every word."""
     canvas = canvas_from_hocr(TWO_LINE_HOCR)
@@ -3858,6 +3966,7 @@ def test_hocr_round_trip_preserves_words() -> None:
     assert reparsed == expected
 
 
+@pytest.mark.integration
 def test_correction_moves_word_in_confidence_order() -> None:
     """A corrected word leaves its low-confidence rank for the high end."""
     canvas = canvas_from_hocr(THREE_WORD_LINE_HOCR)
@@ -3876,6 +3985,7 @@ def test_correction_moves_word_in_confidence_order() -> None:
     assert lowest not in [entry[0] for entry in canvas.confidence_index.list[:2]]
 
 
+@pytest.mark.integration
 def test_deleting_last_word_reports_no_current_bbox() -> None:
     """Deleting the final word leaves navigation with nothing current."""
     canvas = canvas_from_hocr(THREE_WORD_LINE_HOCR)
@@ -3890,6 +4000,7 @@ def test_deleting_last_word_reports_no_current_bbox() -> None:
     assert canvas.get_current_bbox() is None
 
 
+@pytest.mark.integration
 def test_deleting_does_not_warn_about_index_state(
     caplog: pytest.LogCaptureFixture,
 ) -> None:
@@ -3906,6 +4017,7 @@ def test_deleting_does_not_warn_about_index_state(
     assert "not in the index" not in caplog.text
 
 
+@pytest.mark.integration
 def test_moving_a_word_reorders_it_among_its_siblings() -> None:
     """A correction that moves a word right reorders it in the tree and hOCR."""
     canvas = canvas_from_hocr(THREE_WORD_LINE_HOCR)
@@ -3921,6 +4033,7 @@ def test_moving_a_word_reorders_it_among_its_siblings() -> None:
     assert hocr.index("BRAVO") < hocr.index("CHARLIE") < hocr.index("ALPHA")
 
 
+@pytest.mark.integration
 def test_unchanged_text_reuses_its_layout_across_frames() -> None:
     """Redrawing an unchanged page reuses layouts instead of rebuilding them.
 
@@ -3948,6 +4061,7 @@ def test_unchanged_text_reuses_its_layout_across_frames() -> None:
     assert len(created) == 3
 
 
+@pytest.mark.integration
 def test_deleting_a_word_drops_its_cached_layout() -> None:
     """A deleted word does not keep its layout alive."""
     canvas = canvas_from_hocr(THREE_WORD_LINE_HOCR)
@@ -3961,6 +4075,7 @@ def test_deleting_a_word_drops_its_cached_layout() -> None:
     assert not any(key[0].text == "ALPHA" for key in canvas._layout_cache)
 
 
+@pytest.mark.integration
 def test_delete_word_without_indexes_still_detaches(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -4008,6 +4123,7 @@ def test_remove_bbox_of_an_absent_box_warns(
     assert li.list == [[present, 50]]
 
 
+@pytest.mark.integration
 def test_fully_emptied_page_round_trips_to_zero_words() -> None:
     """A page emptied of every word reparses as zero words, not empty lines."""
     canvas = canvas_from_hocr(THREE_WORD_LINE_HOCR)
@@ -4054,6 +4170,7 @@ def test_bbox_to_hocr_with_font_metrics() -> None:
     assert "x_fsize 10" in hocr
 
 
+@pytest.mark.integration
 def test_bbox_text_placement_with_baseline_coverage() -> None:
     """Test baseline alignment path."""
     c = Canvas()
@@ -4086,6 +4203,7 @@ def test_bbox_text_placement_with_baseline_coverage() -> None:
     c._draw_bbox(pg_ctx, w)
 
 
+@pytest.mark.integration
 def test_bbox_text_placement_with_bad_baseline() -> None:
     """Test baseline alignment with bad baseline data falls back to centering."""
     c = Canvas()
@@ -4118,6 +4236,7 @@ def test_bbox_text_placement_with_bad_baseline() -> None:
     c._draw_bbox(pg_ctx, w)
 
 
+@pytest.mark.integration
 def test_bbox_text_placement_with_bad_baseline2() -> None:
     """Test baseline alignment with short baseline list."""
     c = Canvas()
@@ -4150,6 +4269,7 @@ def test_bbox_text_placement_with_bad_baseline2() -> None:
     c._draw_bbox(pg_ctx, w)
 
 
+@pytest.mark.integration
 def test_bbox_text_placement_with_bad_baseline3() -> None:
     """Test baseline alignment with bad baseline types."""
     c = Canvas()
@@ -4182,6 +4302,7 @@ def test_bbox_text_placement_with_bad_baseline3() -> None:
     c._draw_bbox(pg_ctx, w)
 
 
+@pytest.mark.integration
 def test_bbox_text_placement_with_baseline_raises() -> None:
     """Force exception in baseline computation."""
     c = Canvas()
@@ -4230,6 +4351,7 @@ def test_bbox_text_placement_with_baseline_raises() -> None:
         c._layout_for = cast("Any", original)
 
 
+@pytest.mark.integration
 def test_baseline_y_abs_shared_from_line() -> None:
     """Baseline Y is derived from the line and shared across words."""
     c = Canvas()
@@ -4270,6 +4392,7 @@ def test_baseline_y_abs_shared_from_line() -> None:
     assert c._baseline_y_abs(short) == 147
 
 
+@pytest.mark.integration
 def test_baseline_y_abs_own_and_missing() -> None:
     """Baseline Y uses the word's own bbox or None when unavailable."""
     c = Canvas()
@@ -4338,6 +4461,7 @@ def _text_canvas(mocker: pytest.MockerFixture) -> tuple[Canvas, Bbox]:
     return canvas, page
 
 
+@pytest.mark.integration
 def test_draw_bbox_180_scales_by_width(mocker: pytest.MockerFixture) -> None:
     """A 180-degree slice is scaled by the box width, like an upright one."""
     canvas, page = _text_canvas(mocker)
@@ -4361,6 +4485,7 @@ def test_draw_bbox_180_scales_by_width(mocker: pytest.MockerFixture) -> None:
     assert _scale_for(canvas, ctx, flipped) == pytest.approx(200 / 100)
 
 
+@pytest.mark.integration
 def test_draw_bbox_90_scales_by_height(mocker: pytest.MockerFixture) -> None:
     """A 90-degree slice is scaled by the box height."""
     canvas, page = _text_canvas(mocker)
@@ -4376,6 +4501,7 @@ def test_draw_bbox_90_scales_by_height(mocker: pytest.MockerFixture) -> None:
     assert _scale_for(canvas, ctx, rotated) == pytest.approx(40 / 100)
 
 
+@pytest.mark.integration
 def test_draw_bbox_inherited_180_scales_by_width(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -4399,6 +4525,7 @@ def test_draw_bbox_inherited_180_scales_by_width(
     assert _scale_for(canvas, ctx, word) == pytest.approx(200 / 100)
 
 
+@pytest.mark.integration
 def test_measure_text_reports_ink_extents(mocker: pytest.MockerFixture) -> None:
     """measure_text returns the ink size of the text at the layout font."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
@@ -4410,8 +4537,9 @@ def test_measure_text_reports_ink_extents(mocker: pytest.MockerFixture) -> None:
     assert canvas.measure_text("hello there")[0] > width
 
 
+@pytest.mark.integration
 def test_canvas_offset_pushed_while_unmapped_clamps_at_allocation(
-    mainloop_with_timeout: Callable[[], object],
+    wait_until: Callable[..., None],
 ) -> None:
     """An offset pushed while unmapped survives and clamps at allocation.
 
@@ -4429,23 +4557,17 @@ def test_canvas_offset_pushed_while_unmapped_clamps_at_allocation(
     assert (canvas.offset.x, canvas.offset.y) == (357, 0), (
         "push stored unclamped while unmapped"
     )
+    allocation = canvas.get_allocation()
+    assert allocation.width == 0, "no width before allocation"
+    assert allocation.height == 0, "no height before allocation"
 
-    loop = mainloop_with_timeout()
-
-    def poll() -> bool:
-        allocation = canvas.get_allocation()
-        if allocation.width > 0 and allocation.height > 0:
-            return cast("bool", GLib.SOURCE_REMOVE)
-        return cast("bool", GLib.SOURCE_CONTINUE)
-
-    # Poll once before presenting: the canvas is unmapped, so its
-    # allocation is still 0x0 and the wait path is taken deterministically
-    # rather than racing the frame clock's first allocation.
-    assert poll() == GLib.SOURCE_CONTINUE
-    GLib.timeout_add(10, poll)
-    GLib.timeout_add(2000, loop.quit)
     win.present()
-    loop.run()
+    wait_until(
+        lambda: (
+            canvas.get_allocation().width > 0 and canvas.get_allocation().height > 0
+        ),
+        description="canvas allocation",
+    )
     win.destroy()
 
     # Centred by the clamp against the live allocation.
@@ -4454,6 +4576,7 @@ def test_canvas_offset_pushed_while_unmapped_clamps_at_allocation(
     )
 
 
+@pytest.mark.integration
 def test_canvas_deferred_offset_clamp_emits_once_on_allocate() -> None:
     """The allocation-time re-clamp emits once, then stays silent."""
     canvas = Canvas()

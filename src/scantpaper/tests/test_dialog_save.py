@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING, cast
 from unittest.mock import MagicMock
 
 import gi
+import pytest
 from typing_extensions import override
 
 from scantpaper.dialog import Dialog
@@ -18,7 +19,6 @@ from scantpaper.metadata import MetadataSuggestions, PageText
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    import pytest
 
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gdk, GLib, Gtk  # noqa: E402
@@ -63,6 +63,7 @@ def test_filter_table() -> None:
     ]
 
 
+@pytest.mark.integration
 def test_metadata_properties() -> None:
     """Test metadata properties and suggestions."""
     dialog = Save(meta_title="initial title")
@@ -95,6 +96,7 @@ def test_metadata_properties() -> None:
     assert "kw1" in dialog.meta_keywords_suggestions
 
 
+@pytest.mark.integration
 def test_include_time_toggle() -> None:
     """Test include_time property."""
     dialog = Save()
@@ -108,6 +110,7 @@ def test_include_time_toggle() -> None:
     assert dialog.meta_now_widget.get_label() == "Today"
 
 
+@pytest.mark.integration
 def test_meta_datetime_property(mocker: pytest.MockerFixture) -> None:
     """Test meta_datetime property logic."""
     mock_now = dt.datetime(2023, 1, 1, 12, 0, 0, tzinfo=_LOCAL_TZ)
@@ -135,6 +138,7 @@ def test_meta_datetime_property(mocker: pytest.MockerFixture) -> None:
     assert dialog.meta_datetime == test_date
 
 
+@pytest.mark.integration
 def test_date_key_pressed_steps_the_date() -> None:
     """Pressing + or - steps the date by one day."""
     dialog = Save()
@@ -152,6 +156,7 @@ def test_date_key_pressed_steps_the_date() -> None:
     assert entry.get_text() == "2023-01-01"
 
 
+@pytest.mark.integration
 def test_date_key_pressed_ignores_other_keys_and_bad_text() -> None:
     """Only +/- on a complete, valid date steps the date."""
     dialog = Save()
@@ -171,6 +176,7 @@ def test_date_key_pressed_ignores_other_keys_and_bad_text() -> None:
     assert not dialog._date_key_pressed(None, Gdk.KEY_plus, 0, Gdk.ModifierType(0))
 
 
+@pytest.mark.integration
 def test_inserted_text_handler_filtering() -> None:
     """The date entry rejects characters outside the date alphabet."""
     dialog = Save()
@@ -190,6 +196,7 @@ def test_inserted_text_handler_filtering() -> None:
     assert entry.get_text() == ""
 
 
+@pytest.mark.integration
 def test_setting_the_date_entry_emits_no_glib_warning() -> None:
     """Programmatic text changes must not trigger a PyGObject GLib critical.
 
@@ -208,6 +215,7 @@ def test_setting_the_date_entry_emits_no_glib_warning() -> None:
     ]
 
 
+@pytest.mark.integration
 def test_add_image_type(mocker: pytest.MockerFixture) -> None:
     """Test add_image_type and UI setup."""
     # Mock filter_table which is imported into save
@@ -217,6 +225,7 @@ def test_add_image_type(mocker: pytest.MockerFixture) -> None:
     dialog.add_image_type()
 
 
+@pytest.mark.integration
 def test_image_type_changed_callback(mocker: pytest.MockerFixture) -> None:
     """Test image type changed logic."""
     mocker.patch("scantpaper.dialog.save.filter_table", side_effect=lambda x, _y: x)
@@ -244,8 +253,11 @@ def test_image_type_changed_callback(mocker: pytest.MockerFixture) -> None:
     assert dialog.image_type == "ps"
 
 
-def test_pdf_compression_algs_include_jp2() -> None:
+def test_pdf_compression_algs_include_jp2(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
     """JPEG 2000 is always offered as a PDF compression choice."""
+    monkeypatch.setattr("scantpaper.dialog.save.jbig2_available", lambda: False)
     assert "jp2" in [alg[0] for alg in pdf_compression_algs()]
 
 
@@ -282,6 +294,7 @@ def test_pdf_compression_algs_jb2_gated_on_encoder(
     assert "jb2" not in [alg[0] for alg in pdf_compression_algs()]
 
 
+@pytest.mark.integration
 def test_pdf_compression_changed_callback() -> None:
     """Test PDF compression changed callback."""
     dialog = Save()
@@ -305,6 +318,7 @@ def test_pdf_compression_changed_callback() -> None:
     assert mock_hboxq.set_visible.call_args.args == (False,)
 
 
+@pytest.mark.integration
 def test_jpeg_quality_property_is_integer_typed() -> None:
     """The JPEG quality property is integer-typed and spinbutton values coerce to int."""
     dialog = Save()
@@ -314,6 +328,7 @@ def test_jpeg_quality_property_is_integer_typed() -> None:
     assert dialog.jpeg_quality == 82
 
 
+@pytest.mark.integration
 def test_encrypt_clicked_callback(mocker: pytest.MockerFixture) -> None:
     """Test encryption dialog creation and callbacks."""
     dialog = Save()
@@ -372,6 +387,7 @@ def test_encrypt_clicked_callback(mocker: pytest.MockerFixture) -> None:
     mock_dialog.destroy.assert_called()
 
 
+@pytest.mark.integration
 def test_update_config_dict() -> None:
     """Test update_config_dict."""
     dialog = Save()
@@ -387,6 +403,7 @@ def test_update_config_dict() -> None:
     assert "datetime offset" in config
 
 
+@pytest.mark.integration
 def test_update_config_dict_adds_typed_metadata_to_suggestions() -> None:
     """Test that user-typed metadata is added to suggestions."""
     dialog = Save()
@@ -401,6 +418,7 @@ def test_update_config_dict_adds_typed_metadata_to_suggestions() -> None:
     assert "New typed author" in config["author-suggestions"]
 
 
+@pytest.mark.integration
 def test_update_config_dict_drops_empty_saved_suggestions() -> None:
     """A stored empty suggestion is not written back to the config."""
     dialog = Save(meta_author_suggestions=["", "Dejo", ""])
@@ -410,6 +428,7 @@ def test_update_config_dict_drops_empty_saved_suggestions() -> None:
     assert config["author-suggestions"] == ["Dejo"]
 
 
+@pytest.mark.integration
 def test_save_dialog_does_not_preview_loaded_metadata() -> None:
     """A value loaded from the configuration is not inline-completed."""
     dialog = Save(meta_author="Jo", meta_author_suggestions=["John Smith"])
@@ -418,6 +437,7 @@ def test_save_dialog_does_not_preview_loaded_metadata() -> None:
     assert entry._preview_suffix == ""
 
 
+@pytest.mark.integration
 def test_escape_discards_the_metadata_preview_and_keeps_the_dialog() -> None:
     """One Escape removes the preview without closing the save dialog."""
     dialog = Save(meta_author_suggestions=["John Smith"])
@@ -448,6 +468,7 @@ def _date_entry_box(dialog: Save) -> Gtk.Box:
     return dialog._meta_datetime_widget.get_parent()
 
 
+@pytest.mark.integration
 def test_save_dialog_shows_date_entry_when_specify_selected() -> None:
     """Test that date entry box is shown when Specify is toggled on."""
     dialog = Save()
@@ -462,12 +483,14 @@ def test_save_dialog_shows_date_entry_when_specify_selected() -> None:
     assert dialog.select_datetime is False
 
 
+@pytest.mark.integration
 def test_save_dialog_shows_date_entry_when_constructed_with_select_datetime() -> None:
     """Test that date entry box is shown when constructed with select_datetime=True."""
     dialog = Save(select_datetime=True)
     assert _date_entry_box(dialog).get_visible() is True
 
 
+@pytest.mark.integration
 def test_author_suggestions_ranked() -> None:
     """Test author suggestions are ranked with prefix matches first."""
     dialog = Save()
@@ -477,6 +500,7 @@ def test_author_suggestions_ranked() -> None:
     assert dialog._meta_author_widget.get_matches() == ["John Smith", "Dejo"]
 
 
+@pytest.mark.integration
 def test_keyword_suggestions_ranked() -> None:
     """Test keyword suggestions are ranked with prefix matches first."""
     dialog = Save()
@@ -489,6 +513,7 @@ def test_keyword_suggestions_ranked() -> None:
     ]
 
 
+@pytest.mark.integration
 def test_update_config_dict_preserves_suggestion_order() -> None:
     """Test suggestions are persisted in insertion order despite ranking."""
     dialog = Save()
@@ -502,6 +527,7 @@ def test_update_config_dict_preserves_suggestion_order() -> None:
     assert config["author-suggestions"] == ["Dejo", "John Smith", "Jane Doe"]
 
 
+@pytest.mark.integration
 def test_datetime_focus_out_callback() -> None:
     """Test _datetime_focus_out_callback."""
     dialog = Save()
@@ -513,6 +539,7 @@ def test_datetime_focus_out_callback() -> None:
     assert dialog.meta_datetime == dt.datetime(2023, 1, 1)  # noqa: DTZ001
 
 
+@pytest.mark.integration
 def test_specify_widget_syncs_on_programmatic_change() -> None:
     """Programmatic state changes update the select_datetime property."""
     dialog = Save()
@@ -522,6 +549,7 @@ def test_specify_widget_syncs_on_programmatic_change() -> None:
     assert dialog.select_datetime is True
 
 
+@pytest.mark.integration
 def test_clicked_specify_date_button() -> None:
     """Test _clicked_specify_date_button."""
     dialog = Save()
@@ -541,6 +569,7 @@ def test_clicked_specify_date_button() -> None:
     assert dialog.select_datetime is False
 
 
+@pytest.mark.integration
 def test_pdf_selected_callback(mocker: pytest.MockerFixture) -> None:
     """Test _pdf_selected_callback."""
     dialog = Save()
@@ -559,6 +588,7 @@ def test_pdf_selected_callback(mocker: pytest.MockerFixture) -> None:
     assert args[1].set_visible.call_args.args == (True,)  # hboxpq
 
 
+@pytest.mark.integration
 def test_meta_datetime_reads_from_widget_immediately() -> None:
     """Regression test for issue #68.
 
@@ -605,6 +635,7 @@ def test_meta_datetime_reads_from_widget_immediately() -> None:
     assert dialog.meta_datetime.date() == dt.date(2026, 1, 1)
 
 
+@pytest.mark.integration
 def test_meta_datetime_preserves_time_when_not_included() -> None:
     """Test that if include_time is False, we still preserve the original time.
 
@@ -630,6 +661,7 @@ def test_meta_datetime_preserves_time_when_not_included() -> None:
     assert dialog.meta_datetime.hour == 12
 
 
+@pytest.mark.integration
 def test_meta_datetime_preserves_datetime_when_not_changed() -> None:
     """Test that if include_time is True, we return the original datetime.
 
@@ -654,6 +686,7 @@ def test_meta_datetime_preserves_datetime_when_not_changed() -> None:
     assert dialog.meta_datetime is initial_datetime
 
 
+@pytest.mark.integration
 def test_meta_datetime_returns_date_when_initial_was_date() -> None:
     """Test that if the initial _meta_datetime was a date object.
 
@@ -680,6 +713,7 @@ def test_meta_datetime_returns_date_when_initial_was_date() -> None:
     assert res == dt.date(2026, 1, 1)
 
 
+@pytest.mark.integration
 def test_meta_datetime_when_initial_is_none() -> None:
     """Test meta_datetime property when initial value is None."""
     dialog = Save(
@@ -700,6 +734,7 @@ def test_meta_datetime_when_initial_is_none() -> None:
     assert dialog.meta_datetime == dt.date(2026, 5, 8)
 
 
+@pytest.mark.integration
 def test_suggest_from_ocr_button_is_present() -> None:
     """The metadata frame offers the suggestion button."""
     dialog = Save()
@@ -709,6 +744,7 @@ def test_suggest_from_ocr_button_is_present() -> None:
     assert not dialog._suggest_button.get_sensitive()
 
 
+@pytest.mark.integration
 def test_suggest_from_ocr_fills_all_fields_without_changing_history(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -755,6 +791,7 @@ def test_suggest_from_ocr_fills_all_fields_without_changing_history(
     ]
 
 
+@pytest.mark.integration
 def test_suggest_from_ocr_leaves_missing_candidates_unchanged(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -782,6 +819,7 @@ def test_suggest_from_ocr_leaves_missing_candidates_unchanged(
     assert not dialog._meta_specify_widget.get_active()
 
 
+@pytest.mark.integration
 def test_suggest_from_ocr_reports_no_ocr_text(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -810,6 +848,7 @@ def test_suggest_from_ocr_reports_no_ocr_text(
     assert dialog._suggest_button.get_sensitive()
 
 
+@pytest.mark.integration
 def test_suggest_from_ocr_uses_current_page_range(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -828,6 +867,7 @@ def test_suggest_from_ocr_uses_current_page_range(
     assert captured["page_range"] == "all"
 
 
+@pytest.mark.integration
 def test_suggest_from_ocr_ignores_a_second_click_while_pending() -> None:
     """The button is disabled and further clicks do nothing until it returns."""
     captured: dict[str, object] = {}
@@ -850,6 +890,7 @@ def test_suggest_from_ocr_ignores_a_second_click_while_pending() -> None:
     assert captured["range"] == "selected"
 
 
+@pytest.mark.integration
 def test_suggest_from_ocr_ignores_a_result_after_hiding(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -876,6 +917,7 @@ def test_suggest_from_ocr_ignores_a_result_after_hiding(
     assert dialog._suggest_button.get_sensitive()
 
 
+@pytest.mark.integration
 def test_suggest_from_ocr_reports_page_range_errors() -> None:
     """A page-range error is forwarded and re-enables the button."""
     error_callback = MagicMock()
@@ -895,6 +937,7 @@ def test_suggest_from_ocr_reports_page_range_errors() -> None:
     assert dialog._suggest_button.get_sensitive()
 
 
+@pytest.mark.integration
 def test_suggest_from_ocr_without_an_error_callback_is_silent() -> None:
     """A page-range error without an app callback does not raise."""
     captured: dict[str, object] = {}
@@ -909,6 +952,7 @@ def test_suggest_from_ocr_without_an_error_callback_is_silent() -> None:
     assert dialog._suggest_button.get_sensitive()
 
 
+@pytest.mark.integration
 def test_suggest_from_ocr_extracts_plain_text_layers() -> None:
     """The dialog passes text layers through the real extraction entry point."""
     captured: dict[str, object] = {}
@@ -933,6 +977,7 @@ class MockedDateTime(datetime):
         return cls(2018, 1, 1, 0, 0, 0, tzinfo=tz)
 
 
+@pytest.mark.integration
 def test_basic(mocker: pytest.MockerFixture) -> None:
     """Basic tests."""
     mocker.patch("scantpaper.dialog.save.dt.datetime", MockedDateTime)
@@ -1013,6 +1058,7 @@ def test_basic(mocker: pytest.MockerFixture) -> None:
     assert dialog.meta_keywords == "old keywords", "keywords"
 
 
+@pytest.mark.integration
 def test_datetime() -> None:
     """Test datetime."""
     dialog = Save(
@@ -1026,6 +1072,7 @@ def test_datetime() -> None:
     )
 
 
+@pytest.mark.integration
 def test_now(mocker: pytest.MockerFixture) -> None:
     """Test not setting datetime."""
     now = datetime(2018, 1, 1, 0, 0, 0, tzinfo=_LOCAL_TZ)
@@ -1038,6 +1085,7 @@ def test_now(mocker: pytest.MockerFixture) -> None:
     assert dialog.meta_datetime == now, "now"
 
 
+@pytest.mark.integration
 def test_image_type_selection(mocker: pytest.MockerFixture) -> None:
     """Test image type selection updates UI."""
     dialog = Save(
@@ -1091,6 +1139,7 @@ def test_image_type_selection(mocker: pytest.MockerFixture) -> None:
     assert dialog._meta_box_widget.get_visible()
 
 
+@pytest.mark.integration
 def test_pdf_options(mocker: pytest.MockerFixture) -> None:
     """Test PDF specific options."""
     dialog = Save(
@@ -1165,6 +1214,7 @@ def test_pdf_options(mocker: pytest.MockerFixture) -> None:
     assert hboxq.set_visible.call_args.args == (False,)
 
 
+@pytest.mark.integration
 def test_date_entry_validation() -> None:
     """Test date entry validation."""
     dialog = Save(transient_for=Gtk.Window())
@@ -1188,6 +1238,7 @@ def test_date_entry_validation() -> None:
     assert entry.get_text() == "2020-01-01 :"
 
 
+@pytest.mark.integration
 def test_edit_date_button(mocker: pytest.MockerFixture) -> None:
     """Test _clicked_edit_date_button."""
     mocker.patch(
@@ -1276,6 +1327,7 @@ def test_edit_date_button(mocker: pytest.MockerFixture) -> None:
     assert dialog._meta_datetime_widget.get_text() == expected_today
 
 
+@pytest.mark.integration
 def test_image_type_changed_branches(mocker: pytest.MockerFixture) -> None:
     """Test branches in _image_type_changed_callback."""
     dialog = Save(transient_for=Gtk.Window())
@@ -1318,6 +1370,7 @@ def test_image_type_changed_branches(mocker: pytest.MockerFixture) -> None:
     assert hboxps.set_visible.call_args.args == (False,)
 
 
+@pytest.mark.integration
 def test_datetime_focus_out(mocker: pytest.MockerFixture) -> None:
     """Test _datetime_focus_out_callback."""
     mocker.patch(
@@ -1337,6 +1390,7 @@ def test_datetime_focus_out(mocker: pytest.MockerFixture) -> None:
     assert dialog.meta_datetime == datetime(2022, 2, 22)  # noqa: DTZ001
 
 
+@pytest.mark.integration
 def test_datetime_setter(mocker: pytest.MockerFixture) -> None:
     """Test meta_datetime setter updates widget."""
     mocker.patch(
@@ -1349,6 +1403,7 @@ def test_datetime_setter(mocker: pytest.MockerFixture) -> None:
     assert dialog._meta_datetime_widget.get_text() == "2023-03-23 12:00:00"
 
 
+@pytest.mark.integration
 def test_tiff_compression_selection(mocker: pytest.MockerFixture) -> None:
     """Test tiff compression selection updates UI."""
     dialog = Save(
@@ -1441,6 +1496,7 @@ def find_all_spinbuttons_near_label(
     return found
 
 
+@pytest.mark.integration
 def test_other_save_dialog_callbacks() -> None:
     """Test other callbacks in Save dialog."""
     dialog = Save(
@@ -1491,6 +1547,7 @@ def test_other_save_dialog_callbacks() -> None:
     assert found_pdf_spin, "Could not find PDF Quality SpinButton"
 
 
+@pytest.mark.integration
 def test_date_entry_inc_dec() -> None:
     """Test + and - keys in date entry."""
     dialog = Save(transient_for=Gtk.Window())
@@ -1506,6 +1563,7 @@ def test_date_entry_inc_dec() -> None:
     assert entry.get_text() == "2020-01-01"
 
 
+@pytest.mark.integration
 def test_date_entry_cursor_position() -> None:
     """Test cursor position update in date entry."""
     dialog = Save(transient_for=Gtk.Window())

@@ -20,6 +20,9 @@ if TYPE_CHECKING:
     from scantpaper.basethread import Response
 
 
+pytestmark = pytest.mark.integration
+
+
 class FeederEmptyError(Exception):
     """Raised when a document feeder has no more pages to scan."""
 

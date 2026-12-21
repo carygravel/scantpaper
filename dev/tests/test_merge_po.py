@@ -82,6 +82,7 @@ def _write_catalog(path: Path, entries: list[tuple[str, str, bool]]) -> None:
     po.save(str(path))
 
 
+@pytest.mark.integration
 def test_second_merge_on_unchanged_inputs_produces_no_diff(tmp_path: Path) -> None:
     """The merge is idempotent, including header dates."""
     pot = tmp_path / "scantpaper.pot"
@@ -95,6 +96,7 @@ def test_second_merge_on_unchanged_inputs_produces_no_diff(tmp_path: Path) -> No
     assert catalog.read_bytes() == first
 
 
+@pytest.mark.integration
 def test_changed_msgid_records_its_predecessor(tmp_path: Path) -> None:
     """A changed source string keeps the previous msgid and fuzzy text."""
     pot = tmp_path / "scantpaper.pot"
@@ -114,6 +116,7 @@ def test_changed_msgid_records_its_predecessor(tmp_path: Path) -> None:
     assert "fuzzy" not in entry.flags
 
 
+@pytest.mark.integration
 def test_changed_msgid_predecessor_survives_a_second_merge(
     tmp_path: Path,
 ) -> None:
@@ -137,6 +140,7 @@ def test_changed_msgid_predecessor_survives_a_second_merge(
     assert entry.previous_msgid == "Old label"
 
 
+@pytest.mark.integration
 def test_existing_fuzzy_flags_are_preserved(tmp_path: Path) -> None:
     """A merge does not clear a fuzzy proposal or fuzz a reviewed entry."""
     pot = tmp_path / "scantpaper.pot"
@@ -154,6 +158,7 @@ def test_existing_fuzzy_flags_are_preserved(tmp_path: Path) -> None:
     assert "fuzzy" not in po.find("Reviewed").flags
 
 
+@pytest.mark.integration
 def test_similar_msgid_does_not_adopt_a_fuzzy_match(tmp_path: Path) -> None:
     """--no-fuzzy-matching leaves a new msgid untranslated."""
     pot = tmp_path / "scantpaper.pot"
@@ -252,6 +257,7 @@ def test_help_lists_language_option(capsys: pytest.CaptureFixture[str]) -> None:
     assert "--language" in capsys.readouterr().out
 
 
+@pytest.mark.integration
 def test_merge_catalogs_without_languages_merges_every_catalog(
     tmp_path: Path,
 ) -> None:
@@ -269,6 +275,7 @@ def test_merge_catalogs_without_languages_merges_every_catalog(
         assert catalog.find("Keep") is not None
 
 
+@pytest.mark.integration
 def test_named_selection_leaves_other_catalogs_untouched(
     tmp_path: Path,
 ) -> None:
@@ -286,6 +293,7 @@ def test_named_selection_leaves_other_catalogs_untouched(
     assert polib.pofile(str(tmp_path / "de.po")).find("Keep") is not None
 
 
+@pytest.mark.integration
 def test_main_merges_only_the_named_catalog(tmp_path: Path) -> None:
     """The CLI routes its selection through the same guard."""
     src = tmp_path / "po"
@@ -302,6 +310,7 @@ def test_main_merges_only_the_named_catalog(tmp_path: Path) -> None:
     assert polib.pofile(str(src / "de.po")).find("Keep") is not None
 
 
+@pytest.mark.integration
 def test_summary_reports_selected_and_changed(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
@@ -329,6 +338,7 @@ def test_summary_reports_selected_and_changed(
     assert "1 of 2 selected catalog(s) changed: de" in capsys.readouterr().out
 
 
+@pytest.mark.integration
 def test_scoped_merge_matches_the_full_merge(tmp_path: Path) -> None:
     """A selected catalog is byte-identical whether merged alone or with all."""
     pot = tmp_path / "scantpaper.pot"
@@ -346,6 +356,7 @@ def test_scoped_merge_matches_the_full_merge(tmp_path: Path) -> None:
     assert (scoped / "es.po").read_bytes() != (full / "es.po").read_bytes()
 
 
+@pytest.mark.integration
 def test_filtered_second_run_changes_nothing(tmp_path: Path) -> None:
     """A second scoped merge on unchanged inputs is a no-op."""
     pot = tmp_path / "scantpaper.pot"

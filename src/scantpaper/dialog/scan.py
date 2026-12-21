@@ -16,12 +16,10 @@ from scantpaper.const import (
     PERCENT,
     POINTS_PER_INCH,
     Sided,
-    SideToScan,
 )
 from scantpaper.dialog import Dialog, pad_action_area, pad_content_area
 from scantpaper.dialog.pagecontrols import MAX_PAGES, PageControls
 from scantpaper.dialog.paperlist import PaperList
-from scantpaper.docthread import INSERT_AT_START
 from scantpaper.dropdown import DropDown
 from scantpaper.frontend import enums
 from scantpaper.gobject import property_
@@ -31,13 +29,40 @@ from scantpaper.helpers import (
     icon_button,
     labelled_icon_button,
     pack_box,
-    parse_number,
     run_dialog,
     show_message_dialog,
     spin_step,
 )
-from scantpaper.i18n import _, d_sane, ngettext
-from scantpaper.scanner.options import Options, within_tolerance
+from scantpaper.i18n import _, d_sane
+from scantpaper.scanner.options import Options
+from scantpaper.scanner.policy import (
+    FIXED_PAPER_SIZES,
+    NO_INDEX,
+    PROFILE_VALUE_MAX_WIDTH_CHARS,
+    ApplyContext,
+    BatchState,
+    BusyState,
+    InsertTargetRequest,
+    OptionAction,
+    OptionApplyPolicy,
+    OptionDecision,
+    ProfileApplyState,
+    ResolutionInputs,
+    insert_target,
+    paper_matches_geometry,
+    paper_profile_options,
+    resolution_value,
+    resolve_xy_resolution,
+    split_paper_formats,
+)
+from scantpaper.scanner.policy import dedupe_unique_names as _dedupe_unique_names
+from scantpaper.scanner.policy import geometry_option as _geometry_option
+from scantpaper.scanner.policy import label_duplicate_models as _label_duplicate_models
+from scantpaper.scanner.policy import option_value_message as _option_value_message
+from scantpaper.scanner.policy import (
+    value_for_active_option as _value_for_active_option,
+)
+from scantpaper.scanner.policy import vector_count_text as _vector_count_text
 from scantpaper.scanner.profile import Profile
 
 if TYPE_CHECKING:
@@ -46,13 +71,7 @@ if TYPE_CHECKING:
 
     from scantpaper.frontend.image_sane import SaneThread
     from scantpaper.scanner.options import Option
-
-PAPER_TOLERANCE = 1
-OPTION_TOLERANCE = 0.001
-NO_INDEX = -1
-MAX_REVERTED_OPTION_COUNT = 2
-FIXED_PAPER_SIZES = 2
-PROFILE_VALUE_MAX_WIDTH_CHARS = 40
+    from scantpaper.scanner.policy import DocumentPage
 
 logger = logging.getLogger(__name__)
 
@@ -63,64 +82,7 @@ def _resolution_value(thread: SaneThread, name: str) -> float:
         value = thread.get_option_value(name)
     except AttributeError:
         return 0
-    if not isinstance(value, (int, float)):
-        return 0
-    return float(value)
-
-
-def _dedupe_unique_names(device_list: list[SimpleNamespace]) -> None:
-    """Delete duplicate device names from the list in place."""
-    seen = {}
-    i = 0
-    while i < len(device_list):
-        name = device_list[i].name
-        seen[name] = seen.get(name, 0) + 1
-        if seen[name] > 1:
-            del device_list[i]
-        else:
-            i += 1
-
-
-def _label_duplicate_models(device_list: list[SimpleNamespace]) -> None:
-    """Set each device's model and label, disambiguating duplicate models."""
-    seen = {}
-    for dev in device_list:
-        if not hasattr(dev, "model") or dev.model in [None, ""]:
-            dev.model = dev.name
-        seen[dev.model] = seen.get(dev.model, 0) + 1
-
-    for dev in device_list:
-        if hasattr(dev, "vendor") and dev.vendor not in [None, ""]:
-            dev.label = f"{dev.vendor} {dev.model}"
-        else:
-            dev.label = dev.model
-
-        if seen[dev.model] > 1:
-            dev.label += f" on {dev.name}"
-
-
-def _coerce_option_value(opt: Option, val: object) -> object:
-    """Force the value's type to match the option type from a pre-v3 config."""
-    if opt.type == enums.TYPE_INT:
-        if isinstance(val, str):
-            return parse_number(val, int, strict=False)
-        return int(cast("int", val))
-    if opt.type == enums.TYPE_FIXED:
-        if isinstance(val, str):
-            return parse_number(val, strict=False)
-        return float(cast("float", val))
-    if opt.type == enums.TYPE_BOOL:
-        return bool(val)
-    return val
-
-
-def _vector_count_text(count: int) -> str:
-    """Return the translated label for a vector option's value count."""
-    return ngettext(
-        "%(count)d value",
-        "%(count)d values",
-        count,
-    ) % {"count": count}
+    return resolution_value(value)
 
 
 class Scan(PageControls):
@@ -201,13 +163,61 @@ class Scan(PageControls):
     )
     _profile = None
     _last_window_size: tuple[int, int] | None = None
-    # Number of option-related jobs that are currently preparing the dialog.
-    _busy_depth = 0
-    # At most one Scan activation is remembered while those jobs run.
-    _scan_pending = False
-    _scan_running = False
-    _scan_available = False
     _pending_scan_source: int | None = None
+
+    @property
+    def _busy_depth(self) -> int:
+        """Number of option-related jobs currently preparing the dialog."""
+        return cast("int", self._busy.depth)
+
+    @_busy_depth.setter
+    def _busy_depth(self, value: int) -> None:
+        self._busy.depth = value
+
+    @property
+    def _scan_pending(self) -> bool:
+        """Whether at most one Scan activation is queued while busy."""
+        return cast("bool", self._busy.pending)
+
+    @_scan_pending.setter
+    def _scan_pending(self, value: bool) -> None:
+        self._busy.pending = value
+
+    @property
+    def _scan_running(self) -> bool:
+        """Whether a scan is currently running."""
+        return cast("bool", self._busy.running)
+
+    @_scan_running.setter
+    def _scan_running(self, value: bool) -> None:
+        self._busy.running = value
+
+    @property
+    def _scan_available(self) -> bool:
+        """Whether a device is available to scan."""
+        return cast("bool", self._busy.available)
+
+    @_scan_available.setter
+    def _scan_available(self, value: bool) -> None:
+        self._busy.available = value
+
+    @property
+    def setting_profile(self) -> list[str]:
+        """UUIDs of named profiles waiting to finish applying."""
+        return cast("list[str]", self._profile_state.pending_profiles)
+
+    @setting_profile.setter
+    def setting_profile(self, value: list[str]) -> None:
+        self._profile_state.pending_profiles = value
+
+    @property
+    def setting_current_scan_options(self) -> list[str]:
+        """UUIDs of cloned profiles currently applying their options."""
+        return cast("list[str]", self._profile_state.pending_current)
+
+    @setting_current_scan_options.setter
+    def setting_current_scan_options(self, value: list[str]) -> None:
+        self._profile_state.pending_current = value
 
     @property_(type=object, nick="Profile", blurb="Name of current profile")
     def profile(self) -> str | None:
@@ -451,6 +461,9 @@ class Scan(PageControls):
 
         self._paper_sizes: dict[str, dict[str, float]] = {}
         self._device_list: list[SimpleNamespace] = []
+        self._busy: BusyState = BusyState()
+        self._option_policy: OptionApplyPolicy = OptionApplyPolicy()
+        self._profile_state: ProfileApplyState = ProfileApplyState()
 
         super().__init__(*args, **kwargs)
 
@@ -458,7 +471,7 @@ class Scan(PageControls):
         self.option_widgets = {}
         self._geometry_boxes = {}
         self._option_info = {}
-        self._reverted_option_counts = {}
+        self._option_policy.reset()
 
         self.connect("show", self.show)
         self._add_device_combobox()
@@ -514,11 +527,6 @@ class Scan(PageControls):
             [(_("Scan"), self._do_scan), (_("_Close"), self.hide)]
         )[0]
 
-        # initialise stack of uuids - needed for cases where setting a profile
-        # requires several reloads, and therefore reapplying the same profile
-        # several times. Tested by t/06198_Dialog_Scan_Image_Sane.t
-        self.setting_profile = []
-        self.setting_current_scan_options = []
         self.connect("process-error", self._abort_busy_on_error)
         self._update_scan_button_sensitivity()
         self.connect(
@@ -608,30 +616,21 @@ class Scan(PageControls):
 
     def _do_scan(self) -> None:
         self.emit("clicked-scan-button")
-        if self._busy_depth > 0:
-            # Keep at most one activation and run it when the option work
-            # settles, instead of letting GTK discard the click.
-            self._scan_pending = True
-            return
-        if self._scan_running:
-            return
-        self.scan()
+        if self._busy.request_scan():
+            self.scan()
 
     def _begin_busy(self) -> None:
         """Mark the start of work that prepares scan options."""
-        self._busy_depth += 1
+        self._busy.begin()
 
     def _end_busy(self) -> None:
         """Mark option preparation finished and run a pending scan once."""
-        if self._busy_depth > 0:
-            self._busy_depth -= 1
-        if self._busy_depth == 0:
+        if self._busy.end():
             self._settle_pending_scan()
 
     def _abort_busy(self) -> None:
         """Forget outstanding option work after an error."""
-        self._busy_depth = 0
-        self._scan_pending = False
+        self._busy.abort()
         self._cancel_pending_scan_source()
 
     def _abort_busy_on_error(
@@ -648,9 +647,8 @@ class Scan(PageControls):
 
     def _settle_pending_scan(self) -> None:
         """Run a queued Scan activation after the current callback unwinds."""
-        if not self._scan_pending:
+        if not self._busy.take_pending():
             return
-        self._scan_pending = False
         self._pending_scan_source = GLib.idle_add(self._start_pending_scan)
 
     def _cancel_pending_scan_source(self) -> None:
@@ -662,13 +660,13 @@ class Scan(PageControls):
     def _start_pending_scan(self) -> bool:
         """Run the queued scan unless one is already running."""
         self._pending_scan_source = None
-        if not self._scan_running:
+        if self._busy.start_pending():
             self.scan()
         return False  # GLib.SOURCE_REMOVE
 
     def _update_scan_button_sensitivity(self) -> None:
         """Show whether the Scan action can run now."""
-        self.scan_button.set_sensitive(self._scan_available and not self._scan_running)
+        self.scan_button.set_sensitive(self._busy.scan_sensitive())
 
     def _do_profile_changed(self, combobsp: DropDown) -> None:
         self.num_reloads = 0  # num-reloads is read-only
@@ -862,16 +860,7 @@ class Scan(PageControls):
         }
         current["x"] = current["l"] + self.thread.get_option_value("br-x")
         current["y"] = current["t"] + self.thread.get_option_value("br-y")
-        for name, value in formats.items():
-            match = True
-            for edge in ["l", "t", "x", "y"]:
-                if value[edge] != current[edge]:
-                    match = False
-                    break
-
-            if match:
-                return name
-        return None
+        return paper_matches_geometry(formats, current)
 
     def _update_options(self, new_options: Options) -> None:
         """Update widgets to reflect new options when a reload is triggered."""
@@ -1057,14 +1046,13 @@ class Scan(PageControls):
                 self.combobp.remove(0)
             self.ignored_paper_sizes = []
             options = self.available_scan_options
-            for fmt, size in formats.items():
-                if options.supports_paper(size, PAPER_TOLERANCE):
-                    logger.debug("Options support paper size '%s'.", fmt)
-                    self.combobp.prepend_text(fmt)
-
-                else:
-                    logger.debug("Options do not support paper size '%s'.", fmt)
-                    self.ignored_paper_sizes.append(fmt)
+            supported, ignored = split_paper_formats(formats, options)
+            for fmt in supported:
+                logger.debug("Options support paper size '%s'.", fmt)
+                self.combobp.prepend_text(fmt)
+            for fmt in ignored:
+                logger.debug("Options do not support paper size '%s'.", fmt)
+                self.ignored_paper_sizes.append(fmt)
 
             # Set the combobox back from Edit to the previous value
             paper = self.paper
@@ -1090,44 +1078,15 @@ class Scan(PageControls):
         formats = self.paper_sizes
         options = self.available_scan_options
         paper_profile = Profile()
-        if (
-            (options.by_name("page-height") is not None)
-            and not options.by_name("page-height").cap & enums.CAP_INACTIVE
-            and (options.by_name("page-width") is not None)
-            and not options.by_name("page-width").cap & enums.CAP_INACTIVE
+        for name, value, oldval in paper_profile_options(
+            formats, paper, options, self.thread.get_option_value
         ):
-            paper_profile.add_backend_option(
-                "page-height",
-                formats[paper]["y"] + formats[paper]["t"],
-                self.thread.get_option_value("page-height"),
-            )
-            paper_profile.add_backend_option(
-                "page-width",
-                formats[paper]["x"] + formats[paper]["l"],
-                self.thread.get_option_value("page-width"),
-            )
-
-        paper_profile.add_backend_option(
-            "tl-x", formats[paper]["l"], self.thread.get_option_value("tl-x")
-        )
-        paper_profile.add_backend_option(
-            "tl-y", formats[paper]["t"], self.thread.get_option_value("tl-y")
-        )
-        paper_profile.add_backend_option(
-            "br-x",
-            formats[paper]["x"] + formats[paper]["l"],
-            self.thread.get_option_value("br-x"),
-        )
-        paper_profile.add_backend_option(
-            "br-y",
-            formats[paper]["y"] + formats[paper]["t"],
-            self.thread.get_option_value("br-y"),
-        )
+            paper_profile.add_backend_option(name, value, oldval)
 
         # forget the previous option info calls, as these are only interesting
         # *whilst* setting a profile, and now we are starting from scratch
         self._option_info = {}
-        self._reverted_option_counts = {}
+        self._option_policy.reset()
         if not paper_profile.num_backend_options():
             self._hide_geometry(options)
             self._paper = paper
@@ -1279,39 +1238,21 @@ class Scan(PageControls):
 
     def _insert_target(self, k: int) -> tuple[str | None, str]:
         """Return (insert_after, side) for the k-th page scanned in this pass."""
-        side = self.side_to_scan
-        if self.checkx.get_active():
-            position = self.page_number_start + (k - 1) * self.page_number_increment
-            return self._uuid_before_position(position), side.value
-        if self.sided == Sided.SINGLE:
-            return None, "facing"
-        if side == SideToScan.FACING:
-            if self._batch_start is None:
-                slist = self.document
-                self._batch_start = len(slist.data) + 1 if slist else 1
-            self._batch_n += 1
-            return None, "facing"
-        if self._batch_n == 0:
-            return None, "reverse"
-        position = cast("int", self._batch_start) + self._batch_n - k
-        return self._uuid_at_position(position), "reverse"
-
-    def _uuid_at_position(self, position: int) -> str | None:
-        """Return the page id at the given 1-based position, or None."""
-        slist = self.document
-        if slist is None or cast("int | None", position) is None:
-            return None
-        if position < 1 or position > len(slist.data):
-            return None
-        return cast("str | None", (slist.data[position - 1][2]))
-
-    def _uuid_before_position(self, position: int) -> str | None:
-        """Return the page id to insert after for a 1-based position, or None to append."""
-        if cast("int | None", position) is None or position < 1:
-            return None
-        if position == 1:
-            return INSERT_AT_START
-        return self._uuid_at_position(position - 1)
+        document = self.document
+        data = cast("list[DocumentPage]", document.data) if document else []
+        batch = BatchState(batch_start=self._batch_start, batch_n=self._batch_n)
+        request = InsertTargetRequest(
+            checkx_active=self.checkx.get_active(),
+            page_number_start=self.page_number_start,
+            page_number_increment=self.page_number_increment,
+            sided=self.sided,
+            side_to_scan=self.side_to_scan,
+            batch=batch,
+        )
+        result = insert_target(k, request, data)
+        self._batch_start = batch.batch_start
+        self._batch_n = batch.batch_n
+        return result
 
     def set_profile(self, name: str | None) -> None:
         """Apply the give profile."""
@@ -1329,23 +1270,21 @@ class Scan(PageControls):
                 # with an empty uuid) cannot clear the stack for a still-pending
                 # apply, and a duplicate emit cannot commit twice (the handler
                 # is disconnected on match).
-                if not self.setting_profile:
+                if not self._profile_state.match_profile(uuid_found):
                     return
-                if self.setting_profile[0] == uuid_found:
-                    self.disconnect(signal)
-                    self.setting_profile.pop(0)
+                self.disconnect(signal)
 
-                    # set property before emitting signal to ensure callbacks
-                    # receive correct value
-                    self._profile = name
-                    self.emit("changed-profile", name)
+                # set property before emitting signal to ensure callbacks
+                # receive correct value
+                self._profile = name
+                self.emit("changed-profile", name)
 
             signal = self.connect(
                 "changed-current-scan-options", do_changed_current_scan_options
             )
 
             # Add UUID to the stack and therefore don't unset the profile name
-            self.setting_profile.append(self.profiles[name].uuid)
+            self._profile_state.select_profile(self.profiles[name].uuid)
             self.set_current_scan_options(self.profiles[name])
 
         # no need to wait - nothing to do
@@ -1375,7 +1314,7 @@ class Scan(PageControls):
         # forget the previous option info calls, as these are only interesting
         # *whilst* setting a profile, and now we are starting from scratch
         self._option_info = {}
-        self._reverted_option_counts = {}
+        self._option_policy.reset()
 
         # If we have no options set, no need to reset to defaults
         if self.current_scan_options.num_backend_options() == 0:
@@ -1407,22 +1346,54 @@ class Scan(PageControls):
         # First clone the profile, as otherwise it would be self-modifying
         clone = copy(profile)
         self._begin_busy()
-        self.setting_current_scan_options.append(clone.uuid)
+        self._profile_state.begin_current(clone.uuid)
 
         # Give the GUI a chance to catch up between settings,
         # in case they have to be reloaded.
         # Use the callback to trigger the next loop
         self._set_option_profile(clone, profile.each_backend_option())
 
-    def _set_option_profile(self, profile: Profile, itr: Iterator[int]) -> None:
-        self.cursor = "wait"
-        try:
-            name, val, opt = self._next_backend_option(profile, itr)
-        except StopIteration:
-            self._finalize_profile(profile)
-            return
+    def _thread_option_value(self, name: str) -> float:
+        """Return the backend value for an option as a float."""
+        return cast("float", self.thread.get_option_value(name))
 
-        if opt is None or opt.cap & enums.CAP_INACTIVE or opt.is_vector:
+    def _decide_option(
+        self, name: str, val: object, opt: Option | None
+    ) -> OptionDecision:
+        """Return the policy decision for one profile option."""
+        device_handle = self.thread.device_handle if self.thread is not None else None
+
+        def current_value() -> float:
+            return self._thread_option_value(cast("Option", opt).name)
+
+        return cast(
+            "OptionDecision",
+            self._option_policy.decide(
+                opt,
+                name,
+                val,
+                ApplyContext(
+                    option_info=self._option_info,
+                    current_value=current_value,
+                    device_handle_present=device_handle is not None,
+                ),
+            ),
+        )
+
+    def _log_skipped_option(
+        self,
+        action: OptionAction,
+        name: str,
+        val: object,
+        opt: Option | None,
+        decision: OptionDecision,
+    ) -> None:
+        """Log why a profile option was not set."""
+        if action in {
+            OptionAction.SKIP_MISSING,
+            OptionAction.SKIP_VECTOR,
+            OptionAction.SKIP_INACTIVE,
+        }:
             if opt is not None and opt.is_vector:
                 logger.warning(
                     "Ignoring option '%s' with %d values: this scanner binding"
@@ -1432,71 +1403,76 @@ class Scan(PageControls):
                 )
             else:
                 logger.warning("Ignoring inactive option '%s'.", name)
-            self._set_option_profile(profile, itr)
-            return
-
-        # if we have a profile from a pre-v3 gscan2pdf config, the types
-        # are likely wrong, so force the conversion
-        val = _coerce_option_value(opt, val)
-
-        if self._skip_backend_option(opt, name, val):
-            self._set_option_profile(profile, itr)
-            return
-
-        # Avoid a race condition where device_handle is None after a reload
-        # Tested by test_race_condition_device_switching and
-        # test_infinite_loop_reproduction
-        if self.thread.device_handle is None:
+        elif action is OptionAction.SKIP_INVALID:
+            logger.warning("Ignoring invalid argument '%s' for option '%s'.", val, name)
+        elif action is OptionAction.SKIP_INEXACT:
+            logger.warning(
+                "Skip setting option '%s' to '%s', as previous call"
+                " set SANE_INFO_INEXACT",
+                name,
+                val,
+            )
+        elif action is OptionAction.SKIP_NO_HANDLE:
             logger.warning("Device handle is None. Skipping option '%s'.", name)
-
-            # Cleanup logic similar to StopIteration block
-            if not self.setting_profile:
-                self.profile = None
-            self._complete_profile_setting(profile)
-            return
-
-        # Ignore option if value already within tolerance
-        curval = self.thread.get_option_value(opt.name)
-        if within_tolerance(
-            opt, cast("float", curval), cast("float", val), OPTION_TOLERANCE
-        ):
+        elif action is OptionAction.SKIP_TOLERANCE:
             logger.info("No need to set option '%s': already within tolerance.", name)
-            self._set_option_profile(profile, itr)
-            return
-
-        # Give up on options the backend keeps reverting: set each option
-        # at most MAX_REVERTED_OPTION_COUNT times per top-level apply, then
-        # drop it from current_scan_options so later reloads and saved
-        # defaults no longer carry it.
-        if self._reverted_option_exhausted(name):
+        elif action is OptionAction.DROP_REVERTED:
             logger.warning(
                 "Option '%s' reverted %d times, so it has been dropped from the"
                 " current scan options.",
                 name,
-                self._reverted_option_counts[name],
+                decision.reverted_count,
             )
-            if self.current_scan_options.get_option_by_name(name) is not None:
-                self.current_scan_options.remove_backend_option_by_name(name)
-            self._set_option_profile(profile, itr)
-            return
 
-        logger.debug(
-            "Setting option '%s'%s", name, _option_value_message(opt, curval, val)
-        )
-        self._set_option_with_hook(profile, itr, opt, val)
+    def _set_option_profile(self, profile: Profile, itr: Iterator[int]) -> None:
+        self.cursor = "wait"
+        while True:
+            try:
+                name, val, opt = self._next_backend_option(profile, itr)
+            except StopIteration:
+                self._finalize_profile(profile)
+                return
+            decision = self._decide_option(name, val, opt)
+            if decision.action is OptionAction.SET:
+                curval = self._thread_option_value(cast("Option", opt).name)
+                logger.debug(
+                    "Setting option '%s'%s",
+                    name,
+                    _option_value_message(cast("Option", opt), curval, val),
+                )
+                self._set_option_with_hook(
+                    profile, itr, cast("Option", opt), decision.value
+                )
+                return
+            if (
+                decision.action is OptionAction.DROP_REVERTED
+                and self.current_scan_options.get_option_by_name(name) is not None
+            ):
+                self.current_scan_options.remove_backend_option_by_name(name)
+            if (
+                decision.action is OptionAction.SKIP_NO_HANDLE
+                and not self.setting_profile
+            ):
+                self.profile = None
+            self._log_skipped_option(
+                decision.action, name, decision.value, opt, decision
+            )
+            if decision.action is OptionAction.SKIP_NO_HANDLE:
+                self._complete_profile_setting(profile)
+                return
+
+    @property
+    def _reverted_option_counts(self) -> dict[str, int]:
+        """Per-apply counts of options the backend reverted."""
+        return cast("dict[str, int]", self._option_policy.reverted_counts)
+
+    @_reverted_option_counts.setter
+    def _reverted_option_counts(self, value: dict[str, int]) -> None:
+        self._option_policy.reverted_counts = value
 
     def _reverted_option_exhausted(self, name: str) -> bool:
-        """Return whether the option may no longer be re-applied.
-
-        Counts how often the option has been set during this top-level apply;
-        once it reaches MAX_REVERTED_OPTION_COUNT, further sets are refused.
-        """
-        if self._reverted_option_counts.get(name, 0) >= MAX_REVERTED_OPTION_COUNT:
-            return True
-        self._reverted_option_counts[name] = (
-            self._reverted_option_counts.get(name, 0) + 1
-        )
-        return False
+        """Return whether the option may no longer be re-applied."""
+        return cast("bool", self._option_policy.reverted_option_exhausted(name))
 
     def _next_backend_option(
         self, profile: Profile, itr: Iterator[int]
@@ -1507,27 +1483,6 @@ class Scan(PageControls):
         options = self.available_scan_options
         opt = options.by_name(name)
         return name, val, opt
-
-    def _skip_backend_option(self, opt: Option, name: str, val: object) -> bool:
-        """Return True if the option should not be applied."""
-        # Don't try to set invalid option
-        if isinstance(opt.constraint, list) and val not in opt.constraint:
-            logger.warning("Ignoring invalid argument '%s' for option '%s'.", val, name)
-            return True
-
-        # Ignore option if info from previous set_option() reported SANE_INFO_INEXACT
-        if (
-            opt.name in self._option_info
-            and self._option_info[opt.name] & enums.INFO_INEXACT
-        ):
-            logger.warning(
-                "Skip setting option '%s' to '%s', as previous call"
-                " set SANE_INFO_INEXACT",
-                name,
-                val,
-            )
-            return True
-        return False
 
     def _set_option_with_hook(
         self, profile: Profile, itr: Iterator[int], opt: Option, val: object
@@ -1550,8 +1505,7 @@ class Scan(PageControls):
     def _complete_profile_setting(self, profile: Profile) -> None:
         """Mark the current scan options as set for the given profile."""
         self._prune_vector_options()
-        if self.setting_current_scan_options:
-            self.setting_current_scan_options.pop()
+        self._profile_state.finish_current()
         self.emit(
             "changed-current-scan-options", self.current_scan_options, profile.uuid
         )
@@ -1638,39 +1592,25 @@ class Scan(PageControls):
     def _get_xy_resolution(self) -> tuple[float | None, float | None]:
         """Return x and y values for resolution."""
         options = self.available_scan_options
-        if not options:
-            return None, None
         resolution, xres, yres = [
             _resolution_value(cast("SaneThread", self.thread), name)
             for name in ("resolution", "x-resolution", "y-resolution")
         ]
-
-        # Potentially, a scanner could offer all three options, but then unset
-        # resolution once the other two have been set.
-        if resolution:
-            # The resolution option, plus one of the other two, is defined.
-            # Most sensibly, we should look at the order they were set.
-            # However, if none of them are in current-scan-options, they still have
-            # their default setting, and which of those gets priority is certainly
-            # scanner specific.
-            if xres == 0 and yres == 0:
-                return resolution, resolution
-            current_scan_options = self.current_scan_options
-            for i in current_scan_options.each_backend_option():
-                name, val = current_scan_options.get_backend_option_by_index(i)
-                if name == "resolution":
-                    xres = cast("float", val)
-                    yres = cast("float", val)
-                elif name == "x-resolution":
-                    xres = cast("float", val)
-                elif name == "y-resolution":
-                    yres = cast("float", val)
-
-        if xres == 0:
-            xres = POINTS_PER_INCH
-        if yres == 0:
-            yres = POINTS_PER_INCH
-        return xres, yres
+        current = self.current_scan_options
+        current_options = [
+            cast("tuple[str, object]", current.get_backend_option_by_index(i))
+            for i in current.each_backend_option()
+        ]
+        return resolve_xy_resolution(
+            ResolutionInputs(
+                has_options=bool(options),
+                resolution=resolution,
+                xres=xres,
+                yres=yres,
+                points_per_inch=POINTS_PER_INCH,
+            ),
+            current_options,
+        )
 
     def _get_label_for_option(self, name: str) -> str | None:
         """Return the label text of the option."""
@@ -1719,27 +1659,6 @@ class Scan(PageControls):
 
         self._flatbed_or_duplex_callback()
         self._update_unbounded_label()
-
-
-def _geometry_option(opt: Option) -> bool:
-    """Return true if we have a valid geometry option."""
-    return (
-        opt.type in [enums.TYPE_FIXED, enums.TYPE_INT]
-        and opt.unit in [enums.UNIT_MM, enums.UNIT_PIXEL]
-        and opt.name in ["tl-x", "tl-y", "br-x", "br-y", "page-height", "page-width"]
-    )
-
-
-def _value_for_active_option(value: object, opt: Option) -> bool:
-    """Return if the value is defined and the option is active."""
-    return value is not None and not opt.cap & enums.CAP_INACTIVE
-
-
-def _option_value_message(opt: Option, curval: object, val: object) -> str:
-    """Return the value description for the change log message."""
-    if opt.type == enums.TYPE_BUTTON:
-        return ""
-    return f" from '{curval}' to '{val}'."
 
 
 def _save_profile_callback(_widget: Gtk.Button, parent: Scan) -> None:

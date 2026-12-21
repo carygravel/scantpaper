@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import ast
+import contextlib
 import copy
 import datetime as dt
 import importlib.util
+import io
 import json
 import re
 import subprocess
@@ -390,8 +392,6 @@ def _run(
         imports_url = (tmp_path / "imports.html").as_uri()
 
     args = [
-        sys.executable,
-        str(CHECK),
         "--baseline",
         str(baseline_path),
         "--api-url",
@@ -409,12 +409,20 @@ def _run(
         args += ["--pot", str(pot)]
     args += list(flags)
 
-    return subprocess.run(
-        args,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
+    check = _load_check()
+    out = io.StringIO()
+    err = io.StringIO()
+    old_argv = sys.argv
+    sys.argv = ["check_launchpad.py", *args]
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            try:
+                returncode = check.main()
+            except SystemExit as exc:
+                returncode = int(exc.code or 0)
+    finally:
+        sys.argv = old_argv
+    return subprocess.CompletedProcess(args, returncode, out.getvalue(), err.getvalue())
 
 
 def _payload(result: subprocess.CompletedProcess[str]) -> PayloadJson:
@@ -422,6 +430,7 @@ def _payload(result: subprocess.CompletedProcess[str]) -> PayloadJson:
     return cast("PayloadJson", json.loads(result.stdout))
 
 
+@pytest.mark.integration
 def test_unchanged_reports_no_changes(tmp_path: Path) -> None:
     """A run whose template and languages match the baseline reports nothing."""
     result = _run(tmp_path)
@@ -436,6 +445,7 @@ def test_unchanged_reports_no_changes(tmp_path: Path) -> None:
     assert all(lang["changed"] is False for lang in payload["languages"].values())
 
 
+@pytest.mark.integration
 def test_template_change_is_reported(tmp_path: Path) -> None:
     """A moved template is reported as a change, exiting successfully."""
     baseline = _baseline()
@@ -449,6 +459,7 @@ def test_template_change_is_reported(tmp_path: Path) -> None:
     assert payload["template"]["etag"] == _ETAG
 
 
+@pytest.mark.integration
 def test_translation_change_is_reported_with_template_unchanged(tmp_path: Path) -> None:
     """A language that moved while the template did not is still reported."""
     baseline = _baseline()
@@ -468,6 +479,7 @@ def test_translation_change_is_reported_with_template_unchanged(tmp_path: Path) 
     assert payload["languages"]["it"]["last_changed"] == "2026-09-27 16:07:54"
 
 
+@pytest.mark.integration
 def test_new_language_is_reported(tmp_path: Path) -> None:
     """A locale absent from the baseline is reported as new."""
     result = _run(tmp_path, "--json", page=_PAGE_WITH_FR)
@@ -477,6 +489,7 @@ def test_new_language_is_reported(tmp_path: Path) -> None:
     assert payload["languages"]["fr"]["new"] is True
 
 
+@pytest.mark.integration
 def test_unparseable_page_is_not_determined(tmp_path: Path) -> None:
     """A page with no language rows is reported as not determined, non-zero."""
     result = _run(tmp_path, page="<html><body>broken</body></html>")
@@ -491,6 +504,7 @@ def test_unparseable_page_is_not_determined(tmp_path: Path) -> None:
     assert payload["languages"] == {}
 
 
+@pytest.mark.integration
 def test_api_failure_still_reports_languages(tmp_path: Path) -> None:
     """An unreadable template does not hide the per-language result."""
     result = _run(tmp_path, "--json", api="not json")
@@ -501,6 +515,7 @@ def test_api_failure_still_reports_languages(tmp_path: Path) -> None:
     assert set(payload["languages"]) == {"af", "de", "it"}
 
 
+@pytest.mark.integration
 def test_template_change_is_reported_when_languages_fail(tmp_path: Path) -> None:
     """A readable template change survives an unreadable series page."""
     baseline = _baseline()
@@ -522,6 +537,7 @@ def test_template_change_is_reported_when_languages_fail(tmp_path: Path) -> None
     assert payload["languages"] == {}
 
 
+@pytest.mark.integration
 def test_fail_on_change_exit_codes(tmp_path: Path) -> None:
     """--fail-on-change is the only way a detected change fails the run."""
     baseline = _baseline()
@@ -533,6 +549,7 @@ def test_fail_on_change_exit_codes(tmp_path: Path) -> None:
     assert _run(tmp_path, "--fail-on-change").returncode == 0
 
 
+@pytest.mark.integration
 def test_update_advances_baseline_then_reports_unchanged(tmp_path: Path) -> None:
     """--update absorbs the current state; the next run is then quiet."""
     result = _run(tmp_path, "--update", baseline={})
@@ -548,6 +565,7 @@ def test_update_advances_baseline_then_reports_unchanged(tmp_path: Path) -> None
     assert _payload(quiet)["changed"] is False
 
 
+@pytest.mark.integration
 def test_update_refused_when_not_determined(tmp_path: Path) -> None:
     """A partial read can never silently advance the baseline."""
     baseline_path = tmp_path / "launchpad-state.json"
@@ -564,6 +582,7 @@ def test_update_refused_when_not_determined(tmp_path: Path) -> None:
     assert baseline_path.read_text(encoding="utf-8") == before
 
 
+@pytest.mark.integration
 def test_update_dry_run_writes_nothing(tmp_path: Path) -> None:
     """--dry-run reports without touching the baseline."""
     baseline_path = tmp_path / "launchpad-state.json"
@@ -575,6 +594,9 @@ def test_update_dry_run_writes_nothing(tmp_path: Path) -> None:
 
 def _load_check() -> ModuleType:
     """Import dev/check_launchpad.py directly, bypassing the dev namespace."""
+    cached = sys.modules.get("cl")
+    if cached is not None:
+        return cached
     spec = importlib.util.spec_from_file_location("cl", str(CHECK))
     assert spec is not None
     assert spec.loader is not None
@@ -611,6 +633,7 @@ def test_fingerprint_pot_parses_the_message_set() -> None:
     ]
 
 
+@pytest.mark.integration
 def test_local_pot_new_string_is_stale(tmp_path: Path) -> None:
     """A new msgid absent from the last upload makes the local pot stale."""
     baseline = _baseline()
@@ -630,6 +653,7 @@ def test_local_pot_new_string_is_stale(tmp_path: Path) -> None:
     assert payload["changed"] is False
 
 
+@pytest.mark.integration
 def test_local_pot_reordering_and_refs_are_ignored(tmp_path: Path) -> None:
     """Moving strings between files or reordering does not signal a change."""
     baseline = _baseline()
@@ -648,6 +672,7 @@ def test_local_pot_reordering_and_refs_are_ignored(tmp_path: Path) -> None:
     assert payload["local_pot"]["removed"] == []
 
 
+@pytest.mark.integration
 def test_local_pot_header_only_change_is_unchanged(tmp_path: Path) -> None:
     """A regenerated template whose msgid set matches the last upload is clean."""
     baseline = _baseline()
@@ -664,6 +689,7 @@ def test_local_pot_header_only_change_is_unchanged(tmp_path: Path) -> None:
     assert _payload(result)["local_pot_changed"] is False
 
 
+@pytest.mark.integration
 def test_record_pot_stamps_then_reports_unchanged(tmp_path: Path) -> None:
     """--record-pot records the current pot; the next run is then clean."""
     baseline = _baseline()
@@ -688,6 +714,7 @@ def test_record_pot_stamps_then_reports_unchanged(tmp_path: Path) -> None:
     assert _payload(quiet)["local_pot_changed"] is False
 
 
+@pytest.mark.integration
 def test_record_pot_records_the_public_upload_time(tmp_path: Path) -> None:
     """The queue's pot timestamp is recorded with the fingerprint."""
     baseline = _baseline()
@@ -702,6 +729,7 @@ def test_record_pot_records_the_public_upload_time(tmp_path: Path) -> None:
     assert updated["uploaded_pot"]["uploaded_at"] == "2026-12-13 07:09:33"
 
 
+@pytest.mark.integration
 def test_record_pot_without_a_pot_entry_omits_the_upload_time(
     tmp_path: Path,
 ) -> None:
@@ -718,6 +746,7 @@ def test_record_pot_without_a_pot_entry_omits_the_upload_time(
     assert "uploaded_at" not in updated["uploaded_pot"]
 
 
+@pytest.mark.integration
 def test_record_pot_ignores_a_future_pot_upload(tmp_path: Path) -> None:
     """A pot timestamp after the stamp is not recorded."""
     baseline = _baseline()
@@ -732,6 +761,7 @@ def test_record_pot_ignores_a_future_pot_upload(tmp_path: Path) -> None:
     assert "uploaded_at" not in updated["uploaded_pot"]
 
 
+@pytest.mark.integration
 def test_record_pot_with_an_unreadable_queue_still_records(
     tmp_path: Path,
 ) -> None:
@@ -748,6 +778,7 @@ def test_record_pot_with_an_unreadable_queue_still_records(
     assert "pot upload time not recorded" in result.stdout
 
 
+@pytest.mark.integration
 def test_local_pot_without_record_is_not_unchanged(tmp_path: Path) -> None:
     """No recorded upload is reported as not determined, not as unchanged."""
     result = _run(tmp_path)
@@ -764,6 +795,7 @@ def test_local_pot_without_record_is_not_unchanged(tmp_path: Path) -> None:
     assert payload["changed"] is False
 
 
+@pytest.mark.integration
 def test_record_pot_refused_when_pot_unreadable(tmp_path: Path) -> None:
     """An unreadable pot can never be recorded into the baseline."""
     baseline_path = tmp_path / "launchpad-state.json"
@@ -776,6 +808,7 @@ def test_record_pot_refused_when_pot_unreadable(tmp_path: Path) -> None:
     assert baseline_path.read_text(encoding="utf-8") == before
 
 
+@pytest.mark.integration
 def test_malformed_baseline_fails(tmp_path: Path) -> None:
     """An unparsable baseline is a hard failure, not a silent reset."""
     result = _run(tmp_path, baseline="not json")
@@ -783,6 +816,7 @@ def test_malformed_baseline_fails(tmp_path: Path) -> None:
     assert "cannot read baseline" in result.stdout
 
 
+@pytest.mark.integration
 def test_baseline_that_is_not_an_object_fails(tmp_path: Path) -> None:
     """A JSON baseline that is not an object is a hard failure."""
     result = _run(tmp_path, baseline="[1, 2]")
@@ -790,6 +824,7 @@ def test_baseline_that_is_not_an_object_fails(tmp_path: Path) -> None:
     assert "not a JSON object" in result.stdout
 
 
+@pytest.mark.integration
 def test_saved_page_snippet_parses_italian(tmp_path: Path) -> None:
     """The saved page snippet yields Italian's real last-changed and counts."""
     result = _run(tmp_path, "--json")
@@ -863,6 +898,7 @@ def test_upload_lower_bound_prefers_the_upload_time() -> None:
     )
 
 
+@pytest.mark.integration
 def test_slow_import_is_expected_fallout(tmp_path: Path) -> None:
     """An import inside the window is fallout; later work stays upstream."""
     baseline = _import_baseline(recorded_at=_IMPORT_CAPTURED)
@@ -891,6 +927,7 @@ def test_slow_import_is_expected_fallout(tmp_path: Path) -> None:
     assert "ru (changed): 2026-11-30 09:47:19" in text.stdout
 
 
+@pytest.mark.integration
 def test_settle_window_starts_at_the_pot_upload_time(tmp_path: Path) -> None:
     """A late stamp no longer hides an import that finished before it."""
     baseline = _import_baseline(
@@ -911,6 +948,7 @@ def test_settle_window_starts_at_the_pot_upload_time(tmp_path: Path) -> None:
     assert payload["changed"] is False
 
 
+@pytest.mark.integration
 def test_expected_fallout_alone_reports_no_upstream_change(tmp_path: Path) -> None:
     """Fallout without later work is not an upstream change."""
     baseline = _import_baseline()
@@ -940,6 +978,7 @@ def test_expected_fallout_alone_reports_no_upstream_change(tmp_path: Path) -> No
     assert failed.returncode == 0
 
 
+@pytest.mark.integration
 def test_template_with_a_different_message_count_is_upstream(
     tmp_path: Path,
 ) -> None:
@@ -965,6 +1004,7 @@ def test_template_with_a_different_message_count_is_upstream(
     assert payload["languages"]["af"]["changed"] is True
 
 
+@pytest.mark.integration
 def test_new_language_inside_the_window_is_expected_fallout(
     tmp_path: Path,
 ) -> None:
@@ -981,6 +1021,7 @@ def test_new_language_inside_the_window_is_expected_fallout(
     assert payload["languages"]["fr"]["new"] is False
 
 
+@pytest.mark.integration
 def test_real_change_after_the_window_is_reported(tmp_path: Path) -> None:
     """A language moved after the settle window remains upstream work."""
     baseline = _import_baseline()
@@ -1087,6 +1128,7 @@ def test_parse_import_queue_without_pot_has_no_upload_time() -> None:
     assert check.parse_import_queue(html).pot_uploaded_at is None
 
 
+@pytest.mark.integration
 def test_update_refuses_while_an_import_is_pending(tmp_path: Path) -> None:
     """A pending import blocks an explicit baseline advance."""
     baseline_path = tmp_path / "launchpad-state.json"
@@ -1103,6 +1145,7 @@ def test_update_refuses_while_an_import_is_pending(tmp_path: Path) -> None:
     assert baseline_path.read_text(encoding="utf-8") == before
 
 
+@pytest.mark.integration
 def test_update_refuses_an_unsuccessful_import(tmp_path: Path) -> None:
     """A failed import must not be advanced over."""
     result = _run(
@@ -1117,6 +1160,7 @@ def test_update_refuses_an_unsuccessful_import(tmp_path: Path) -> None:
     assert "rerun --update --wait" in result.stdout
 
 
+@pytest.mark.integration
 def test_update_wait_advances_when_the_queue_is_settled(tmp_path: Path) -> None:
     """A settled queue lets the wait mode write the baseline."""
     result = _run(
@@ -1136,6 +1180,7 @@ def test_update_wait_advances_when_the_queue_is_settled(tmp_path: Path) -> None:
     assert set(updated["languages"]) == {"af", "de", "it"}
 
 
+@pytest.mark.integration
 def test_update_preserves_the_recorded_upload_time(tmp_path: Path) -> None:
     """Advancing the baseline keeps the last upload's recorded time."""
     baseline = _import_baseline(recorded_at=_IMPORT_CAPTURED)
@@ -1147,6 +1192,7 @@ def test_update_preserves_the_recorded_upload_time(tmp_path: Path) -> None:
     assert updated["uploaded_pot"]["recorded_at"] == _IMPORT_CAPTURED
 
 
+@pytest.mark.integration
 def test_update_wait_times_out_without_writing(tmp_path: Path) -> None:
     """A pending queue that never drains leaves the baseline alone."""
     baseline_path = tmp_path / "launchpad-state.json"
@@ -1169,6 +1215,7 @@ def test_update_wait_times_out_without_writing(tmp_path: Path) -> None:
     assert baseline_path.read_text(encoding="utf-8") == before
 
 
+@pytest.mark.integration
 def test_update_wait_refuses_an_unsuccessful_import(tmp_path: Path) -> None:
     """A failed import is named and not advanced over."""
     result = _run(
@@ -1187,6 +1234,7 @@ def test_update_wait_refuses_an_unsuccessful_import(tmp_path: Path) -> None:
     assert "rerun --update --wait" in result.stdout
 
 
+@pytest.mark.integration
 def test_update_wait_reports_the_needs_review_queue_url(tmp_path: Path) -> None:
     """A needs-review upload prints the filtered queue and the next step."""
     result = _run(
@@ -1205,6 +1253,7 @@ def test_update_wait_reports_the_needs_review_queue_url(tmp_path: Path) -> None:
     assert "rerun --update --wait" in result.stdout
 
 
+@pytest.mark.integration
 def test_update_wait_refuses_an_unreadable_queue(tmp_path: Path) -> None:
     """An unparseable queue leaves the baseline unchanged."""
     result = _run(
@@ -1221,6 +1270,7 @@ def test_update_wait_refuses_an_unreadable_queue(tmp_path: Path) -> None:
     assert "import queue" in result.stdout
 
 
+@pytest.mark.integration
 def test_update_wait_requires_a_recorded_pot(tmp_path: Path) -> None:
     """Without a recorded pot there is no expected message count."""
     result = _run(
@@ -1234,6 +1284,7 @@ def test_update_wait_requires_a_recorded_pot(tmp_path: Path) -> None:
     assert "no uploaded pot" in result.stdout
 
 
+@pytest.mark.integration
 def test_wait_requires_update(tmp_path: Path) -> None:
     """--wait is a modifier of --update."""
     result = _run(tmp_path, "--wait")
@@ -1241,6 +1292,7 @@ def test_wait_requires_update(tmp_path: Path) -> None:
     assert "--wait requires --update" in result.stderr
 
 
+@pytest.mark.integration
 def test_reporting_mode_does_not_read_the_import_queue(tmp_path: Path) -> None:
     """The daily report stays at two requests and never reads the queue."""
     missing = tmp_path / "missing-imports.html"

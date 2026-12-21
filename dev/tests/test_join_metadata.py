@@ -143,6 +143,7 @@ def _translated_summaries(out_dir: Path, language: str) -> list[str]:
 
 
 @requires_system_its
+@pytest.mark.integration
 def test_approved_translation_is_joined(tmp_path: Path) -> None:
     """A filled catalog entry becomes an inline translation."""
     mo_dir = tmp_path / "locale"
@@ -164,6 +165,7 @@ def test_approved_translation_is_joined(tmp_path: Path) -> None:
 
 
 @requires_system_its
+@pytest.mark.integration
 def test_unapproved_translation_is_absent(tmp_path: Path) -> None:
     """A blanked entry falls back to the English text."""
     mo_dir = tmp_path / "locale"
@@ -182,6 +184,7 @@ def test_unapproved_translation_is_absent(tmp_path: Path) -> None:
 
 
 @requires_system_its
+@pytest.mark.integration
 def test_fuzzy_translation_is_absent(tmp_path: Path) -> None:
     """A fuzzy entry is not compiled into the .mo tree, so it is absent."""
     mo_dir = tmp_path / "locale"
@@ -204,6 +207,7 @@ def test_fuzzy_translation_is_absent(tmp_path: Path) -> None:
 
 
 @requires_system_its
+@pytest.mark.integration
 def test_desktop_name_and_keywords_are_preserved(tmp_path: Path) -> None:
     """A catalog cannot translate the brand or the keyword list."""
     mo_dir = tmp_path / "locale"
@@ -229,6 +233,7 @@ def test_desktop_name_and_keywords_are_preserved(tmp_path: Path) -> None:
 
 
 @requires_system_its
+@pytest.mark.integration
 def test_inline_markup_is_rejected(tmp_path: Path) -> None:
     """Description markup that msgfmt would escape is a hard error."""
     metainfo = tmp_path / "org.example.metainfo.xml"
@@ -251,6 +256,7 @@ def test_inline_markup_is_rejected(tmp_path: Path) -> None:
         )
 
 
+@pytest.mark.integration
 def test_missing_system_its_rules_are_rejected(tmp_path: Path) -> None:
     """The join fails loudly when the AppStream ITS rules are absent."""
     metainfo, desktop = _write_templates(tmp_path)
@@ -269,6 +275,7 @@ def test_missing_system_its_rules_are_rejected(tmp_path: Path) -> None:
         )
 
 
+@pytest.mark.integration
 def test_missing_template_is_rejected(tmp_path: Path) -> None:
     """A missing metainfo or desktop template is a hard error."""
     _metainfo, desktop = _write_templates(tmp_path)
@@ -285,6 +292,7 @@ def test_missing_template_is_rejected(tmp_path: Path) -> None:
 
 
 @requires_system_its
+@pytest.mark.integration
 def test_empty_mo_tree_writes_english_metadata(tmp_path: Path) -> None:
     """No compiled catalog means every string falls back to English."""
     mo_dir = tmp_path / "locale"
@@ -298,6 +306,7 @@ def test_empty_mo_tree_writes_english_metadata(tmp_path: Path) -> None:
 
 
 @requires_system_its
+@pytest.mark.integration
 def test_msgunfmt_failure_is_reported(tmp_path: Path) -> None:
     """A corrupt compiled catalog is a hard error, not silence."""
     metainfo, desktop = _write_templates(tmp_path)
@@ -318,6 +327,7 @@ def test_msgunfmt_failure_is_reported(tmp_path: Path) -> None:
         )
 
 
+@pytest.mark.integration
 def test_msgfmt_failure_is_reported() -> None:
     """A failing gettext command becomes a JoinError with its label."""
     with pytest.raises(JOIN.JoinError, match="msgfmt --xml failed"):
@@ -330,6 +340,7 @@ def _run_tool(command: list[str]) -> subprocess.CompletedProcess[str]:
 
 @requires_system_its
 @requires_appstreamcli
+@pytest.mark.integration
 def test_joined_metainfo_validates(tmp_path: Path) -> None:
     """The translated metainfo still passes appstreamcli."""
     mo_dir = tmp_path / "locale"
@@ -354,6 +365,7 @@ def test_joined_metainfo_validates(tmp_path: Path) -> None:
 
 @requires_system_its
 @requires_desktop_file_validate
+@pytest.mark.integration
 def test_joined_desktop_validates(tmp_path: Path) -> None:
     """The translated desktop entry still passes desktop-file-validate."""
     mo_dir = tmp_path / "locale"

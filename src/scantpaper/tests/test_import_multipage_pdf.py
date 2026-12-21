@@ -9,6 +9,7 @@ import tempfile
 from typing import TYPE_CHECKING, Any, cast
 
 import img2pdf
+import pytest
 
 from scantpaper import config
 from scantpaper.document import Document
@@ -18,6 +19,9 @@ from scantpaper.tests.environment import requires_tool
 if TYPE_CHECKING:
     from collections.abc import Callable
     from types import SimpleNamespace
+
+
+pytestmark = pytest.mark.integration
 
 
 def test_import_multipage_pdf(rose_png: str, temp_pdf: object, temp_db: object) -> None:

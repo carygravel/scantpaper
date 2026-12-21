@@ -40,6 +40,9 @@ if TYPE_CHECKING:
 logger = logging.getLogger(__name__)
 
 
+pytestmark = pytest.mark.integration
+
+
 def test_initial_properties_and_signals(sane_scan_dialog: SaneScanDialog) -> None:
     """Test basic functionality of scan dialog with sane backend."""
     dialog = sane_scan_dialog

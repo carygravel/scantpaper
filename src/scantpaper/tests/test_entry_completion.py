@@ -6,6 +6,7 @@ import contextlib
 from typing import TYPE_CHECKING, cast
 
 import gi
+import pytest
 
 from scantpaper.entry_completion import EntryCompletion
 
@@ -13,11 +14,12 @@ if TYPE_CHECKING:
     from collections.abc import Callable, Generator
     from unittest.mock import MagicMock
 
-    import pytest
 
 gi.require_version("Gdk", "4.0")
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gdk, GLib, Gtk  # noqa: E402
+
+pytestmark = pytest.mark.integration
 
 
 def matches(entry: EntryCompletion) -> list[str]:

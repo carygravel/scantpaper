@@ -2,18 +2,16 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
-
 import gi
+import pytest
 
 from scantpaper.app_window import _attach_selection_css
-
-if TYPE_CHECKING:
-    import pytest
 
 gi.require_version("Gdk", "4.0")
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gdk, Gtk  # noqa: E402
+
+pytestmark = pytest.mark.integration
 
 
 def test_attach_selection_css_installs_rule() -> None:

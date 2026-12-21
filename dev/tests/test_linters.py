@@ -9,6 +9,8 @@ import sys
 from pathlib import Path
 from typing import TYPE_CHECKING, TypedDict, cast
 
+import pytest
+
 if TYPE_CHECKING:
     from types import ModuleType
 
@@ -152,6 +154,7 @@ def test_default_validation_commands_are_the_commands_ci_runs() -> None:
             assert command in workflow
 
 
+@pytest.mark.integration
 def test_current_pins_report_nothing_to_do(tmp_path: Path) -> None:
     """Pins matching the registry report the current state."""
     result = _run(
@@ -171,6 +174,7 @@ def test_current_pins_report_nothing_to_do(tmp_path: Path) -> None:
     assert "up to date: nothing to do" in payload["summary"]
 
 
+@pytest.mark.integration
 def test_pin_ahead_of_the_registry_is_current(tmp_path: Path) -> None:
     """A pin newer than PyPI's latest is not reported as a downgrade."""
     result = _run(
@@ -183,6 +187,7 @@ def test_pin_ahead_of_the_registry_is_current(tmp_path: Path) -> None:
     assert _payload(result)["tools"]["ruff"]["state"] == "current"
 
 
+@pytest.mark.integration
 def test_validating_candidate_is_safe_to_upgrade(tmp_path: Path) -> None:
     """A candidate that passes every command is safe to upgrade."""
     result = _run(
@@ -236,6 +241,7 @@ def test_adopt_commands_install_the_pins_and_run_every_gate() -> None:
     ]
 
 
+@pytest.mark.integration
 def test_failing_validation_blocks_the_update(tmp_path: Path) -> None:
     """A failing command blocks the update and its output is recorded."""
     result = _run(
@@ -256,6 +262,7 @@ def test_failing_validation_blocks_the_update(tmp_path: Path) -> None:
     assert "boom" in payload["markdown"]
 
 
+@pytest.mark.integration
 def test_validation_stops_at_the_first_failure(tmp_path: Path) -> None:
     """A later command is not run once one has failed."""
     result = _run(
@@ -269,6 +276,7 @@ def test_validation_stops_at_the_first_failure(tmp_path: Path) -> None:
     assert len(_payload(result)["tools"]["ruff"]["validations"]) == 1
 
 
+@pytest.mark.integration
 def test_tools_are_classified_independently(tmp_path: Path) -> None:
     """Ruff can be safe while ty is blocked in the same report."""
     result = _run(
@@ -286,6 +294,7 @@ def test_tools_are_classified_independently(tmp_path: Path) -> None:
     assert payload["state"] == "update-blocked"
 
 
+@pytest.mark.integration
 def test_config_migration_warning_is_surfaced(tmp_path: Path) -> None:
     """Exit-zero-with-warnings stays safe but the warning is reported."""
     warn = (
@@ -308,6 +317,7 @@ def test_config_migration_warning_is_surfaced(tmp_path: Path) -> None:
     assert "Config-migration warnings" in payload["markdown"]
 
 
+@pytest.mark.integration
 def test_exit_code_is_two_for_a_missing_pin_file(tmp_path: Path) -> None:
     """An unreadable pin is a state the tool cannot report."""
     result = _run(tmp_path, "--pin-file", str(tmp_path / "absent"))
@@ -315,6 +325,7 @@ def test_exit_code_is_two_for_a_missing_pin_file(tmp_path: Path) -> None:
     assert "cannot read the pin file" in result.stderr
 
 
+@pytest.mark.integration
 def test_exit_code_is_two_for_an_empty_pin_file(tmp_path: Path) -> None:
     """An empty pin file does not name any tool."""
     pin_path = tmp_path / "lint-versions"
@@ -324,6 +335,7 @@ def test_exit_code_is_two_for_an_empty_pin_file(tmp_path: Path) -> None:
     assert "is empty" in result.stderr
 
 
+@pytest.mark.integration
 def test_exit_code_is_two_for_an_unreadable_registry(tmp_path: Path) -> None:
     """An unreachable registry is never reported as up to date."""
     missing = (tmp_path / "absent.json").as_uri()
@@ -337,6 +349,7 @@ def test_exit_code_is_two_for_an_unreadable_registry(tmp_path: Path) -> None:
     assert "cannot read" in result.stderr
 
 
+@pytest.mark.integration
 def test_registry_without_a_version_fails(tmp_path: Path) -> None:
     """A registry document without a version cannot answer the question."""
     result = _run(
@@ -349,6 +362,7 @@ def test_registry_without_a_version_fails(tmp_path: Path) -> None:
     assert "did not report a 'version' string" in result.stderr
 
 
+@pytest.mark.integration
 def test_tool_filter_selects_one_tool(tmp_path: Path) -> None:
     """--tool ruff checks only ruff, even when ty is pinned."""
     result = _run(
@@ -365,6 +379,7 @@ def test_tool_filter_selects_one_tool(tmp_path: Path) -> None:
     assert set(payload["tools"]) == {"ruff"}
 
 
+@pytest.mark.integration
 def test_unknown_tool_filter_fails(tmp_path: Path) -> None:
     """--tool naming a tool not in the pin file cannot be reported."""
     result = _run(
@@ -378,6 +393,7 @@ def test_unknown_tool_filter_fails(tmp_path: Path) -> None:
     assert "not in the pin file" in result.stderr
 
 
+@pytest.mark.integration
 def test_human_output_names_each_state(tmp_path: Path) -> None:
     """The default output is readable without --json."""
     result = _run(
@@ -391,6 +407,7 @@ def test_human_output_names_each_state(tmp_path: Path) -> None:
     assert "update available: safe to upgrade" in result.stdout
 
 
+@pytest.mark.integration
 def test_markdown_reports_the_installed_version(tmp_path: Path) -> None:
     """The report distinguishes the pin from whatever ran the check."""
     result = _run(

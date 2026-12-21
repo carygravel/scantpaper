@@ -5,6 +5,8 @@ from __future__ import annotations
 import subprocess
 from pathlib import Path
 
+import pytest
+
 REPO_ROOT = Path(__file__).resolve().parents[2]
 WORKFLOWS = REPO_ROOT / ".github" / "workflows"
 GATE = REPO_ROOT / "dev" / "translation_gate.py"
@@ -29,6 +31,7 @@ def test_workflows_carry_no_launchpad_or_model_credential() -> None:
         assert forbidden not in text
 
 
+@pytest.mark.integration
 def test_gate_validation_needs_no_environment() -> None:
     """Configuration validation runs with an empty credential environment."""
     result = subprocess.run(

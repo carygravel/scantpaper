@@ -36,7 +36,21 @@ from scantpaper.frontend.image_sane import decode_info
 from scantpaper.helpers import decimal_separator, grouping_separator
 from scantpaper.loop_helpers import _MainLoopWrapper, safe_mainloop
 from scantpaper.tests.environment import DE_LOCALE, has_locale
-from scantpaper.tests.scan_mocks import build_scan_options
+from scantpaper.tests.scan_mocks import FastSaneThread, build_scan_options
+
+# Predicate failures are captured out of the GLib timeout callback so they do
+# not get swallowed and turn into a timeout. Cover the builtin failure classes
+# a test predicate can reasonably raise.
+_PREDICATE_ERRORS = (
+    AssertionError,
+    AttributeError,
+    KeyError,
+    LookupError,
+    OSError,
+    RuntimeError,
+    TypeError,
+    ValueError,
+)
 
 if TYPE_CHECKING:
     import warnings
@@ -183,14 +197,11 @@ def quit_lingering_threads() -> Generator[None, None, None]:
     """Quit any BaseThread still alive after a test, releasing its resources."""
     yield
     BaseThread.quit_all_live_threads()
-    # A worker can still be draining its queue after the test that created it.
-    # BaseThread defers removing its GLib io-watch and tick through
-    # GLib.idle_add(), and schedules a response-draining idle; either firing in
-    # the next test runs that worker's callbacks against a dead thread (e.g.
-    # blocking for 10s in get_option_value()). Remove the sources and drop any
-    # queued responses now so the next test starts clean.
+    # A worker can still have responses or pending sources after the test that
+    # created it. Release its sources and pipe descriptors directly and drop
+    # any queued responses so the next test starts clean.
     for thread in list(BaseThread.LiveThreads):
-        thread.release_glib_sources()
+        thread.release_resources()
         while not thread.responses.empty():
             with contextlib.suppress(queue.Empty):
                 thread.responses.get_nowait()
@@ -269,17 +280,39 @@ def read_only_session(mocker: pytest.MockerFixture) -> SimpleNamespace:
 
 
 @pytest.fixture
-def sane_scan_dialog() -> Generator[SaneScanDialog, None, None]:
-    """Return a SaneScanDialog instance."""
-    dialog = SaneScanDialog(
-        title="title",
-        transient_for=Gtk.Window(),
-    )
-    yield dialog
-    if hasattr(dialog, "thread") and dialog.thread.is_alive():
-        dialog.thread.quit()
-        dialog.thread.join(timeout=1)
-    dialog.destroy()
+def make_sane_scan_dialog(
+    mocker: pytest.MockerFixture,
+) -> Generator[Callable[..., SaneScanDialog], None, None]:
+    """Build SaneScanDialogs with a worker double and destroy them after the test."""
+    mocker.patch("scantpaper.dialog.sane.SaneThread", FastSaneThread)
+    created: list[tuple[SaneScanDialog, Gtk.Window, BaseThread | None]] = []
+
+    def make(*args: object, **kwargs: object) -> SaneScanDialog:
+        parent = Gtk.Window()
+        dialog = SaneScanDialog(*args, transient_for=parent, **kwargs)
+        thread = getattr(dialog, "thread", None)
+        created.append(
+            (dialog, parent, thread if isinstance(thread, BaseThread) else None)
+        )
+        return dialog
+
+    yield make
+    for dialog, parent, thread in created:
+        if thread is not None:
+            if thread.is_alive():
+                thread.quit()
+                thread.join(timeout=1)
+            thread.release_resources()
+        dialog.destroy()
+        parent.destroy()
+
+
+@pytest.fixture
+def sane_scan_dialog(
+    make_sane_scan_dialog: Callable[..., SaneScanDialog],
+) -> SaneScanDialog:
+    """Return a SaneScanDialog with a mocked SANE backend and a disposable parent."""
+    return make_sane_scan_dialog(title="title")
 
 
 @pytest.fixture
@@ -637,32 +670,52 @@ def mainloop_with_timeout(
     """Start a mainloop with a timeout."""
 
     def anonymous() -> _MainLoopWrapper:
-        loop = GLib.MainLoop()
-        wrapper = _MainLoopWrapper(loop)
-        GLib.timeout_add(request.config.timeout, wrapper.on_timeout)
+        wrapper = _MainLoopWrapper(GLib.MainLoop())
+        wrapper.install_timeout(request.config.timeout)
         return wrapper
 
     return anonymous
 
 
 @pytest.fixture
-def wait_until(
-    mainloop_with_timeout: Callable[[], _MainLoopWrapper],
-) -> Callable[[Callable[[], bool]], None]:
-    """Pump the main loop until a predicate is true, or a timeout expires."""
+def wait_until() -> Callable[..., None]:
+    """Pump the main loop until a predicate is true, or fail with a diagnostic."""
 
-    def anonymous(predicate: Callable[[], bool]) -> None:
-        loop = mainloop_with_timeout()
+    def anonymous(
+        predicate: Callable[[], bool],
+        *,
+        timeout: int = 2000,
+        description: str | None = None,
+    ) -> None:
+        name = description or getattr(predicate, "__qualname__", repr(predicate))
+        loop = safe_mainloop(timeout, f"condition not satisfied: {name}")
+        poll_id = 0
+        completed = False
+        predicate_error: Exception | None = None
 
         def poll() -> bool:
-            if predicate():
+            nonlocal completed, predicate_error
+            try:
+                satisfied = predicate()
+            except _PREDICATE_ERRORS as err:
+                predicate_error = err
+                completed = True
+                loop.quit()
+                return False
+            if satisfied:
+                completed = True
                 loop.quit()
                 return False
             return True
 
-        GLib.timeout_add(10, poll)
-        GLib.timeout_add(2000, loop.quit)
-        loop.run()
+        poll_id = GLib.timeout_add(10, poll)
+        try:
+            loop.run()
+        finally:
+            if not completed:
+                GLib.source_remove(poll_id)
+        if predicate_error is not None:
+            raise predicate_error
 
     return anonymous
 

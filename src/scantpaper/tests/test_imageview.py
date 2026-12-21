@@ -31,7 +31,6 @@ from scantpaper.tests.pixel_helpers import argb32_rgb
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from scantpaper.loop_helpers import _MainLoopWrapper
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Gdk", "4.0")
@@ -41,6 +40,8 @@ from gi.repository import (  # noqa: E402
     GLib,
     Gtk,
 )
+
+pytestmark = pytest.mark.integration
 
 
 @dataclass
@@ -1690,7 +1691,7 @@ def test_scroll_idle_ignores_a_view_without_a_root(
 
 def test_pixbuf_set_before_allocation_fits_on_allocate(
     rose_png: str,
-    mainloop_with_timeout: Callable[[], _MainLoopWrapper],
+    wait_until: Callable[..., None],
 ) -> None:
     """A pixbuf set while unallocated is fitted at the first real allocation."""
     view = ImageView()
@@ -1703,24 +1704,15 @@ def test_pixbuf_set_before_allocation_fits_on_allocate(
     view.set_pixbuf(GdkPixbuf.Pixbuf.new_from_file(rose_png), zoom_to_fit=True)
     assert view.get_offset() is None, "no offset while unallocated"
     assert view.getzoom_is_fit(), "zoom-to-fit still pending"
+    allocation = view.get_allocation()
+    assert allocation.width == 0, "no width before allocation"
+    assert allocation.height == 0, "no height before allocation"
 
-    loop = mainloop_with_timeout()
-
-    def poll() -> bool:
-        allocation = view.get_allocation()
-        if allocation.width > 0 and allocation.height > 0:
-            loop.quit()
-            return cast("bool", GLib.SOURCE_REMOVE)
-        return cast("bool", GLib.SOURCE_CONTINUE)
-
-    # Before the window is presented the poll must keep polling rather than
-    # end the loop.
-    assert poll() == GLib.SOURCE_CONTINUE
-
-    GLib.timeout_add(10, poll)
-    GLib.timeout_add(2000, loop.quit)
     win.present()
-    loop.run()
+    wait_until(
+        lambda: view.get_allocation().width > 0 and view.get_allocation().height > 0,
+        description="image view allocation",
+    )
     allocation = Gdk.Rectangle()
     allocation.x, allocation.y = view.get_allocation().x, view.get_allocation().y
     allocation.width, allocation.height = (

@@ -36,6 +36,9 @@ AUDITED_ICONS = (
 )
 
 
+pytestmark = pytest.mark.integration
+
+
 def _walk(widget: Gtk.Widget) -> Iterator[Gtk.Widget]:
     yield widget
     child = widget.get_first_child()

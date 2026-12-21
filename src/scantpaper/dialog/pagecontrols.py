@@ -15,6 +15,7 @@ from scantpaper.gobject import property_
 from scantpaper.helpers import pack_box, set_margins
 from scantpaper.i18n import _
 from scantpaper.scanner.options import Options
+from scantpaper.scanner.policy import SourceLimits, can_set_num_pages
 from scantpaper.scanner.profile import Profile
 
 MAX_PAGES = 9999
@@ -92,25 +93,18 @@ class PageControls(Dialog):
 
     def _can_set_num_pages(self, newval: int) -> bool:
         """Return whether the page count is safe for the current source."""
-        if newval == 1:
-            return True
-        # The facing pass of a double-sided workflow is deliberately open
-        # ended; the reverse pass is bounded by the facing batch.
-        if (
-            newval == 0
-            and self.sided == Sided.DOUBLE
-            and self.side_to_scan == SideToScan.FACING
-        ):
-            return True
-        if self.allow_batch_flatbed:
-            return not (
-                newval == 0
-                and self._flatbed_source_cached is True
-                and not self._flatbed_page_count_explicit
-            )
-        if self.thread is None or self.thread.device_handle is None:
-            return False
-        return not self.flatbed_source_selected()
+        return can_set_num_pages(
+            newval,
+            SourceLimits(
+                sided=self.sided,
+                side_to_scan=self.side_to_scan,
+                allow_batch_flatbed=self.allow_batch_flatbed,
+                flatbed_cached=self._flatbed_source_cached,
+                flatbed_explicit=self._flatbed_page_count_explicit,
+                thread_available=self.thread is not None
+                and self.thread.device_handle is not None,
+            ),
+        )
 
     @property_(
         type=int,

@@ -51,6 +51,9 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
 
+pytestmark = pytest.mark.integration
+
+
 class _LifetimeMarker:
     """Weak-referenceable marker stored in an options dict."""
 

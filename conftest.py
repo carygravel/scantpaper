@@ -22,6 +22,7 @@ _ENV_VAR = "SCANTPAPER_FAIL_ON_SKIP"
 _ENABLED_ATTR = "_fail_on_skip_enabled"
 _STORE_ATTR = "_fail_on_skip_skips"
 _SKIP_LONGREPR_LENGTH = 3
+_COV_DISABLED_ATTR = "_disabled"
 
 
 def pytest_addoption(parser: pytest.Parser) -> None:
@@ -39,10 +40,33 @@ def _fail_on_skip_enabled(config: pytest.Config) -> bool:
     return bool(config.getoption("fail_on_skip")) or (os.environ.get(_ENV_VAR) == "1")
 
 
+def _fast_lane_selected(config: pytest.Config) -> bool:
+    """Return whether the invocation selects the unit-only fast lane."""
+    markexpr = " ".join(config.getoption("markexpr", "").split())
+    return "not integration" in markexpr
+
+
+def _disable_coverage(config: pytest.Config) -> None:
+    """Stop pytest-cov before collection for the unit-only fast lane."""
+    plugin = config.pluginmanager.getplugin("_cov")
+    if plugin is None:
+        return
+    controller = getattr(plugin, "cov_controller", None)
+    cov = getattr(controller, "cov", None)
+    if cov is not None:
+        cov.stop()
+        cov.erase()
+    plugin.cov_controller = None
+    setattr(plugin, _COV_DISABLED_ATTR, True)
+    config.option.no_cov = True
+
+
 def pytest_configure(config: pytest.Config) -> None:
     """Record the mode and start a per-session skip store."""
     setattr(config, _ENABLED_ATTR, _fail_on_skip_enabled(config))
     setattr(config, _STORE_ATTR, {})
+    if _fast_lane_selected(config):
+        _disable_coverage(config)
 
 
 def pytest_report_header(config: pytest.Config) -> str | None:

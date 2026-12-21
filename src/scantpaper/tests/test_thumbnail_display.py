@@ -26,6 +26,9 @@ from gi.repository import (  # noqa: E402
 SAFE_SNAPSHOT = tuple(map(int, gi.__version__.split(".")[:2])) >= (3, 46)
 
 
+pytestmark = pytest.mark.integration
+
+
 def _texture_nodes(node: Gsk.RenderNode) -> Iterator[Gsk.TextureNode]:
     """Yield the texture nodes in a render node tree."""
     if isinstance(node, Gsk.TextureNode):

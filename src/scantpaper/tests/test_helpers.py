@@ -502,6 +502,7 @@ def test_recursive_slurp(tmp_path: pathlib.Path, mocker: pytest.MockerFixture) -
     recursive_slurp([str(f1)])
 
 
+@pytest.mark.integration
 def test_configure_fractional_spinbutton_focus_leave_commits() -> None:
     """Losing focus commits valid text and reverts invalid text."""
     widget = Gtk.SpinButton.new_with_range(0, 1, 0.01)
@@ -524,6 +525,7 @@ def test_configure_fractional_spinbutton_focus_leave_commits() -> None:
     assert widget.get_text() == "0.8"
 
 
+@pytest.mark.integration
 def test_run_dialog_returns_response() -> None:
     """run_dialog runs a nested main loop until the dialog responds."""
     dialog = Dialog()
@@ -535,6 +537,7 @@ def test_run_dialog_returns_response() -> None:
         dialog.destroy()
 
 
+@pytest.mark.integration
 def test_show_message_dialog_real_dialog_size(mocker: pytest.MockerFixture) -> None:
     """show_message_dialog reads the size via the GTK4 widget API.
 
@@ -570,6 +573,7 @@ def _current_folder(chooser: Gtk.FileChooser) -> str:
     return cast("str", cast("Gio.File", chooser.get_current_folder()).get_path())
 
 
+@pytest.mark.integration
 def test_chooser_path_helpers_with_real_chooser(
     wait_until: Callable[[Callable[[], bool]], None],
 ) -> None:
@@ -613,6 +617,7 @@ def test_strip_mnemonic_markers(label: str, expected: str) -> None:
     assert helpers.strip_mnemonic_markers(label) == expected
 
 
+@pytest.mark.integration
 def test_strip_mnemonic_markers_matches_gtk() -> None:
     """Stripping agrees with the text GTK renders for each input."""
     for label in ("_Löschen", "Lö_schen", "__Löschen", "Löschen", "Text_"):

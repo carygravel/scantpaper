@@ -39,6 +39,8 @@ from gi.repository import (  # noqa: E402
     Gtk,
 )
 
+pytestmark = pytest.mark.integration
+
 
 class _LifetimeMarker:
     """Weak-referenceable marker stored in an options dict."""

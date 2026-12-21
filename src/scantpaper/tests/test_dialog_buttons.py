@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import pathlib
 
+import pytest
+
 from scantpaper.dialog import Dialog
 from scantpaper.i18n import _
 
@@ -46,6 +48,7 @@ def test_stock_id_guard_detects_offenders(tmp_path: pathlib.Path) -> None:
     assert _stock_id_offenders([source]) == [f"{source.name}:1"]
 
 
+@pytest.mark.integration
 def test_add_actions_buttons_carry_mnemonic_labels() -> None:
     """Dialog.add_actions passes labels through and keeps their mnemonics."""
     dialog = Dialog()

@@ -19,6 +19,9 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
 
+pytestmark = pytest.mark.integration
+
+
 def test_basic() -> None:
     """Basic data and selection operations."""
     slist = ListView(col1="text")

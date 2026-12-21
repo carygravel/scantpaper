@@ -9,6 +9,8 @@ import sys
 from pathlib import Path
 from typing import TYPE_CHECKING, TypedDict, cast
 
+import pytest
+
 if TYPE_CHECKING:
     from types import ModuleType
 
@@ -113,12 +115,14 @@ def test_read_pin_trims_the_trailing_newline(tmp_path: Path) -> None:
     assert check.read_pin(pin_path) == "1.16.0"
 
 
+@pytest.mark.integration
 def test_read_installed_reports_none_for_a_missing_command() -> None:
     """A CLI that is not installed is reported as unknown, not as an error."""
     check = _load_check()
     assert check.read_installed("definitely-not-an-openspec-cli") is None
 
 
+@pytest.mark.integration
 def test_read_installed_returns_the_command_version() -> None:
     """An installed command reports its version on stdout."""
     check = _load_check()
@@ -139,6 +143,7 @@ def test_default_validation_commands_are_the_commands_ci_runs() -> None:
         assert f"run: {command}" in workflow
 
 
+@pytest.mark.integration
 def test_current_pin_reports_nothing_to_do(tmp_path: Path) -> None:
     """A pin matching the registry reports the current state."""
     result = _run(tmp_path, "--json", pin="1.16.0\n", registry_version="1.16.0")
@@ -152,6 +157,7 @@ def test_current_pin_reports_nothing_to_do(tmp_path: Path) -> None:
     assert "up to date: nothing to do" in payload["summary"]
 
 
+@pytest.mark.integration
 def test_pin_ahead_of_the_registry_is_current(tmp_path: Path) -> None:
     """A pin newer than npm's latest is not reported as a downgrade."""
     result = _run(tmp_path, "--json", pin="1.17.0\n", registry_version="1.16.0")
@@ -159,6 +165,7 @@ def test_pin_ahead_of_the_registry_is_current(tmp_path: Path) -> None:
     assert _payload(result)["state"] == "current"
 
 
+@pytest.mark.integration
 def test_validating_candidate_is_safe_to_upgrade(tmp_path: Path) -> None:
     """A candidate that passes every command is safe to upgrade."""
     result = _run(tmp_path, "--json")
@@ -188,6 +195,7 @@ def test_adoption_instructions_refresh_the_instruction_files() -> None:
     )
 
 
+@pytest.mark.integration
 def test_issue_body_orders_the_refresh_before_validation(tmp_path: Path) -> None:
     """A reader regenerates and verifies the files before validating them."""
     result = _run(tmp_path, "--json")
@@ -210,6 +218,7 @@ def test_generated_file_drift_is_not_a_candidate_validation() -> None:
     assert "python3 dev/check_generated_instructions.py" in check.ADOPT_COMMANDS
 
 
+@pytest.mark.integration
 def test_failing_validation_blocks_the_update(tmp_path: Path) -> None:
     """A failing command blocks the update and its output is recorded."""
     result = _run(tmp_path, "--json", commands=(_PASS, _FAIL))
@@ -223,6 +232,7 @@ def test_failing_validation_blocks_the_update(tmp_path: Path) -> None:
     assert "boom" in payload["markdown"]
 
 
+@pytest.mark.integration
 def test_validation_stops_at_the_first_failure(tmp_path: Path) -> None:
     """A later command is not run once one has failed."""
     result = _run(tmp_path, "--json", commands=(_FAIL, _PASS))
@@ -230,6 +240,7 @@ def test_validation_stops_at_the_first_failure(tmp_path: Path) -> None:
     assert len(_payload(result)["validations"]) == 1
 
 
+@pytest.mark.integration
 def test_summary_names_the_failing_command(tmp_path: Path) -> None:
     """The run summary says which command blocked the candidate."""
     result = _run(tmp_path, "--json", commands=(_PASS, _FAIL))
@@ -239,6 +250,7 @@ def test_summary_names_the_failing_command(tmp_path: Path) -> None:
     assert f"FAILED (3): {_FAIL}" in payload["summary"]
 
 
+@pytest.mark.integration
 def test_markdown_reports_the_installed_version(tmp_path: Path) -> None:
     """The report distinguishes the pin from whatever ran the check."""
     result = _run(tmp_path, "--markdown", installed="1.15.0")
@@ -246,6 +258,7 @@ def test_markdown_reports_the_installed_version(tmp_path: Path) -> None:
     assert "`1.15.0`" in result.stdout
 
 
+@pytest.mark.integration
 def test_human_output_names_the_state(tmp_path: Path) -> None:
     """The default output is readable without --json."""
     result = _run(tmp_path)
@@ -254,6 +267,7 @@ def test_human_output_names_the_state(tmp_path: Path) -> None:
     assert "ok: " in result.stdout
 
 
+@pytest.mark.integration
 def test_missing_pin_file_fails(tmp_path: Path) -> None:
     """An unreadable pin is a state the tool cannot report."""
     result = _run(tmp_path, "--pin-file", str(tmp_path / "absent"))
@@ -261,6 +275,7 @@ def test_missing_pin_file_fails(tmp_path: Path) -> None:
     assert "cannot read the pin file" in result.stderr
 
 
+@pytest.mark.integration
 def test_empty_pin_file_fails(tmp_path: Path) -> None:
     """An empty pin file is not a version."""
     result = _run(tmp_path, pin="\n")
@@ -268,6 +283,7 @@ def test_empty_pin_file_fails(tmp_path: Path) -> None:
     assert "is empty" in result.stderr
 
 
+@pytest.mark.integration
 def test_invalid_pin_version_fails(tmp_path: Path) -> None:
     """A pin that is not a release version fails loudly."""
     result = _run(tmp_path, pin="latest\n")
@@ -275,6 +291,7 @@ def test_invalid_pin_version_fails(tmp_path: Path) -> None:
     assert "is not a release version" in result.stderr
 
 
+@pytest.mark.integration
 def test_unreadable_registry_fails(tmp_path: Path) -> None:
     """An unreachable registry is never reported as up to date."""
     missing = (tmp_path / "absent.json").as_uri()
@@ -283,6 +300,7 @@ def test_unreadable_registry_fails(tmp_path: Path) -> None:
     assert "cannot read" in result.stderr
 
 
+@pytest.mark.integration
 def test_registry_without_a_version_fails(tmp_path: Path) -> None:
     """A registry document without a version cannot answer the question."""
     result = _run(tmp_path, registry_version=None)

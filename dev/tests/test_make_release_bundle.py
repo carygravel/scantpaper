@@ -19,6 +19,9 @@ DEBUGINFO_RPM = "python3-sane-debuginfo-2.9.2-1.fc43.x86_64.rpm"
 DEBUGSOURCE_RPM = "python3-sane-debugsource-2.9.2-1.fc43.x86_64.rpm"
 
 
+pytestmark = pytest.mark.integration
+
+
 def _write_rpm(directory: Path, name: str, content: bytes = b"rpm") -> Path:
     """Write a fake RPM whose name is enough for the builder."""
     path = directory / name

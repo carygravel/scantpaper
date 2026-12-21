@@ -213,27 +213,3 @@ class Options(GObject.Object):
             with contextlib.suppress(AttributeError):
                 source = get_value(self.source.name)
         return self.flatbed_value_selected(source)
-
-
-def within_tolerance(
-    option: Option,
-    current_value: float,
-    new_value: float,
-    tolerance: float = 0,
-) -> bool:
-    """Return whether new_value is within the tolerance of current_value."""
-    if isinstance(option.constraint, tuple):
-        return bool(
-            abs(new_value - current_value) <= option.constraint[2] / 2 + tolerance
-        )
-
-    if isinstance(option.constraint, list) or option.type in [
-        enums.TYPE_BOOL,
-        enums.TYPE_STRING,
-    ]:
-        return new_value == current_value
-
-    if option.type in [enums.TYPE_INT, enums.TYPE_FIXED]:
-        return abs(new_value - current_value) <= tolerance
-
-    return False

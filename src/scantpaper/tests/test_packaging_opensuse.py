@@ -31,6 +31,7 @@ def _run(target: str, *args: str) -> subprocess.CompletedProcess[str]:
     )
 
 
+@pytest.mark.integration
 def test_unknown_target_is_rejected() -> None:
     """Reject a target before setup or a build starts."""
     result = _run("bogus", "build", "sane")
@@ -39,6 +40,7 @@ def test_unknown_target_is_rejected() -> None:
     assert "bogus" in result.stderr
 
 
+@pytest.mark.integration
 def test_target_arrays_are_distinct() -> None:
     """Keep the Leap dependency chain out of the Tumbleweed target."""
     leap = _run("leap16").stderr

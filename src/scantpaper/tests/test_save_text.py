@@ -6,12 +6,17 @@ import pathlib
 import tempfile
 from typing import TYPE_CHECKING, cast
 
+import pytest
+
 from scantpaper.bboxtree import VERSION
 from scantpaper.document import Document
 from scantpaper.loop_helpers import safe_mainloop
 
 if TYPE_CHECKING:
     from collections.abc import Callable
+
+
+pytestmark = pytest.mark.integration
 
 
 def test_save_text(

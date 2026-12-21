@@ -64,16 +64,16 @@ def test_requires_tool_missing(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 def test_has_jbig2(monkeypatch: pytest.MonkeyPatch) -> None:
-    """The JBIG2 probe reflects the dependency probe."""
-    monkeypatch.setattr(environment, "jbig2_available", lambda: True)
+    """The JBIG2 probe checks whether the encoder is on PATH."""
+    monkeypatch.setattr(shutil, "which", lambda _name: "/usr/bin/jbig2")
     assert environment.has_jbig2() is True
-    monkeypatch.setattr(environment, "jbig2_available", lambda: False)
+    monkeypatch.setattr(shutil, "which", lambda _name: None)
     assert environment.has_jbig2() is False
 
 
 def test_requires_jbig2_missing(monkeypatch: pytest.MonkeyPatch) -> None:
     """The marker is true when the encoder is missing."""
-    monkeypatch.setattr(environment, "jbig2_available", lambda: False)
+    monkeypatch.setattr(environment, "has_jbig2", lambda: False)
     marker = environment.requires_jbig2()
     assert marker.mark.args[0] is True
     assert marker.mark.kwargs["reason"] == "jbig2 encoder not installed"
@@ -81,7 +81,7 @@ def test_requires_jbig2_missing(monkeypatch: pytest.MonkeyPatch) -> None:
 
 def test_requires_jbig2_present(monkeypatch: pytest.MonkeyPatch) -> None:
     """The marker is false when the encoder is present."""
-    monkeypatch.setattr(environment, "jbig2_available", lambda: True)
+    monkeypatch.setattr(environment, "has_jbig2", lambda: True)
     marker = environment.requires_jbig2()
     assert marker.mark.args[0] is False
 

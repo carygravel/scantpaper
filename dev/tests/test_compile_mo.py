@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 import polib
+import pytest
 
 if TYPE_CHECKING:
     from types import ModuleType
@@ -20,6 +21,9 @@ DEV_DIR = REPO_ROOT / "dev"
 COMPILE = DEV_DIR / "compile_mo.py"
 
 sys.path.insert(0, str(DEV_DIR))
+
+
+pytestmark = pytest.mark.integration
 
 
 def _load_ledger() -> ModuleType:

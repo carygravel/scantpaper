@@ -50,6 +50,7 @@ def mock_deps(mocker: pytest.MockerFixture) -> None:
 
 
 @pytest.mark.usefixtures("mock_deps")
+@pytest.mark.integration
 def test_application_do_activate(mocker: pytest.MockerFixture) -> None:
     """Test Application.do_activate."""
     app = Application()
@@ -76,6 +77,7 @@ def test_application_do_activate(mocker: pytest.MockerFixture) -> None:
 
 
 @pytest.mark.usefixtures("mock_deps")
+@pytest.mark.integration
 def test_setup_accelerators_registers_escape() -> None:
     """Escape is registered for clearing the image selection."""
     app = Application()
@@ -84,6 +86,7 @@ def test_setup_accelerators_registers_escape() -> None:
 
 
 @pytest.mark.usefixtures("mock_deps")
+@pytest.mark.integration
 def test_setup_accelerators_defers_editing_shortcuts() -> None:
     """Editing and zoom shortcuts are handled by the window, not globally."""
     app = Application()
@@ -102,6 +105,7 @@ def test_setup_accelerators_defers_editing_shortcuts() -> None:
 
 
 @pytest.mark.usefixtures("mock_deps")
+@pytest.mark.integration
 def test_setup_accelerators_keeps_universal_shortcuts() -> None:
     """Universal application shortcuts stay in the global accelerator table."""
     app = Application()
@@ -378,6 +382,7 @@ def test_main(mocker: pytest.MockerFixture) -> None:
         mock_app.run.assert_called()
 
 
+@pytest.mark.integration
 def test_application_init_real_icon_theme() -> None:
     """Application.__init__ prepends the icon path to the real icon theme."""
     Application()
@@ -389,6 +394,7 @@ def test_application_init_real_icon_theme() -> None:
 
 
 @pytest.mark.usefixtures("mock_deps")
+@pytest.mark.integration
 def test_application_init_iconpath_fallback(mocker: pytest.MockerFixture) -> None:
     """Test Application.__init__ with iconpath fallback."""
     mock_is_dir = mocker.patch.object(pathlib.Path, "is_dir", return_value=False)
@@ -408,6 +414,7 @@ def test_application_init_iconpath_fallback(mocker: pytest.MockerFixture) -> Non
 
 
 @pytest.mark.usefixtures("mock_deps")
+@pytest.mark.integration
 def test_application_init_iconpath_in_package(mocker: pytest.MockerFixture) -> None:
     """Test Application.__init__ resolves icons from inside the package."""
     mocker.patch.object(pathlib.Path, "is_dir", return_value=True)
@@ -420,6 +427,7 @@ def test_application_init_iconpath_in_package(mocker: pytest.MockerFixture) -> N
 
 
 @pytest.mark.usefixtures("mock_deps")
+@pytest.mark.integration
 def test_application_init_no_display(mocker: pytest.MockerFixture) -> None:
     """Test Application.__init__ without a display skips the icon theme."""
     mocker.patch.object(app_module.Gdk.Display, "get_default", return_value=None)
@@ -431,6 +439,7 @@ def test_application_init_no_display(mocker: pytest.MockerFixture) -> None:
 
 
 @pytest.mark.usefixtures("mock_deps")
+@pytest.mark.integration
 def test_application_do_startup(mocker: pytest.MockerFixture) -> None:
     """Test Application.do_startup."""
     app = Application()

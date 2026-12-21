@@ -306,6 +306,7 @@ def test_require_de_locale_skips_when_missing(monkeypatch: pytest.MonkeyPatch) -
         _require_de_locale()
 
 
+@pytest.mark.integration
 def test_get_page_sync_error(get_page_sync: Callable[..., object]) -> None:
     """Test get_page_sync raises ValueError on error callback."""
     thread = MagicMock()
@@ -318,3 +319,22 @@ def test_get_page_sync_error(get_page_sync: Callable[..., object]) -> None:
 
     with pytest.raises(ValueError, match="mock_error"):
         get_page_sync(thread)
+
+
+@pytest.mark.integration
+def test_wait_until_reports_timeout(wait_until: Callable[..., None]) -> None:
+    """An unmet wait fails promptly and names the condition."""
+    with pytest.raises(TimeoutError, match="wait condition"):
+        wait_until(lambda: False, timeout=1, description="wait condition")
+
+
+@pytest.mark.integration
+def test_wait_until_reraises_predicate_error(wait_until: Callable[..., None]) -> None:
+    """A failing predicate is reported instead of waiting for the timeout."""
+
+    def fail() -> bool:
+        msg = "bad predicate"
+        raise ValueError(msg)
+
+    with pytest.raises(ValueError, match="bad predicate"):
+        wait_until(fail, timeout=2000)

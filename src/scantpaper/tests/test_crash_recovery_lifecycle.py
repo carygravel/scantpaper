@@ -5,9 +5,9 @@ from __future__ import annotations
 import pathlib
 import threading
 from types import SimpleNamespace
-from typing import TYPE_CHECKING
 from unittest.mock import Mock
 
+import pytest
 from PIL import Image
 
 from scantpaper.docthread import DocThread
@@ -17,8 +17,7 @@ from scantpaper.loop_helpers import safe_mainloop
 from scantpaper.page import Page
 from scantpaper.session_mixins import SessionMixins
 
-if TYPE_CHECKING:
-    import pytest
+pytestmark = pytest.mark.integration
 
 
 class _DiscoveryWindow(SessionMixins):

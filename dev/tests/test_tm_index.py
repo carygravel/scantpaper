@@ -9,11 +9,11 @@ from pathlib import Path
 from typing import TYPE_CHECKING, cast
 
 import polib
+import pytest
 
 if TYPE_CHECKING:
     from types import ModuleType
 
-    import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 DEV_DIR = REPO_ROOT / "dev"
@@ -106,6 +106,7 @@ def test_normalize_strips_mnemonics_and_case() -> None:
     assert TM.normalize("_Save  &File") == TM.normalize("save file")
 
 
+@pytest.mark.integration
 def test_licence_gate_excludes_gpl2_only(tmp_path: Path) -> None:
     """A GPL-2.0-only catalog is not evidence for a GPL-3.0-only project."""
     locale = tmp_path / "usr" / "share" / "locale"
@@ -123,6 +124,7 @@ def test_licence_gate_excludes_gpl2_only(tmp_path: Path) -> None:
     assert TM.exact_matches(db, "Delete", "de") == [("Löschen", 1)]
 
 
+@pytest.mark.integration
 def test_dominance_counts_projects_not_occurrences(tmp_path: Path) -> None:
     """One large catalog cannot outvote two projects that agree."""
     locale = tmp_path / "usr" / "share" / "locale"
@@ -148,6 +150,7 @@ def test_dominance_counts_projects_not_occurrences(tmp_path: Path) -> None:
     assert TM.dominant_match(db, "Delete", "de") == "Löschen"
 
 
+@pytest.mark.integration
 def test_tied_targets_are_not_dominant(tmp_path: Path) -> None:
     """Two equally supported targets leave the evidence ambiguous."""
     locale = tmp_path / "usr" / "share" / "locale"
@@ -168,6 +171,7 @@ def test_tied_targets_are_not_dominant(tmp_path: Path) -> None:
     assert TM.dominant_match(db, "Delete", "de") is None
 
 
+@pytest.mark.integration
 def test_rebuild_is_idempotent(tmp_path: Path) -> None:
     """Two builds over the same inputs produce the same counts."""
     locale = tmp_path / "usr" / "share" / "locale"
@@ -179,6 +183,7 @@ def test_rebuild_is_idempotent(tmp_path: Path) -> None:
     assert first == second
 
 
+@pytest.mark.integration
 def test_import_attributes_project_and_language(tmp_path: Path) -> None:
     """An imported upstream tree records its project and language."""
     tree = tmp_path / "upstream"
@@ -210,6 +215,7 @@ def test_import_attributes_project_and_language(tmp_path: Path) -> None:
     ]
 
 
+@pytest.mark.integration
 def test_stats_command_names_project_and_language(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:

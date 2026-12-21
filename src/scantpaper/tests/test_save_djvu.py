@@ -11,6 +11,7 @@ import tempfile
 from typing import TYPE_CHECKING, cast
 from unittest.mock import MagicMock
 
+import pytest
 from PIL import Image
 
 from scantpaper import config
@@ -23,6 +24,9 @@ if TYPE_CHECKING:
     from types import SimpleNamespace
 
     from scantpaper.basethread import Response
+
+
+pytestmark = pytest.mark.integration
 
 
 @requires_tool("cjb2")

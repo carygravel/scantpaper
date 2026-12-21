@@ -10,6 +10,7 @@ import time
 from typing import TYPE_CHECKING, cast
 from unittest.mock import MagicMock
 
+import pytest
 from PIL import Image
 
 from scantpaper import config
@@ -21,6 +22,9 @@ if TYPE_CHECKING:
     from collections.abc import Callable
     from types import SimpleNamespace
     from typing import TextIO
+
+
+pytestmark = pytest.mark.integration
 
 
 def test_import_tiff(

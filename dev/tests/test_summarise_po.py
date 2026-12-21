@@ -7,6 +7,7 @@ import subprocess
 from pathlib import Path
 
 import polib
+import pytest
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 SUMMARISE = REPO_ROOT / "dev" / "summarise_po.py"
@@ -18,6 +19,9 @@ STALE = 24
 SHARED = CATALOG_ENTRIES - STALE
 TEMPLATE_ENTRIES = 665
 MISSING = TEMPLATE_ENTRIES - SHARED
+
+
+pytestmark = pytest.mark.integration
 
 
 def _write_catalog(path: Path, msgids: list[str], *, fuzzy: set[str]) -> None:

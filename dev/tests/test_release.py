@@ -8,6 +8,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 RELEASE = REPO_ROOT / "dev" / "release.py"
 
@@ -37,6 +39,9 @@ METAINFO = """<?xml version="1.0" encoding="UTF-8" ?>
   </releases>
 </component>
 """
+
+
+pytestmark = pytest.mark.integration
 
 
 def _write(

@@ -2,7 +2,11 @@
 
 from __future__ import annotations
 
+import pytest
+
 from scantpaper.dropdown import DropDown
+
+pytestmark = pytest.mark.integration
 
 
 def test_dropdown_rows_and_selection() -> None:

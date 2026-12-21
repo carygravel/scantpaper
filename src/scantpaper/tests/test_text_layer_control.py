@@ -11,6 +11,8 @@ from scantpaper.layer import LayerControls
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk  # noqa: E402
 
+pytestmark = pytest.mark.integration
+
 
 def get_child_by_tooltip(widget: Gtk.Widget, tooltip: str) -> object:
     """Return the first child with the given tooltip, or None."""

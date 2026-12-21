@@ -13,6 +13,22 @@ import gi
 from typing_extensions import override
 
 from scantpaper.bboxtree import is_empty_branch
+from scantpaper.canvas_geometry import (
+    ViewTransform,
+    clamp_zoom,
+    find_bbox_at,
+    image_point_from_widget,
+    rect_to_bbox_array,
+    scroll_zoom,
+    stack_insertion_index,
+    widget_to_image_bounds,
+)
+from scantpaper.canvas_geometry import (
+    clamp_direction as _clamp_direction,
+)
+from scantpaper.canvas_geometry import (
+    reading_order_neighbours as _reading_order_neighbours,
+)
 from scantpaper.const import (
     _100_PERCENT,
     DRAGGER_TOOL,
@@ -78,12 +94,7 @@ logger = logging.getLogger(__name__)
 
 def rect2bboxarray(rect: Gdk.Rectangle) -> list[int]:
     """Given a Rectangle(), return an array of int suitable for hocr output."""
-    return [
-        int(rect.x),
-        int(rect.y),
-        int(rect.x + rect.width),
-        int(rect.y + rect.height),
-    ]
+    return rect_to_bbox_array(rect.x, rect.y, rect.width, rect.height)
 
 
 def rgb2hsv(rgb: Gdk.RGBA) -> dict[str, float]:
@@ -202,37 +213,6 @@ def _collect_words(node: object, words: list[Bbox]) -> None:
             _collect_words(child, words)
 
 
-def _reading_order_neighbours(
-    bbox: Bbox, words: list[Bbox]
-) -> tuple[Bbox | None, Bbox | None]:
-    """Return the words immediately after and before bbox in reading order.
-
-    Deleting a word leaves the navigation cursor with nothing to point at, so
-    the neighbours are read off the pre-deletion reading order: the next word
-    is preferred, and the previous one is used when there is no next.
-    """
-    for i, word in enumerate(words):
-        if word is bbox:
-            following = words[i + 1] if i + 1 < len(words) else None
-            preceding = words[i - 1] if i > 0 else None
-            return following, preceding
-    return None, None
-
-
-def _clamp_direction(offset: float, allocation: float, pixbuf_size: float) -> float:
-    """Centre the image if it is smaller than the widget."""
-    if allocation > pixbuf_size:
-        offset = (allocation - pixbuf_size) / 2
-
-    elif offset > 0:
-        offset = 0
-
-    elif offset < allocation - pixbuf_size:
-        offset = allocation - pixbuf_size
-
-    return offset
-
-
 def button_press_callback(
     bbox: Bbox,
     _target: Gtk.Widget,
@@ -279,7 +259,9 @@ class Bbox:
         self._text_widget = None
 
         self.text: str = cast("str", kwargs.get("text", EMPTY))
-        self.bbox = kwargs.get("bbox")
+        self.bbox: Gdk.Rectangle | None = cast(
+            "Gdk.Rectangle | None", kwargs.get("bbox")
+        )
         self.canvas = kwargs.get("canvas")
         self.transformation: list[int] = cast(
             "list[int]", kwargs.get("transformation", [0, 0, 0])
@@ -476,27 +458,14 @@ class Bbox:
         return parts
 
     def get_stack_index_by_position(self, bbox: Bbox) -> int:
-        """Given a parent bbox and a new box, return the stack insertion index.
-
-        Using binary search.
-        """
-        children = self.get_children()
-        lo = 0
-        r = len(children) - 1
-
-        newboxpos = bbox.get_centroid()
-        axis = 0 if self.type == "line" else 1
-
-        while lo <= r:
-            m = (lo + r) // 2
-            child = children[m]
-            boxpos = child.get_centroid()
-            if boxpos[axis] > newboxpos[axis]:
-                r = m - 1
-            else:
-                lo = m + 1
-
-        return lo
+        """Given a parent bbox and a new box, return the stack insertion index."""
+        x, y = bbox.get_centroid()
+        return stack_insertion_index(
+            self.get_children(),
+            horizontal=self.type == "line",
+            x=x,
+            y=y,
+        )
 
 
 class _CanvasRoot:
@@ -668,8 +637,7 @@ class Canvas(Gtk.DrawingArea):
     @zoom.setter
     def zoom(self, newval: float) -> None:
         """Setter for zoom attribute."""
-        newval = min(newval, MAX_ZOOM)
-        newval = max(newval, MIN_ZOOM)
+        newval = clamp_zoom(newval, MIN_ZOOM, MAX_ZOOM)
         if newval != self._zoom:
             self._zoom = newval
             self.queue_draw()
@@ -1315,33 +1283,18 @@ class Canvas(Gtk.DrawingArea):
             raise ReferenceError
 
         sx, sy = self._scale_factors()
-        image_x = widget_x / sx - self._offset.x
-        image_y = widget_y / sy - self._offset.y
-
+        image_x, image_y = image_point_from_widget(
+            widget_x,
+            widget_y,
+            ViewTransform(sx, sy, self._offset.x, self._offset.y),
+        )
         return self._find_bbox_at(self._root_item, image_x, image_y)
 
     def _find_bbox_at(
         self, item: _CanvasRoot | Bbox | None, x: float, y: float
     ) -> Bbox | None:
         """Find deepest bbox containing point (x, y)."""
-        if item is None:
-            return None
-        found = None
-        for child in item.get_children():
-            if child.bbox is not None:
-                bx, by, bw, bh = (
-                    child.bbox.x,
-                    child.bbox.y,
-                    child.bbox.width,
-                    child.bbox.height,
-                )
-                if bx <= x <= bx + bw and by <= y <= by + bh:
-                    found = child
-                    deeper = self._find_bbox_at(child, x, y)
-                    if deeper is not None:
-                        found = deeper
-
-        return found
+        return cast("Bbox | None", find_bbox_at(item, x, y))
 
     def get_bbox_at(self, bbox: Gdk.Rectangle) -> Bbox:
         """Return the bbox at the given coords."""
@@ -1621,16 +1574,16 @@ class Canvas(Gtk.DrawingArea):
         """Convert two widget points into an image-coordinate rectangle."""
         sx, sy = self._scale_factors()
         offset = self._offset
-        image_x1 = min(x1, x2) / sx - offset.x
-        image_y1 = min(y1, y2) / sy - offset.y
-        image_x2 = max(x1, x2) / sx - offset.x
-        image_y2 = max(y1, y2) / sy - offset.y
-        rect = Gdk.Rectangle()
-        rect.x, rect.y = int(image_x1 + 0.5), int(image_y1 + 0.5)
-        rect.width, rect.height = (
-            int(image_x2 - image_x1 + 0.5),
-            int(image_y2 - image_y1 + 0.5),
+        x, y, width, height = widget_to_image_bounds(
+            x1,
+            y1,
+            x2,
+            y2,
+            ViewTransform(sx, sy, offset.x, offset.y),
         )
+        rect = Gdk.Rectangle()
+        rect.x, rect.y = x, y
+        rect.width, rect.height = width, height
         return rect
 
     def _button_released(
@@ -1667,15 +1620,15 @@ class Canvas(Gtk.DrawingArea):
         self, _controller: Gtk.EventControllerScroll, _dx: float, dy: float
     ) -> bool:
         # Scrolling up (negative delta) zooms in, matching the GTK3 behaviour.
-        zoom = self.zoom * 2 if dy < 0 else self.zoom / 2
-
-        zoom = min(zoom, MAX_ZOOM)
-        zoom = max(zoom, MIN_ZOOM)
+        zoom = scroll_zoom(self.zoom, dy, MIN_ZOOM, MAX_ZOOM)
 
         x, y = self._pointer
         sx, sy = self._scale_factors()
-        image_x = x / sx - self._offset.x
-        image_y = y / sy - self._offset.y
+        image_x, image_y = image_point_from_widget(
+            x,
+            y,
+            ViewTransform(sx, sy, self._offset.x, self._offset.y),
+        )
 
         factor = self.get_scale_factor()
         ratio = self._resolution_ratio

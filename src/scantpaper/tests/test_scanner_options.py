@@ -7,7 +7,8 @@ from typing import cast
 import pytest
 
 from scantpaper.frontend import enums
-from scantpaper.scanner.options import Option, Options, within_tolerance
+from scantpaper.scanner.options import Option, Options
+from scantpaper.scanner.policy import within_tolerance
 
 
 def test_within_tolerance() -> None:
@@ -222,6 +223,7 @@ def test_num_values(type_: int, size: int, values: int) -> None:
     assert option.is_vector is (values > 1)
 
 
+@pytest.mark.integration
 def test_num_values_real_test_backend() -> None:
     """Test the value count against the real test backend descriptors."""
     sane = pytest.importorskip("sane")
@@ -307,6 +309,7 @@ def test_can_duplex() -> None:
 @pytest.mark.usefixtures(
     "sane_scan_dialog", "set_device_wait_reload", "mainloop_with_timeout"
 )
+@pytest.mark.integration
 def test_option_name_none() -> None:
     """Test option.name=None."""
     raw_options = [

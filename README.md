@@ -964,22 +964,36 @@ instructions.
 
 ### Testing
 
-From a source checkout, run the suite with:
+Tests are split into two layers. Unmarked tests are fast unit tests: they run
+without a display, GTK window or main loop, worker thread, SQLite session,
+external tool, or subprocess. Tests that need any of those facilities carry
+the `integration` marker. The `slow` marker identifies real-toolchain
+canaries, which also carry `integration`.
+
+From a source checkout, run both layers with the default command:
 
 ```sh
 PYTHONPATH=src pytest
 ```
 
-The save-PDF codec path has two layers. Its fast layer covers the codec and
-compression decision logic and the conversion bodies; deselect the
+The default run enforces the 99% coverage gate. For fast feedback, run only
+the unmarked unit layer; it needs no display or Xvfb and skips the coverage
+gate:
+
+```sh
+PYTHONPATH=src pytest -m "not integration"
+```
+
+The save-PDF codec path has its own fast layer covering the codec and
+compression decision logic and the conversion bodies. Deselect the
 real-toolchain canary with:
 
 ```sh
 PYTHONPATH=src pytest -m "not slow"
 ```
 
-The real-toolchain canary saves a bilevel page end to end and is marked
-`slow`:
+The real-toolchain canary saves a bilevel page end to end and is marked both
+`slow` and `integration`:
 
 ```sh
 PYTHONPATH=src pytest -m slow

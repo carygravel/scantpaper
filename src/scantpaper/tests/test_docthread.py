@@ -10,7 +10,6 @@ import sqlite3
 import subprocess
 import tempfile
 import threading
-import time
 from typing import TYPE_CHECKING, Any, cast
 
 import pytest
@@ -28,6 +27,9 @@ from scantpaper.tesseract import PageOrientation
 
 if TYPE_CHECKING:
     from collections.abc import Callable
+
+
+pytestmark = pytest.mark.integration
 
 
 def test_do_tesseract_in_memory_pixels(mocker: pytest.MockerFixture) -> None:
@@ -2118,28 +2120,52 @@ def test_pixbuf_to_bytes() -> None:
 def test_init_race_condition(
     tmp_path: pathlib.Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    """Test that DocThread.__init__ correctly waits for the 'create' request.
+    """Test that DocThread.__init__ waits for the 'create' request.
 
-    This applies even if it takes longer than the old 2-second timeout.
+    The wait releases the worker from a callback and keeps its timeout well
+    above the old 2-second limit.
     """
     db_path = tmp_path / "test_race.db"
-
+    started = threading.Event()
+    release = threading.Event()
     original_do_create = DocThread.do_create
 
     def delayed_do_create(self: DocThread, request: Request) -> None:
-        time.sleep(3)  # Longer than the old 2s timeout
+        started.set()
+        assert release.wait(timeout=2), "create request was not released"
         original_do_create(self, request)
 
     monkeypatch.setattr(DocThread, "do_create", delayed_do_create)
 
-    # This should now wait up to 10s and succeed
+    timeouts: list[int] = []
+    original_timeout_add = GLib.timeout_add
+
+    def recording_timeout_add(
+        ms: int, callback: Callable[..., object], *args: object
+    ) -> int:
+        timeouts.append(ms)
+        return cast("int", (original_timeout_add(ms, callback, *args)))
+
+    monkeypatch.setattr(GLib, "timeout_add", recording_timeout_add)
+
+    def release_create() -> bool:
+        release.set()
+        return False
+
+    original_timeout_add(10, release_create)
     thread = DocThread(db=db_path)
+    try:
+        assert started.is_set(), "create request never started"
+        assert max(timeouts) > 2000, (
+            f"database init timeout {timeouts} still uses the old 2s limit"
+        )
 
-    # Verify that the tables were created by calling a method that uses them
-    # If the race condition exists, this would raise sqlite3.OperationalError
-    assert thread.can_undo() is False
-
-    thread.quit()
+        # Verify that the tables were created by calling a method that uses them
+        # If the race condition exists, this would raise sqlite3.OperationalError
+        assert thread.can_undo() is False
+    finally:
+        release.set()
+        thread.quit()
 
 
 def test_init_timeout_logging(

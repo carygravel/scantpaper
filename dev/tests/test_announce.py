@@ -139,6 +139,7 @@ def test_wait_for_capture_times_out_without_a_capture(tmp_path: Path) -> None:
     assert _wait_for_capture(tmp_path / "missing", timeout=0.05) == []
 
 
+@pytest.mark.integration
 def test_newest_section_is_default(tmp_path: Path) -> None:
     """Use the newest dated section when no version is given."""
     result = _run(_write(tmp_path), "--dry-run")
@@ -147,6 +148,7 @@ def test_newest_section_is_default(tmp_path: Path) -> None:
     assert "Changes compared to v4.1.0:" in result.stdout
 
 
+@pytest.mark.integration
 def test_version_selects_older_section(tmp_path: Path) -> None:
     """Select an older section and its following section as the previous."""
     result = _run(_write(tmp_path), "--version", "4.1.0", "--dry-run")
@@ -155,6 +157,7 @@ def test_version_selects_older_section(tmp_path: Path) -> None:
     assert "Changes compared to v4.0.5:" in result.stdout
 
 
+@pytest.mark.integration
 def test_unknown_version_fails(tmp_path: Path) -> None:
     """Reject a version that names no dated section."""
     result = _run(_write(tmp_path), "--version", "4.2.0", "--dry-run")
@@ -163,6 +166,7 @@ def test_unknown_version_fails(tmp_path: Path) -> None:
     assert "Subject:" not in result.stdout
 
 
+@pytest.mark.integration
 def test_no_previous_release_fails(tmp_path: Path) -> None:
     """Reject a section that has no following release."""
     root = _write(tmp_path, "## 4.1.1 (2026-12-13)\n\n* Only change.\n")
@@ -172,6 +176,7 @@ def test_no_previous_release_fails(tmp_path: Path) -> None:
     assert "Subject:" not in result.stdout
 
 
+@pytest.mark.integration
 def test_no_dated_heading_fails(tmp_path: Path) -> None:
     """Reject a changelog with no dated release heading."""
     root = _write(tmp_path, "## 4.1.1 (unreleased)\n\n* Only change.\n")
@@ -180,6 +185,7 @@ def test_no_dated_heading_fails(tmp_path: Path) -> None:
     assert "dated" in result.stdout
 
 
+@pytest.mark.integration
 def test_unreadable_changelog_fails(tmp_path: Path) -> None:
     """Report a missing changelog instead of raising."""
     result = _run(tmp_path, "--dry-run")
@@ -187,6 +193,7 @@ def test_unreadable_changelog_fails(tmp_path: Path) -> None:
     assert "cannot read" in result.stdout
 
 
+@pytest.mark.integration
 def test_section_without_bullets_fails(tmp_path: Path) -> None:
     """Reject a selected section that has no bullets."""
     root = _write(
@@ -199,6 +206,7 @@ def test_section_without_bullets_fails(tmp_path: Path) -> None:
     assert "bullet" in result.stdout
 
 
+@pytest.mark.integration
 def test_last_bullet_without_trailing_blank_line(tmp_path: Path) -> None:
     """Keep a final bullet that runs straight into the next heading."""
     root = _write(
@@ -212,6 +220,7 @@ def test_last_bullet_without_trailing_blank_line(tmp_path: Path) -> None:
     assert "* Last change." in body
 
 
+@pytest.mark.integration
 def test_continuation_lines_are_joined(tmp_path: Path) -> None:
     """Join a bullet's hard-wrapped lines into one logical line."""
     result = _run(_write(tmp_path), "--dry-run")
@@ -220,6 +229,7 @@ def test_continuation_lines_are_joined(tmp_path: Path) -> None:
     assert "* Newest change that spans two source lines." in body
 
 
+@pytest.mark.integration
 def test_every_bullet_is_included_in_order(tmp_path: Path) -> None:
     """Keep every bullet in changelog order."""
     result = _run(_write(tmp_path, SIMPLE_CHANGELOG), "--dry-run")
@@ -231,6 +241,7 @@ def test_every_bullet_is_included_in_order(tmp_path: Path) -> None:
     assert body.count("\n* ") == 2
 
 
+@pytest.mark.integration
 def test_inline_formatting_is_preserved(tmp_path: Path) -> None:
     """Keep inline backticks and emphasis exactly as written."""
     result = _run(_write(tmp_path), "--version", "4.1.0", "--dry-run")
@@ -239,6 +250,7 @@ def test_inline_formatting_is_preserved(tmp_path: Path) -> None:
     assert "**bold**" in result.stdout
 
 
+@pytest.mark.integration
 def test_message_structure(tmp_path: Path) -> None:
     """Print the established message with no trailing blank line."""
     result = _run(_write(tmp_path, SIMPLE_CHANGELOG), "--dry-run")
@@ -263,6 +275,7 @@ def test_message_structure(tmp_path: Path) -> None:
     assert result.stdout == expected
 
 
+@pytest.mark.integration
 def test_release_url_uses_selected_version(tmp_path: Path) -> None:
     """Point the Github link at the selected release tag."""
     result = _run(_write(tmp_path), "--version", "4.1.0", "--dry-run")
@@ -329,6 +342,7 @@ def test_mailto_preserves_every_character() -> None:
     assert parsed["body"] == [body]
 
 
+@pytest.mark.integration
 def test_draft_is_handed_to_xdg_email(tmp_path: Path) -> None:
     """Pass the dry-run message to xdg-email as one encoded URI."""
     root = _write(tmp_path)
@@ -348,6 +362,7 @@ def test_draft_is_handed_to_xdg_email(tmp_path: Path) -> None:
     assert parsed["body"] == [body]
 
 
+@pytest.mark.integration
 def test_special_characters_survive_delivery(tmp_path: Path) -> None:
     """Deliver backslashes, quotes, ampersands and non-ASCII unchanged."""
     root = _write(tmp_path, SPECIAL_CHANGELOG)
@@ -366,6 +381,7 @@ def test_special_characters_survive_delivery(tmp_path: Path) -> None:
     assert "\u00fc" in body
 
 
+@pytest.mark.integration
 def test_dry_run_does_not_launch(tmp_path: Path) -> None:
     """Print the draft without invoking xdg-email."""
     root = _write(tmp_path)
@@ -376,6 +392,7 @@ def test_dry_run_does_not_launch(tmp_path: Path) -> None:
     assert not capture.exists()
 
 
+@pytest.mark.integration
 def test_missing_xdg_email_prints_the_message(tmp_path: Path) -> None:
     """Print the complete draft when the launcher is unavailable."""
     root = _write(tmp_path)
@@ -390,6 +407,7 @@ def test_missing_xdg_email_prints_the_message(tmp_path: Path) -> None:
     assert result.stdout.rstrip().endswith(PPA)
 
 
+@pytest.mark.integration
 def test_unlaunchable_xdg_email_prints_the_message(tmp_path: Path) -> None:
     """Print the draft when the launcher cannot be executed."""
     root = _write(tmp_path)

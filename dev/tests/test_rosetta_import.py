@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 import polib
+import pytest
 
 if TYPE_CHECKING:
     from types import ModuleType
@@ -167,6 +168,7 @@ def test_language_pack_tree_imports_only_the_domain(tmp_path: Path) -> None:
     assert polib.pofile(str(src / "de.po")).find("Delete").msgstr == "Löschen"
 
 
+@pytest.mark.integration
 def test_obsolete_entry_is_revived_in_place(tmp_path: Path) -> None:
     """An export revives the catalog's obsolete entry instead of duplicating it."""
     src = tmp_path / "po" / "scantpaper"
@@ -210,6 +212,7 @@ def test_active_entry_is_updated_without_a_duplicate(tmp_path: Path) -> None:
     assert entries[0].msgstr == "Löschen"
 
 
+@pytest.mark.integration
 def test_both_entry_forms_are_healed(tmp_path: Path) -> None:
     """A catalog holding active and obsolete copies keeps only the active one."""
     src = tmp_path / "po" / "scantpaper"

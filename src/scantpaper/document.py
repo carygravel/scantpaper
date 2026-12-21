@@ -2,18 +2,16 @@
 
 from __future__ import annotations
 
-import contextlib
-import datetime as dt
 import logging
-import re
-import sys
 from collections import defaultdict
 from functools import partial
 from typing import TYPE_CHECKING, Any, cast
 
 from scantpaper.basedocument import BaseDocument
-from scantpaper.bboxtree import unescape_utf8
 from scantpaper.const import EMPTY
+from scantpaper.doc_policy import (
+    extract_metadata as _extract_metadata,
+)
 from scantpaper.i18n import _
 
 logger = logging.getLogger(__name__)
@@ -490,37 +488,3 @@ class Document(BaseDocument):
 
         # round the value to a sensible number of significant figures
         return cast("tuple[float | None, float | None]", (xresolution, yresolution))
-
-
-def _is_placeholder_title(value: str) -> bool:
-    """Check whether a title is a placeholder such as 'Untitled'."""
-    return value.strip().strip("'").strip().lower() == "untitled"
-
-
-def _extract_metadata(info: dict[str, Any]) -> dict[str, Any]:
-    metadata: dict[str, Any] = {}
-    for key, value in info.items():
-        if (
-            re.search(
-                r"(author|title|subject|keywords)",
-                key,
-                re.MULTILINE | re.DOTALL | re.VERBOSE,
-            )
-            and value != "NONE"
-            and not (key == "title" and _is_placeholder_title(unescape_utf8(value)))
-        ):
-            metadata[key] = unescape_utf8(value)
-
-    if "datetime" in info and info["format"] in ["Portable Document Format", "DJVU"]:
-        # before python 3.11, fromisoformat() did not understand Z==UTC, or TZs without minutes
-        if sys.version_info < (3, 11):
-            if info["datetime"][-1] == "Z":
-                info["datetime"] = info["datetime"][:-1] + "+00:00"
-            elif re.search(
-                r"^\d\d\d\d-\d\d-\d\dT\d\d:\d\d:\d\d[+-]\d\d$", str(info["datetime"])
-            ):
-                info["datetime"] = cast("str", info["datetime"]) + ":00"
-        with contextlib.suppress(ValueError):
-            metadata["datetime"] = dt.datetime.fromisoformat(info["datetime"])
-
-    return metadata

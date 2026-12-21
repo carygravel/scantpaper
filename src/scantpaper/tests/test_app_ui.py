@@ -21,6 +21,9 @@ from gi.repository import Gdk, Gio, GLib, Gtk  # noqa: E402
 APP_UI = pathlib.Path(__file__).parent.parent / "app.ui"
 
 
+pytestmark = pytest.mark.integration
+
+
 def _pump_gtk(iterations: int = 80) -> None:
     """Iterate the main context until GTK settles."""
     context = GLib.MainContext.default()

@@ -3,13 +3,12 @@
 from __future__ import annotations
 
 import logging
-import re
 from typing import TYPE_CHECKING, Any, cast
 
 from gi.repository import GLib, GObject, Gtk
 from typing_extensions import override
 
-from scantpaper.const import DIALOG_ROW_SPACING, EMPTY, Sided, SideToScan
+from scantpaper.const import DIALOG_ROW_SPACING, EMPTY
 from scantpaper.dialog.scan import (
     Scan,
     _geometry_option,
@@ -27,6 +26,15 @@ from scantpaper.helpers import (
 )
 from scantpaper.i18n import _, d_sane
 from scantpaper.scanner.options import Options
+from scantpaper.scanner.policy import (
+    SourceLimits,
+    clamp_option_value,
+    depth_mismatch,
+    must_force_single_flatbed_page,
+    requires_facing_first,
+    resolve_requested_pages,
+    should_clear_profile,
+)
 
 if TYPE_CHECKING:
     from scantpaper.basethread import Response
@@ -36,21 +44,6 @@ LAST_PAGE = -1
 FIRST_OPTIONS_PAGE = 2
 CANCEL_RECOVERY_TIMEOUT_MS = 5000
 logger = logging.getLogger(__name__)
-
-# SANE scan-mode values that request 1-bit output, from backend
-# documentation: Lineart/Line art/LineArt, Binary, Black & White, and
-# the 1-bit dithered modes Halftone and Error Diffusion. Matched against
-# the whole value, so e.g. "ColorLineart" cannot pass. "monochrome" and
-# "linear" are deliberately absent: they never appear as mode values in
-# backend documentation and read as grayscale or film modes.
-_BILEVEL_MODE_RE = re.compile(
-    r"""line[ ]?-?art
-        | binary(?:[ ]mode)?
-        | black[ ]*(?:&|and)[ ]*white
-        | halftone
-        | error[ ]diffusion""",
-    re.IGNORECASE | re.VERBOSE,
-)
 
 
 class SaneScanDialog(Scan):
@@ -485,7 +478,7 @@ class SaneScanDialog(Scan):
         # (uuid is None). Options set as part of a profile application carry a
         # non-None uuid and must NOT clear the profile, even if setting_profile
         # has already been cleared.
-        if uuid is None and not self.setting_current_scan_options:
+        if should_clear_profile(uuid, self.setting_current_scan_options):
             self.emit("changed-current-scan-options", self.current_scan_options, EMPTY)
             self.profile = None
 
@@ -549,12 +542,7 @@ class SaneScanDialog(Scan):
 
     def _clamp_option_value(self, option: Option, value: object) -> object:
         """Ensure value is within max-min range of constraint."""
-        if isinstance(option.constraint, tuple):
-            if value < option.constraint[0]:
-                value = option.constraint[0]
-            elif value > option.constraint[1]:
-                value = option.constraint[1]
-        return value
+        return clamp_option_value(option, value)
 
     def _reload_options_after_set(
         self, option: Option, value: object, uuid: object | None
@@ -593,14 +581,18 @@ class SaneScanDialog(Scan):
         self._update_scan_button_sensitivity()
         self.cursor = "progress"
 
-        if (
-            self.num_pages == 0
-            and self.max_pages == 0
-            and self.flatbed_source_selected()
-            and not self._flatbed_page_count_explicit
-            and not (
-                self.sided == Sided.DOUBLE and self.side_to_scan == SideToScan.FACING
-            )
+        limits = SourceLimits(
+            sided=self.sided,
+            side_to_scan=self.side_to_scan,
+            allow_batch_flatbed=self.allow_batch_flatbed,
+            flatbed_cached=self._flatbed_source_cached,
+            flatbed_explicit=self._flatbed_page_count_explicit,
+        )
+        if must_force_single_flatbed_page(
+            self.num_pages,
+            self.max_pages,
+            limits,
+            flatbed_selected=self.flatbed_source_selected(),
         ):
             logger.warning(
                 "Refusing an unbounded flatbed batch without an explicit choice"
@@ -608,14 +600,8 @@ class SaneScanDialog(Scan):
             self.num_pages = 1
 
         # Get selected number of pages
-        num_pages = self.num_pages
-        if num_pages == 0 and self.max_pages > 0:
-            num_pages = self.max_pages
-        if (
-            self.sided == Sided.DOUBLE
-            and self.side_to_scan == SideToScan.REVERSE
-            and self._batch_n == 0
-        ):
+        num_pages = resolve_requested_pages(self.num_pages, self.max_pages)
+        if requires_facing_first(self.sided, self.side_to_scan, self._batch_n):
             self.emit("process-error", "scan", _("Must scan facing pages first"))
 
         xresolution, yresolution = self._get_xy_resolution()
@@ -727,14 +713,7 @@ class SaneScanDialog(Scan):
         such as Lineart - whether chosen explicitly or the backend default.
         """
         delivered = getattr(image_ob, "mode", None)
-        if delivered == "1":
-            return False
-        if effective_depth == 1:
-            return True
-        return bool(
-            isinstance(effective_mode, str)
-            and _BILEVEL_MODE_RE.fullmatch(effective_mode)
-        )
+        return depth_mismatch(delivered, effective_depth, effective_mode)
 
     def _scan_error_callback(self, response: Response) -> None:
         self._stop_cancel_watchdog()

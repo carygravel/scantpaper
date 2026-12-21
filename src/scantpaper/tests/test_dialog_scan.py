@@ -6,11 +6,10 @@ import logging
 import pathlib
 import tempfile
 import threading
-import time
 import unittest.mock
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, Any, cast
-from unittest.mock import MagicMock, Mock, patch
+from unittest.mock import MagicMock, Mock, PropertyMock, patch
 
 import gi
 import pytest
@@ -29,7 +28,6 @@ from scantpaper.dialog.scan import (
     Scan,
     _backend_title,
     _build_profile_table,
-    _coerce_option_value,
     _edit_profile_callback,
     _format_backend_value,
     _format_frontend_value,
@@ -39,12 +37,9 @@ from scantpaper.dialog.scan import (
     _new_val,
     _save_profile_callback,
     _unit_label,
-    _value_for_active_option,
-    _vector_count_text,
     do_delete_profile_backend_item,
     make_progress_string,
 )
-from scantpaper.docthread import INSERT_AT_START
 from scantpaper.document import Document
 from scantpaper.dropdown import DropDown
 from scantpaper.frontend import enums
@@ -102,6 +97,7 @@ class MockOption:
         self.num_values = 1
 
 
+@pytest.mark.integration
 def test_current_scan_options_property() -> None:
     """Test current_scan_options property getter and setter."""
     dialog = Scan(
@@ -119,6 +115,7 @@ def test_current_scan_options_property() -> None:
     assert dialog.current_scan_options == new_profile
 
 
+@pytest.mark.integration
 def test_constructor_paper_sizes() -> None:
     """Test paper_sizes passed as a constructor kwarg are preserved."""
     formats = {"A4": {"x": A4_WIDTH_MM, "y": A4_HEIGHT_MM, "l": 0, "t": 0}}
@@ -130,6 +127,7 @@ def test_constructor_paper_sizes() -> None:
     assert dialog.paper_sizes == formats, "paper_sizes kwarg preserved"
 
 
+@pytest.mark.integration
 def test_device_selector_is_first_content_area_child() -> None:
     """The device selector is the first control in the scan dialog."""
     dialog = Scan(title="title", transient_for=Gtk.Window())
@@ -138,6 +136,7 @@ def test_device_selector_is_first_content_area_child() -> None:
     assert children[0] is dialog.hboxd
 
 
+@pytest.mark.integration
 def test_ignore_duplex_capabilities_property() -> None:
     """Test ignore_duplex_capabilities property getter and setter."""
     dialog = Scan(
@@ -153,6 +152,7 @@ def test_ignore_duplex_capabilities_property() -> None:
     assert dialog.ignore_duplex_capabilities, "Value should be True after setting"
 
 
+@pytest.mark.integration
 def test_do_paper_size_changed_without_an_active_paper(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -167,6 +167,7 @@ def test_do_paper_size_changed_without_an_active_paper(
     dialog._edit_paper.assert_not_called()
 
 
+@pytest.mark.integration
 def test_show(mocker: pytest.MockerFixture) -> None:
     """Test show method."""
     dialog = Scan(title="title", transient_for=Gtk.Window())
@@ -202,6 +203,7 @@ def test_show(mocker: pytest.MockerFixture) -> None:
     assert dialog.cursor == "wait", "Cursor should be 'wait' after setting"
 
 
+@pytest.mark.integration
 def test_device_dropdown_changed(mocker: pytest.MockerFixture) -> None:
     """Test do_device_dropdown_changed callback."""
     dialog = Scan(title="title", transient_for=Gtk.Window())
@@ -230,6 +232,7 @@ def test_device_dropdown_changed(mocker: pytest.MockerFixture) -> None:
     dialog.get_devices.assert_called_once()
 
 
+@pytest.mark.integration
 def test_blacklist_button_sensitivity(mocker: pytest.MockerFixture) -> None:
     """Blacklist is available only for a selected device, not the rescan row."""
     dialog = Scan(title="title", transient_for=Gtk.Window())
@@ -248,6 +251,7 @@ def test_blacklist_button_sensitivity(mocker: pytest.MockerFixture) -> None:
     dialog.get_devices.assert_called_once()
 
 
+@pytest.mark.integration
 def test_blacklist_button_emits_selected_device() -> None:
     """Clicking the button emits the selected device's backend name."""
     dialog = Scan(title="title", transient_for=Gtk.Window())
@@ -261,6 +265,7 @@ def test_blacklist_button_emits_selected_device() -> None:
     assert received == ["dev1"]
 
 
+@pytest.mark.integration
 def test_edit_paper_apply(mocker: pytest.MockerFixture) -> None:
     """Test _edit_paper and applying changes."""
     dialog = Scan(title="title", transient_for=Gtk.Window())
@@ -465,6 +470,7 @@ def test_frontend_labels_and_values() -> None:
     assert _format_frontend_value("scan_mode", None) == ""
 
 
+@pytest.mark.integration
 def test_delete_profile_frontend_item(mocker: pytest.MockerFixture) -> None:
     """Test deleting a frontend item from the profile editor."""
     # Setup
@@ -510,6 +516,7 @@ def test_delete_profile_frontend_item(mocker: pytest.MockerFixture) -> None:
     assert list(grid_new.observe_children()) == []
 
 
+@pytest.mark.integration
 def test_delete_profile_backend_item(mocker: pytest.MockerFixture) -> None:
     """Test deleting a backend item from the profile editor."""
     # Setup
@@ -557,6 +564,7 @@ def test_delete_profile_backend_item(mocker: pytest.MockerFixture) -> None:
     assert list(grid_new.observe_children()) == []
 
 
+@pytest.mark.integration
 def test_build_profile_table_unknown_backend_option(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -584,6 +592,7 @@ def test_build_profile_table_unknown_backend_option(
     assert len(profile.backend) == 0
 
 
+@pytest.mark.integration
 def test_profile_table_aligns_columns(mocker: pytest.MockerFixture) -> None:
     """The title, value and remove control share aligned columns."""
     profile = Profile(backend=[("resolution", 300)])
@@ -613,6 +622,7 @@ def test_profile_table_aligns_columns(mocker: pytest.MockerFixture) -> None:
     assert button.get_halign() == Gtk.Align.END
 
 
+@pytest.mark.integration
 def test_profile_value_is_read_only_and_ellipsized(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -638,6 +648,7 @@ def test_profile_value_is_read_only_and_ellipsized(
         )
 
 
+@pytest.mark.integration
 def test_profile_row_without_value_has_no_tooltip(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -657,6 +668,7 @@ def test_profile_row_without_value_has_no_tooltip(
     assert value.get_tooltip_text() is None
 
 
+@pytest.mark.integration
 def test_rescan_hides_widgets(mocker: pytest.MockerFixture) -> None:
     """Test that selecting rescan hides the device widgets."""
     dialog = Scan(title="title", transient_for=Gtk.Window())
@@ -696,6 +708,7 @@ def test_rescan_hides_widgets(mocker: pytest.MockerFixture) -> None:
     dialog.get_devices.assert_called_once()
 
 
+@pytest.mark.integration
 def test_cursor_setter_with_window(mocker: pytest.MockerFixture) -> None:
     """Test cursor setter sets the cursor on the widget (GTK4)."""
     dialog = Scan(title="title", transient_for=Gtk.Window())
@@ -715,6 +728,7 @@ def test_cursor_setter_with_window(mocker: pytest.MockerFixture) -> None:
     assert dialog.cursor == "wait"
 
 
+@pytest.mark.integration
 def test_cursor_setter_none() -> None:
     """Test cursor setter with None value."""
     dialog = Scan(title="title", transient_for=Gtk.Window())
@@ -724,6 +738,7 @@ def test_cursor_setter_none() -> None:
     assert dialog.cursor == "wait", "Cursor should not change if None is passed"
 
 
+@pytest.mark.integration
 def test_cursor_setter_does_not_ghost_scan_button() -> None:
     """The busy cursor must not make Scan insensitive.
 
@@ -740,6 +755,7 @@ def test_cursor_setter_does_not_ghost_scan_button() -> None:
     assert dialog.scan_button.get_sensitive(), "cursor change never ghosts Scan"
 
 
+@pytest.mark.integration
 def test_scan_activations_coalesce_while_busy(
     mocker: pytest.MockerFixture,
     wait_until: Callable[[Callable[[], bool]], None],
@@ -767,6 +783,7 @@ def test_scan_activations_coalesce_while_busy(
     assert dialog.scan.call_count == 1, "repeated activations coalesce"
 
 
+@pytest.mark.integration
 def test_running_scan_refuses_a_second_activation(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -791,6 +808,7 @@ def test_running_scan_refuses_a_second_activation(
     dialog.scan.assert_not_called()
 
 
+@pytest.mark.integration
 def test_hide_clears_pending_scan(mocker: pytest.MockerFixture) -> None:
     """Closing the dialog drops a queued Scan activation."""
     dialog = Scan(title="title", transient_for=Gtk.Window())
@@ -807,6 +825,7 @@ def test_hide_clears_pending_scan(mocker: pytest.MockerFixture) -> None:
     dialog.scan.assert_not_called()
 
 
+@pytest.mark.integration
 def test_hide_cancels_a_scheduled_pending_scan(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -827,6 +846,7 @@ def test_hide_cancels_a_scheduled_pending_scan(
     dialog.scan.assert_not_called()
 
 
+@pytest.mark.integration
 def test_option_error_clears_pending_scan(mocker: pytest.MockerFixture) -> None:
     """An option error reports the failure and drops the queued scan."""
     dialog = Scan(title="title", transient_for=Gtk.Window())
@@ -850,6 +870,34 @@ def test_option_error_clears_pending_scan(mocker: pytest.MockerFixture) -> None:
     dialog.scan.assert_not_called()
 
 
+@pytest.mark.integration
+def test_state_property_forwarders_and_settle_noop(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """Forwarding properties and a no-pending settle path stay consistent."""
+    dialog = Scan(title="title", transient_for=Gtk.Window())
+    dialog._busy_depth = 2
+    assert dialog._busy.depth == 2
+    assert dialog._busy_depth == 2
+    dialog._busy_depth = 0
+    dialog._scan_running = True
+    assert dialog._scan_running is True
+    dialog._scan_available = True
+    assert dialog._scan_available is True
+    dialog._reverted_option_counts = {"scan-area": 2}
+    assert dialog._reverted_option_counts == {"scan-area": 2}
+    assert dialog._reverted_option_exhausted("scan-area") is True
+    idle_add = mocker.patch("scantpaper.dialog.scan.GLib.idle_add")
+    dialog._settle_pending_scan()
+    idle_add.assert_not_called()
+    with patch.object(
+        Scan, "paper_sizes", new_callable=PropertyMock, return_value=None
+    ):
+        assert dialog._get_paper_by_geometry() is None
+    dialog.destroy()
+
+
+@pytest.mark.integration
 def test_scan_button_unavailable_without_a_device() -> None:
     """Scan is unavailable only when no device can be scanned from."""
     dialog = Scan(title="title", transient_for=Gtk.Window())
@@ -861,6 +909,7 @@ def test_scan_button_unavailable_without_a_device() -> None:
     assert dialog.scan_button.get_sensitive()
 
 
+@pytest.mark.integration
 def test_scan_button_sensitivity_tracks_running_state(
     mocker: pytest.MockerFixture,
     sane_scan_dialog: SaneScanDialog,
@@ -884,6 +933,7 @@ def test_scan_button_sensitivity_tracks_running_state(
     dialog._end_busy()
 
 
+@pytest.mark.integration
 def test_sided_buttons_sync_on_programmatic_change() -> None:
     """The sided property tracks the buttons once construction is complete.
 
@@ -904,6 +954,7 @@ def test_sided_buttons_sync_on_programmatic_change() -> None:
     assert dialog.sided == "single", "property tracks the widget"
 
 
+@pytest.mark.integration
 def test_scan_dialog_close_button_label() -> None:
     """The dismiss button shows a localised label, not a GTK stock ID."""
     dialog = Scan(title="title", transient_for=Gtk.Window())
@@ -916,6 +967,7 @@ def test_scan_dialog_close_button_label() -> None:
     assert button.get_use_underline(), "the mnemonic is rendered"
 
 
+@pytest.mark.integration
 def test_scan_dialog_hide_records_size(
     mocker: pytest.MockerFixture, sane_scan_dialog: SaneScanDialog
 ) -> None:
@@ -934,6 +986,7 @@ def test_scan_dialog_hide_records_size(
     assert not sane_scan_dialog.get_visible(), "dialog is hidden after hide()"
 
 
+@pytest.mark.integration
 def test_scan_button(mocker: pytest.MockerFixture) -> None:
     """Test scan button action."""
     dialog = Scan(title="title", transient_for=Gtk.Window())
@@ -961,6 +1014,7 @@ def test_scan_button(mocker: pytest.MockerFixture) -> None:
     dialog.scan.assert_called_once()
 
 
+@pytest.mark.integration
 def test_available_scan_options_flatbed_selected(mocker: pytest.MockerFixture) -> None:
     """Test available_scan_options setter when flatbed is selected."""
     dialog = Scan(title="title", transient_for=Gtk.Window())
@@ -992,6 +1046,7 @@ def test_available_scan_options_flatbed_selected(mocker: pytest.MockerFixture) -
     mock_set_sensitive.assert_called_with(sensitive=False)
 
 
+@pytest.mark.integration
 def test_available_scan_options_flatbed_not_selected(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -1035,6 +1090,7 @@ def _scan_with_source(source: str) -> Scan:
     return dialog
 
 
+@pytest.mark.integration
 def test_flatbed_source_change_defaults_to_one_page() -> None:
     """ADF All does not follow the source to Flatbed."""
     dialog = _scan_with_source("Automatic Document Feeder")
@@ -1052,6 +1108,7 @@ def test_flatbed_source_change_defaults_to_one_page() -> None:
     assert dialog.framen.get_sensitive()
 
 
+@pytest.mark.integration
 def test_flatbed_source_change_with_preference_off_ghosts_frame() -> None:
     """A flatbed forces one page and ghosts # Pages when batch is disabled."""
     dialog = _scan_with_source("Flatbed")
@@ -1069,6 +1126,7 @@ def test_flatbed_source_change_with_preference_off_ghosts_frame() -> None:
     assert not dialog.framen.get_sensitive()
 
 
+@pytest.mark.integration
 def test_flatbed_saved_profile_all_is_refused() -> None:
     """A saved All value cannot put a flatbed on an unbounded batch."""
     dialog = _scan_with_source("Flatbed")
@@ -1077,6 +1135,7 @@ def test_flatbed_saved_profile_all_is_refused() -> None:
     assert dialog.num_pages == 1
 
 
+@pytest.mark.integration
 def test_flatbed_explicit_all_shows_unbounded_label() -> None:
     """An explicit All on a flatbed shows the unbounded-batch label."""
     dialog = _scan_with_source("Flatbed")
@@ -1097,6 +1156,7 @@ def test_flatbed_explicit_all_shows_unbounded_label() -> None:
     assert not dialog._unbounded_label.get_visible()
 
 
+@pytest.mark.integration
 def test_flatbed_source_change_survives_source_read_timeout() -> None:
     """A source read failure does not abort the flatbed page-count guard."""
     dialog = _scan_with_source("Automatic Document Feeder")
@@ -1109,6 +1169,7 @@ def test_flatbed_source_change_survives_source_read_timeout() -> None:
     assert dialog.num_pages == 1
 
 
+@pytest.mark.integration
 def test_scan_guard_forces_one_page_for_unbounded_flatbed() -> None:
     """scan() refuses an unbounded flatbed batch without an explicit choice."""
     with patch("scantpaper.dialog.sane.SaneThread") as thread_cls:
@@ -1139,8 +1200,10 @@ def test_scan_guard_forces_one_page_for_unbounded_flatbed() -> None:
         dialog.scan()
 
         assert thread.scan_pages.call_args.kwargs["num_pages"] == 1
+        dialog.destroy()
 
 
+@pytest.mark.integration
 def test_cancel_watchdog_recovers() -> None:
     """The watchdog abandons a stuck batch and reports the failure."""
     with patch("scantpaper.dialog.sane.SaneThread"):
@@ -1162,8 +1225,10 @@ def test_cancel_watchdog_recovers() -> None:
         assert errors[0][0] == "scan_pages"
         assert dialog.scan_button.get_sensitive()
         assert result == GLib.SOURCE_REMOVE
+        dialog.destroy()
 
 
+@pytest.mark.integration
 def test_cancel_watchdog_stops_on_finish() -> None:
     """A terminal scan callback stops the recovery timer."""
     with patch("scantpaper.dialog.sane.SaneThread"):
@@ -1175,8 +1240,10 @@ def test_cancel_watchdog_stops_on_finish() -> None:
         dialog._scan_finished_callback(MagicMock())
 
         assert dialog._cancel_watchdog_id is None
+        dialog.destroy()
 
 
+@pytest.mark.integration
 def test_cancel_watchdog_no_active_batch() -> None:
     """The watchdog does nothing when the batch already ended."""
     with patch("scantpaper.dialog.sane.SaneThread"):
@@ -1187,8 +1254,10 @@ def test_cancel_watchdog_no_active_batch() -> None:
 
         assert dialog._cancel_watchdog() is False
         dialog._recover_after_cancel.assert_not_called()
+        dialog.destroy()
 
 
+@pytest.mark.integration
 def test_recover_after_cancel_without_device() -> None:
     """Recovery replaces the worker without reopening when no device is set."""
     with patch("scantpaper.dialog.sane.SaneThread") as thread_cls:
@@ -1202,8 +1271,10 @@ def test_recover_after_cancel_without_device() -> None:
 
         thread_cls.assert_called_once()
         dialog.scan_options.assert_not_called()
+        dialog.destroy()
 
 
+@pytest.mark.integration
 def test_cancel_scan_starts_watchdog() -> None:
     """Cancelling an active batch arms the recovery timer."""
     with patch("scantpaper.dialog.sane.SaneThread"):
@@ -1216,8 +1287,10 @@ def test_cancel_scan_starts_watchdog() -> None:
 
         dialog.thread.cancel.assert_called_once()
         dialog._start_cancel_watchdog.assert_called_once()
+        dialog.destroy()
 
 
+@pytest.mark.integration
 def test_recover_after_cancel_replaces_thread() -> None:
     """Recovery abandons the old worker and opens a fresh session."""
     with patch("scantpaper.dialog.sane.SaneThread") as thread_cls:
@@ -1235,8 +1308,10 @@ def test_recover_after_cancel_replaces_thread() -> None:
         assert dialog.thread is thread_cls.return_value
         thread_cls.return_value.start.assert_called_once()
         dialog.scan_options.assert_called_once_with("test:0")
+        dialog.destroy()
 
 
+@pytest.mark.integration
 def test_init_with_profiles() -> None:
     """Test __init__ with profiles argument."""
     profiles = {
@@ -1253,6 +1328,7 @@ def test_init_with_profiles() -> None:
     assert dialog.combobsp.get_row_by_text(_("No profile")) == 0
 
 
+@pytest.mark.integration
 def test_clear_profile_selects_placeholder() -> None:
     """Clearing the profile selects the visible no-profile row."""
     dialog = Scan(
@@ -1270,6 +1346,7 @@ def test_clear_profile_selects_placeholder() -> None:
     assert dialog.combobsp.get_row_by_text(_("No profile")) == 0
 
 
+@pytest.mark.integration
 def test_remove_active_profile_selects_placeholder() -> None:
     """Deleting the active profile selects the no-profile row."""
     dialog = Scan(
@@ -1291,12 +1368,13 @@ def test_remove_active_profile_selects_placeholder() -> None:
     assert dialog.combobsp.get_active_text() is None
 
 
-def test_init_with_legacy_profile() -> None:
+@pytest.mark.integration
+def test_init_with_legacy_profile(
+    make_sane_scan_dialog: Callable[..., SaneScanDialog],
+) -> None:
     """Test __init__ tolerates a legacy profile with no frontend key."""
     profiles = {"LegacyProfile": {"backend": [("mode", "Color")]}}
-    dialog = SaneScanDialog(
-        title="title", transient_for=Gtk.Window(), profiles=profiles
-    )
+    dialog = make_sane_scan_dialog(title="title", profiles=profiles)
 
     assert "LegacyProfile" in dialog.profiles
     assert isinstance(dialog.profiles["LegacyProfile"], Profile)
@@ -1306,6 +1384,7 @@ def test_init_with_legacy_profile() -> None:
     assert dialog.profiles["LegacyProfile"].frontend == {}, "frontend is empty"
 
 
+@pytest.mark.integration
 def test_profile_setter_updates_combobox(mocker: pytest.MockerFixture) -> None:
     """Test that setting profile property updates the combobox."""
     dialog = Scan(title="title", transient_for=Gtk.Window())
@@ -1324,15 +1403,17 @@ def test_profile_setter_updates_combobox(mocker: pytest.MockerFixture) -> None:
     mock_set_active.assert_called_with("test_profile")
 
 
+@pytest.mark.integration
 def test_profile_not_cleared_during_profile_setting(
     mocker: pytest.MockerFixture,
+    sane_scan_dialog: SaneScanDialog,
 ) -> None:
     """Test that _post_set_option_hook does not clear the profile during profile setting.
 
     When a profile is being applied (setting_profile is not empty), the profile
     should NOT be cleared even though options are being set.
     """
-    dialog = SaneScanDialog(title="title", transient_for=Gtk.Window())
+    dialog = sane_scan_dialog
 
     # Setup a profile
     profile = Profile(backend=[("resolution", 300)])
@@ -1363,8 +1444,10 @@ def test_profile_not_cleared_during_profile_setting(
     )
 
 
+@pytest.mark.integration
 def test_profile_not_cleared_by_late_paper_option(
     mocker: pytest.MockerFixture,
+    sane_scan_dialog: SaneScanDialog,
 ) -> None:
     """Test that a late-arriving paper profile option does NOT clear the profile.
 
@@ -1378,7 +1461,7 @@ def test_profile_not_cleared_by_late_paper_option(
     incorrectly clears the profile because it only checks
     'not self.setting_profile' instead of checking 'uuid is None'.
     """
-    dialog = SaneScanDialog(title="title", transient_for=Gtk.Window())
+    dialog = sane_scan_dialog
 
     profile = Profile(backend=[("resolution", 300)])
     dialog._add_profile("test_profile", profile)
@@ -1413,8 +1496,10 @@ def test_profile_not_cleared_by_late_paper_option(
     assert len(calls) == 0, f"combobsp.set_active_by_text was called with None: {calls}"
 
 
+@pytest.mark.integration
 def test_profile_cleared_when_user_changes_option(
     mocker: pytest.MockerFixture,
+    sane_scan_dialog: SaneScanDialog,
 ) -> None:
     """Test that profile is cleared when user manually changes an option.
 
@@ -1422,7 +1507,7 @@ def test_profile_cleared_when_user_changes_option(
     the profile combobox should be unset since the current options no longer
     match the named profile.
     """
-    dialog = SaneScanDialog(title="title", transient_for=Gtk.Window())
+    dialog = sane_scan_dialog
 
     # Add and select a profile
     profile = Profile(backend=[("mode", "Color"), ("resolution", 300)])
@@ -1460,8 +1545,10 @@ def test_profile_cleared_when_user_changes_option(
     )
 
 
+@pytest.mark.integration
 def test_profile_cleared_when_user_changes_paper(
     mocker: pytest.MockerFixture,
+    sane_scan_dialog: SaneScanDialog,
 ) -> None:
     """Test that profile is cleared when user changes paper via combobox.
 
@@ -1469,7 +1556,7 @@ def test_profile_cleared_when_user_changes_paper(
     with setting_profile empty (no named profile being applied). The profile
     should be cleared immediately.
     """
-    dialog = SaneScanDialog(title="title", transient_for=Gtk.Window())
+    dialog = sane_scan_dialog
 
     profile = Profile(backend=[("resolution", 300)])
     dialog._add_profile("test_profile", profile)
@@ -1488,6 +1575,7 @@ def test_profile_cleared_when_user_changes_paper(
     )
 
 
+@pytest.mark.integration
 def test_profile_not_cleared_when_paper_changed_during_profile_apply(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -1532,6 +1620,7 @@ def test_profile_not_cleared_when_paper_changed_during_profile_apply(
     )
 
 
+@pytest.mark.integration
 def test_device_dropdown_changed_garbage_collection(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -1547,6 +1636,7 @@ def test_device_dropdown_changed_garbage_collection(
     dialog_gc.combobd.emit("changed")
 
 
+@pytest.mark.integration
 def test_paper_dimension_changed_unsets_paper(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -1603,52 +1693,22 @@ def test_paper_dimension_changed_unsets_paper(
     assert dialog.paper is None
 
 
-def test_get_paper_by_geometry(mocker: pytest.MockerFixture) -> None:
-    """Test _get_paper_by_geometry method."""
-    dialog = Scan(title="title", transient_for=Gtk.Window())
-
-    # Test formats is None
-    dialog.paper_sizes = None
-    assert dialog._get_paper_by_geometry() is None
-
-    # Setup for matching tests
-    dialog.paper_sizes = {"A4": {"l": 0, "t": 0, "x": A4_WIDTH_MM, "y": A4_HEIGHT_MM}}
-    dialog.thread = mocker.Mock()
-    mock_options = mocker.Mock()
-    dialog.available_scan_options = mock_options
-
-    values = {"tl-x": 0, "tl-y": 0, "br-x": 210, "br-y": 297}
-    dialog.thread.get_option_value.side_effect = lambda name: values[name]
-
-    # Test match found
-    assert dialog._get_paper_by_geometry() == "A4"
-
-    # Test mismatch
-    # Change br-x to cause mismatch
-    values = {"tl-x": 0, "tl-y": 0, "br-x": 200, "br-y": 297}
-    dialog.thread.get_option_value.side_effect = lambda name: values[name]
-    assert dialog._get_paper_by_geometry() is None
+_CALLBACK_ERRORS = (
+    AssertionError,
+    AttributeError,
+    KeyError,
+    LookupError,
+    RuntimeError,
+    TypeError,
+    ValueError,
+)
 
 
-def test_race_condition_device_switching(
-    sane_scan_dialog: SaneScanDialog,
-    mainloop_with_timeout: Callable[[], _MainLoopWrapper],
-) -> None:
-    """Reproduces a race condition that leaves the dialog in a broken state.
-
-    The broken state (non-empty setting_current_scan_options and 'wait' cursor)
-    causes infinite loops or hangs in the application.
-    """
-    dialog = sane_scan_dialog
-    loop = mainloop_with_timeout()
-
-    # 1. Mock device handle
+def _prepare_resolution_option(dialog: SaneScanDialog) -> tuple[MagicMock, MagicMock]:
+    """Install a mock device handle and resolution option on the dialog."""
     mock_handle = MagicMock()
     mock_handle.resolution = 100
     cast("Any", dialog.thread).device_handle = mock_handle
-
-    # 2. Setup options
-    dialog.current_scan_options = Profile(backend=[("resolution", 100)])
 
     mock_opt = MagicMock()
     mock_opt.name = "resolution"
@@ -1661,13 +1721,35 @@ def test_race_condition_device_switching(
     mock_options.by_name.return_value = mock_opt
     mock_options.num_options.return_value = 1
     dialog.available_scan_options = mock_options
+    return mock_handle, mock_options
 
-    # 3. Patch thread methods
+
+@pytest.mark.integration
+def test_race_condition_device_switching(
+    sane_scan_dialog: SaneScanDialog,
+    wait_until: Callable[..., None],
+) -> None:
+    """Reproduces a race condition that leaves the dialog in a broken state.
+
+    The broken state (non-empty setting_current_scan_options and 'wait' cursor)
+    causes infinite loops or hangs in the application.
+    """
+    dialog = sane_scan_dialog
+
+    # 1. Mock device handle and resolution option
+    mock_handle, mock_options = _prepare_resolution_option(dialog)
+    dialog.current_scan_options = Profile(backend=[("resolution", 100)])
+
+    # 2. Patch thread methods
     cast("Any", dialog.thread).do_set_option = MagicMock(
         return_value=enums.INFO_RELOAD_OPTIONS
     )
 
-    ready_to_crash = threading.Event()
+    open_started = threading.Event()
+    open_release = threading.Event()
+    open_finished = threading.Event()
+    set_option_finished = threading.Event()
+    callback_saw_open: list[bool] = []
 
     with (
         patch("scantpaper.frontend.image_sane.sane.open") as mock_sane_open,
@@ -1675,10 +1757,9 @@ def test_race_condition_device_switching(
     ):
 
         def delayed_open(_name: object) -> MagicMock:
-            # Signal that we are inside open(), so device_handle should be None
-            # (simulated by sleep race)
-            ready_to_crash.set()
-            time.sleep(1.0)
+            # Signal that we are inside open(), so device_handle should be None.
+            open_started.set()
+            assert open_release.wait(timeout=2), "open_device was not released"
             return mock_handle
 
         mock_sane_open.side_effect = delayed_open
@@ -1686,19 +1767,33 @@ def test_race_condition_device_switching(
         # 4. Trigger the race
         def set_option_finished_cb(_data: object) -> None:
             # Wait for open_device to reach the critical section
-            ready_to_crash.wait(timeout=2.0)
-            try:
-                # This simulates the callback running on main thread while
-                # worker is in open_device
-                dialog._update_options(mock_options)
-            finally:
-                loop.quit()
+            callback_saw_open.append(open_started.wait(timeout=2))
+            # This simulates the callback running on main thread while the
+            # worker is in open_device.
+            dialog._update_options(mock_options)
+            open_release.set()
+            set_option_finished.set()
 
-        dialog.thread.send(
-            "set_option", "resolution", 100, finished_callback=set_option_finished_cb
-        )
-        dialog.thread.send("open_device", "test_device")
-        loop.run()
+        try:
+            dialog.thread.send(
+                "set_option",
+                "resolution",
+                100,
+                finished_callback=set_option_finished_cb,
+            )
+            dialog.thread.send(
+                "open_device",
+                "test_device",
+                finished_callback=lambda _response: open_finished.set(),
+            )
+            wait_until(
+                lambda: set_option_finished.is_set() and open_finished.is_set(),
+                description="set_option callback and open_device response",
+            )
+        finally:
+            open_release.set()
+
+        assert callback_saw_open == [True], "set_option ran while opening device"
 
         # 5. Assert CLEAN state
         # The proper fix ensures that the stack is popped and cursor is reset.
@@ -1708,31 +1803,16 @@ def test_race_condition_device_switching(
         assert dialog.cursor == "default", "cursor should be 'default' (clean state)"
 
 
+@pytest.mark.integration
 def test_infinite_loop_reproduction(
     sane_scan_dialog: SaneScanDialog,
-    mainloop_with_timeout: Callable[[], _MainLoopWrapper],
+    wait_until: Callable[..., None],
 ) -> None:
     """Test reproduction of infinite loop issue when switching devices and applying profile."""
     dialog = sane_scan_dialog
-    loop = mainloop_with_timeout()
 
-    # 1. Setup initial state
-    mock_handle = MagicMock()
-    mock_handle.resolution = 100
-    cast("Any", dialog.thread).device_handle = mock_handle
-
-    # Mock options
-    mock_opt = MagicMock()
-    mock_opt.name = "resolution"
-    mock_opt.type = enums.TYPE_INT
-    mock_opt.is_vector = False
-    mock_opt.cap = 0
-    mock_opt.constraint = (0, 200, 1)
-
-    mock_options = MagicMock()
-    mock_options.by_name.return_value = mock_opt
-    mock_options.num_options.return_value = 1
-    dialog.available_scan_options = mock_options
+    # 1. Setup initial state and options
+    mock_handle, _ = _prepare_resolution_option(dialog)
 
     # 2. Setup profile that triggers setting options
     profile = Profile(backend=[("resolution", 100)])
@@ -1750,30 +1830,47 @@ def test_infinite_loop_reproduction(
     dialog._set_option_profile = cast("Any", tracked_set_option_profile)
 
     # 4. Mock thread to simulate null handle during operation
-    ready_to_crash = threading.Event()
+    open_started = threading.Event()
+    open_release = threading.Event()
+    open_finished = threading.Event()
 
     with patch("scantpaper.frontend.image_sane.sane.open") as mock_sane_open:
 
         def delayed_open(_name: object) -> MagicMock:
-            # Signal we are in open_device (handle is None)
-            ready_to_crash.set()
-            time.sleep(0.5)
+            # Signal we are in open_device (handle is None).
+            open_started.set()
+            assert open_release.wait(timeout=2), "open_device was not released"
             return mock_handle
 
         mock_sane_open.side_effect = delayed_open
 
         # 5. Trigger sequence: Switch device then immediately apply profile
         # a. Switch device (starts open_device 1)
-        dialog.thread.send("open_device", "dev2")
+        try:
+            dialog.thread.send(
+                "open_device",
+                "dev2",
+                finished_callback=lambda _response: open_finished.set(),
+            )
+            assert open_started.wait(timeout=2), "worker did not start open_device"
 
-        # b. Apply profile (calls
-        # set_profile -> set_current_scan_options -> scan_options -> open_device 2)
-        # This will simulate the user flow of "scanning for devices, picking
-        # one, and loading a profile" rapidly, or where profile load overlaps
-        # with device initialization.
-        dialog.set_profile("prof1")
-        GLib.timeout_add(3000, loop.quit)
-        loop.run()
+            # b. Apply profile (calls
+            # set_profile -> set_current_scan_options -> scan_options -> open_device 2)
+            # This will simulate the user flow of "scanning for devices, picking
+            # one, and loading a profile" rapidly, or where profile load overlaps
+            # with device initialization.
+            dialog.set_profile("prof1")
+            open_release.set()
+            wait_until(
+                lambda: (
+                    open_finished.is_set()
+                    and dialog._busy_depth == 0
+                    and not dialog.setting_profile
+                ),
+                description="open_device response and profile completion",
+            )
+        finally:
+            open_release.set()
 
     # Ensure _set_option_profile was called at least once to ensure we exercised
     # the code path
@@ -1781,15 +1878,17 @@ def test_infinite_loop_reproduction(
     assert call_count <= 10, "Loop detected (call count > 10)"
 
 
+@pytest.mark.integration
 def test_set_option_profile_without_device_handle_covers_both_cleanups(
     mocker: pytest.MockerFixture,
+    sane_scan_dialog: SaneScanDialog,
 ) -> None:
     """A vanished device handle clears a stale profile but keeps a pending one.
 
     Both outcomes are driven directly, so the cleanup branch is not left to
     the timing of the race-condition tests above.
     """
-    dialog = SaneScanDialog(title="title", transient_for=Gtk.Window())
+    dialog = sane_scan_dialog
     profile = Profile(backend=[("resolution", 100)])
 
     opt = mocker.Mock()
@@ -1825,6 +1924,7 @@ def test_set_option_profile_without_device_handle_covers_both_cleanups(
     complete.assert_called_once_with(profile)
 
 
+@pytest.mark.integration
 def test_do_profile_changed(mocker: pytest.MockerFixture) -> None:
     """Test _do_profile_changed callback."""
     dialog = Scan(title="title", transient_for=Gtk.Window())
@@ -1842,6 +1942,7 @@ def test_do_profile_changed(mocker: pytest.MockerFixture) -> None:
     mock_set_profile.assert_called_with("TestProfile")
 
 
+@pytest.mark.integration
 def test_update_options_recursion_limit(mocker: pytest.MockerFixture) -> None:
     """Test _update_options recursion limit."""
     dialog = Scan(title="title", transient_for=Gtk.Window())
@@ -1857,6 +1958,7 @@ def test_update_options_recursion_limit(mocker: pytest.MockerFixture) -> None:
     mock_emit.assert_called_with("process-error", "update_options", mocker.ANY)
 
 
+@pytest.mark.integration
 def test_set_option_profile_inexact(mocker: pytest.MockerFixture) -> None:
     """Test _set_option_profile with INFO_INEXACT."""
     dialog = Scan(title="title", transient_for=Gtk.Window())
@@ -1895,6 +1997,7 @@ def test_set_option_profile_inexact(mocker: pytest.MockerFixture) -> None:
     dialog.set_option.assert_not_called()
 
 
+@pytest.mark.integration
 def test_update_widget_value_types(mocker: pytest.MockerFixture) -> None:
     """Test _update_widget_value with various widget types."""
     dialog = Scan(title="title", transient_for=Gtk.Window())
@@ -1951,6 +2054,7 @@ def test_update_widget_value_types(mocker: pytest.MockerFixture) -> None:
     widget_entry.set_text.assert_called_with("New")
 
 
+@pytest.mark.integration
 def test_get_label_for_option() -> None:
     """Test _get_label_for_option."""
     dialog = Scan(title="title", transient_for=Gtk.Window())
@@ -1965,6 +2069,7 @@ def test_get_label_for_option() -> None:
     assert dialog._get_label_for_option("my_opt") == "My Option"
 
 
+@pytest.mark.integration
 def test_pack_widget_unknown_type(mocker: pytest.MockerFixture) -> None:
     """Test _pack_widget with None widget (unknown type)."""
     dialog = Scan(title="title", transient_for=Gtk.Window())
@@ -1981,6 +2086,7 @@ def test_pack_widget_unknown_type(mocker: pytest.MockerFixture) -> None:
     mock_logger.warning.assert_called_with("Unknown type %s", "unknown")
 
 
+@pytest.mark.integration
 def test_add_current_scan_options_with_none(mocker: pytest.MockerFixture) -> None:
     """Test _add_profile with None profile."""
     dialog = Scan(title="title", transient_for=Gtk.Window())
@@ -1995,6 +2101,7 @@ def test_add_current_scan_options_with_none(mocker: pytest.MockerFixture) -> Non
     mock_logger.error.assert_called_once_with("Cannot add undefined profile")
 
 
+@pytest.mark.integration
 def test_add_current_scan_options_with_error(mocker: pytest.MockerFixture) -> None:
     """Test _add_profile with None profile."""
     dialog = Scan(title="title", transient_for=Gtk.Window())
@@ -2009,6 +2116,7 @@ def test_add_current_scan_options_with_error(mocker: pytest.MockerFixture) -> No
     mock_logger.error.assert_called_once_with("%s is not a Profile object", type({}))
 
 
+@pytest.mark.integration
 def test_update_widget_value_widget_undefined(mocker: pytest.MockerFixture) -> None:
     """Test _update_widget_value when widget for option is undefined."""
     dialog = Scan(title="title", transient_for=Gtk.Window())
@@ -2029,6 +2137,7 @@ def test_update_widget_value_widget_undefined(mocker: pytest.MockerFixture) -> N
     )
 
 
+@pytest.mark.integration
 def test_update_options_error_return(mocker: pytest.MockerFixture) -> None:
     """Test _update_options returns early if _update_option returns True."""
     dialog = Scan()
@@ -2053,6 +2162,7 @@ def test_update_options_error_return(mocker: pytest.MockerFixture) -> None:
     assert dialog.available_scan_options == initial_options
 
 
+@pytest.mark.integration
 def test_get_label_for_option_none() -> None:
     """Test _get_label_for_option returns None if no label is found."""
     dialog = Scan()
@@ -2066,41 +2176,7 @@ def test_get_label_for_option_none() -> None:
     assert dialog._get_label_for_option("my_opt") is None
 
 
-def test_coerce_option_value_fixed_string_comma_locale(comma_locale: str) -> None:
-    """A pre-v3 FIXED value written with a decimal comma is coerced."""
-    assert comma_locale == ","
-    opt = Option(
-        0, "test", "Test", "desc", enums.TYPE_FIXED, enums.UNIT_NONE, 0, 0, None
-    )
-    assert _coerce_option_value(opt, "115,2") == 115.2
-    assert _coerce_option_value(opt, 115.2) == 115.2
-
-
-def test_coerce_option_value_fixed_string_dot_locale(dot_locale: str) -> None:
-    """A pre-v3 FIXED value written with a period is coerced in a dot locale."""
-    assert dot_locale == "."
-    opt = Option(
-        0, "test", "Test", "desc", enums.TYPE_FIXED, enums.UNIT_NONE, 0, 0, None
-    )
-    assert _coerce_option_value(opt, "115.2") == 115.2
-
-
-def test_coerce_option_value_int_string(dot_locale: str) -> None:
-    """A pre-v3 INT value string is coerced to an int."""
-    assert dot_locale == "."
-    opt = Option(0, "test", "Test", "desc", enums.TYPE_INT, enums.UNIT_NONE, 0, 0, None)
-    assert _coerce_option_value(opt, "150") == 150
-    assert _coerce_option_value(opt, 150) == 150
-
-
-def test_coerce_option_value_string_passthrough() -> None:
-    """Non-numeric option types keep their value unchanged."""
-    opt = Option(
-        0, "test", "Test", "desc", enums.TYPE_STRING, enums.UNIT_NONE, 0, 0, None
-    )
-    assert _coerce_option_value(opt, "hello") == "hello"
-
-
+@pytest.mark.integration
 def test_set_checkbutton_active_with_real_widgets() -> None:
     """The shared setter handles real CheckButton and Switch widgets."""
     dialog = Scan(title="title", transient_for=Gtk.Window())
@@ -2119,6 +2195,7 @@ def test_set_checkbutton_active_with_real_widgets() -> None:
     dialog.destroy()
 
 
+@pytest.mark.integration
 def test_basics() -> None:
     """Test basic functionality of scan dialog."""
     window = Gtk.Window()
@@ -2156,6 +2233,7 @@ def test_basics() -> None:
     assert dialog.framen.is_sensitive(), "with no source, num-page gui not ghosted"
 
 
+@pytest.mark.integration
 def test_doc_interaction(
     rose_pnm: str, clean_up_files: Callable[[list[str]], None], temp_db: SimpleNamespace
 ) -> None:
@@ -2217,6 +2295,7 @@ def test_doc_interaction(
         clean_up_files([str(p) for p in pathlib.Path(tempdir).glob("*")])
 
 
+@pytest.mark.integration
 def test_profiles(
     sane_scan_dialog: SaneScanDialog,
     mainloop_with_timeout: Callable[[], _MainLoopWrapper],
@@ -2462,6 +2541,7 @@ def asserts_3(
     assert asserts == 3, "call callbacks run"
 
 
+@pytest.mark.integration
 def test_scan_threads(
     mocker: pytest.MockerFixture,
     sane_scan_dialog: SaneScanDialog,
@@ -2559,6 +2639,7 @@ def test_scan_threads(
     assert asserts == 2, "all callbacks runs"
 
 
+@pytest.mark.integration
 def test_source_without_val(
     mocker: pytest.MockerFixture,
     sane_scan_dialog: SaneScanDialog,
@@ -2656,6 +2737,7 @@ def test_source_without_val(
     assert asserts == 2, "all callbacks runs"
 
 
+@pytest.mark.integration
 def test_no_source(
     mocker: pytest.MockerFixture,
     sane_scan_dialog: SaneScanDialog,
@@ -2734,6 +2816,7 @@ def test_no_source(
     assert asserts == 1, "all callbacks runs"
 
 
+@pytest.mark.integration
 def test_officejet_4620(
     mocker: pytest.MockerFixture,
     sane_scan_dialog: SaneScanDialog,
@@ -2834,6 +2917,7 @@ def test_officejet_4620(
     assert dlg.paper == "A4", "reset paper"
 
 
+@pytest.mark.integration
 def test_infinite_reloads(
     mocker: pytest.MockerFixture,
     sane_scan_dialog: SaneScanDialog,
@@ -3020,28 +3104,9 @@ class MockScan(Scan):
         self._profile = name
 
 
+@pytest.mark.integration
 class TestScanDialog:
     """Test Scan dialog edge cases."""
-
-    def test_vector_count_text(self) -> None:
-        """Test the singular and plural vector count labels."""
-        assert _vector_count_text(1) == "1 value"
-        assert _vector_count_text(6) == "6 values"
-
-    def test_value_for_active_option(self) -> None:
-        """Test _value_for_active_option.
-
-        Only refresh a widget when the driver has reported a value (not None)
-        for an option that is active.
-        """
-        opt_active = EdgeMockOption("opt", enums.TYPE_BOOL, cap=0)
-        opt_inactive = EdgeMockOption("opt", enums.TYPE_BOOL, cap=enums.CAP_INACTIVE)
-        assert _value_for_active_option(value=True, opt=cast("Option", opt_active))
-        assert _value_for_active_option(value=False, opt=cast("Option", opt_active))
-        assert not _value_for_active_option(None, cast("Option", opt_active))
-        assert not _value_for_active_option(
-            value=False, opt=cast("Option", opt_inactive)
-        )
 
     def test_do_profile_changed(self) -> None:
         """Test _do_profile_changed."""
@@ -3660,8 +3725,7 @@ class TestScanDialog:
     def test_allow_batch_flatbed_before_framen(self) -> None:
         """Test allow_batch_flatbed property when framen doesn't exist yet."""
         scan = MockScan()
-        if hasattr(scan, "framen"):
-            delattr(scan, "framen")
+        delattr(scan, "framen")
 
         # Should not raise AttributeError during construction
         scan.allow_batch_flatbed = True
@@ -3672,8 +3736,7 @@ class TestScanDialog:
     def test_available_scan_options_before_framen(self) -> None:
         """Test available_scan_options setter when framen doesn't exist yet."""
         scan = MockScan()
-        if hasattr(scan, "framen"):
-            delattr(scan, "framen")
+        delattr(scan, "framen")
 
         options = EdgeMockOptions([])
         # Should not raise AttributeError during construction
@@ -3903,6 +3966,7 @@ def find_button_with_icon(container: Gtk.Widget, icon_name: str) -> Gtk.Button |
     return None
 
 
+@pytest.mark.integration
 def test_reproduce_bug(
     mocker: pytest.MockerFixture,
     sane_scan_dialog: SaneScanDialog,
@@ -4029,107 +4093,6 @@ def test_reproduce_bug(
     rbutton.emit("clicked")
 
 
-def test_insert_target_checkx_active() -> None:
-    """Test _insert_target with checkx active."""
-    scan = MockScan()
-    scan.checkx = unittest.mock.Mock()
-    scan.checkx.get_active.return_value = True
-    scan.page_number_start = 10
-    scan.page_number_increment = 2
-    scan.side_to_scan = "facing"
-    scan._batch_start = None
-    result = scan._insert_target(1)
-    assert result is not None
-
-
-def test_insert_target_batch_n_zero() -> None:
-    """Test _insert_target when _batch_n == 0."""
-    scan = MockScan()
-    scan.checkx = unittest.mock.Mock()
-    scan.checkx.get_active.return_value = False
-    scan.sided = "double"
-    scan.side_to_scan = "reverse"
-    scan._batch_n = 0
-    result = scan._insert_target(1)
-    assert result == (None, "reverse")
-
-
-def test_insert_target_facing_no_batch_start() -> None:
-    """Test _insert_target when side is facing and _batch_start is None."""
-    scan = MockScan()
-    scan.checkx = unittest.mock.Mock()
-    scan.checkx.get_active.return_value = False
-    scan.sided = "double"
-    scan.side_to_scan = "facing"
-    scan._batch_start = None
-    scan._batch_n = 0
-    scan.document = unittest.mock.Mock()
-    scan.document.__len__ = unittest.mock.Mock(return_value=0)
-    result = scan._insert_target(1)
-    assert result == (None, "facing")
-
-
-def test_uuid_at_position_edge_cases() -> None:
-    """Test _uuid_at_position with None or out-of-range positions."""
-    scan = MockScan()
-
-    result = scan._uuid_at_position(cast("int", cast("object", None)))
-    assert result is None
-
-    result = scan._uuid_at_position(0)
-    assert result is None
-
-    scan.document = unittest.mock.Mock()
-    scan.document.data = []
-    result = scan._uuid_at_position(1)
-    assert result is None
-
-
-def test_uuid_before_position_edge_cases() -> None:
-    """Test _uuid_before_position edge cases."""
-    scan = MockScan()
-
-    result = scan._uuid_before_position(cast("int", cast("object", None)))
-    assert result is None
-
-    result = scan._uuid_before_position(0)
-    assert result is None
-
-    result = scan._uuid_before_position(1)
-    assert result == INSERT_AT_START
-
-
-def test_get_xy_resolution_zero_fallback() -> None:
-    """Test _get_xy_resolution falls back to POINTS_PER_INCH when values are 0."""
-    scan = MockScan()
-    scan.current_scan_options = Profile()
-
-    opt_list = []
-    for name in ["dither"]:
-        opt = unittest.mock.Mock()
-        opt.name = name
-        opt_list.append(opt)
-    scan.available_scan_options = EdgeMockOptions([])
-
-    with unittest.mock.patch.object(
-        scan.thread, "get_option_value", side_effect=AttributeError
-    ):
-        xres, yres = scan._get_xy_resolution()
-    assert xres in (0, POINTS_PER_INCH)
-    assert yres in (0, POINTS_PER_INCH)
-
-
-def test_get_xy_resolution_non_numeric_values() -> None:
-    """Test _get_xy_resolution treats non-numeric resolution values as 0."""
-    scan = MockScan()
-    scan._available_scan_options = cast("Options", EdgeMockOptions([]))
-    scan.thread.get_option_value.return_value = "high"
-
-    xres, yres = scan._get_xy_resolution()
-    assert xres == POINTS_PER_INCH
-    assert yres == POINTS_PER_INCH
-
-
 class Sane:
     """Mock Sane object."""
 
@@ -4180,6 +4143,7 @@ def available_scan_options() -> Options:
     return Options(cast("list[Option]", cast("object", sane_mock.options)))
 
 
+@pytest.mark.integration
 def test_edit_profile_dialog(
     mocker: pytest.MockerFixture, available_scan_options: Options
 ) -> None:
@@ -4209,6 +4173,7 @@ def test_edit_profile_dialog(
     )
 
 
+@pytest.mark.integration
 def test_save_profile_overwrite_dialog(
     mocker: pytest.MockerFixture, available_scan_options: Options
 ) -> None:
@@ -4234,6 +4199,7 @@ def test_save_profile_overwrite_dialog(
     assert parent.combobsp.get_num_rows() == 2
 
 
+@pytest.mark.integration
 def test_save_profile_overwrite_cancel(
     mocker: pytest.MockerFixture, available_scan_options: Options
 ) -> None:
@@ -4258,6 +4224,7 @@ def test_save_profile_overwrite_cancel(
     assert parent.combobsp.get_num_rows() == 1
 
 
+@pytest.mark.integration
 def test_edit_paper_cancel(mocker: pytest.MockerFixture) -> None:
     """Tests that _edit_paper() method correctly opens the dialog and cancels."""
     # 1. Mock the Scan instance (self)

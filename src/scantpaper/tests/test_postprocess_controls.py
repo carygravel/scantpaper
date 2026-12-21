@@ -28,6 +28,10 @@ if TYPE_CHECKING:
 
 
 # Mock tesseract functions
+
+pytestmark = pytest.mark.integration
+
+
 def mock_get_tesseract_codes(_path: object = None) -> list[str]:
     """Mock get_tesseract_codes."""
     return ["eng", "deu", "fra"]

@@ -10,10 +10,13 @@ from pathlib import Path
 
 import pytest
 
-pytestmark = pytest.mark.skipif(
-    shutil.which("git") is None,
-    reason="git is not available",
-)
+pytestmark = [
+    pytest.mark.skipif(
+        shutil.which("git") is None,
+        reason="git is not available",
+    ),
+    pytest.mark.integration,
+]
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 PREPARE = REPO_ROOT / "dev" / "prepare_deb.py"

@@ -5,6 +5,8 @@ from __future__ import annotations
 import tempfile
 from typing import TYPE_CHECKING, Any, cast
 
+import pytest
+
 from scantpaper.basethread import Response, ResponseType
 from scantpaper.bboxtree import Bboxtree
 from scantpaper.canvas import Bbox, Canvas, Rectangle
@@ -19,8 +21,6 @@ from scantpaper.loop_helpers import safe_mainloop
 from scantpaper.page import Page
 
 if TYPE_CHECKING:
-    import pytest
-
     from scantpaper.docthread import DocThread
     from scantpaper.imageview import ImageView
 
@@ -63,6 +63,7 @@ def make_editor(
 # ---------------------------------------------------------------------------
 
 
+@pytest.mark.integration
 def test_layer_controls_text_features_present() -> None:
     """The text-layer bar has sort, navigation, and copy controls."""
     controls = LayerControls(sort=True, nav=True, copy=True)
@@ -80,12 +81,14 @@ def test_layer_controls_text_features_present() -> None:
     assert "Delete text" in tooltips
 
 
+@pytest.mark.integration
 def test_layer_controls_text_view_releases_tab() -> None:
     """The text-layer editor lets Tab move focus out of the text view."""
     controls = LayerControls()
     assert not controls.textview.get_accepts_tab()
 
 
+@pytest.mark.integration
 def test_layer_controls_annotation_bar_has_no_sort_nav_copy() -> None:
     """The annotation bar must not expose sort, navigation, or copy controls."""
     controls = LayerControls()
@@ -102,6 +105,7 @@ def test_layer_controls_annotation_bar_has_no_sort_nav_copy() -> None:
     assert "Delete text" in tooltips
 
 
+@pytest.mark.integration
 def test_layer_controls_sort_signal() -> None:
     """Changing the sort combo emits sort-changed with the method name."""
     controls = LayerControls(sort=True)
@@ -121,6 +125,7 @@ def test_layer_controls_sort_signal() -> None:
     assert received[-1] == "confidence"
 
 
+@pytest.mark.integration
 def test_layer_controls_get_sort_method() -> None:
     """get_sort_method() reports the currently selected sort method."""
     controls = LayerControls(sort=True)
@@ -133,12 +138,14 @@ def test_layer_controls_get_sort_method() -> None:
     assert controls.get_sort_method() == "confidence"
 
 
+@pytest.mark.integration
 def test_layer_controls_get_sort_method_defaults_when_no_sort() -> None:
     """get_sort_method() on an annotation bar returns the confidence default."""
     controls = LayerControls()
     assert controls.get_sort_method() == "confidence"
 
 
+@pytest.mark.integration
 def test_layer_controls_cancel_button_hides() -> None:
     """The cancel button hides the control bar."""
     controls = LayerControls()
@@ -153,6 +160,7 @@ def test_layer_controls_cancel_button_hides() -> None:
     assert not controls.get_visible()
 
 
+@pytest.mark.integration
 def test_layer_controls_set_add_enabled_switches_tooltip() -> None:
     """set_add_enabled() toggles sensitivity and explains the disabled state."""
     controls = LayerControls()
@@ -170,6 +178,7 @@ def test_layer_controls_set_add_enabled_switches_tooltip() -> None:
 # ---------------------------------------------------------------------------
 
 
+@pytest.mark.integration
 def test_add_button_ghosted_without_selection(mocker: pytest.MockerFixture) -> None:
     """The Add control is disabled when there is no selection."""
     editor, _page, _thread, view = make_editor(mocker)
@@ -178,6 +187,7 @@ def test_add_button_ghosted_without_selection(mocker: pytest.MockerFixture) -> N
     assert not editor.controls.add_button.get_sensitive()
 
 
+@pytest.mark.integration
 def test_add_button_enabled_with_selection(mocker: pytest.MockerFixture) -> None:
     """The Add control is enabled once a selection exists."""
     editor, _page, _thread, view = make_editor(mocker)
@@ -186,6 +196,7 @@ def test_add_button_enabled_with_selection(mocker: pytest.MockerFixture) -> None
     assert editor.controls.add_button.get_sensitive()
 
 
+@pytest.mark.integration
 def test_add_button_tooltip_explains_disabled(mocker: pytest.MockerFixture) -> None:
     """The disabled Add control tells the user a rectangle is required."""
     editor, _page, _thread, view = make_editor(mocker)
@@ -194,6 +205,7 @@ def test_add_button_tooltip_explains_disabled(mocker: pytest.MockerFixture) -> N
     assert "rectangle" in editor.controls.add_button.get_tooltip_text()
 
 
+@pytest.mark.integration
 def test_selection_drawn_commits_to_view(mocker: pytest.MockerFixture) -> None:
     """A rectangle drawn in the layer pane becomes the shared selection."""
     editor, _page, _thread, view = make_editor(mocker)
@@ -208,6 +220,7 @@ def test_selection_drawn_commits_to_view(mocker: pytest.MockerFixture) -> None:
 # ---------------------------------------------------------------------------
 
 
+@pytest.mark.integration
 def test_edit_sets_focus(mocker: pytest.MockerFixture) -> None:
     """edit() focuses the canvas and control bar on the given word bbox."""
     editor, _page, _thread, view = make_editor(mocker)
@@ -238,6 +251,7 @@ def test_edit_sets_focus(mocker: pytest.MockerFixture) -> None:
     editor.canvas.set_index_by_bbox.assert_called_with(bbox)
 
 
+@pytest.mark.integration
 def test_edit_annotation_focuses_and_selects(mocker: pytest.MockerFixture) -> None:
     """The annotation editor focuses and selects its note text too."""
     editor, _page, _thread, _view = make_editor(mocker, page_attr="annotations")
@@ -260,6 +274,7 @@ def test_edit_annotation_focuses_and_selects(mocker: pytest.MockerFixture) -> No
     )
 
 
+@pytest.mark.integration
 def test_edit_selects_the_whole_text(mocker: pytest.MockerFixture) -> None:
     """Selecting the slice text lets typing replace it."""
     editor, _page, _thread, _view = make_editor(mocker)
@@ -279,6 +294,7 @@ def test_edit_selects_the_whole_text(mocker: pytest.MockerFixture) -> None:
     assert end.get_offset() == len("helo")
 
 
+@pytest.mark.integration
 def test_navigation_uses_the_focus_zoom(mocker: pytest.MockerFixture) -> None:
     """Confidence navigation focuses the next slice with the focus zoom."""
     editor, _page, _thread, view = make_editor(mocker, features=("nav",))
@@ -307,6 +323,7 @@ def _rect(x: int, y: int, width: int, height: int) -> Rectangle:
     return Rectangle(x=x, y=y, width=width, height=height)
 
 
+@pytest.mark.integration
 def test_editors_expose_the_focus_zoom_control(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -316,6 +333,7 @@ def test_editors_expose_the_focus_zoom_control(
         assert editor.controls.focus_zoom_button is not None
 
 
+@pytest.mark.integration
 def test_editor_honours_the_shared_focus_zoom(mocker: pytest.MockerFixture) -> None:
     """Wiring the shared accessors seeds the bar and forwards user changes."""
     editor, _page, _thread, _view = make_editor(mocker)
@@ -331,6 +349,7 @@ def test_editor_honours_the_shared_focus_zoom(mocker: pytest.MockerFixture) -> N
     assert received == [0.6], "a user change reaches the shared setter"
 
 
+@pytest.mark.integration
 def test_focus_zoom_change_reapplies_to_the_current_slice(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -354,6 +373,7 @@ def test_focus_zoom_change_reapplies_to_the_current_slice(
     editor.canvas.set_index_by_bbox.assert_not_called()
 
 
+@pytest.mark.integration
 def test_focus_zoom_change_without_a_slice_is_inert(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -400,6 +420,7 @@ def test_focus_text_height_ignores_a_non_positive_line_font_size() -> None:
     assert focus_text_height(word) == 40
 
 
+@pytest.mark.integration
 def test_focus_text_height_uses_the_canvas_accumulated_angle() -> None:
     """A box attached to a canvas uses the canvas's inherited angle."""
     canvas = Canvas()
@@ -435,6 +456,7 @@ def test_focus_text_height_falls_back_past_a_degenerate_line() -> None:
     assert focus_text_height(word) == 30
 
 
+@pytest.mark.integration
 def test_ok_and_delete_with_nothing_focused_are_inert(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -453,6 +475,7 @@ def test_ok_and_delete_with_nothing_focused_are_inert(
     thread.set_text.assert_not_called()
 
 
+@pytest.mark.integration
 def test_edit_none_clears_control(mocker: pytest.MockerFixture) -> None:
     """edit(None) empties the control and focuses nothing."""
     editor, _page, _thread, _view = make_editor(mocker)
@@ -466,6 +489,7 @@ def test_edit_none_clears_control(mocker: pytest.MockerFixture) -> None:
     editor.canvas.set_index_by_bbox.assert_not_called()
 
 
+@pytest.mark.integration
 def test_edit_ignores_non_slice(mocker: pytest.MockerFixture) -> None:
     """A container bbox neither takes focus nor touches the indexes."""
     editor, _page, _thread, _view = make_editor(mocker)
@@ -487,6 +511,7 @@ def test_edit_ignores_non_slice(mocker: pytest.MockerFixture) -> None:
 # ---------------------------------------------------------------------------
 
 
+@pytest.mark.integration
 def test_rotate_clockwise_updates_textangle_and_commits(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -508,6 +533,7 @@ def test_rotate_clockwise_updates_textangle_and_commits(
     thread.set_text.assert_called_once_with(page.id, page.text_layer)
 
 
+@pytest.mark.integration
 def test_rotate_clockwise_draws_glyphs_clockwise(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -532,6 +558,7 @@ def test_rotate_clockwise_draws_glyphs_clockwise(
     assert drawn_angle() == 0
 
 
+@pytest.mark.integration
 def test_rotate_anticlockwise_updates_textangle(mocker: pytest.MockerFixture) -> None:
     """rotate_anticlockwise() turns the focused slice's text to 90 degrees."""
     editor, page, thread, _view = make_editor(mocker, features=("rotate",))
@@ -549,6 +576,7 @@ def test_rotate_anticlockwise_updates_textangle(mocker: pytest.MockerFixture) ->
     thread.set_text.assert_called_once_with(page.id, page.text_layer)
 
 
+@pytest.mark.integration
 def test_rotate_wraps_past_360(mocker: pytest.MockerFixture) -> None:
     """Repeated clockwise rotations wrap at 360 degrees."""
     editor, _page, _thread, _view = make_editor(mocker, features=("rotate",))
@@ -563,6 +591,7 @@ def test_rotate_wraps_past_360(mocker: pytest.MockerFixture) -> None:
     assert bbox.textangle == 0
 
 
+@pytest.mark.integration
 def test_rotate_with_no_focus_is_inert(mocker: pytest.MockerFixture) -> None:
     """Rotating with no focused slice changes nothing."""
     editor, page, thread, _view = make_editor(mocker, features=("rotate",))
@@ -578,6 +607,7 @@ def test_rotate_with_no_focus_is_inert(mocker: pytest.MockerFixture) -> None:
     thread.set_text.assert_not_called()
 
 
+@pytest.mark.integration
 def test_rotate_controls_disabled_without_focus(mocker: pytest.MockerFixture) -> None:
     """The rotate controls are enabled only while a slice is focused."""
     editor, _page, _thread, _view = make_editor(mocker, features=("rotate",))
@@ -591,6 +621,7 @@ def test_rotate_controls_disabled_without_focus(mocker: pytest.MockerFixture) ->
     editor.controls.set_rotate_enabled.assert_called_with(enabled=False)
 
 
+@pytest.mark.integration
 def test_add_inherits_focused_rotation(mocker: pytest.MockerFixture) -> None:
     """A slice added while a rotated slice is focused inherits that rotation."""
     editor, page, thread, view = make_editor(mocker, features=("rotate",))
@@ -625,6 +656,7 @@ def test_add_inherits_focused_rotation(mocker: pytest.MockerFixture) -> None:
 # ---------------------------------------------------------------------------
 
 
+@pytest.mark.integration
 def test_ok_commits_and_advances(mocker: pytest.MockerFixture) -> None:
     """ok() updates the box, persists, and advances focus to the next slice."""
     editor, page, thread, view = make_editor(mocker)
@@ -651,6 +683,7 @@ def test_ok_commits_and_advances(mocker: pytest.MockerFixture) -> None:
     view.focus_on_box.assert_called_once()
 
 
+@pytest.mark.integration
 def test_copy_duplicates_box(mocker: pytest.MockerFixture) -> None:
     """copy() adds a box and commits."""
     editor, page, thread, view = make_editor(mocker)
@@ -677,6 +710,7 @@ def test_copy_duplicates_box(mocker: pytest.MockerFixture) -> None:
     view.focus_on_box.assert_called_once()
 
 
+@pytest.mark.integration
 def test_delete_removes_box(mocker: pytest.MockerFixture) -> None:
     """delete() removes the current box and commits."""
     editor, page, thread, view = make_editor(mocker)
@@ -701,6 +735,7 @@ def test_delete_removes_box(mocker: pytest.MockerFixture) -> None:
 # ---------------------------------------------------------------------------
 
 
+@pytest.mark.integration
 def test_add_existing_layer(mocker: pytest.MockerFixture) -> None:
     """add() with an existing layer adds a box, imports, and persists."""
     editor, page, thread, view = make_editor(mocker)
@@ -728,6 +763,7 @@ def test_add_existing_layer(mocker: pytest.MockerFixture) -> None:
     view.focus_on_box.assert_called_once()
 
 
+@pytest.mark.integration
 def test_add_default_text_when_empty(mocker: pytest.MockerFixture) -> None:
     """add() falls back to the default text when the buffer is empty."""
     editor, page, thread, view = make_editor(mocker)
@@ -749,6 +785,7 @@ def test_add_default_text_when_empty(mocker: pytest.MockerFixture) -> None:
     thread.set_text.assert_called_once_with(page.id, page.text_layer)
 
 
+@pytest.mark.integration
 def test_add_creates_new_layer(mocker: pytest.MockerFixture) -> None:
     """add() with no existing layer seeds the layer and creates the canvas."""
     editor, page, thread, view = make_editor(mocker)
@@ -768,12 +805,14 @@ def test_add_creates_new_layer(mocker: pytest.MockerFixture) -> None:
     thread.set_text.assert_called_once_with(page.id, page.text_layer)
 
 
+@pytest.mark.integration
 def test_new_layer_json_none_selection(mocker: pytest.MockerFixture) -> None:
     """_new_layer_json() bails out when the page or selection is missing."""
     editor, _page, _thread, _view = make_editor(mocker)
     assert editor._new_layer_json(None, "text") == ""
 
 
+@pytest.mark.integration
 def test_first_selection_drawn_in_layer_pane_without_layer(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -834,6 +873,7 @@ def test_first_selection_drawn_in_layer_pane_without_layer(
     thread.set_text.assert_called_once_with(page.id, page.text_layer)
 
 
+@pytest.mark.integration
 def test_add_new_layer_runs_create_callback(mocker: pytest.MockerFixture) -> None:
     """add()'s new-layer path runs the create finished callback."""
     editor, page, thread, view = make_editor(mocker)
@@ -871,6 +911,7 @@ def test_add_new_layer_runs_create_callback(mocker: pytest.MockerFixture) -> Non
 # ---------------------------------------------------------------------------
 
 
+@pytest.mark.integration
 def test_annotation_add_guards_on_annotations_attr(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -893,6 +934,7 @@ def test_annotation_add_guards_on_annotations_attr(
     thread.set_annotations.assert_called_once_with(page.id, page.annotations)
 
 
+@pytest.mark.integration
 def test_annotation_add_existing_layer_uses_import_annotations(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -912,6 +954,7 @@ def test_annotation_add_existing_layer_uses_import_annotations(
     thread.set_annotations.assert_called_once_with(page.id, page.annotations)
 
 
+@pytest.mark.integration
 def test_annotation_delete_uses_own_canvas_and_importer(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -937,6 +980,7 @@ def test_annotation_delete_uses_own_canvas_and_importer(
 # ---------------------------------------------------------------------------
 
 
+@pytest.mark.integration
 def test_create_with_layer(mocker: pytest.MockerFixture) -> None:
     """create() parses the layer and populates the canvas."""
     editor, page, thread, _view = make_editor(mocker)
@@ -965,6 +1009,7 @@ def test_create_with_layer(mocker: pytest.MockerFixture) -> None:
     assert editor.canvas.set_visible.call_args.args == (True,)
 
 
+@pytest.mark.integration
 def test_create_without_layer(mocker: pytest.MockerFixture) -> None:
     """create() with an empty layer clears the canvas and runs the callback."""
     editor, page, thread, _view = make_editor(mocker)
@@ -979,6 +1024,7 @@ def test_create_without_layer(mocker: pytest.MockerFixture) -> None:
     finished.assert_called_once()
 
 
+@pytest.mark.integration
 def test_create_clears_stale_focus_before_rebuild(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -998,6 +1044,7 @@ def test_create_clears_stale_focus_before_rebuild(
     editor.controls.textbuffer.select_range.assert_not_called()
 
 
+@pytest.mark.integration
 def test_clear_resets_focus_and_empties(mocker: pytest.MockerFixture) -> None:
     """clear() forgets the focused slice and empties the control and canvas."""
     editor, _page, _thread, _view = make_editor(mocker)
@@ -1014,6 +1061,7 @@ def test_clear_resets_focus_and_empties(mocker: pytest.MockerFixture) -> None:
     editor.canvas.clear_text.assert_called_once()
 
 
+@pytest.mark.integration
 def test_set_extent_sets_canvas_extent_and_offset(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -1028,6 +1076,7 @@ def test_set_extent_sets_canvas_extent_and_offset(
     editor.canvas.set_offset.assert_called_once_with(10, 20)
 
 
+@pytest.mark.integration
 def test_set_extent_without_offset_leaves_offset_alone(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -1041,6 +1090,7 @@ def test_set_extent_without_offset_leaves_offset_alone(
     editor.canvas.set_offset.assert_not_called()
 
 
+@pytest.mark.integration
 def test_set_active_toggles_controls(mocker: pytest.MockerFixture) -> None:
     """set_active() shows or hides the control bar."""
     editor, _page, _thread, _view = make_editor(mocker)
@@ -1054,6 +1104,7 @@ def test_set_active_toggles_controls(mocker: pytest.MockerFixture) -> None:
     assert editor.controls.set_visible.call_args.args == (False,)
 
 
+@pytest.mark.integration
 def test_hiding_the_bar_closes_the_focus_zoom_popover(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -1078,6 +1129,7 @@ def test_hiding_the_bar_closes_the_focus_zoom_popover(
     window.destroy()
 
 
+@pytest.mark.integration
 def test_focus_zoom_opens_on_first_activation_after_the_bar_returns(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -1105,6 +1157,7 @@ def test_focus_zoom_opens_on_first_activation_after_the_bar_returns(
     window.destroy()
 
 
+@pytest.mark.integration
 def test_sort_method(mocker: pytest.MockerFixture) -> None:
     """_sort() sorts the canvas by the requested method."""
     editor, _page, _thread, _view = make_editor(mocker, features=("sort",))
@@ -1115,6 +1168,7 @@ def test_sort_method(mocker: pytest.MockerFixture) -> None:
     editor.canvas.sort_by_position.assert_called_once()
 
 
+@pytest.mark.integration
 def test_editor_applies_initial_sort_selection(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -1132,6 +1186,7 @@ def test_editor_applies_initial_sort_selection(
     assert editor.canvas._current_index == "confidence"
 
 
+@pytest.mark.integration
 def test_commit_no_page_is_noop(mocker: pytest.MockerFixture) -> None:
     """_commit() does nothing when there is no current page."""
     editor, _page, thread, _view = make_editor(mocker)
@@ -1141,6 +1196,7 @@ def test_commit_no_page_is_noop(mocker: pytest.MockerFixture) -> None:
     thread.set_text.assert_not_called()
 
 
+@pytest.mark.integration
 def test_add_no_page_is_noop(mocker: pytest.MockerFixture) -> None:
     """add() does nothing when there is no current page."""
     editor, _page, thread, _view = make_editor(mocker)
@@ -1305,6 +1361,7 @@ def settle() -> None:
     loop.run()
 
 
+@pytest.mark.integration
 def test_editor_delete_persists_hocr_without_word(
     rose_pnm: str, mocker: pytest.MockerFixture
 ) -> None:
@@ -1330,6 +1387,7 @@ def test_editor_delete_persists_hocr_without_word(
         assert "CHARLIE" in stored_layer(page, editor)
 
 
+@pytest.mark.integration
 def test_container_press_leaves_editor_and_layer_intact(
     rose_pnm: str, mocker: pytest.MockerFixture
 ) -> None:
@@ -1371,6 +1429,7 @@ def test_container_press_leaves_editor_and_layer_intact(
             assert word in layer
 
 
+@pytest.mark.integration
 def test_editor_empty_text_deletes_word(
     rose_pnm: str, mocker: pytest.MockerFixture
 ) -> None:
@@ -1395,6 +1454,7 @@ def test_editor_empty_text_deletes_word(
         assert "BRAVO" in stored_layer(page, editor)
 
 
+@pytest.mark.integration
 def test_editor_empty_ok_focuses_a_different_slice(
     rose_pnm: str, mocker: pytest.MockerFixture
 ) -> None:
@@ -1423,6 +1483,7 @@ def test_editor_empty_ok_focuses_a_different_slice(
         assert "ALPHA" not in stored_layer(page, editor)
 
 
+@pytest.mark.integration
 def test_editor_deleting_every_slice_ends_inert(
     rose_pnm: str, mocker: pytest.MockerFixture
 ) -> None:
@@ -1451,6 +1512,7 @@ def test_editor_deleting_every_slice_ends_inert(
         assert page.text_layer is None
 
 
+@pytest.mark.integration
 def test_editor_navigation_falls_back_to_previous_on_last_delete(
     rose_pnm: str, mocker: pytest.MockerFixture
 ) -> None:
@@ -1476,6 +1538,7 @@ def test_editor_navigation_falls_back_to_previous_on_last_delete(
         assert editor._current_bbox.text == "BRAVO"
 
 
+@pytest.mark.integration
 def test_editor_typing_after_delete_applies_to_survivor(
     rose_pnm: str, mocker: pytest.MockerFixture
 ) -> None:
@@ -1506,6 +1569,7 @@ def test_editor_typing_after_delete_applies_to_survivor(
         assert "BRAVO-CORRECTED" in stored_layer(page, editor)
 
 
+@pytest.mark.integration
 def test_editor_ok_advances_to_next_least_confident(
     rose_pnm: str, mocker: pytest.MockerFixture
 ) -> None:
@@ -1534,6 +1598,7 @@ def test_editor_ok_advances_to_next_least_confident(
         assert "ALPHA-CORRECTED" in stored_layer(page, editor)
 
 
+@pytest.mark.integration
 def test_editor_ok_advances_in_reading_order(
     rose_pnm: str, mocker: pytest.MockerFixture
 ) -> None:
@@ -1561,6 +1626,7 @@ def test_editor_ok_advances_in_reading_order(
         assert editor._current_bbox.text == "BRAVO"
 
 
+@pytest.mark.integration
 def test_editor_ok_on_final_slice_stays_focused(
     rose_pnm: str, mocker: pytest.MockerFixture
 ) -> None:
@@ -1589,6 +1655,7 @@ def test_editor_ok_on_final_slice_stays_focused(
         assert editor._current_bbox.text == "CHARLIE-CORRECTED"
 
 
+@pytest.mark.integration
 def test_editor_sort_switch_keeps_focused_slice_and_text(
     rose_pnm: str, mocker: pytest.MockerFixture
 ) -> None:
@@ -1618,6 +1685,7 @@ def test_editor_sort_switch_keeps_focused_slice_and_text(
             assert stored_layer(page, editor).count(text) == 1
 
 
+@pytest.mark.integration
 def test_editor_rotate_persists_and_leaves_others_unchanged(
     rose_pnm: str, mocker: pytest.MockerFixture
 ) -> None:
@@ -1647,6 +1715,7 @@ def test_editor_rotate_persists_and_leaves_others_unchanged(
         assert [b.get("textangle") for b in word_boxes] == [270, None, None]
 
 
+@pytest.mark.integration
 def test_editor_rotate_round_trips_through_layer(
     rose_pnm: str, mocker: pytest.MockerFixture
 ) -> None:
@@ -1677,6 +1746,7 @@ def test_editor_rotate_round_trips_through_layer(
         assert alpha.textangle == 270
 
 
+@pytest.mark.integration
 def test_editor_add_when_focused_is_the_new_parent(
     rose_pnm: str, mocker: pytest.MockerFixture
 ) -> None:
@@ -1720,6 +1790,7 @@ def test_editor_add_when_focused_is_the_new_parent(
         )
 
 
+@pytest.mark.integration
 def test_editor_add_sibling_inherits_focused_angle(
     rose_pnm: str, mocker: pytest.MockerFixture
 ) -> None:
@@ -1780,6 +1851,7 @@ def test_guess_textangle_falls_back_to_shape() -> None:
     assert guess_textangle(50, 20, 0, 0) == 0
 
 
+@pytest.mark.integration
 def test_editor_add_guesses_vertical_for_tall_selection(
     rose_pnm: str, mocker: pytest.MockerFixture
 ) -> None:
@@ -1810,6 +1882,7 @@ def test_editor_add_guesses_vertical_for_tall_selection(
         assert '"textangle": 90' in stored_layer(page, editor)
 
 
+@pytest.mark.integration
 def test_editor_copy_guesses_vertical_and_keeps_focus(
     rose_pnm: str, mocker: pytest.MockerFixture
 ) -> None:
@@ -1844,6 +1917,7 @@ def test_editor_copy_guesses_vertical_and_keeps_focus(
         assert focused.textangle == 0
 
 
+@pytest.mark.integration
 def test_editor_first_slice_guesses_vertical(
     rose_pnm: str, mocker: pytest.MockerFixture
 ) -> None:
@@ -1870,6 +1944,7 @@ def test_editor_first_slice_guesses_vertical(
         assert '"textangle":90' in stored_layer(page, editor)
 
 
+@pytest.mark.integration
 def test_editor_guessed_rotation_is_correctable(
     rose_pnm: str, mocker: pytest.MockerFixture
 ) -> None:
@@ -1904,6 +1979,7 @@ def test_editor_guessed_rotation_is_correctable(
         assert '"textangle": 180' in stored_layer(page, editor)
 
 
+@pytest.mark.integration
 def test_editor_add_guesses_upright_for_wide_selection(
     rose_pnm: str, mocker: pytest.MockerFixture
 ) -> None:
@@ -1933,6 +2009,7 @@ def test_editor_add_guesses_upright_for_wide_selection(
         assert added.textangle == 0
 
 
+@pytest.mark.integration
 def test_editor_rebuild_while_focused_drops_stale_focus(
     rose_pnm: str, mocker: pytest.MockerFixture
 ) -> None:
@@ -1988,6 +2065,7 @@ def test_editor_rebuild_while_focused_drops_stale_focus(
         assert "ALPHA-CORRECTED" in stored_layer(page, editor)
 
 
+@pytest.mark.integration
 def test_editor_never_focuses_a_detached_slice(
     rose_pnm: str, mocker: pytest.MockerFixture
 ) -> None:
@@ -2029,6 +2107,7 @@ def test_editor_never_focuses_a_detached_slice(
         assert in_scene_graph()
 
 
+@pytest.mark.integration
 def test_annotation_layer_parity(rose_pnm: str, mocker: pytest.MockerFixture) -> None:
     """Add, correct and delete all work for the annotation layer."""
     with tempfile.TemporaryDirectory() as dirname:
@@ -2072,6 +2151,7 @@ def test_annotation_layer_parity(rose_pnm: str, mocker: pytest.MockerFixture) ->
         assert page.annotations is None
 
 
+@pytest.mark.integration
 def test_annotation_placeholder_is_used_for_an_empty_control(
     rose_pnm: str, mocker: pytest.MockerFixture
 ) -> None:

@@ -53,7 +53,8 @@ pythonpath = ["src"]
 # that variable (see openspec/changes/disable-gl-renderer-in-tests).
 xvfb_colordepth = "24"
 markers = [
-    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "slow: marks real-toolchain canary tests (select with '-m slow')",
+    "integration: marks tests that need a GTK display/window, main loop, live worker threads, a SQLite session, external tools, or subprocesses (select fast unit tests with '-m \"not integration\"')",
 ]
 filterwarnings = [
     "ignore:GLib.unix_signal_add_full is deprecated:DeprecationWarning",

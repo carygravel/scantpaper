@@ -20,6 +20,9 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
 
+pytestmark = pytest.mark.integration
+
+
 def test_save_multipage_pdf(
     rose_pnm: str,
     import_in_mainloop: Callable[[object, list[str]], None],

@@ -33,9 +33,9 @@ from scantpaper.basethread import Request
 from scantpaper.bboxtree import Bboxtree
 from scantpaper.const import ANNOTATION_COLOR, POINTS_PER_INCH, VERSION
 from scantpaper.dependencies import jbig2_available
-from scantpaper.helpers import exec_command, exec_command_run
+from scantpaper.helpers import Proc, exec_command, exec_command_run
 from scantpaper.i18n import _
-from scantpaper.importthread import Importhread, _note_callbacks
+from scantpaper.importthread import Importhread, ToolBoundary, _note_callbacks
 from scantpaper.page import (
     PDF_CODEC_FLATE,
     PDF_CODEC_G4,
@@ -266,11 +266,77 @@ def get_progressbar_class() -> Callable[..., SaveThreadProgressBar]:
     return create_progress_bar
 
 
+class SaveToolBoundary(ToolBoundary):
+    """External-tool boundary for the PDF, TIFF, and DjVu save paths."""
+
+    @override
+    def run(self, cmd: list[str], pidfile: TextIO | None = None) -> Proc:
+        """Run a command through the save module's command seam."""
+        return exec_command(cmd, pidfile)
+
+    @override
+    def run_checked(
+        self,
+        cmd: str | list[str],
+        pidfile: TextIO | None = None,
+        **kwargs: object,
+    ) -> subprocess.CompletedProcess[str]:
+        """Run a command through the save module's checked-command seam."""
+        return exec_command_run(cmd, pidfile, **cast("Any", kwargs))
+
+    def convert_pdf(self, filenames: list[str], **metadata: object) -> bytes:
+        """Assemble page images into a PDF with img2pdf."""
+        return cast("bytes", img2pdf.convert(filenames, **metadata))
+
+    def embed_text_layer(
+        self,
+        outdir: pathlib.Path,
+        filename: pathlib.Path,
+        *,
+        call_kwargs: dict[str, Any],
+    ) -> None:
+        """Embed the OCR text layer with OCRmyPDF."""
+        ocrmypdf.api._hocr_to_ocr_pdf(  # noqa: SLF001 - no public API for the hOCR->PDF step alone
+            outdir,
+            filename,
+            optimize=0,
+            plugins=["scantpaper.savethread"],
+            **call_kwargs,
+        )
+
+    def embed_djvu_payload(
+        self,
+        djvu_path: str,
+        expression: str,
+        payload: str,
+        *,
+        dirname: str | None,
+        pidfile: TextIO | None = None,
+    ) -> subprocess.CompletedProcess[str]:
+        """Write a text, annotation, or metadata payload into a DjVu file."""
+        return djvu.embed_payload(
+            djvu_path,
+            expression,
+            payload,
+            dirname=dirname,
+            pidfile=pidfile,
+        )
+
+    def convert_bilevel_to_jbig2(self, path: pathlib.Path, root: pathlib.Path) -> None:
+        """Convert bilevel image streams to JBIG2."""
+        _convert_bilevel_images_to_jbig2(path, root)
+
+
 class SaveThread(Importhread):
     """subclass basethread for document."""
 
     # Set by ``_assemble_pdf`` for the page images in the current save.
     _saw_lossless_image = False
+    tools: SaveToolBoundary
+
+    def __init__(self, tools: SaveToolBoundary | None = None) -> None:
+        """Initialise the save worker with its external-tool boundary."""
+        super().__init__(SaveToolBoundary() if tools is None else tools)
 
     def save_pdf(self, **kwargs: object) -> uuid.UUID:
         """Save pdf."""
@@ -304,12 +370,10 @@ class SaveThread(Importhread):
         # The savethread module provides get_progressbar_class hook
         try:
             with _without_ligature_shaping():
-                ocrmypdf.api._hocr_to_ocr_pdf(  # noqa: SLF001 - no public API for the hOCR->PDF step alone
+                self.tools.embed_text_layer(
                     outdir,
                     pathlib.Path(filename),
-                    optimize=0,
-                    plugins=["scantpaper.savethread"],
-                    **call_kwargs,
+                    call_kwargs=call_kwargs,
                 )
         except Exception as err:  # noqa: BLE001
             # BLE001 — ocrmypdf may fail for many reasons beyond "pikepdf
@@ -414,7 +478,7 @@ class SaveThread(Importhread):
             return
         request.data(_("Converting to JBIG2"))
         try:
-            _convert_bilevel_images_to_jbig2(pathlib.Path(filename), outdir)
+            self.tools.convert_bilevel_to_jbig2(pathlib.Path(filename), outdir)
         except Exception as err:  # noqa: BLE001
             # BLE001 — the pass is best-effort: a failure leaves the valid
             # Group 4 image in place, so degrade gracefully rather than
@@ -534,7 +598,7 @@ class SaveThread(Importhread):
 
             metadata["layout_fun"] = layout_fun
             request.data(_("Writing PDF"))
-            fhd.write(img2pdf.convert(filenames, **metadata))
+            fhd.write(self.tools.convert_pdf(filenames, **metadata))
             for fname in filenames:
                 pathlib.Path(fname).unlink()
         self._saw_lossless_image = saw_lossless
@@ -572,19 +636,19 @@ class SaveThread(Importhread):
                     err,
                 )
 
-            _append_pdf(filename, options, request)
+            _append_pdf(filename, options, request, tools=self.tools)
 
             if (
                 options.get("options")
                 and options["options"].get("user-password")
-                and _encrypt_pdf(filename, options, request)
+                and _encrypt_pdf(filename, options, request, tools=self.tools)
             ):
                 return
 
             _set_timestamp(options)
             if options.get("options") and options["options"].get("ps"):
                 request.data(_("Converting to PS"))
-                proc = exec_command(
+                proc = self.tools.run(
                     [
                         options["options"]["pstool"],
                         filename,
@@ -603,15 +667,22 @@ class SaveThread(Importhread):
                     options["options"]["ps"],
                     options["options"],
                     pidfile=options.get("pidfile"),
+                    tools=self.tools,
                 )
 
             else:
                 _post_save_hook(
-                    filename, options.get("options"), pidfile=options.get("pidfile")
+                    filename,
+                    options.get("options"),
+                    pidfile=options.get("pidfile"),
+                    tools=self.tools,
                 )
         else:
             _post_save_hook(
-                filename, options.get("options"), pidfile=options.get("pidfile")
+                filename,
+                options.get("options"),
+                pidfile=options.get("pidfile"),
+                tools=self.tools,
             )
 
     def save_djvu(self, **kwargs: object) -> uuid.UUID:
@@ -642,7 +713,7 @@ class SaveThread(Importhread):
 
         request.data(1.0)
         request.data(_("Merging DjVu"))
-        proc = exec_command(["djvm", "-c", args["path"], *filelist], args["pidfile"])
+        proc = self.tools.run(["djvm", "-c", args["path"], *filelist], args["pidfile"])
         for filename in filelist:
             pathlib.Path(filename).unlink()
         self.check_cancelled()
@@ -652,7 +723,12 @@ class SaveThread(Importhread):
 
         self._add_metadata_to_djvu(args)
         _set_timestamp(args)
-        _post_save_hook(args["path"], args.get("options"), pidfile=args.get("pidfile"))
+        _post_save_hook(
+            args["path"],
+            args.get("options"),
+            pidfile=args.get("pidfile"),
+            tools=self.tools,
+        )
         self.do_set_saved(
             Request("set_saved", (args["list_of_pages"], True), self.responses)
         )
@@ -697,7 +773,7 @@ class SaveThread(Importhread):
         options: dict[str, Any],
     ) -> None:
         """Write one payload into a DjVu, reporting cancel before failure."""
-        proc = djvu.embed_payload(
+        proc = self.tools.embed_djvu_payload(
             djvu_path,
             expression,
             payload,
@@ -772,7 +848,7 @@ class SaveThread(Importhread):
         # Create the tiff
         request.data(1.0)
         cmd = ["tiffcp", *compression, *filelist, str(options["path"])]
-        exec_command_run(cmd, options.get("pidfile"), check=True)
+        self.tools.run_checked(cmd, options.get("pidfile"), check=True)
         for filename in filelist:
             pathlib.Path(filename).unlink()
         self.check_cancelled()
@@ -780,7 +856,7 @@ class SaveThread(Importhread):
         if "ps" in options["options"] and options["options"]["ps"] is not None:
             # MacOS requires the input TIFF to be last argument
             cmd = ["tiff2ps", "-3", "-O", options["options"]["ps"], options["path"]]
-            proc = exec_command(cmd, options["pidfile"])
+            proc = self.tools.run(cmd, options["pidfile"])
             if proc.returncode != 0 or (proc.stderr is not None and proc.stderr != ""):
                 logger.info(proc.stderr)
                 request.error(_("Error converting TIFF to PS: %s") % (proc.stderr))
@@ -790,11 +866,15 @@ class SaveThread(Importhread):
                 options["options"]["ps"],
                 options["options"],
                 pidfile=options.get("pidfile"),
+                tools=self.tools,
             )
 
         else:
             _post_save_hook(
-                options["path"], options["options"], pidfile=options.get("pidfile")
+                options["path"],
+                options["options"],
+                pidfile=options.get("pidfile"),
+                tools=self.tools,
             )
         self.do_set_saved(
             Request("set_saved", (options["list_of_pages"], True), self.responses)
@@ -819,7 +899,10 @@ class SaveThread(Importhread):
             self.check_cancelled()
 
             _post_save_hook(
-                filename, options.get("options"), pidfile=options.get("pidfile")
+                filename,
+                options.get("options"),
+                pidfile=options.get("pidfile"),
+                tools=self.tools,
             )
         self.do_set_saved(
             Request("set_saved", (options["list_of_pages"], True), self.responses)
@@ -846,7 +929,10 @@ class SaveThread(Importhread):
         if "options" not in options:
             options["options"] = None
         _post_save_hook(
-            options["path"], options["options"], pidfile=options.get("pidfile")
+            options["path"],
+            options["options"],
+            pidfile=options.get("pidfile"),
+            tools=self.tools,
         )
 
     def save_hocr(self, **kwargs: object) -> uuid.UUID:
@@ -884,7 +970,10 @@ class SaveThread(Importhread):
         if "options" not in options:
             options["options"] = None
         _post_save_hook(
-            options["path"], options["options"], pidfile=options.get("pidfile")
+            options["path"],
+            options["options"],
+            pidfile=options.get("pidfile"),
+            tools=self.tools,
         )
 
     def do_set_paper_sizes(self, request: Request) -> None:
@@ -947,7 +1036,7 @@ class SaveThread(Importhread):
                     command,
                     flags=re.MULTILINE | re.DOTALL | re.VERBOSE,
                 )
-                sbp = exec_command_run(  # noqa: S604 - shell=True is deliberate: the command template is user-authored
+                sbp = self.tools.run_checked(  # noqa: S604 - shell=True is deliberate: the command template is user-authored
                     command,
                     options.get("pidfile"),
                     capture_output=True,
@@ -1025,7 +1114,7 @@ class SaveThread(Importhread):
                 command,
                 flags=re.MULTILINE | re.DOTALL | re.VERBOSE,
             )
-            sbp = exec_command_run(  # noqa: S604 - shell=True is deliberate: the command template is user-authored
+            sbp = self.tools.run_checked(  # noqa: S604 - shell=True is deliberate: the command template is user-authored
                 batched,
                 options.get("pidfile"),
                 capture_output=True,
@@ -1368,7 +1457,13 @@ def prepare_output_metadata(ftype: str, metadata: dict[str, Any]) -> dict[str, A
     return out
 
 
-def _append_pdf(filename: str, options: dict[str, Any], request: Request) -> int | None:
+def _append_pdf(
+    filename: str,
+    options: dict[str, Any],
+    request: Request,
+    *,
+    tools: ToolBoundary | None = None,
+) -> int | None:
     if "options" not in options or options["options"] is None:
         return None
     if "prepend" in cast("dict[str, Any]", options["options"]):
@@ -1396,7 +1491,8 @@ def _append_pdf(filename: str, options: dict[str, Any], request: Request) -> int
         request.error(_("Error creating backup of PDF"))
         return None
 
-    proc = exec_command(["pdfunite", file1, file2, out], options["pidfile"])
+    runner = SaveToolBoundary() if tools is None else tools
+    proc = runner.run(["pdfunite", file1, file2, out], options["pidfile"])
     if proc.returncode:
         logger.info(proc.stderr)
         request.error(message % (proc.stderr))
@@ -1427,7 +1523,11 @@ def _set_timestamp(options: dict[str, Any]) -> None:
 
 
 def _post_save_hook(
-    filename: str, options: dict[str, Any] | None, pidfile: str | None = None
+    filename: str,
+    options: dict[str, Any] | None,
+    pidfile: str | None = None,
+    *,
+    tools: ToolBoundary | None = None,
 ) -> None:
     if options is not None and "post_save_hook" in options:
         args = options["post_save_hook"].split(" ")
@@ -1436,10 +1536,17 @@ def _post_save_hook(
                 "%i", filename, arg, flags=re.MULTILINE | re.DOTALL | re.VERBOSE
             )
         logger.info(args)
-        exec_command_run(args, cast("TextIO | None", pidfile), check=True)
+        runner = SaveToolBoundary() if tools is None else tools
+        runner.run_checked(args, cast("TextIO | None", pidfile), check=True)
 
 
-def _encrypt_pdf(filename: str, options: dict[str, Any], request: Request) -> int:
+def _encrypt_pdf(
+    filename: str,
+    options: dict[str, Any],
+    request: Request,
+    *,
+    tools: ToolBoundary | None = None,
+) -> int:
     cmd = ["qpdf"]
     if "user-password" in cast("dict[str, Any]", options["options"]):
         # qpdf < 11 only accepts the positional --encrypt form
@@ -1458,7 +1565,8 @@ def _encrypt_pdf(filename: str, options: dict[str, Any], request: Request) -> in
         ]
     cmd += [filename, cast("str", options["path"])]
 
-    spo = exec_command_run(
+    runner = SaveToolBoundary() if tools is None else tools
+    spo = runner.run_checked(
         cmd,
         options.get("pidfile"),
         check=True,

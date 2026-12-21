@@ -2,18 +2,17 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
 from unittest.mock import MagicMock
 
 import gi
+import pytest
 
 from scantpaper.dialog.importhocr import ImportHocrDialog
 
-if TYPE_CHECKING:
-    import pytest
-
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk  # noqa: E402
+
+pytestmark = pytest.mark.integration
 
 
 def test_import_hocr_dialog_starts_without_a_file() -> None:

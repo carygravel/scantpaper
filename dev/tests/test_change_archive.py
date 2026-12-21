@@ -9,6 +9,8 @@ import sys
 from pathlib import Path
 from typing import TypedDict, cast
 
+import pytest
+
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent
 CHECK = REPO_ROOT / "dev" / "check_change_archive.py"
 
@@ -68,6 +70,7 @@ def _report(result: subprocess.CompletedProcess[str]) -> ReportJson:
     return cast("ReportJson", json.loads(result.stdout))
 
 
+@pytest.mark.integration
 def test_completed_change_fails_the_gate(tmp_path: Path) -> None:
     """A change with every task ticked must not stay active."""
     stub = _stub(tmp_path, _changes(("finish-me", "complete")))
@@ -77,6 +80,7 @@ def test_completed_change_fails_the_gate(tmp_path: Path) -> None:
     assert "openspec archive finish-me" in result.stdout
 
 
+@pytest.mark.integration
 def test_several_completed_changes_are_all_named(tmp_path: Path) -> None:
     """Every offending change appears in the failure, not just the first."""
     stub = _stub(
@@ -92,6 +96,7 @@ def test_several_completed_changes_are_all_named(tmp_path: Path) -> None:
     assert "third" not in result.stdout
 
 
+@pytest.mark.integration
 def test_in_progress_change_is_allowed(tmp_path: Path) -> None:
     """An unticked task keeps a change legitimately active."""
     stub = _stub(tmp_path, _changes(("work-in-progress", "in-progress")))
@@ -100,6 +105,7 @@ def test_in_progress_change_is_allowed(tmp_path: Path) -> None:
     assert "nothing is waiting" in result.stdout
 
 
+@pytest.mark.integration
 def test_change_with_no_tasks_is_allowed(tmp_path: Path) -> None:
     """A freshly scaffolded change is not a completed one."""
     stub = _stub(tmp_path, _changes(("just-created", "no-tasks")))
@@ -107,12 +113,14 @@ def test_change_with_no_tasks_is_allowed(tmp_path: Path) -> None:
     assert result.returncode == 0
 
 
+@pytest.mark.integration
 def test_empty_change_list_is_allowed(tmp_path: Path) -> None:
     """A repository with no active change passes the gate."""
     result = _run(tmp_path)
     assert result.returncode == 0
 
 
+@pytest.mark.integration
 def test_unreadable_cli_fails_loudly(tmp_path: Path) -> None:
     """A CLI that cannot list changes is not reported as clean."""
     result = _run(tmp_path, openspec=_failing_stub(tmp_path))
@@ -120,6 +128,7 @@ def test_unreadable_cli_fails_loudly(tmp_path: Path) -> None:
     assert "[FAIL]" in result.stderr
 
 
+@pytest.mark.integration
 def test_missing_cli_fails_loudly(tmp_path: Path) -> None:
     """A CLI that is not installed is not reported as clean."""
     result = _run(tmp_path, openspec=tmp_path / "definitely-not-openspec")
@@ -127,6 +136,7 @@ def test_missing_cli_fails_loudly(tmp_path: Path) -> None:
     assert "[FAIL]" in result.stderr
 
 
+@pytest.mark.integration
 def test_invalid_json_fails_loudly(tmp_path: Path) -> None:
     """Output that is not JSON is not reported as clean."""
     stub = tmp_path / "openspec-bad-json"
@@ -137,6 +147,7 @@ def test_invalid_json_fails_loudly(tmp_path: Path) -> None:
     assert "[FAIL]" in result.stderr
 
 
+@pytest.mark.integration
 def test_json_report_names_the_completed_changes(tmp_path: Path) -> None:
     """The machine-readable report carries the state and the names."""
     stub = _stub(tmp_path, _changes(("a", "complete"), ("b", "complete")))
@@ -148,6 +159,7 @@ def test_json_report_names_the_completed_changes(tmp_path: Path) -> None:
     assert "a" in report["summary"]
 
 
+@pytest.mark.integration
 def test_json_report_is_clean_when_nothing_is_complete(tmp_path: Path) -> None:
     """A clean tree reports a clean state."""
     stub = _stub(tmp_path, _changes(("a", "in-progress")))

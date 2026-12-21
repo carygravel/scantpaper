@@ -12,10 +12,13 @@ REPO_ROOT = Path(__file__).resolve().parent.parent.parent.parent
 OPENSPEC_DIR = REPO_ROOT / "openspec"
 OPENSPEC = shutil.which("openspec")
 
-pytestmark = pytest.mark.skipif(
-    OPENSPEC is None or not OPENSPEC_DIR.is_dir(),
-    reason="requires an openspec source tree and the openspec CLI",
-)
+pytestmark = [
+    pytest.mark.skipif(
+        OPENSPEC is None or not OPENSPEC_DIR.is_dir(),
+        reason="requires an openspec source tree and the openspec CLI",
+    ),
+    pytest.mark.integration,
+]
 
 
 def test_specs_validate_strictly() -> None:

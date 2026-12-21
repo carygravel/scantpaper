@@ -5,6 +5,7 @@ from __future__ import annotations
 import tempfile
 from typing import TYPE_CHECKING
 
+import pytest
 from PIL import Image
 
 from scantpaper import config
@@ -14,6 +15,9 @@ from scantpaper.loop_helpers import safe_mainloop
 if TYPE_CHECKING:
     from collections.abc import Callable
     from types import SimpleNamespace
+
+
+pytestmark = pytest.mark.integration
 
 
 def test_save_image(

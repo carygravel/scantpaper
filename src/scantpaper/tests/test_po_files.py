@@ -2,6 +2,9 @@
 
 from __future__ import annotations
 
+import contextlib
+import importlib.util
+import io
 import json
 import os
 import shutil
@@ -10,6 +13,7 @@ import sys
 from pathlib import Path
 
 import polib
+import pytest
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent.parent
 
@@ -20,12 +24,25 @@ _PLURAL_FORMS = {
 }
 
 
+pytestmark = pytest.mark.integration
+
+_CHECK_PO_SPEC = importlib.util.spec_from_file_location(
+    "check_po_under_test", REPO_ROOT / "dev" / "check_po.py"
+)
+assert _CHECK_PO_SPEC is not None
+assert _CHECK_PO_SPEC.loader is not None
+_CHECK_PO = importlib.util.module_from_spec(_CHECK_PO_SPEC)
+sys.modules["check_po_under_test"] = _CHECK_PO
+_CHECK_PO_SPEC.loader.exec_module(_CHECK_PO)
+
+
 def _run_check_po(
     tmp_path: Path,
     body: str,
     lang: str = "de",
     pot_msgids: tuple[str, ...] | None = None,
     baseline: Path | None = None,
+    real_pot: Path | None = None,
 ) -> subprocess.CompletedProcess[str]:
     """Write a one-entry catalog for ``lang`` and run check_po.py over it.
 
@@ -47,12 +64,7 @@ def _run_check_po(
     )
     (src / f"{lang}.po").write_text(header + body, encoding="utf-8")
 
-    command = [
-        "python3",
-        str(REPO_ROOT / "dev" / "check_po.py"),
-        "--src",
-        str(src),
-    ]
+    command = ["--src", str(src)]
     if pot_msgids is not None:
         pot = tmp_path / "synthetic.pot"
         entries = "".join(f'msgid "{m}"\nmsgstr ""\n\n' for m in pot_msgids)
@@ -65,10 +77,41 @@ def _run_check_po(
             encoding="utf-8",
         )
         command += ["--pot", str(pot)]
+    elif real_pot is not None:
+        command += ["--pot", str(real_pot)]
     if baseline is not None:
         command += ["--baseline", str(baseline)]
 
-    return subprocess.run(command, capture_output=True, text=True, check=False)
+    out = io.StringIO()
+    err = io.StringIO()
+    old_argv = sys.argv
+    sys.argv = ["check_po.py", *command]
+    try:
+        with contextlib.redirect_stdout(out), contextlib.redirect_stderr(err):
+            returncode = _CHECK_PO.main()
+    finally:
+        sys.argv = old_argv
+    return subprocess.CompletedProcess(
+        command, returncode, out.getvalue(), err.getvalue()
+    )
+
+
+@pytest.fixture(scope="session")
+def real_pot(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    """Generate the repository template once for source-side checks."""
+    out = tmp_path_factory.mktemp("real_pot")
+    result = _run_generate_pot(out)
+    assert result.returncode == 0, result.stdout + result.stderr
+    return out / "scantpaper.pot"
+
+
+@pytest.fixture(scope="session")
+def generated_pot(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    """Return the repository template generated once for the session."""
+    out = tmp_path_factory.mktemp("generated_pot")
+    result = _run_generate_pot(out)
+    assert result.returncode == 0, result.stdout + result.stderr
+    return out / "scantpaper.pot"
 
 
 def _write_baseline(path: Path, *defects: tuple[str, str, str]) -> Path:
@@ -125,10 +168,10 @@ def test_check_po_files() -> None:
     assert result.returncode == 0, result.stdout + result.stderr
 
 
-def test_split_printf_token_fails(tmp_path: Path) -> None:
+def test_split_printf_token_fails(tmp_path: Path, real_pot: Path) -> None:
     """A printf token split from its letter by a space is rejected."""
     body = '#, python-format\nmsgid "Open file: %s"\nmsgstr "Apri file:% s"\n'
-    result = _run_check_po(tmp_path, body)
+    result = _run_check_po(tmp_path, body, real_pot=real_pot)
     assert result.returncode != 0
     assert "printf token split by space" in result.stdout
 
@@ -203,18 +246,18 @@ def test_positional_reorder_passes(tmp_path: Path) -> None:
     assert result.returncode == 0, result.stdout
 
 
-def test_renamed_format_field_fails(tmp_path: Path) -> None:
+def test_renamed_format_field_fails(tmp_path: Path, real_pot: Path) -> None:
     """A str.format field whose name changed is rejected."""
     body = 'msgid "{count} files in {dir}"\nmsgstr "{ count } files in {dir}"\n'
-    result = _run_check_po(tmp_path, body)
+    result = _run_check_po(tmp_path, body, real_pot=real_pot)
     assert result.returncode != 0
     assert "str.format fields changed" in result.stdout
 
 
-def test_malformed_brace_fails(tmp_path: Path) -> None:
+def test_malformed_brace_fails(tmp_path: Path, real_pot: Path) -> None:
     """An unbalanced brace in a str.format translation is rejected."""
     body = 'msgid "value: {x}"\nmsgstr "valore: {x"\n'
-    result = _run_check_po(tmp_path, body)
+    result = _run_check_po(tmp_path, body, real_pot=real_pot)
     assert result.returncode != 0
     assert "malformed braces" in result.stdout
 
@@ -234,13 +277,13 @@ def test_bare_multifield_is_advisory(tmp_path: Path) -> None:
     assert "bare-multifield" in result.stdout
 
 
-def test_obsolete_growth_fails(tmp_path: Path) -> None:
+def test_obsolete_growth_fails(tmp_path: Path, real_pot: Path) -> None:
     """Obsolete entries beyond a catalog's ceiling fail the build."""
     # ru's ceiling is 154; emit 155 obsolete entries.
     obsolete = "".join(
         f'#~ msgid "gone {i}"\n#~ msgstr "weg {i}"\n\n' for i in range(155)
     )
-    result = _run_check_po(tmp_path, obsolete, lang="ru")
+    result = _run_check_po(tmp_path, obsolete, lang="ru", real_pot=real_pot)
     assert result.returncode != 0
     assert "exceeds ceiling" in result.stdout
 
@@ -640,11 +683,11 @@ def _source_msgids(tmp_path: Path) -> set[str]:
     return msgids | metainfo | desktop
 
 
-def test_a_shared_msgid_keeps_every_source_reference(tmp_path: Path) -> None:
+def test_a_shared_msgid_keeps_every_source_reference(
+    tmp_path: Path, generated_pot: Path
+) -> None:
     """Merging the per-language templates keeps both references of a msgid."""
-    result = _run_generate_pot(tmp_path)
-    assert result.returncode == 0, result.stdout + result.stderr
-    generated = polib.pofile(str(tmp_path / "scantpaper.pot"))
+    generated = polib.pofile(str(generated_pot))
     entry = next(
         (e for e in generated if e.msgid == "Save"),
         None,
@@ -657,11 +700,11 @@ def test_a_shared_msgid_keeps_every_source_reference(tmp_path: Path) -> None:
     assert {e.msgid for e in generated if e.msgid} == _source_msgids(tmp_path)
 
 
-def test_ui_msgids_are_extracted_from_the_ui_files(tmp_path: Path) -> None:
+def test_ui_msgids_are_extracted_from_the_ui_files(
+    generated_pot: Path,
+) -> None:
     """The .ui contribution to the template is not silently empty."""
-    result = _run_generate_pot(tmp_path)
-    assert result.returncode == 0, result.stdout + result.stderr
-    pot = polib.pofile(str(tmp_path / "scantpaper.pot"))
+    pot = polib.pofile(str(generated_pot))
     msgids = {entry.msgid for entry in pot if entry.msgid}
     for msgid in _UI_ONLY_MSGIDS:
         assert msgid in msgids, f"{msgid!r} missing from the generated template"
@@ -669,8 +712,6 @@ def test_ui_msgids_are_extracted_from_the_ui_files(tmp_path: Path) -> None:
 
 def test_ui_msgid_count_has_not_collapsed(tmp_path: Path) -> None:
     """The .ui files still contribute at least the msgids they used to."""
-    result = _run_generate_pot(tmp_path)
-    assert result.returncode == 0, result.stdout + result.stderr
     src = REPO_ROOT / "src" / "scantpaper"
     env = dict(os.environ)
     env["PATH"] = (
@@ -695,15 +736,9 @@ def test_ui_msgid_count_has_not_collapsed(tmp_path: Path) -> None:
     assert count >= _UI_MSGID_FLOOR, f"only {count} msgids from the .ui files"
 
 
-def test_metadata_msgids_are_extracted(tmp_path: Path) -> None:
+def test_metadata_msgids_are_extracted(generated_pot: Path) -> None:
     """The metainfo and desktop strings reach the generated template."""
-    result = _run_generate_pot(tmp_path)
-    assert result.returncode == 0, result.stdout + result.stderr
-    msgids = {
-        entry.msgid
-        for entry in polib.pofile(str(tmp_path / "scantpaper.pot"))
-        if entry.msgid
-    }
+    msgids = {entry.msgid for entry in polib.pofile(str(generated_pot)) if entry.msgid}
     for phrase in (_METAINFO_SUMMARY, *_METAINFO_PHRASES, _DESKTOP_COMMENT):
         assert any(phrase in msgid for msgid in msgids), phrase
     for excluded in _EXCLUDED_DESKTOP_MSGIDS:
@@ -711,11 +746,9 @@ def test_metadata_msgids_are_extracted(tmp_path: Path) -> None:
     assert "Jeffrey Ratcliffe" not in msgids
 
 
-def test_metadata_references_are_recorded(tmp_path: Path) -> None:
+def test_metadata_references_are_recorded(generated_pot: Path) -> None:
     """Each metadata msgid names the file it came from."""
-    result = _run_generate_pot(tmp_path)
-    assert result.returncode == 0, result.stdout + result.stderr
-    pot = polib.pofile(str(tmp_path / "scantpaper.pot"))
+    pot = polib.pofile(str(generated_pot))
     by_msgid = {entry.msgid: entry for entry in pot if entry.msgid}
     summary = by_msgid[_METAINFO_SUMMARY]
     assert any(
@@ -727,11 +760,9 @@ def test_metadata_references_are_recorded(tmp_path: Path) -> None:
     )
 
 
-def test_only_the_desktop_comment_is_extracted(tmp_path: Path) -> None:
+def test_only_the_desktop_comment_is_extracted(generated_pot: Path) -> None:
     """The desktop Name and Keywords never reach the template."""
-    result = _run_generate_pot(tmp_path)
-    assert result.returncode == 0, result.stdout + result.stderr
-    pot = polib.pofile(str(tmp_path / "scantpaper.pot"))
+    pot = polib.pofile(str(generated_pot))
     desktop_msgids = {
         entry.msgid
         for entry in pot

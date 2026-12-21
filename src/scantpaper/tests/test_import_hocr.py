@@ -5,6 +5,7 @@ from __future__ import annotations
 import subprocess
 from typing import TYPE_CHECKING, cast
 
+import pytest
 from PIL import Image
 
 from scantpaper.document import Document
@@ -15,6 +16,9 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
     from scantpaper.page import Page
+
+
+pytestmark = pytest.mark.integration
 
 
 def test_rebuild_session_and_import_hocr(

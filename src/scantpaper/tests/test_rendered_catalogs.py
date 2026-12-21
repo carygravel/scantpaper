@@ -17,6 +17,7 @@ import subprocess
 from pathlib import Path
 
 import polib
+import pytest
 
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent.parent
 CATALOGS = REPO_ROOT / "po" / "scantpaper"
@@ -26,6 +27,9 @@ _PRINTF_TOKEN = re.compile(
     r"[-+ #0-9.*]*(?P<conv>[diouxXeEfgGaAcrspn])"
 )
 _FORMAT_FIELD = re.compile(r"(?<!\{)\{(?P<field>[^{}]*)\}(?!\})")
+
+
+pytestmark = pytest.mark.integration
 
 
 def _printf_value(conversion: str) -> object:

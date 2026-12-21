@@ -10,6 +10,8 @@ import tempfile
 from typing import TYPE_CHECKING, Any
 from unittest.mock import MagicMock
 
+import pytest
+
 from scantpaper.bboxtree import VERSION
 from scantpaper.document import Document
 from scantpaper.loop_helpers import safe_mainloop
@@ -20,7 +22,8 @@ if TYPE_CHECKING:
     from collections.abc import Callable
     from types import SimpleNamespace
 
-    import pytest
+
+pytestmark = pytest.mark.integration
 
 
 @requires_tool("cjb2")

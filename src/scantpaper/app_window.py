@@ -52,6 +52,14 @@ from scantpaper.tesseract import (
 )
 from scantpaper.tools_menu_mixins import ToolsMenuMixins
 from scantpaper.unpaper import Unpaper
+from scantpaper.window_state import (
+    ActionState,
+    active_layer_for_split,
+    active_layer_setting,
+    layer_for_page,
+    layer_on_screen,
+    layer_page,
+)
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Graphene", "1.0")
@@ -68,14 +76,6 @@ logger = logging.getLogger(__name__)
 
 GLib.set_application_name(PROG_NAME)
 GLib.set_prgname("com.github.scantpaper")
-
-# Notebook page indices, in the order _pack_viewer_tools appends them.
-_IMAGE_PAGE = 0
-_TEXT_PAGE = 1
-_ANNOTATION_PAGE = 2
-
-# The layers that can be active; the image-only tab is represented by None.
-_EDIT_LAYERS = ("text", "annotation")
 
 # Scoped to a bubble-phase window controller so a focused text control gets
 # first refusal on its own editing keys.
@@ -1007,10 +1007,7 @@ class ApplicationWindow(
 
     def _active_layer_setting(self) -> str:
         """Return the persisted active layer, defaulting to the text layer."""
-        stored = self.settings.get("editmode")
-        if stored in _EDIT_LAYERS:
-            return cast("str", stored)
-        return "text"
+        return active_layer_setting(self.settings)
 
     def _active_layer_for_split(self) -> str:
         """Return the layer to show beside the image in a split view.
@@ -1018,9 +1015,7 @@ class ApplicationWindow(
         Falls back to the last layer that was active, so entering a split from
         the image-only tab keeps the layer the user was working on.
         """
-        if self._active_layer in _EDIT_LAYERS:
-            return cast("str", self._active_layer)
-        return self._active_layer_setting()
+        return active_layer_for_split(self._active_layer, self.settings)
 
     def _active_canvas(self) -> Gtk.Widget | None:
         """Return the canvas belonging to the layer shown in a split view."""
@@ -1041,11 +1036,11 @@ class ApplicationWindow(
         control bar is hidden there even though the layer stays selected. The
         bar reappears when the layer's own page or a split view is show.
         """
-        if self.settings["viewer_tools"] != "tabbed":
-            return True
-        if page_num is None:
-            page_num = cast("int", self._vnotebook.get_current_page())
-        return page_num != _IMAGE_PAGE
+        return layer_on_screen(
+            cast("str", self.settings["viewer_tools"]),
+            page_num,
+            cast("int", self._vnotebook.get_current_page()),
+        )
 
     def _update_layer_visibility(self, page_num: int | None = None) -> None:
         """Show the active layer's control bar only while its canvas is shown."""
@@ -1055,7 +1050,7 @@ class ApplicationWindow(
 
     def _select_page_for_layer(self, mode: str) -> None:
         """Select the notebook page representing the given layer."""
-        page = _TEXT_PAGE if mode == "text" else _ANNOTATION_PAGE
+        page = layer_page(mode)
         self._in_edit_mode_change = True
         self._vnotebook.set_current_page(page)
         self._in_edit_mode_change = False
@@ -1089,14 +1084,9 @@ class ApplicationWindow(
         """Follow a tab change in tabbed mode."""
         if self._in_edit_mode_change or self.settings["viewer_tools"] != "tabbed":
             return
-        if page_num == _TEXT_PAGE:
-            mode = "text"
-        elif page_num == _ANNOTATION_PAGE:
-            mode = "annotation"
-        else:
-            # The image page is not a layer: keep the last active one selected
-            # but hide its bar, which reappears with its own canvas.
-            mode = self._active_layer or self._active_layer_setting()
+        # The image page is not a layer: keep the last active one selected
+        # but hide its bar, which reappears with its own canvas.
+        mode = layer_for_page(page_num, self._active_layer, self.settings)
         self._apply_active_layer_state(mode, page_num)
 
     def _change_view_cb(
@@ -1114,9 +1104,7 @@ class ApplicationWindow(
         try:
             self._pack_viewer_tools()
             if mode == "tabbed":
-                self._vnotebook.set_current_page(
-                    _TEXT_PAGE if layer == "text" else _ANNOTATION_PAGE
-                )
+                self._vnotebook.set_current_page(layer_page(layer))
         finally:
             self._in_edit_mode_change = False
         self.settings["editmode"] = layer
@@ -1157,91 +1145,30 @@ class ApplicationWindow(
         if "paste" in self._actions:
             self._actions["paste"].set_enabled(self.clipboard.has_data)
 
+    @property
+    def _action_state(self) -> ActionState[Gio.SimpleAction]:
+        """Return the plain action-state collaborator for the current window."""
+        return ActionState(self._actions, self._dependencies)
+
     @override
     def _update_uimanager(self) -> None:
-        action_names = [
-            "cut",
-            "copy",
-            "delete",
-            "select-all",
-            "select-odd",
-            "select-even",
-            "select-invert",
-            "select-blank",
-            "select-dark",
-            "select-modified",
-            "select-no-ocr",
-            "clear-ocr",
-            "properties",
-            "tooltype",
-            "viewtype",
-            "editmode",
-            "zoom-100",
-            "zoom-to-fit",
-            "zoom-in",
-            "zoom-out",
-            "rotate-90",
-            "rotate-180",
-            "rotate-270",
-            "auto-rotate",
-            "threshold",
-            "reduce-colours",
-            "brightness-contrast",
-            "negate",
-            "unsharp",
-            "crop-dialog",
-            "crop-selection",
-            "unpaper",
-            "split",
-            "ocr",
-            "user-defined",
-        ]
+        state = self._action_state
         enabled = bool(self.slist.get_selected_indices())
-        for action_name in action_names:
-            if action_name in self._actions:
-                self._actions[action_name].set_enabled(enabled)
-
-        # Ghost unpaper item if unpaper not available
-        if not self._dependencies["unpaper"] and "unpaper" in self._actions:
-            self._actions["unpaper"].set_enabled(False)
-            del self._actions["unpaper"]
-
-        # Ghost ocr item if ocr  not available
-        if not self._dependencies["ocr"]:
-            self._actions["ocr"].set_enabled(False)
-
-        # Ghost auto-rotate if the OSD language data is not available
-        if not self._dependencies["osd"]:
-            self._actions["auto-rotate"].set_enabled(False)
-
+        state.set_page_actions(selected=enabled)
+        state.remove_unavailable()
         self._update_send_save_actions()
-
-        # Un/ghost Undo/redo
-        self._actions["undo"].set_enabled(self.slist.thread.can_undo())
-        self._actions["redo"].set_enabled(self.slist.thread.can_redo())
-
+        state.update_history(
+            can_undo=self.slist.thread.can_undo(),
+            can_redo=self.slist.thread.can_redo(),
+        )
         # Check free space in session directory
         self._check_disk_space()
 
     def _update_send_save_actions(self) -> None:
         """Enable or disable email/print/save depending on page selection."""
-        if len(self.slist.data) > 0:
-            if self._dependencies["xdg"]:
-                self._actions["email"].set_enabled(True)
-
-            self._actions["print"].set_enabled(True)
-            self._actions["save"].set_enabled(True)
-            self._actions["import-hocr"].set_enabled(True)
-
-        else:
-            if self._dependencies["xdg"]:
-                self._actions["email"].set_enabled(False)
-                if self._windowe is not None:
-                    self._windowe.set_visible(False)
-
-            self._actions["print"].set_enabled(False)
-            self._actions["save"].set_enabled(False)
-            self._actions["import-hocr"].set_enabled(False)
+        self._action_state.update_send_save(
+            has_pages=len(self.slist.data) > 0, email_window=self._windowe
+        )
 
     def _check_disk_space(self) -> None:
         """Warn if free space in the session directory is running low."""

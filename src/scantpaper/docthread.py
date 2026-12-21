@@ -23,26 +23,34 @@ from scantpaper.bboxtree import Bboxtree
 from scantpaper.const import (
     _LOCAL_TZ,
     APPLICATION_ID,
-    HOCR_PAGE_BOX_TOLERANCE,
+    INSERT_AT_START,
     THUMBNAIL,
     USER_VERSION,
 )
+from scantpaper.doc_policy import (
+    calculate_crop_tuples as _calculate_crop_tuples,
+)
+from scantpaper.doc_policy import engine_mode as _engine_mode
+from scantpaper.doc_policy import (
+    hocr_page_box_error,
+    hocr_tree_text,
+    rotated_page_resolution,
+    rotated_page_size,
+    validate_snapshot_application_id,
+)
+from scantpaper.doc_policy import loggerise as _loggerise
+from scantpaper.doc_policy import page_segmentation_mode as _page_segmentation_mode
 from scantpaper.helpers import exec_command_run
 from scantpaper.i18n import _
 from scantpaper.importthread import CancelledError, _note_callbacks
 from scantpaper.page import Page, _has_alpha, quantize_image
 from scantpaper.savethread import SaveThread
 from scantpaper.tesseract import (
-    ENGINE_MODE_COMBINED,
-    ENGINE_MODE_DEFAULT,
-    ENGINE_MODE_LEGACY,
-    ENGINE_MODE_LSTM,
     detect_orientation,
     engine_mode_name,
     orientation_correction,
     orientation_detector,
     osd_available,
-    page_segmentation_modes,
     parse_variables,
     resolve_file_variables,
     resolve_tessdata_dir,
@@ -65,45 +73,8 @@ from gi.repository import (  # noqa: E402
 logger = logging.getLogger(__name__)
 
 
-# tesserocr engine mode for each stored OCR engine mode.
-_engine_mode_oem: dict[str, tesserocr.OEM] = {
-    ENGINE_MODE_DEFAULT: tesserocr.OEM.DEFAULT,
-    ENGINE_MODE_LSTM: tesserocr.OEM.LSTM_ONLY,
-    ENGINE_MODE_LEGACY: tesserocr.OEM.TESSERACT_ONLY,
-    ENGINE_MODE_COMBINED: tesserocr.OEM.TESSERACT_LSTM_COMBINED,
-}
-
-_PSM_AUTO: tesserocr.PSM = cast("tesserocr.PSM", tesserocr.PSM.AUTO)
-
-# Numeric page segmentation modes that the UI offers.
-_offered_page_segmentation_modes = {
-    int(cast("str", stored))
-    for stored, *_rest in page_segmentation_modes
-    if cast("str", stored) != ""
-}
-
-
-def _page_segmentation_mode(value: object) -> tesserocr.PSM:
-    """Return the page segmentation mode for a stored value."""
-    try:
-        numeric = int(cast("str", value))
-    except (TypeError, ValueError):
-        return _PSM_AUTO
-    if numeric not in _offered_page_segmentation_modes:
-        return _PSM_AUTO
-    return cast("tesserocr.PSM", numeric)
-
-
-def _engine_mode(value: object) -> tesserocr.OEM:
-    """Return the tesserocr engine mode for a stored value."""
-    return _engine_mode_oem.get(
-        cast("str", value), cast("tesserocr.OEM", tesserocr.OEM.DEFAULT)
-    )
-
-
 # Sentinel used as the insert-after target to place a page at the very start of
 # the document (before position 1), where no existing page precedes it.
-INSERT_AT_START = "<start>"
 
 # Sentinel distinguishing "keep the source row's value" from a genuine None
 # in _version_page's keyword overrides.
@@ -112,23 +83,6 @@ _UNSET = object()
 # Schema version at which page_order gained its initial_page_id column. Used by
 # the stepwise open() migration; the current version is USER_VERSION.
 _SCHEMA_VERSION_PAGE_ORDER = 2
-
-
-def _loggerise(variables: object) -> object:
-    logger_vars = None
-    if variables:
-        tuple_flag = False
-        if isinstance(variables, tuple):
-            tuple_flag = True
-        logger_vars = list(cast("Iterable[object]", variables))
-        for i, item in enumerate(logger_vars):
-            if isinstance(item, (bytes, bytearray)):
-                logger_vars[i] = "binary data"
-            elif isinstance(item, (tuple, list)):
-                logger_vars[i] = _loggerise(logger_vars[i])
-        if tuple_flag:
-            logger_vars = tuple(logger_vars)
-    return logger_vars
 
 
 class DocThread(SaveThread):
@@ -420,7 +374,7 @@ class DocThread(SaveThread):
         try:
             row = source.execute("PRAGMA application_id").fetchone()
             application_id = None if row is None else cast("int | None", row[0])
-            self._validate_snapshot_application_id(snapshot, application_id)
+            validate_snapshot_application_id(snapshot, application_id)
 
             self.close()
             target = sqlite3.connect(restore)
@@ -449,18 +403,6 @@ class DocThread(SaveThread):
         except Exception:
             self._db = previous_db
             raise
-
-    @staticmethod
-    def _validate_snapshot_application_id(
-        snapshot: Path, application_id: int | None
-    ) -> None:
-        """Reject a database that does not belong to scantpaper."""
-        if application_id is not None and application_id != APPLICATION_ID:
-            msg = (
-                f"{snapshot} is not a scantpaper session file "
-                f"(application_id={application_id})"
-            )
-            raise TypeError(msg)
 
     def close(self) -> None:
         """Close all database connections."""
@@ -1359,35 +1301,10 @@ class DocThread(SaveThread):
             width, height = page.get_size()
             root = tree.bbox_tree[0] if tree.bbox_tree else None
             bbox = root.get("bbox") if root is not None else None
-            if bbox is None:
-                msg = _("The hOCR page for page %(page)i has no page box.") % {
-                    "page": position
-                }
-                raise ValueError(msg)
-            found_width, found_height = bbox[2], bbox[3]
-            if (
-                bbox[0] != 0
-                or bbox[1] != 0
-                or abs(found_width - width) > HOCR_PAGE_BOX_TOLERANCE
-                or abs(found_height - height) > HOCR_PAGE_BOX_TOLERANCE
-            ):
-                msg = _(
-                    "The hOCR page for page %(page)i is "
-                    "%(found_width)ix%(found_height)i, but the page is "
-                    "%(width)ix%(height)i."
-                ) % {
-                    "page": position,
-                    "found_width": found_width,
-                    "found_height": found_height,
-                    "width": width,
-                    "height": height,
-                }
-                raise ValueError(msg)
-            texts.append(
-                tree.json()
-                if any(box.get("text") for box in tree.each_bbox())
-                else None
-            )
+            error = hocr_page_box_error(position, bbox, width, height)
+            if error is not None:
+                raise ValueError(error)
+            texts.append(hocr_tree_text(tree))
         return texts
 
     def do_import_hocr(self, request: Request) -> None:
@@ -1521,14 +1438,10 @@ class DocThread(SaveThread):
         page.image_object = page.image_object.rotate(angle, expand=True)
         page.dirty_time = dt.datetime.now(_LOCAL_TZ)  # flag as dirty
         page.saved = False
-        if angle in (-270, -90, 90, 270):
-            page.width, page.height = page.height, page.width
-            resolution = cast("tuple[float, float, str]", page.resolution)
-            page.resolution = (
-                resolution[1],
-                resolution[0],
-                resolution[2],
-            )
+        page.width, page.height = rotated_page_size(angle, page.width, page.height)
+        page.resolution = rotated_page_resolution(
+            angle, cast("tuple[float, float, str] | None", page.resolution)
+        )
         if isinstance(page.text_layer, str) and page.text_layer:
             page.text_layer = Bboxtree(page.text_layer).rotate(angle).json()
 
@@ -2181,36 +2094,3 @@ class DocThread(SaveThread):
         if insert_after is not None:
             data["insert-after"] = insert_after
         request.data(data)
-
-
-def _calculate_crop_tuples(
-    options: dict[str, object], image: Image.Image
-) -> tuple[
-    tuple[int, int, int, int],
-    tuple[int, int, int, int],
-    tuple[int, int, int, int],
-]:
-    position = int(cast("int", options["position"]))
-    if options["direction"] == "v":
-        width = position
-        height = image.height
-        right = width
-        bottom = 0
-        width2 = image.width - width
-        height2 = height
-    else:
-        width = image.width
-        height = position
-        right = 0
-        bottom = height
-        width2 = width
-        height2 = image.height - height
-
-    return cast(
-        "tuple[tuple[int, int, int, int], tuple[int, int, int, int], tuple[int, int, int, int]]",
-        (
-            (0, 0, width, height),
-            (right, bottom, right + width2, bottom + height2),
-            (right, bottom, width2, height2),
-        ),
-    )

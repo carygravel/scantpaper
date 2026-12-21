@@ -490,6 +490,7 @@ def test_record_environment_marks_missing_tools() -> None:
     assert environment["ghostscript"] == "unknown"
 
 
+@pytest.mark.integration
 def test_version_of_reads_standard_output() -> None:
     """The probe keeps the first non-empty line."""
     runner = _load_runner()
@@ -801,6 +802,7 @@ def test_clean_reports_removes_stale_results(tmp_path: Path) -> None:
     assert not raw.exists()
 
 
+@pytest.mark.integration
 def test_run_streaming_streams_and_captures(tmp_path: Path) -> None:
     """The tool output is echoed while being kept for validation."""
     runner = _load_runner()
@@ -817,6 +819,7 @@ def test_run_streaming_streams_and_captures(tmp_path: Path) -> None:
     assert "hello" in stream.getvalue()
 
 
+@pytest.mark.integration
 def test_run_streaming_aborts_on_the_coverage_notice(tmp_path: Path) -> None:
     """A disabled pre-scan is stopped instead of running the whole suite."""
     runner = _load_runner()

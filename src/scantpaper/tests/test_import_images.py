@@ -7,12 +7,17 @@ import subprocess
 from typing import TYPE_CHECKING
 from unittest.mock import MagicMock
 
+import pytest
+
 from scantpaper import config
 from scantpaper.document import Document
 from scantpaper.loop_helpers import safe_mainloop
 
 if TYPE_CHECKING:
     from collections.abc import Callable
+
+
+pytestmark = pytest.mark.integration
 
 
 def test_import_ppm(

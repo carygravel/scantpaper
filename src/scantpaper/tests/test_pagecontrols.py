@@ -26,6 +26,9 @@ if TYPE_CHECKING:
     from scantpaper.loop_helpers import _MainLoopWrapper
 
 
+pytestmark = pytest.mark.integration
+
+
 def test_side_to_scan_invalid_value() -> None:
     """Test that ValueError is raised for invalid side-to-scan values."""
     page_controls = PageControls()

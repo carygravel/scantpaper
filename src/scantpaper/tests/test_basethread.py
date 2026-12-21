@@ -26,6 +26,9 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
 
+pytestmark = pytest.mark.integration
+
+
 class MyThread(BaseThread):
     """test thread class."""
 
@@ -563,10 +566,11 @@ def test_release_sources_close_oserror(mocker: pytest.MockerFixture) -> None:
 
     mock_close = mocker.patch("scantpaper.basethread.os.close", side_effect=OSError)
     thread._release_sources()
-    mlp = safe_mainloop(500)
-    GLib.timeout_add(100, mlp.quit)
-    mlp.run()
-    assert mock_close.call_count >= 2
+    assert mock_close.call_count == 2
+    assert thread._notify_r is None
+    assert thread._notify_w is None
+    assert thread._io_watch_id is None
+    assert thread._tick_id is None
 
 
 def test_quit_all_live_threads() -> None:
@@ -615,12 +619,32 @@ def test_notify_is_noop_after_release() -> None:
     """_notify is a no-op once the notification pipe has been released."""
     thread = BaseThread()
     thread._release_sources()
-    context = GLib.MainContext.default()
-    while context.pending():
-        context.iteration(may_block=False)
     assert thread._notify_w is None, "cleanup closed the notification pipe"
+    assert thread._notify_r is None, "cleanup closed the notification pipe"
+    assert thread._io_watch_id is None, "cleanup removed the io-watch"
+    assert thread._tick_id is None, "cleanup removed the tick source"
+    assert thread not in BaseThread.LiveThreads
 
     thread._notify()  # must not raise
+
+
+def test_stopped_worker_releases_resources_without_main_loop() -> None:
+    """Stopping a worker releases its sources, pipes, and reference directly."""
+    thread = BaseThread()
+    thread_ref = weakref.ref(thread)
+    thread.start()
+    thread.send("quit")
+    thread.join(timeout=2)
+
+    assert not thread.is_alive()
+    assert thread._io_watch_id is None
+    assert thread._tick_id is None
+    assert thread._notify_r is None
+    assert thread._notify_w is None
+    assert thread not in BaseThread.LiveThreads
+    del thread
+    gc.collect()
+    assert thread_ref() is None
 
 
 def test_run_releases_sources_when_input_handler_raises(
@@ -641,6 +665,8 @@ def test_run_releases_sources_when_input_handler_raises(
     # them first.
     io_watch_id = thread._io_watch_id
     tick_id = thread._tick_id
+    mock_source_remove = mocker.patch("scantpaper.basethread.GLib.source_remove")
+    mock_os_close = mocker.patch("scantpaper.basethread.os.close")
     original_hook = threading.excepthook
 
     def record_excepthook(args: threading.ExceptHookArgs) -> None:
@@ -656,16 +682,12 @@ def test_run_releases_sources_when_input_handler_raises(
 
     assert len(recorded_exceptions) == 1, "worker exception reached excepthook"
     assert not thread.is_alive(), "worker exited after abnormal loop termination"
-
-    mock_source_remove = mocker.patch("scantpaper.basethread.GLib.source_remove")
-    mock_os_close = mocker.patch("scantpaper.basethread.os.close")
-    mlp = safe_mainloop(500)
-    GLib.timeout_add(100, mlp.quit)
-    mlp.run()
-
     mock_source_remove.assert_any_call(io_watch_id)
     mock_source_remove.assert_any_call(tick_id)
     assert mock_os_close.call_count >= 2, "notification pipe closed after cleanup"
+    assert thread._notify_r is None
+    assert thread._notify_w is None
+    assert thread not in BaseThread.LiveThreads
 
 
 def test_quit_all_live_threads_logs_exception(
@@ -1052,6 +1074,16 @@ def test_on_readable_failure_keeps_draining_responses() -> None:
     assert thread.responses.qsize() == 0, "response was drained"
     finished.assert_called_once()
     assert finished.call_args.args[0].info == "done"
+
+
+def test_on_readable_oserror_removes_source(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """An unreadable notification pipe removes its watch instead of retrying."""
+    thread = BaseThread()
+    mocker.patch("scantpaper.basethread.os.read", side_effect=OSError("closed"))
+
+    assert thread._on_readable(0, 0) == GLib.SOURCE_REMOVE
 
 
 def test_repeatedly_failing_callback_is_reported_each_pass() -> None:

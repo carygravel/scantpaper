@@ -7,6 +7,7 @@ import tempfile
 from typing import TYPE_CHECKING, cast
 
 import pikepdf
+import pytest
 from PIL import Image
 
 from scantpaper import config
@@ -18,6 +19,9 @@ if TYPE_CHECKING:
     from types import SimpleNamespace
 
     from scantpaper.basethread import Response
+
+
+pytestmark = pytest.mark.integration
 
 
 def test_save_tiff(

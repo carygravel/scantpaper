@@ -113,6 +113,7 @@ def test_tesseract_code_conversions() -> None:
 
 
 @requires_tool("tesseract")
+@pytest.mark.integration
 def test_get_tesseract_codes() -> None:
     """Test get_tesseract_codes()."""
     assert isinstance(get_tesseract_codes(), list), "get_tesseract_codes() returns list"
@@ -511,6 +512,7 @@ def test_get_tesseract_parameters_ignores_malformed_rows(
     mock_exec.assert_called_once()
 
 
+@pytest.mark.integration
 def test_tesseract_in_thread(
     temp_png: object,
     temp_db: object,
@@ -561,6 +563,7 @@ def test_tesseract_in_thread(
 
 
 @requires_tool("tesseract")
+@pytest.mark.integration
 def test_tesseract_with_multiple_languages(
     temp_png: object,
     temp_db: object,

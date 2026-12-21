@@ -4,14 +4,14 @@ from __future__ import annotations
 
 import contextlib
 import importlib.util
+import io
 import os
 import shutil
 import subprocess
-import sys
 from pathlib import Path
 from types import ModuleType, SimpleNamespace
 from typing import TYPE_CHECKING, cast
-from unittest.mock import MagicMock
+from unittest.mock import MagicMock, patch
 
 import pytest
 
@@ -19,6 +19,9 @@ if TYPE_CHECKING:
     from collections.abc import Generator
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
+
+
+pytestmark = pytest.mark.integration
 
 
 def _load_root_conftest() -> ModuleType:
@@ -50,8 +53,16 @@ def _config(
     worker: bool = False,
 ) -> SimpleNamespace:
     """Build a minimal pytest config for the hook tests."""
+
+    def getoption(name: str, default: object = None) -> object:
+        if name == "fail_on_skip":
+            return option
+        if name == "markexpr":
+            return ""
+        return default
+
     config = SimpleNamespace(
-        getoption=lambda _name: option,
+        getoption=getoption,
         pluginmanager=SimpleNamespace(getplugin=lambda _name: None),
     )
     setattr(config, ROOT_CONFTEST._ENABLED_ATTR, enabled)
@@ -105,7 +116,9 @@ def test_fail_on_skip_enabled_both(monkeypatch: pytest.MonkeyPatch) -> None:
 
 def test_fail_on_skip_enabled_neither() -> None:
     """Neither switch leaves the mode off."""
-    assert ROOT_CONFTEST._fail_on_skip_enabled(_config()) is False
+    config = _config()
+    assert ROOT_CONFTEST._fail_on_skip_enabled(config) is False
+    assert config.getoption("unknown", "fallback") == "fallback"
 
 
 def test_configure_initialises_store(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -413,13 +426,21 @@ def _run(
     env["PYTHONPATH"] = str(REPO_ROOT / "src")
     if strict:
         env[ROOT_CONFTEST._ENV_VAR] = "1"
-    return subprocess.run(
-        [sys.executable, "-m", "pytest", "-q", *args],
-        cwd=project,
-        env=env,
-        capture_output=True,
-        text=True,
-        check=False,
+    out = io.StringIO()
+    err = io.StringIO()
+    old_cwd = Path.cwd()
+    try:
+        os.chdir(project)
+        with (
+            patch.dict(os.environ, env, clear=True),
+            contextlib.redirect_stdout(out),
+            contextlib.redirect_stderr(err),
+        ):
+            returncode = int(pytest.main(["-q", *args]))
+    finally:
+        os.chdir(old_cwd)
+    return subprocess.CompletedProcess(
+        ["pytest", "-q", *args], returncode, out.getvalue(), err.getvalue()
     )
 
 

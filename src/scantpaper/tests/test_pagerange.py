@@ -3,11 +3,14 @@
 from __future__ import annotations
 
 import gi
+import pytest
 
 from scantpaper.pagerange import PageRange
 
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk  # noqa: E402
+
+pytestmark = pytest.mark.integration
 
 
 class SignalCatch:

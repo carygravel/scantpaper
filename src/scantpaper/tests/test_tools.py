@@ -25,6 +25,9 @@ if TYPE_CHECKING:
 gi.require_version("Gtk", "4.0")
 
 
+pytestmark = pytest.mark.integration
+
+
 def test_rotate(
     rose_jpg: str,
     temp_db: object,

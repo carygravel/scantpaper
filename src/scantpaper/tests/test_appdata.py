@@ -6,6 +6,8 @@ import re
 import subprocess
 from pathlib import Path
 
+import pytest
+
 REPO_ROOT = Path(__file__).resolve().parent.parent.parent.parent
 METAINFO = REPO_ROOT / "org.scantpaper.desktop.metainfo.xml"
 DESKTOP = REPO_ROOT / "org.scantpaper.desktop"
@@ -15,6 +17,7 @@ TAG_RE = re.compile(r"<\s*([A-Za-z][\w.:-]*)")
 BLOCK_TAGS = frozenset({"li", "ol", "p", "ul"})
 
 
+@pytest.mark.integration
 def test_appstream_validate() -> None:
     """Validate AppStream metadata with appstreamcli."""
     result = subprocess.run(

@@ -2,10 +2,27 @@
 
 from __future__ import annotations
 
-from typing import Any, cast
+from typing import TYPE_CHECKING, Any, cast
+from unittest.mock import patch
+
+from typing_extensions import override
 
 from scantpaper.frontend import enums
+from scantpaper.frontend.image_sane import SaneThread
 from scantpaper.scanner.options import Option
+
+if TYPE_CHECKING:
+    from scantpaper.basethread import Request
+
+
+class FastSaneThread(SaneThread):
+    """SANE worker double that skips the full GC sweep in mocked tests."""
+
+    @override
+    def do_quit(self, _request: Request) -> None:
+        """Run SaneThread teardown without the expensive gc.collect() sweep."""
+        with patch("scantpaper.frontend.image_sane.gc.collect"):
+            super().do_quit(_request)
 
 
 def _number_of_options() -> Option:

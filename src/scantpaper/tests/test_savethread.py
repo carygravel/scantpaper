@@ -911,7 +911,9 @@ def test_save_image(
     with patch("scantpaper.savethread._post_save_hook") as mock_hook:
         mock_thread_instance.do_save_image(request)
         assert mock_page_instance.image_object.save.called
-        mock_hook.assert_called_with("/tmp/output.png", {}, pidfile=None)
+        mock_hook.assert_called_with(
+            "/tmp/output.png", {}, pidfile=None, tools=mock_thread_instance.tools
+        )
 
 
 def test_save_image_multiple(
@@ -931,8 +933,12 @@ def test_save_image_multiple(
     with patch("scantpaper.savethread._post_save_hook") as mock_hook:
         mock_thread_instance.do_save_image(request)
         assert mock_page_instance.image_object.save.call_count == 2
-        mock_hook.assert_any_call("/tmp/output-1.png", {}, pidfile=None)
-        mock_hook.assert_any_call("/tmp/output-2.png", {}, pidfile=None)
+        mock_hook.assert_any_call(
+            "/tmp/output-1.png", {}, pidfile=None, tools=mock_thread_instance.tools
+        )
+        mock_hook.assert_any_call(
+            "/tmp/output-2.png", {}, pidfile=None, tools=mock_thread_instance.tools
+        )
 
 
 def test_save_text(
@@ -1908,6 +1914,7 @@ def test_save_pdf_per_page_progress(
     )
 
 
+@pytest.mark.integration
 def test_hocr_flat_tree_embeds_searchable_text(
     rose_png: str,
 ) -> None:
@@ -1956,6 +1963,7 @@ def test_hocr_flat_tree_embeds_searchable_text(
         assert "second" in text, "second row preserved"
 
 
+@pytest.mark.integration
 def test_hocr_manual_word_inside_para_embeds_searchable_text(
     rose_png: str,
 ) -> None:
@@ -3740,6 +3748,7 @@ def test_get_raw_image_streams_returns_xobject_bytes(tmp_path: pathlib.Path) -> 
     assert get_raw_image_streams(str(path)) == [raw]
 
 
+@pytest.mark.integration
 def test_do_save_pdf(rose_pnm: str, temp_db: object, temp_pdf: object) -> None:
     """Test writing basic PDF."""
     thread = DocThread(db=temp_db.name)
@@ -3768,6 +3777,7 @@ def test_do_save_pdf(rose_pnm: str, temp_db: object, temp_pdf: object) -> None:
         assert (width, height) == pytest.approx((70, 46), 0.1), "valid PDF created"
 
 
+@pytest.mark.integration
 def test_save_pdf_end_to_end(
     rose_pnm: str,
     temp_db: object,
@@ -3834,6 +3844,7 @@ def test_save_pdf_end_to_end(
 
 
 @requires_locale(DE_LOCALE, locale.LC_CTYPE)
+@pytest.mark.integration
 def test_save_pdf_with_locale(
     rose_pnm: str,
     temp_db: object,
@@ -3859,6 +3870,7 @@ def test_save_pdf_with_locale(
     assert (width, height) == pytest.approx((70, 46), 0.1), "valid PDF created"
 
 
+@pytest.mark.integration
 def test_save_pdf_with_error(
     rose_pnm: str,
     temp_pdf: object,
@@ -3906,6 +3918,7 @@ def test_save_pdf_with_error(
         assert asserts == 2, "ran all callbacks"
 
 
+@pytest.mark.integration
 def test_save_pdf_different_resolutions(
     temp_png: object,
     temp_db: object,
@@ -3936,6 +3949,7 @@ def test_save_pdf_different_resolutions(
 
 
 @requires_tool("qpdf")
+@pytest.mark.integration
 def test_save_encrypted_pdf(
     rose_jpg: str,
     temp_db: object,
@@ -3958,6 +3972,7 @@ def test_save_encrypted_pdf(
         pikepdf.open(temp_pdf.name)
 
 
+@pytest.mark.integration
 def test_save_pdf_with_hocr_end_to_end(
     import_in_mainloop: Callable[[object, list[str]], None],
     set_text_in_mainloop: Callable[[object, str, str], None],
@@ -4054,6 +4069,7 @@ def test_save_pdf_with_hocr_end_to_end(
     assert abs(page_height - height) < 2, "imported page height correct"
 
 
+@pytest.mark.integration
 def test_save_pdf_with_rotated_text_layer(
     temp_png: object,
     temp_pdf: object,
@@ -4136,6 +4152,7 @@ def _pdftotext_word_boxes(path: str) -> list[tuple[str, float, float, float, flo
     return boxes
 
 
+@pytest.mark.integration
 def test_save_pdf_mixed_angle_flat_layer_keeps_upright_size(
     temp_png: object,
     temp_pdf: object,
@@ -4201,6 +4218,7 @@ def test_save_pdf_mixed_angle_flat_layer_keeps_upright_size(
 @pytest.mark.xfail(
     reason="ocrmypdf GlyphlessFont + PDF/A conversion mangles non-ASCII text extraction"
 )
+@pytest.mark.integration
 def test_save_pdf_with_utf8(
     rose_pnm: str,
     temp_pdf: object,
@@ -4238,6 +4256,7 @@ def test_save_pdf_with_utf8(
     )
 
 
+@pytest.mark.integration
 def test_save_pdf_with_1bpp(
     temp_pbm: object,
     temp_db: object,
@@ -4275,6 +4294,7 @@ def test_save_pdf_with_1bpp(
     clean_up_files(cast("list[str]", pathlib.Path().glob("x-000.p*m")))
 
 
+@pytest.mark.integration
 def test_save_pdf_g4(
     rose_png: str,
     temp_db: object,
@@ -4309,6 +4329,7 @@ def test_save_pdf_g4(
     clean_up_files(cast("list[str]", pathlib.Path().glob("x-000.p*m")))
 
 
+@pytest.mark.integration
 def test_save_pdf_g4_alpha(
     temp_tif: object,
     temp_png: object,
@@ -4387,6 +4408,7 @@ def test_save_pdf_g4_alpha(
     assert example == expected, "valid G4 PDF created from multi-strip TIFF"
 
 
+@pytest.mark.integration
 def test_save_pdf_auto_colour_is_jpeg(
     rose_png: str,
     temp_db: object,
@@ -4408,6 +4430,7 @@ def test_save_pdf_auto_colour_is_jpeg(
     assert "/DCTDecode" in get_pdf_image_codecs(temp_pdf.name), "colour page as JPEG"
 
 
+@pytest.mark.integration
 def test_save_pdf_low_colour_depth_grayscale_is_flate(
     temp_db: object,
     temp_pdf: object,
@@ -4433,6 +4456,7 @@ def test_save_pdf_low_colour_depth_grayscale_is_flate(
     assert "/DCTDecode" not in codecs, "posterised page not JPEG"
 
 
+@pytest.mark.integration
 def test_save_pdf_quality_shrinks_jpeg_stream(
     rose_png: str,
     temp_db: object,
@@ -4459,6 +4483,7 @@ def test_save_pdf_quality_shrinks_jpeg_stream(
 
 
 @requires_pillow_feature("jpg_2000", "JPEG 2000")
+@pytest.mark.integration
 def test_save_pdf_jp2(
     rose_png: str,
     temp_db: object,
@@ -4489,6 +4514,7 @@ def test_save_pdf_jp2(
 
 
 @requires_pillow_feature("jpg_2000", "JPEG 2000")
+@pytest.mark.integration
 def test_save_pdf_jp2_quality_shrinks_stream(
     rose_png: str,
     temp_db: object,
@@ -4514,6 +4540,7 @@ def test_save_pdf_jp2_quality_shrinks_stream(
     assert sizes[20] < sizes[95], "lower quality stream is smaller"
 
 
+@pytest.mark.integration
 def test_save_pdf_jp2_bilevel_is_group4(
     temp_pbm: object,
     temp_db: object,
@@ -4541,6 +4568,7 @@ def test_save_pdf_jp2_bilevel_is_group4(
     assert "/JPXDecode" not in codecs, "bilevel page not JPEG 2000"
 
 
+@pytest.mark.integration
 def test_save_pdf_jp2_alpha_is_flate(
     temp_db: object,
     temp_pdf: object,
@@ -4566,6 +4594,7 @@ def test_save_pdf_jp2_alpha_is_flate(
     assert "/JPXDecode" not in codecs, "alpha page not JPEG 2000"
 
 
+@pytest.mark.integration
 def test_save_pdf_flate_stays_flate_through_pdfa(
     rose_png: str,
     temp_db: object,
@@ -4589,6 +4618,7 @@ def test_save_pdf_flate_stays_flate_through_pdfa(
     assert "/DCTDecode" not in codecs, "lossless page not transcoded to JPEG"
 
 
+@pytest.mark.integration
 def test_save_pdf_jpeg_stays_jpeg_through_pdfa(
     rose_jpg: str,
     temp_db: object,
@@ -4613,6 +4643,7 @@ def test_save_pdf_jpeg_stays_jpeg_through_pdfa(
 
 
 @pytest.mark.slow
+@pytest.mark.integration
 def test_bilevel_page_keeps_a_bilevel_codec(
     large_bilevel_pbm: str,
     temp_db: object,
@@ -4648,6 +4679,7 @@ def test_bilevel_page_keeps_a_bilevel_codec(
 
 @pytest.mark.slow
 @requires_jbig2()
+@pytest.mark.integration
 def test_bilevel_page_saved_as_jbig2_is_smaller_than_g4(
     large_bilevel_pbm: str,
     temp_db: object,
@@ -4674,6 +4706,7 @@ def test_bilevel_page_saved_as_jbig2_is_smaller_than_g4(
 
 
 @pytest.mark.slow
+@pytest.mark.integration
 def test_bilevel_page_jb2_without_encoder_falls_back_to_g4(
     large_bilevel_pbm: str,
     temp_db: object,
@@ -4698,6 +4731,7 @@ def test_bilevel_page_jb2_without_encoder_falls_back_to_g4(
 
 
 @pytest.mark.slow
+@pytest.mark.integration
 def test_auto_palette_page_is_indexed_flate(
     tmp_path: pathlib.Path,
     temp_db: object,
@@ -4730,6 +4764,7 @@ def test_auto_palette_page_is_indexed_flate(
 
 
 @requires_jbig2()
+@pytest.mark.integration
 def test_save_pdf_auto_jbig2_preference_keeps_jpeg(
     rose_png: str,
     temp_db: object,
@@ -4753,6 +4788,7 @@ def test_save_pdf_auto_jbig2_preference_keeps_jpeg(
     assert "/JBIG2Decode" not in codecs, "continuous-tone page not JBIG2"
 
 
+@pytest.mark.integration
 def test_save_pdf_auto_imported_jpeg_verbatim(
     rose_jpg: str,
     temp_db: object,
@@ -4778,6 +4814,7 @@ def test_save_pdf_auto_imported_jpeg_verbatim(
     )
 
 
+@pytest.mark.integration
 def test_save_pdf_with_metadata(
     rose_pnm: str,
     temp_pdf: object,
@@ -4818,6 +4855,7 @@ def test_save_pdf_with_metadata(
     ), "timestamp"
 
 
+@pytest.mark.integration
 def test_save_pdf_without_title_has_no_placeholder_title(
     rose_pnm: str,
     temp_pdf: object,
@@ -4852,6 +4890,7 @@ def test_save_pdf_without_title_has_no_placeholder_title(
     assert "Title:" not in pdfinfo.stdout, "no placeholder title in pdfinfo"
 
 
+@pytest.mark.integration
 def test_save_pdf_with_title_retains_title_in_xmp(
     rose_pnm: str,
     temp_pdf: object,
@@ -4883,6 +4922,7 @@ def test_save_pdf_with_title_retains_title_in_xmp(
             assert md.get("dc:title") == "metadata title", "metadata title in XMP"
 
 
+@pytest.mark.integration
 def test_save_pdf_creator_branded(
     rose_pnm: str,
     temp_pdf: object,
@@ -4922,6 +4962,7 @@ def test_save_pdf_creator_branded(
             assert md.get("pdfaid:part") is not None, "PDF/A identification kept"
 
 
+@pytest.mark.integration
 def test_save_pdf_creator_branded_with_title(
     rose_pnm: str,
     temp_pdf: object,
@@ -4958,6 +4999,7 @@ def test_save_pdf_creator_branded_with_title(
             assert md.get("pdfaid:part") is not None, "PDF/A identification kept"
 
 
+@pytest.mark.integration
 def test_save_import_without_title_roundtrip(
     rose_pnm: str,
     temp_pdf: object,
@@ -5002,6 +5044,7 @@ def test_save_import_without_title_roundtrip(
     assert asserts == 1, "metadata callback ran"
 
 
+@pytest.mark.integration
 def test_save_pdf_with_old_metadata(
     rose_pnm: str,
     temp_pdf: object,
@@ -5045,6 +5088,7 @@ def test_save_pdf_with_old_metadata(
         assert "19660210" in creationdate, "metadata CreationDate in PDF"
 
 
+@pytest.mark.integration
 def test_save_pdf_with_downsample(
     temp_png: object,
     temp_pdf: object,
@@ -5113,6 +5157,7 @@ def test_save_pdf_with_downsample(
     clean_up_files(["x-000.pbm"])
 
 
+@pytest.mark.integration
 def test_cancel_save_pdf(
     rose_pnm: str,
     temp_pdf: object,
@@ -5157,6 +5202,7 @@ def test_cancel_save_pdf(
     )
 
 
+@pytest.mark.integration
 def test_import_pdf_without_text_and_resave(
     rose_png: str,
     temp_db: object,
@@ -5200,6 +5246,7 @@ def test_import_pdf_without_text_and_resave(
         clean_up_files([temp_pdf2.name])
 
 
+@pytest.mark.integration
 def test_import_pdf_from_transparent_image_creates_one_page(
     temp_db: object, tmp_path: pathlib.Path
 ) -> None:
@@ -5243,6 +5290,7 @@ def test_import_pdf_from_transparent_image_creates_one_page(
         assert imported.getpixel((0, 0)) == 255, "transparent pixel becomes white"
 
 
+@pytest.mark.integration
 def test_save_pdf_with_empty_text_layer(
     rose_pnm: str, temp_db: object, temp_pdf: object
 ) -> None:

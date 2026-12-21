@@ -8,8 +8,6 @@ import shutil
 import pytest
 from PIL import features
 
-from scantpaper.dependencies import jbig2_available
-
 DE_LOCALE = "de_DE.utf8"
 
 
@@ -43,8 +41,8 @@ def requires_tool(name: str) -> pytest.MarkDecorator:
 
 
 def has_jbig2() -> bool:
-    """Return whether the JBIG2 encoder is installed."""
-    return jbig2_available()
+    """Return whether the JBIG2 encoder is on PATH."""
+    return shutil.which("jbig2") is not None
 
 
 def requires_jbig2() -> pytest.MarkDecorator:

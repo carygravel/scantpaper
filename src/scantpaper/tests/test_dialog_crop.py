@@ -1,6 +1,7 @@
 """test dialog."""
 
 import gi
+import pytest
 
 from scantpaper.const import DIALOG_ROW_SPACING
 from scantpaper.dialog.crop import Crop
@@ -12,6 +13,8 @@ from gi.repository import (  # noqa: E402
     Gdk,
     Gtk,
 )
+
+pytestmark = pytest.mark.integration
 
 
 def test_crop_dialog_defaults_and_selection() -> None:
