@@ -37,6 +37,10 @@ It replaces the distribution `python-sane` and satisfies scantpaper's
 dependency on it. Without the companion, the unpatched distribution package
 is used and affected scanners fail only after `sane_start()`.
 
+`jbig2enc` is a hard dependency from the AUR, so an AUR helper installs the
+`jbig2` encoder with `scantpaper` and JBIG2 PDF compression works without a
+separate step.
+
 ### The other `python-iso639`
 
 The AUR `python-iso639` package is an unrelated, unmaintained 0.4.5 library
@@ -67,10 +71,10 @@ makepkg -si
 ```
 
 The AUR dependencies (`python-python-iso639`, `python-tesserocr`,
-`python-fpdf2` and `ocrmypdf`) must already be installed; `makepkg` resolves
-only repository packages. An AUR helper is simpler. The GitHub workflow
-builds the whole dependency stack in a clean `archlinux` container, so it is
-the reference for a reproducible build.
+`python-fpdf2`, `jbig2enc` and `ocrmypdf`) must already be installed;
+`makepkg` resolves only repository packages. An AUR helper is simpler. The
+GitHub workflow builds the whole dependency stack in a clean `archlinux`
+container, so it is the reference for a reproducible build.
 
 ## Publishing a release
 

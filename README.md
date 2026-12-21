@@ -940,8 +940,8 @@ instructions.
 ### Optional
 
 - djvulibre-bin
-- jbig2 (for JBIG2 PDF compression; bundled as `jbig2enc` in the Fedora and
-  openSUSE RPM archives)
+- jbig2 (for JBIG2 PDF compression; `jbig2enc` in the AUR and bundled in the
+  Fedora and openSUSE RPM archives)
 - qpdf (for PDF encryption)
 - unpaper
 - xdg-utils
@@ -1196,7 +1196,9 @@ yay -S scantpaper
 On Manjaro use `pamac build scantpaper`, or run `paru -S scantpaper` on any
 of the three distributions. The package builds the release tag, so it installs
 the same desktop entry, AppStream metadata, icons, man page and approved
-translations as the other distribution packages.
+translations as the other distribution packages. The AUR helper also installs
+`jbig2enc` from the AUR, so lossless JBIG2 PDF compression is available without
+a separate build.
 
 For scanners that need the `snap()` fix, notably Epson `epsonscan2`, install
 the companion package:

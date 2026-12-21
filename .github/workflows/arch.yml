@@ -111,6 +111,7 @@ jobs:
             python-python-iso639
             python-tesserocr
             python-fpdf2
+            jbig2enc
             ocrmypdf
           )
           for package in "${packages[@]}"; do
@@ -125,6 +126,8 @@ jobs:
               pacman -U --noconfirm "${built}"
             done
           done
+          pacman -Q jbig2enc
+          jbig2 --version 2>&1
 
       - name: Build the committed Arch recipes
         run: |

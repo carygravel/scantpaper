@@ -1,7 +1,7 @@
 # Maintainer: Jeffrey Ratcliffe <jffry@posteo.net>
 
 pkgname=scantpaper
-pkgver=4.1.1
+pkgver=4.2.0
 pkgrel=1
 pkgdesc='GUI to produce PDFs or DjVus from scanned documents'
 arch=('any')
@@ -20,6 +20,7 @@ depends=(
     'python-pillow'
     'python-typing_extensions'
     'tesseract'
+    'jbig2enc'
     'ghostscript'
     'qpdf'
     'unpaper'

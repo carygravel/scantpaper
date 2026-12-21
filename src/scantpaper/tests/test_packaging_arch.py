@@ -87,6 +87,7 @@ def test_arch_dependencies_follow_the_distribution_python() -> None:
         "python-pillow",
         "python-typing_extensions",
         "tesseract",
+        "jbig2enc",
         "ghostscript",
         "qpdf",
         "unpaper",
@@ -105,6 +106,15 @@ def test_arch_dependencies_follow_the_distribution_python() -> None:
     assert "python-iso639" not in deps
     assert [name for name in deps if re.search(r"[<>=]", name)] == ["ocrmypdf>=16.10.0"]
     assert all(not re.search(r"python3\d", name) for name in deps)
+
+
+def test_arch_recipe_depends_on_aur_jbig2enc() -> None:
+    """Use the AUR package instead of building a private encoder copy."""
+    text = SCANTPAPER.read_text(encoding="utf-8")
+
+    assert _array(text, "depends").count("jbig2enc") == 1
+    assert "jbig2enc" not in _array(text, "makedepends")
+    assert "jbig2enc" not in _scalar(text, "source")
 
 
 def test_companion_package_provides_python_sane() -> None:
@@ -166,10 +176,14 @@ def test_arch_workflow_builds_the_committed_recipes() -> None:
         "python-python-iso639",
         "python-tesserocr",
         "python-fpdf2",
+        "jbig2enc",
         "ocrmypdf",
         "python-sane-snap",
     ):
         assert name in text
+    assert "pacman -Q jbig2enc" in text
+    assert "jbig2 --version" in text
+    assert text.index("jbig2 --version") < text.index("scantpaper --version")
     assert "pacman -U" in text
     assert "scantpaper --version" in text
     assert "import ocrmypdf" in text
@@ -216,6 +230,8 @@ def test_readme_documents_the_arch_install() -> None:
     assert "yay -S scantpaper" in text
     assert "pamac build scantpaper" in text
     assert "yay -S python-sane-snap" in text
+    assert "AUR helper also installs" in text
+    assert "`jbig2enc` from the AUR" in text
     assert "python-python-iso639" in text
     assert "ocrmypdf>=16.10.0" in text
     assert "packaging/arch/README.md" in text
@@ -228,5 +244,7 @@ def test_arch_readme_documents_publication() -> None:
     assert "makepkg --printsrcinfo > .SRCINFO" in text
     assert "git clone ssh://aur@aur.archlinux.org/scantpaper.git" in text
     assert "python-sane-snap-params-cache.patch" in text
+    assert "`jbig2enc` is a hard dependency from the AUR" in text
+    assert "python-fpdf2`, `jbig2enc` and `ocrmypdf`" in text
     assert "python-iso639" in text
     assert "Manjaro" in text
