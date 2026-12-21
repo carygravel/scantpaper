@@ -1086,6 +1086,14 @@ def test_on_readable_oserror_removes_source(
     assert thread._on_readable(0, 0) == GLib.SOURCE_REMOVE
 
 
+def test_on_readable_after_release_removes_source() -> None:
+    """An already-released thread retires a stale pipe watch."""
+    thread = BaseThread()
+    thread._release_sources()
+
+    assert thread._on_readable(0, 0) == GLib.SOURCE_REMOVE
+
+
 def test_repeatedly_failing_callback_is_reported_each_pass() -> None:
     """A callback that keeps failing is reported on every pass.
 

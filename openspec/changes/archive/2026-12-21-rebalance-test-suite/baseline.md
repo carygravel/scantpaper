@@ -71,6 +71,6 @@ After completing all phases (2026-12-21):
   total coverage 99.27% against the 99% gate.
 - `python3 dev/check_test_coverage.py`: 126 test modules, 0 unexecuted
   statements, 73 partial branches (baseline lowered from 74 to 73); 61
-  application modules, 0 unexecuted statements, 170 partial branches
-  (baseline lowered from 172 to 170).
+  application modules, 0 unexecuted statements, 170 partial branches locally
+  (application baseline kept at 172 for cross-environment variance).
 - `ruff check .`, `ruff format --check .`, `ty check .`: clean.
