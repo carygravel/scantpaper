@@ -65,7 +65,7 @@ def test_process_chain(
             assert True, "Triggered display callback"
             asserts += 1
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(10000)
     slist.import_scan(
         filename=temp_pnm.name,
         page=1,

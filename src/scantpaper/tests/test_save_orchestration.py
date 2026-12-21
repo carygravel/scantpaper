@@ -98,8 +98,10 @@ def test_save_pdf_sequences_phases_and_metadata(
     save_thread: StubSaveThread,
     save_tools: FakeSaveToolBoundary,
     tmp_path: pathlib.Path,
+    monkeypatch: pytest.MonkeyPatch,
 ) -> None:
     """PDF save assembles, embeds text, finalizes metadata, and marks pages."""
+    monkeypatch.setattr("scantpaper.savethread._lossless_pdfa_always", lambda: True)
     options = _pdf_options(
         tmp_path,
         post_save_hook="echo %i " + str(tmp_path / "hook.txt"),
