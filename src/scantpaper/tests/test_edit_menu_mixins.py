@@ -11,6 +11,7 @@ import pytest
 
 from scantpaper.clipboard import Clipboard
 from scantpaper.edit_menu_mixins import EditMenuMixins
+from scantpaper.window_contract import WindowContract
 
 if TYPE_CHECKING:
     from collections.abc import Generator
@@ -28,22 +29,8 @@ def mock_edit_window(
     """Fixture to provide a configured MockWindow."""
     mocker.Mock()
 
-    class MockWindow(Gtk.Window, EditMenuMixins):
+    class MockWindow(Gtk.Window, EditMenuMixins, WindowContract):
         """Test class to hold mixin."""
-
-        slist = None
-        post_process_progress = None
-        t_canvas = None
-        _actions = None
-        settings: dict[str, object]
-        _windowp = None
-        _windowr = None
-        _windows = None
-        _windowi = None
-        _pref_udt_cmbx = None
-        _scan_udt_cmbx = None
-        _scan_udt_hbox = None
-        _scan_udt_button = None
 
         # Callbacks and methods used by mixins
         _update_uimanager = mocker.Mock()

@@ -54,7 +54,7 @@ if TYPE_CHECKING:
     import os
 
 
-def test_1(temp_pnm: object, temp_jpg: object) -> None:
+def test_page_construction_and_export(temp_pnm: object, temp_jpg: object) -> None:
     """Tests for Page class."""
     with pytest.raises(TypeError):
         page = Page(image_object=None)
@@ -195,7 +195,7 @@ def test_1(temp_pnm: object, temp_jpg: object) -> None:
         assert page.export_djvu_ann() is None, "export_djvu_ann() without bboxes"
 
 
-def test_2(temp_pnm: object) -> None:
+def test_page_resolution(temp_pnm: object) -> None:
     """Tests for Page class."""
     subprocess.run(
         [

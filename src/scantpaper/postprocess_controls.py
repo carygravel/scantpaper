@@ -7,10 +7,10 @@ from typing import cast
 
 import gi
 
-from scantpaper.comboboxtext import ComboBoxText
 from scantpaper.const import DIALOG_ROW_SPACING, PERCENT
 from scantpaper.dialog import pad_action_area
 from scantpaper.dialog.tesseractparams import TesseractParametersDialog
+from scantpaper.dropdown import DropDown
 from scantpaper.gobject import property_
 from scantpaper.helpers import chooser_path, run_dialog
 from scantpaper.i18n import _
@@ -68,11 +68,11 @@ class RotateControlRow(Gtk.Box):
         self.cbutton.set_tooltip_text(_("Rotate image after scanning"))
         self.append(self.cbutton)
         self.cbutton.set_hexpand(True)
-        self.side_cmbx = ComboBoxText(data=SIDE)
+        self.side_cmbx = DropDown(data=SIDE)
         self.side_cmbx.set_tooltip_text(_("Select side to rotate"))
         self.append(self.side_cmbx)
         self.side_cmbx.set_hexpand(True)
-        self.angle_cmbx = ComboBoxText(data=ROTATE)
+        self.angle_cmbx = DropDown(data=ROTATE)
         self.angle_cmbx.set_tooltip_text(_("Select angle of rotation"))
         self.append(self.angle_cmbx)
         self.angle_cmbx.set_hexpand(True)
@@ -396,7 +396,7 @@ class OCRControls(Gtk.Box):
         return self._advanced_expander
 
     @staticmethod
-    def _set_combo_index(cmbx: ComboBoxText, value: object) -> None:
+    def _set_combo_index(cmbx: DropDown, value: object) -> None:
         """Select the row whose index value matches, else the first row."""
         for i, row in enumerate(cmbx.data):
             if row[0] == value:
@@ -558,7 +558,7 @@ class OCRControls(Gtk.Box):
         """React to threshold value spinbutton change."""
         self.threshold_value = value
 
-    def on_language_changed(self, widget: ComboBoxText) -> None:
+    def on_language_changed(self, widget: DropDown) -> None:
         """React to OCR language combobox change."""
         if self._syncing:
             return
@@ -623,7 +623,7 @@ class OCRControls(Gtk.Box):
         self._options_box.append(hbox)
         hbox.append(Gtk.Label(label=_("Language to recognise")))
 
-        self._primary_cmbx = ComboBoxText()
+        self._primary_cmbx = DropDown()
         self._primary_cmbx.connect("changed", self.on_language_changed)
         hbox.append(self._primary_cmbx)
 
@@ -736,7 +736,7 @@ class OCRControls(Gtk.Box):
         psm_box = Gtk.Box(spacing=DIALOG_ROW_SPACING)
         self._options_box.append(psm_box)
         psm_box.append(Gtk.Label(label=_("Page segmentation mode")))
-        self._psm_cmbx = ComboBoxText(data=page_segmentation_modes)
+        self._psm_cmbx = DropDown(data=page_segmentation_modes)
         self._psm_cmbx.set_tooltip_text(
             _("How tesseract should segment the page. Automatic suits most pages.")
         )
@@ -745,7 +745,7 @@ class OCRControls(Gtk.Box):
         mode_box = Gtk.Box(spacing=DIALOG_ROW_SPACING)
         self._options_box.append(mode_box)
         mode_box.append(Gtk.Label(label=_("OCR engine mode")))
-        self._engine_mode_cmbx = ComboBoxText(data=engine_modes)
+        self._engine_mode_cmbx = DropDown(data=engine_modes)
         self._engine_mode_cmbx.set_tooltip_text(
             _("Which tesseract engine to use. Default uses the engine's own choice.")
         )

@@ -9,7 +9,6 @@ from typing import TYPE_CHECKING, cast
 import gi
 
 from scantpaper.canvas import Bbox, Canvas
-from scantpaper.comboboxtext import ComboBoxText
 from scantpaper.const import (
     DEFAULT_FOCUS_ZOOM,
     DIALOG_ROW_SPACING,
@@ -18,6 +17,7 @@ from scantpaper.const import (
     MAX_FOCUS_ZOOM,
     MIN_FOCUS_ZOOM,
 )
+from scantpaper.dropdown import DropDown
 from scantpaper.i18n import _
 
 if TYPE_CHECKING:
@@ -213,7 +213,7 @@ class LayerControls(Gtk.Box):
                 ),
             )
         if sort:
-            self.sort_cmbx = ComboBoxText(data=INDEX)
+            self.sort_cmbx = DropDown(data=INDEX)
             self.sort_cmbx.set_tooltip_text(_("Select sort method for OCR boxes"))
             self.sort_cmbx.connect(
                 "changed",

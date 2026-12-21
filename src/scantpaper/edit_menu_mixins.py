@@ -14,12 +14,13 @@ from scantpaper.dialog import Dialog
 from scantpaper.dialog.preferences import PreferencesDialog
 from scantpaper.helpers import configure_fractional_spinbutton
 from scantpaper.i18n import _, d_sane
+from scantpaper.window_contract import WindowContract
 
 if TYPE_CHECKING:
     from gi.repository import Gio, GLib
 
     from scantpaper.basethread import Response
-    from scantpaper.comboboxtext import ComboBoxText
+    from scantpaper.dropdown import DropDown
 
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk  # noqa: E402
@@ -27,7 +28,7 @@ from gi.repository import Gtk  # noqa: E402
 logger = logging.getLogger(__name__)
 
 
-class EditMenuMixins:
+class EditMenuMixins(WindowContract):
     """provide methods called from edit menu."""
 
     def undo(self, _action: Gio.SimpleAction, _param: GLib.Variant | None) -> None:
@@ -414,13 +415,13 @@ class EditMenuMixins:
             if response == Gtk.ResponseType.OK:
                 self._restart()
 
-    def _clear_combobox(self, combobox: ComboBoxText | None) -> None:
+    def _clear_combobox(self, combobox: DropDown | None) -> None:
         if combobox is not None:
             while combobox.get_num_rows() > 0:
                 combobox.remove(0)
 
     def _update_list_user_defined_tools(
-        self, combobox_array: list[ComboBoxText | None]
+        self, combobox_array: list[DropDown | None]
     ) -> None:
         for combobox in combobox_array:
             self._clear_combobox(combobox)

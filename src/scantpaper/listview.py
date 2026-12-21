@@ -67,7 +67,7 @@ class _Row(GObject.Object):
 
 @dataclass(frozen=True)
 class _Column:
-    """One visible or hidden column in a SimpleList."""
+    """One visible or hidden column in a ListView."""
 
     title: str
     type: type
@@ -128,7 +128,7 @@ class _DropIndicator(Gtk.Widget):
         snapshot.append_color(self._color, Graphene.Rect().init(0, self._y, width, 2))
 
 
-class SimpleList(Gtk.Box):
+class ListView(Gtk.Box):
     """A simple interface to a Gio.ListStore with a GTK list view."""
 
     __gsignals__: ClassVar[
@@ -138,13 +138,13 @@ class SimpleList(Gtk.Box):
     }
 
     def __init__(self, **columns: object) -> None:
-        """Create a SimpleList from keyword arguments mapping names to types."""
+        """Create a ListView from keyword arguments mapping names to types."""
         super().__init__(orientation=Gtk.Orientation.VERTICAL)
         if len(columns) < 1:
             msg = (
                 f"Usage: {__class__.__name__}(title=type, ...)\n"
                 " expecting a list of column title and type name pairs.\n"
-                " can't create a SimpleList with no columns"
+                " can't create a ListView with no columns"
             )
             raise TypeError(msg)
 
@@ -555,7 +555,7 @@ class SimpleList(Gtk.Box):
         self._drop_indicator.set_y(None)
 
     def _on_view_activated(self, _view: Gtk.Widget, position: int) -> None:
-        """Forward a row activation to the SimpleList signal."""
+        """Forward a row activation to the ListView signal."""
         self.emit("row-activated", position)
 
     def set_headers_visible(self, *, visible: bool) -> None:
@@ -685,12 +685,12 @@ class SimpleList(Gtk.Box):
         )
 
     @classmethod
-    def add_column_type(cls: type[SimpleList], **kwargs: dict[str, object]) -> None:
+    def add_column_type(cls: type[ListView], **kwargs: dict[str, object]) -> None:
         """Add a custom column type."""
         column_types.update(kwargs)
 
     @classmethod
-    def get_column_types(cls: type[SimpleList]) -> dict[str, dict[str, object]]:
+    def get_column_types(cls: type[ListView]) -> dict[str, dict[str, object]]:
         """Return the column types."""
         return column_types
 

@@ -11,7 +11,6 @@ from typing import TYPE_CHECKING, cast
 
 import gi
 
-from scantpaper.comboboxtext import ComboBoxText
 from scantpaper.const import (
     _90_DEGREES,
     _100_PERCENT,
@@ -27,6 +26,7 @@ from scantpaper.const import (
 from scantpaper.dialog import Dialog
 from scantpaper.dialog.crop import Crop
 from scantpaper.dialog.save import Save as SaveDialog
+from scantpaper.dropdown import DropDown
 from scantpaper.file_menu_mixins import launch_default_for_file
 from scantpaper.helpers import (
     collate_metadata,
@@ -36,6 +36,7 @@ from scantpaper.helpers import (
 from scantpaper.i18n import _
 from scantpaper.postprocess_controls import OCRControls
 from scantpaper.tesseract import osd_available
+from scantpaper.window_contract import WindowContract
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
@@ -63,7 +64,7 @@ def _translator_sort_key(name: str) -> str:
     return ascii_name.casefold()
 
 
-class ToolsMenuMixins:
+class ToolsMenuMixins(WindowContract):
     """provide methods called from tools menu."""
 
     def rotate_90(self, _action: Gio.SimpleAction, _param: GLib.Variant | None) -> None:
@@ -599,7 +600,7 @@ class ToolsMenuMixins:
                 _("Split the page horizontally into top and bottom pages."),
             ],
         ]
-        combob = ComboBoxText(data=direction)
+        combob = DropDown(data=direction)
         width, height = self._current_page.get_size()
         sb_pos = Gtk.SpinButton.new_with_range(0, width, 1)
 
@@ -670,7 +671,7 @@ class ToolsMenuMixins:
     def _split_apply_callback(
         self,
         windowsp: Dialog,
-        combob: ComboBoxText,
+        combob: DropDown,
         sb_pos: Gtk.SpinButton,
         direction: list[list[str]],
     ) -> None:

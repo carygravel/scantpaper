@@ -36,6 +36,7 @@ from scantpaper.const import (
     POINTS_PER_INCH,
     SELECTOR_TOOL,
     SELECTORDRAGGER_TOOL,
+    VERSION,
 )
 from scantpaper.loop_helpers import safe_mainloop
 from scantpaper.page import Page
@@ -837,6 +838,45 @@ def test_canvas_hocr_empty(mocker: pytest.MockerFixture) -> None:
     assert canvas.hocr() == ""
 
 
+def test_canvas_hocr_header_uses_resolved_version(rose_pnm: str) -> None:
+    """Canvas hOCR export reports the resolved version, not the Perl placeholder."""
+    with tempfile.TemporaryDirectory() as dirname:
+        page = Page(
+            filename=rose_pnm,
+            format="Portable anymap",
+            resolution=POINTS_PER_INCH,
+            dir=dirname,
+        )
+        page.import_hocr(
+            HOCR_HEADER
+            + """ <body>
+  <div class='ocr_page' id='page_1' title='bbox 0 0 204 288'>
+   <div class='ocr_carea' id='block_1_1' title="bbox 1 14 202 59">
+    <span class='ocr_line' id='line_1_1' title="bbox 1 14 202 59">
+     <span class='ocr_word' id='word_1_1' title="bbox 1 14 77 48">
+      <span class='xocr_word' id='xword_1_1' title="x_wconf 3">The</span>
+     </span>
+    </span>
+   </div>
+  </div>
+ </body>
+</html>
+"""
+        )
+        canvas = Canvas()
+        mlp = safe_mainloop(2000)
+        bboxes, indices = get_bboxes_and_indices(cast("str", page.text_layer))
+        canvas.set_text(
+            bboxes=bboxes,
+            sorted_word_indices=indices,
+            finished_callback=mlp.quit,
+        )
+        mlp.run()
+        hocr = canvas.hocr()
+        assert f"<meta name='ocr-system' content='scantpaper {VERSION}' />" in hocr
+        assert "$Gscan2pdf::Canvas::VERSION" not in hocr
+
+
 def test_canvas_set_offset_clamping() -> None:
     """Test set_offset clamping logic."""
     canvas_obj = Canvas()
@@ -1519,7 +1559,7 @@ def test_canvas_get_max_min_color_hsv() -> None:
 
 
 def test_set_text_empty_list() -> None:
-    """Test set_text with an empty list to cover lines 323-326."""
+    """Test set_text with an empty list clears the canvas."""
     canvas = Canvas()
     canvas.clear_text = MagicMock()
     callback = MagicMock()
@@ -1529,7 +1569,7 @@ def test_set_text_empty_list() -> None:
 
 
 def test_set_text_empty_generator() -> None:
-    """Test set_text with an empty generator to cover lines 343-344."""
+    """Test set_text with an empty generator clears the canvas."""
     canvas = Canvas()
 
     def empty_gen() -> Generator[dict[str, object], None, None]:
@@ -1820,7 +1860,7 @@ def test_bbox_stack_index_coverage() -> None:
 
 
 def test_tree_iter_next_word_stop_iteration() -> None:
-    """Test TreeIter.next_word() state restoration on StopIteration (lines 1358-1361)."""
+    """Test TreeIter.next_word() state restoration on StopIteration."""
     canvas_obj = Canvas()
     canvas_obj.confidence_index = ListIter()
     root = canvas_obj.get_root_item()
@@ -1856,7 +1896,7 @@ def test_tree_iter_next_word_stop_iteration() -> None:
 
 
 def test_tree_iter_previous_word_same_node() -> None:
-    """Test TreeIter.previous_word() when previous_bbox returns same node (lines 1399-1401)."""
+    """Test TreeIter.previous_word() when previous_bbox returns the same node."""
     canvas_obj = Canvas()
     canvas_obj.confidence_index = ListIter()
     root = canvas_obj.get_root_item()
@@ -1887,17 +1927,17 @@ def test_tree_iter_previous_word_same_node() -> None:
 def test_list_iter_insert_before_position_warnings(
     mocker: pytest.MockerFixture,
 ) -> None:
-    """Test ListIter.insert_before_position() warnings (lines 1240-1247)."""
+    """Test ListIter.insert_before_position() warnings."""
     li = ListIter()
     mock_logger = mocker.patch("scantpaper.canvas.logger")
 
-    # Line 1240: bbox is None
+    # bbox is None
     li.insert_before_position(None, 0, 100)
     mock_logger.warning.assert_called_with(
         "Attempted to add undefined box to confidence list"
     )
 
-    # Line 1244: i > len(self.list) - 1
+    # position beyond the list length
     bbox = MagicMock()
     li.insert_before_position(bbox, 10, 100)
     mock_logger.warning.assert_called_with(
@@ -1906,7 +1946,7 @@ def test_list_iter_insert_before_position_warnings(
 
 
 def test_bbox_get_position_index_more() -> None:
-    """Test Bbox.get_position_index() coverage (lines 966-978)."""
+    """Test Bbox.get_position_index() coverage."""
     canvas_obj = Canvas()
     canvas_obj.confidence_index = ListIter()
     root = canvas_obj.get_root_item()
@@ -1965,7 +2005,7 @@ def test_bbox_get_position_index_more() -> None:
     with pytest.raises(IndexError):
         w3.get_position_index()
 
-    # Case 4: IndexError (line 978) via mocking
+    # Case 4: IndexError via mocking
     # We mock get_children to return a list NOT containing self
     with (
         patch.object(Bbox, "get_children", return_value=[w1]),
@@ -1975,7 +2015,7 @@ def test_bbox_get_position_index_more() -> None:
 
 
 def test_canvas_color_setters() -> None:
-    """Test max_color and min_color setters update HSV properties (lines 224, 225, 248, 249)."""
+    """Test max_color and min_color setters update HSV properties."""
     canvas = Canvas()
 
     # max_color setter
@@ -1992,15 +2032,15 @@ def test_canvas_color_setters() -> None:
 
 
 def test_color_functions_coverage() -> None:
-    """Test color functions edge cases (lines 90, 119)."""
-    # Line 119: hsv2rgb with h >= 360
+    """Test color functions edge cases."""
+    # hsv2rgb with h >= 360
     c1 = hsv2rgb({"h": 360, "s": 1.0, "v": 1.0})
     c2 = hsv2rgb({"h": 0, "s": 1.0, "v": 1.0})
     assert_rgba_equal(c1, c2)
 
-    # Line 90: rgb2hsv with h < 0.0
+    # rgb2hsv with h < 0.0
     # In Python % operator with positive divisor returns non-negative.
-    # To hit line 90 we'd need hsv["h"] to be negative after * 60.
+    # We would need hsv["h"] to be negative after * 60.
     # Since we can't easily trigger this with normal RGBA, we can check a value
     # that would be negative if not for % 6.
     # Actually, let's just test a color that uses the red case with green < blue.
@@ -2010,14 +2050,14 @@ def test_color_functions_coverage() -> None:
 
 
 def test_canvas_index_none() -> None:
-    """Test set_index_by_bbox and set_other_index with None bbox (lines 416, 425)."""
+    """Test set_index_by_bbox and set_other_index with a None bbox."""
     canvas = Canvas()
 
-    # Line 416: set_index_by_bbox raises IndexError if bbox is None
+    # set_index_by_bbox raises IndexError if bbox is None
     with pytest.raises(IndexError):
         canvas.set_index_by_bbox(cast("Bbox", cast("object", None)))
 
-    # Line 425: set_other_index returns early if bbox is None
+    # set_other_index returns early if bbox is None
     # We can check that it doesn't try to access self._current_index or similar
     # by verifying no error is raised and state doesn't change
     canvas._current_index = "position"
@@ -2026,7 +2066,7 @@ def test_canvas_index_none() -> None:
 
 
 def test_canvas_add_box_with_transformation() -> None:
-    """Test add_box with explicit transformation (line 495)."""
+    """Test add_box with explicit transformation."""
     canvas = Canvas()
     canvas.confidence_index = ListIter()
     root = canvas.get_root_item()
@@ -2052,7 +2092,7 @@ def test_canvas_add_box_with_transformation() -> None:
 
 
 def test_bbox_get_child_ordinal_not_found() -> None:
-    """Test Bbox.get_child_ordinal() returns NOT_FOUND (line 974)."""
+    """Test Bbox.get_child_ordinal() returns NOT_FOUND."""
     canvas = Canvas()
     canvas.confidence_index = ListIter()
     root = canvas.get_root_item()
@@ -2081,7 +2121,7 @@ def test_bbox_get_child_ordinal_not_found() -> None:
 
 
 def test_list_iter_set_index_by_bbox_not_found() -> None:
-    """Test ListIter.set_index_by_bbox() when bbox is not found (lines 1183, 1184)."""
+    """Test ListIter.set_index_by_bbox() when the bbox is not found."""
     li = ListIter()
     bbox1 = MagicMock()
     bbox2 = MagicMock()
@@ -2096,7 +2136,7 @@ def test_list_iter_set_index_by_bbox_not_found() -> None:
 
 
 def test_tree_iter_first_last_word() -> None:
-    """Test TreeIter.first_word() and last_word() branches (lines 1296, 1401)."""
+    """Test TreeIter.first_word() and last_word() branches."""
     canvas = Canvas()
     canvas.confidence_index = ListIter()
     root = canvas.get_root_item()
@@ -2244,7 +2284,7 @@ def test_canvas_motion_no_dragging() -> None:
 
 
 def test_bbox_connect_new_signal(mocker: pytest.MockerFixture) -> None:
-    """Test Bbox.connect with a new signal name (line 233)."""
+    """Test Bbox.connect with a new signal name."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
     canvas = Canvas()
     canvas.confidence_index = ListIter()
@@ -2260,7 +2300,7 @@ def test_bbox_connect_new_signal(mocker: pytest.MockerFixture) -> None:
 
 
 def test_bbox_emit_callback(mocker: pytest.MockerFixture) -> None:
-    """Test Bbox.emit invokes callback (line 239)."""
+    """Test Bbox.emit invokes callback."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
     canvas = Canvas()
     canvas.confidence_index = ListIter()
@@ -2278,7 +2318,7 @@ def test_bbox_emit_callback(mocker: pytest.MockerFixture) -> None:
 
 
 def test_delete_box_both_position_index_stop(mocker: pytest.MockerFixture) -> None:
-    """Test delete_box when position_index raises StopIteration on both next/previous (line 350)."""
+    """Test delete_box when position_index raises StopIteration on both next/previous."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
     canvas = Canvas()
     canvas.confidence_index = ListIter()
@@ -2302,7 +2342,7 @@ def test_delete_box_both_position_index_stop(mocker: pytest.MockerFixture) -> No
 
 
 def test_draw_scene_pixbuf_none(mocker: pytest.MockerFixture) -> None:
-    """Test _draw_scene returns early when pixbuf_size is None (lines 741-742)."""
+    """Test _draw_scene returns early when pixbuf_size is None."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
     canvas = Canvas()
     canvas._pixbuf_size = None
@@ -2312,7 +2352,7 @@ def test_draw_scene_pixbuf_none(mocker: pytest.MockerFixture) -> None:
 
 
 def test_draw_bbox_full(mocker: pytest.MockerFixture) -> None:
-    """Test _draw_bbox and _draw_tree covering multiple branches (lines 744-827)."""
+    """Test _draw_bbox and _draw_tree covering multiple branches."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
     canvas = Canvas()
     canvas._pixbuf_size = {"width": 100, "height": 100}
@@ -2384,7 +2424,7 @@ def test_draw_bbox_full(mocker: pytest.MockerFixture) -> None:
 
 
 def test_hit_test_reference_error(mocker: pytest.MockerFixture) -> None:
-    """Test _hit_test raises ReferenceError when pixbuf or root is None (lines 940-941)."""
+    """Test _hit_test raises ReferenceError when pixbuf or root is None."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
     canvas = Canvas()
     with pytest.raises(ReferenceError):
@@ -2396,7 +2436,7 @@ def test_hit_test_reference_error(mocker: pytest.MockerFixture) -> None:
 
 
 def test_set_zoom_with_center_clamp(mocker: pytest.MockerFixture) -> None:
-    """Test _set_zoom_with_center clamps to MAX_ZOOM (line 1097)."""
+    """Test _set_zoom_with_center clamps to MAX_ZOOM."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
     canvas = Canvas()
     rect = Gdk.Rectangle()
@@ -2440,7 +2480,7 @@ def test_draw_bbox_none_confidence(mocker: pytest.MockerFixture) -> None:
 
 
 def test_hit_test_with_valid_state(mocker: pytest.MockerFixture) -> None:
-    """Test _hit_test with valid pixbuf_size and root_item (line 945)."""
+    """Test _hit_test with valid pixbuf_size and root_item."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
     canvas = Canvas()
     canvas._pixbuf_size = {"width": 100, "height": 100}

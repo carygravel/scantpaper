@@ -1,17 +1,17 @@
-"""test ComboBoxText widget."""
+"""test DropDown widget."""
 
 from __future__ import annotations
 
-from scantpaper.comboboxtext import ComboBoxText
+from scantpaper.dropdown import DropDown
 
 
-def test_1() -> None:
-    """Test ComboBoxText widget."""
-    cbt = ComboBoxText()
-    assert isinstance(cbt, ComboBoxText), "Created ComboBoxText widget"
+def test_dropdown_rows_and_selection() -> None:
+    """Test DropDown widget."""
+    cbt = DropDown()
+    assert isinstance(cbt, DropDown), "Created DropDown widget"
 
     data = [[1, "text 1"], [2, "text 2"]]
-    cbt = ComboBoxText(data=data)
+    cbt = DropDown(data=data)
     assert cbt.get_num_rows() == 2, "get_num_rows"
 
     cbt.set_active_index(2)
@@ -47,7 +47,7 @@ def test_1() -> None:
 
 def test_direct_selection_updates_the_active_item() -> None:
     """A selection made through the widget behaves like set_active."""
-    cbt = ComboBoxText(data=[[1, "one"], [2, "two"]])
+    cbt = DropDown(data=[[1, "one"], [2, "two"]])
     changes = []
     cbt.connect("changed", lambda _widget: changes.append(True))
 
@@ -60,7 +60,7 @@ def test_direct_selection_updates_the_active_item() -> None:
 
 def test_get_active_returns_minus_one_for_a_stale_index() -> None:
     """A stale index is reported as no active item."""
-    cbt = ComboBoxText(data=[[1, "one"]])
+    cbt = DropDown(data=[[1, "one"]])
     cbt._active = 5
 
     assert cbt.get_active() == -1
@@ -68,7 +68,7 @@ def test_get_active_returns_minus_one_for_a_stale_index() -> None:
 
 def test_placeholder_is_the_first_row_and_stays_first() -> None:
     """A placeholder stays at row 0 when items are added around it."""
-    cbt = ComboBoxText(placeholder="No profile")
+    cbt = DropDown(placeholder="No profile")
 
     assert cbt.get_num_rows() == 1, "placeholder only"
     assert cbt.get_active() == -1, "placeholder is no selection"
@@ -85,7 +85,7 @@ def test_placeholder_is_the_first_row_and_stays_first() -> None:
 
 def test_placeholder_represents_no_selection() -> None:
     """Clearing selects the placeholder and reports no active item."""
-    cbt = ComboBoxText(placeholder="No profile")
+    cbt = DropDown(placeholder="No profile")
     cbt.append_text("one")
     cbt.append_text("two")
     changes: list[str | None] = []
@@ -107,7 +107,7 @@ def test_placeholder_represents_no_selection() -> None:
 
 def test_selecting_the_placeholder_directly_reports_no_selection() -> None:
     """A direct placeholder selection is treated as no active item."""
-    cbt = ComboBoxText(placeholder="No profile")
+    cbt = DropDown(placeholder="No profile")
     cbt.append_text("one")
     cbt.set_active_by_text("one")
 
@@ -119,7 +119,7 @@ def test_selecting_the_placeholder_directly_reports_no_selection() -> None:
 
 def test_placeholder_with_data_keeps_the_index_mapping() -> None:
     """Data indices account for the placeholder row."""
-    cbt = ComboBoxText(data=[[1, "one"], [2, "two"]], placeholder="No profile")
+    cbt = DropDown(data=[[1, "one"], [2, "two"]], placeholder="No profile")
 
     cbt.set_active_index(2)
 
@@ -130,7 +130,7 @@ def test_placeholder_with_data_keeps_the_index_mapping() -> None:
 
 def test_removing_the_placeholder_falls_back_to_the_remaining_rows() -> None:
     """Removing the placeholder drops the no-selection row."""
-    cbt = ComboBoxText(placeholder="No profile")
+    cbt = DropDown(placeholder="No profile")
     cbt.append_text("one")
 
     cbt.remove(0)
@@ -141,7 +141,7 @@ def test_removing_the_placeholder_falls_back_to_the_remaining_rows() -> None:
 
 def test_set_active_placeholder_index_means_no_selection() -> None:
     """Selecting the placeholder by index reports no active item."""
-    cbt = ComboBoxText(placeholder="No profile")
+    cbt = DropDown(placeholder="No profile")
     cbt.append_text("one")
     cbt.set_active_by_text("one")
 
@@ -153,7 +153,7 @@ def test_set_active_placeholder_index_means_no_selection() -> None:
 
 def test_get_active_index_returns_none_without_a_data_row() -> None:
     """An appended row beyond the data has no index value."""
-    cbt = ComboBoxText(data=[[1, "one"]], placeholder="No profile")
+    cbt = DropDown(data=[[1, "one"]], placeholder="No profile")
     cbt.append_text("extra")
 
     cbt.set_active_by_text("extra")

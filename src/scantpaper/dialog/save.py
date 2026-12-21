@@ -8,10 +8,10 @@ from typing import cast
 
 import gi
 
-from scantpaper.comboboxtext import ComboBoxText
 from scantpaper.const import _LOCAL_TZ, DIALOG_ROW_SPACING, MAX_DPI
 from scantpaper.dependencies import jbig2_available
 from scantpaper.dialog import Dialog
+from scantpaper.dropdown import DropDown
 from scantpaper.entry_completion import EntryCompletion
 from scantpaper.gobject import property_
 from scantpaper.helpers import icon_button, pack_box
@@ -752,7 +752,7 @@ class Save(Dialog):
         vbox.append(hboxi)
         label = Gtk.Label(label=_("Document type"))
         hboxi.append(label)
-        combobi = ComboBoxText(data=filter_table(IMAGE_TYPES, self.image_types))
+        combobi = DropDown(data=filter_table(IMAGE_TYPES, self.image_types))
         hboxi.append(combobi)
 
         # Postscript backend
@@ -761,9 +761,9 @@ class Save(Dialog):
         hboxps.set_vexpand(True)
         label = Gtk.Label(label=_("Postscript backend"))
         hboxps.append(label)
-        combops = ComboBoxText(data=filter_table(PS_BACKENDS, self.ps_backends))
+        combops = DropDown(data=filter_table(PS_BACKENDS, self.ps_backends))
 
-        def ps_backend_changed_callback(_widget: ComboBoxText) -> None:
+        def ps_backend_changed_callback(_widget: DropDown) -> None:
             self.ps_backend = combops.get_active_index()
 
         combops.connect("changed", ps_backend_changed_callback)
@@ -784,9 +784,9 @@ class Save(Dialog):
         hboxtq, _spinbuttontq = self.add_quality_spinbutton(vbox)
 
         # Fill compression ComboBox
-        combobtc = ComboBoxText(data=TIFF_COMPRESSION_ALGS)
+        combobtc = DropDown(data=TIFF_COMPRESSION_ALGS)
 
-        def tiff_compression_changed_callback(_widget: ComboBoxText) -> None:
+        def tiff_compression_changed_callback(_widget: DropDown) -> None:
             self.tiff_compression = combobtc.get_active_index()
             if self.tiff_compression == "jpeg":
                 hboxtq.set_visible(True)
@@ -817,7 +817,7 @@ class Save(Dialog):
         combobi.set_active_index(self.image_type)
 
     def _image_type_changed_callback(
-        self, widget: ComboBoxText, data: list[Gtk.Widget]
+        self, widget: DropDown, data: list[Gtk.Widget]
     ) -> None:
         (
             vboxp,
@@ -922,7 +922,7 @@ class Save(Dialog):
 
         # Set up quality spinbutton here so that it can be shown or hidden by callback
         hboxq, spinbuttonq = self.add_quality_spinbutton(vboxp)
-        combob = ComboBoxText(data=pdf_compression_algs())
+        combob = DropDown(data=pdf_compression_algs())
         combob.connect("changed", self._pdf_compression_changed_callback, hboxq)
 
         def jpg_quality_changed_callback(_widget: Gtk.SpinButton) -> None:
@@ -971,7 +971,7 @@ class Save(Dialog):
         button.set_active(self.downsample)
 
     def _pdf_compression_changed_callback(
-        self, widget: ComboBoxText, hboxq: Gtk.Box
+        self, widget: DropDown, hboxq: Gtk.Box
     ) -> None:
         self.pdf_compression = widget.get_active_index()
         if self.pdf_compression in ("jpg", "jp2"):

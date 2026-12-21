@@ -8,13 +8,13 @@ from typing import cast
 import gi
 
 from scantpaper.i18n import _
-from scantpaper.simplelist import SimpleList, _Row
+from scantpaper.listview import ListView, _Row
 
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk  # noqa: E402
 
 
-class PaperList(SimpleList):
+class PaperList(ListView):
     """A list of paper sizes."""
 
     def __init__(self, formats: dict[str, dict[str, float]]) -> None:

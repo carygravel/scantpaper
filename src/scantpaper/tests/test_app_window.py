@@ -889,7 +889,7 @@ def test_update_uimanager(app_window: ApplicationWindow) -> None:
     """Test _update_uimanager."""
     # Simulate no selection
     app_window.slist.get_selected_indices.return_value = []
-    cast("Any", app_window.slist).data = []
+    app_window.slist.data = []
 
     app_window._update_uimanager()
 
@@ -901,7 +901,7 @@ def test_update_uimanager(app_window: ApplicationWindow) -> None:
 
     # Simulate selection and data
     app_window.slist.get_selected_indices.return_value = [0]
-    cast("Any", app_window.slist).data = [MagicMock()]
+    app_window.slist.data = [MagicMock()]
 
     app_window._update_uimanager()
 
@@ -917,7 +917,7 @@ def test_scoped_actions_remain_available_with_text_focus(
 ) -> None:
     """The page and view actions stay enabled regardless of text focus."""
     app_window.slist.get_selected_indices.return_value = [0]
-    cast("Any", app_window.slist).data = [MagicMock()]
+    app_window.slist.data = [MagicMock()]
     app_window.slist.thread.can_undo.return_value = True
     app_window.slist.thread.can_redo.return_value = True
     app_window.clipboard.data = [MagicMock()]
@@ -1056,7 +1056,7 @@ def test_update_uimanager_auto_rotate_missing_osd(
     """Auto-rotate is ghosted when the OSD language data is unavailable."""
     app_window._dependencies["osd"] = False
     app_window.slist.get_selected_indices.return_value = [0]
-    cast("Any", app_window.slist).data = [MagicMock()]
+    app_window.slist.data = [MagicMock()]
 
     app_window._update_uimanager()
 
@@ -1067,7 +1067,7 @@ def test_update_uimanager_no_pages_hide_email_dialog(
     app_window: ApplicationWindow,
 ) -> None:
     """Test _update_uimanager hides email dialog if no pages."""
-    cast("Any", app_window.slist).data = []
+    app_window.slist.data = []
     app_window._dependencies["xdg"] = True
     app_window._windowe = MagicMock()
 
@@ -1083,12 +1083,12 @@ def test_update_uimanager_xdg_missing(app_window: ApplicationWindow) -> None:
     app_window._dependencies["xdg"] = False
 
     # case with pages
-    cast("Any", app_window.slist).data = [MagicMock()]
+    app_window.slist.data = [MagicMock()]
     app_window._update_uimanager()
     assert not app_window._actions["email"].get_enabled()
 
     # case without pages
-    cast("Any", app_window.slist).data = []
+    app_window.slist.data = []
     app_window._update_uimanager()
     assert not app_window._actions["email"].get_enabled()
 
@@ -1097,7 +1097,7 @@ def test_update_uimanager_no_pages_no_email_dialog(
     app_window: ApplicationWindow,
 ) -> None:
     """Test _update_uimanager does not hide email dialog if it is None."""
-    cast("Any", app_window.slist).data = []
+    app_window.slist.data = []
     app_window._dependencies["xdg"] = True
     app_window._windowe = None
     app_window._update_uimanager()
@@ -1117,7 +1117,7 @@ def test_update_uimanager_ghost_ocr_and_hide_email(
     """Test ghosting ocr and hiding email dialog in one go (covers 756 & 769)."""
     app_window._dependencies["ocr"] = False
     app_window._dependencies["xdg"] = True
-    cast("Any", app_window.slist).data = []
+    app_window.slist.data = []
     app_window._windowe = MagicMock()
 
     app_window._update_uimanager()
@@ -1795,9 +1795,9 @@ def test_page_selection_changed_callback(app_window: ApplicationWindow) -> None:
 
     # With selection
     app_window.slist.get_selected_indices.return_value = [0]
-    cast("Any", app_window.slist).data = [[1, None, "page_id"]]
+    app_window.slist.data = [[1, None, "page_id"]]
     app_window.slist.get_column.return_value = MagicMock()
-    cast("Any", app_window.view).get_selection.return_value = None
+    app_window.view.get_selection.return_value = None
 
     app_window._page_selection_changed_callback(None)
     app_window._display_image.assert_called_with("page_id")
@@ -1810,9 +1810,9 @@ def test_page_selection_changed_with_value_error(
 ) -> None:
     """Test _page_selection_changed_callback handles ValueError (covers 690-691)."""
     app_window.slist.get_selected_indices.return_value = [0]
-    cast("Any", app_window.slist).data = [[1, None, "page_id"]]
+    app_window.slist.data = [[1, None, "page_id"]]
     app_window._display_image = mocker.Mock(side_effect=ValueError)
-    cast("Any", app_window.view).get_selection = mocker.Mock(return_value=None)
+    app_window.view.get_selection = mocker.Mock(return_value=None)
 
     # Should not raise ValueError
     app_window._page_selection_changed_callback(None)
@@ -1828,13 +1828,11 @@ def test_page_selection_changed_does_not_reapply_selection(
     is not corrupted) during the page change.
     """
     app_window.slist.get_selected_indices.return_value = [0]
-    cast("Any", app_window.slist).data = [[1, None, "page_id"]]
+    app_window.slist.data = [[1, None, "page_id"]]
     app_window._display_image = mocker.Mock()
     mock_selection = MagicMock()
-    cast("Any", app_window.view).get_selection = mocker.Mock(
-        return_value=mock_selection
-    )
-    cast("Any", app_window.view).set_selection = mocker.Mock()
+    app_window.view.get_selection = mocker.Mock(return_value=mock_selection)
+    app_window.view.set_selection = mocker.Mock()
 
     app_window._page_selection_changed_callback(None)
 
@@ -2372,7 +2370,7 @@ def test_can_quit_reads_real_window_state(
     app_window._pages_saved = MagicMock(return_value=True)
     app_window._chdir_cwd = MagicMock()
     app_window._windows = None
-    cast("Any", app_window.session).name = str(tmp_path)
+    app_window.session.name = str(tmp_path)
     app_window.settings["viewer_tools"] = "tabbed"
     mocker.patch("scantpaper.file_menu_mixins.config.write_config")
     mocker.patch("scantpaper.file_menu_mixins.fcntl")

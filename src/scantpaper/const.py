@@ -18,7 +18,6 @@ PROG_NAME = "scantpaper"
 AUTHOR = "Jeffrey Ratcliffe"
 AUTHOR_EMAIL = "jffry@posteo.net"
 URL = "https://github.com/carygravel/scantpaper"
-BUG_URL = URL + "/issues"
 LOCAL_DOCS_URI = f"/usr/share/doc/C/{PROG_NAME}/documentation.html"
 UNKNOWN_VERSION = "unknown"
 
@@ -53,7 +52,6 @@ def get_version() -> str:
 VERSION = get_version()
 
 ASTERISK = "*"
-DOT = "."
 EMPTY = ""
 EMPTY_LIST = -1
 NOT_FOUND = -1
@@ -80,7 +78,6 @@ ANNOTATION_COLOR = "cccf00"
 STYLE_CLASS_BACKGROUND = "background"
 STYLE_CLASS_RUBBERBAND = "rubberband"
 
-BITS_PER_BYTE = 8
 CM_PER_INCH = 2.54
 MM_PER_CM = 10
 MM_PER_INCH = CM_PER_INCH * MM_PER_CM
@@ -160,10 +157,6 @@ _270_DEGREES = 270
 _100_PERCENT = 100
 
 _LOCAL_TZ = dt.datetime.now().astimezone().tzinfo
-
-HELP_WINDOW_WIDTH = 800
-HELP_WINDOW_HEIGHT = 600
-HELP_WINDOW_DIVIDER_POS = 200
 
 THUMBNAIL = 100  # pixels
 VIEWER_MIN_SIZE = 100  # minimum on-screen size of the image view and canvases

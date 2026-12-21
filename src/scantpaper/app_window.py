@@ -16,6 +16,7 @@ from typing import Any, cast
 import gi
 import ocrmypdf
 import sane  # To get SANE_* enums
+from typing_extensions import override
 
 from scantpaper import config
 from scantpaper.clipboard import Clipboard
@@ -324,30 +325,8 @@ class ApplicationWindow(
 ):
     """ApplicationWindow class."""
 
-    settings: dict[str, Any]
-    _configfile = None
-    _current_page = None
-    _rotate_controls = None
-    session = None  # session dir
-    _args = None
-    view = None
-    _text_editor = None  # LayerEditor for the text layer
-    _ann_editor = None  # LayerEditor for the annotation layer
-    t_canvas = None  # Canvas for text layer (alias of _text_editor.canvas)
-    a_canvas = None  # Canvas for annotation layer (alias of _ann_editor.canvas)
     _active_layer: str | None = None  # "text" | "annotation" | None (image tab)
     _in_edit_mode_change = False  # guards tab/action feedback loops
-    _lockfd = None
-    _pref_udt_cmbx = None
-    _scan_udt_cmbx = None
-    _scan_udt_hbox = None
-    _scan_udt_button = None
-    slist = None
-
-    # Temp::File object for PDF to be emailed
-    # Define here to make sure that it doesn't get deleted until the next email
-    # is created or we quit
-    _pdf_email = None
 
     def __init__(self, *args: object, **kwargs: object) -> None:
         """Initialise ."""
@@ -577,7 +556,7 @@ class ApplicationWindow(
         self._parent_context_popovers()
         self._create_temp_directory()
 
-        # Set up an SimpleList for the thumbnail view
+        # Set up a ListView for the thumbnail view
         self.slist = Document(dir=self.session.name, db=self.session.name + ".sdb")
 
         _attach_thumbnail_css()
@@ -830,6 +809,7 @@ class ApplicationWindow(
                 self._view_box.remove(existing)
         self._view_box.prepend(container)
 
+    @override
     def _pack_viewer_tools(self) -> None:
         if self.settings["viewer_tools"] == "tabbed":
             # Returning to the notebook: release the split panes first so the
@@ -895,7 +875,7 @@ class ApplicationWindow(
         widget = gesture.get_widget()
         if isinstance(widget, ImageView):  # main image
             popup = self.detail_popup
-        else:  # Thumbnail SimpleList
+        else:  # Thumbnail ListView
             self.settings["Page range"] = "selected"
             popup = self._thumb_popup
 
@@ -1087,6 +1067,7 @@ class ApplicationWindow(
         self._sync_editmode_action(mode)
         self._update_layer_visibility(page_num)
 
+    @override
     def _set_active_layer(self, mode: str) -> None:
         """Make mode the active layer and show its editor everywhere.
 
@@ -1176,6 +1157,7 @@ class ApplicationWindow(
         if "paste" in self._actions:
             self._actions["paste"].set_enabled(self.clipboard.has_data)
 
+    @override
     def _update_uimanager(self) -> None:
         action_names = [
             "cut",
@@ -1296,6 +1278,7 @@ class ApplicationWindow(
             text="\n".join(self._config_load_warnings),
         )
 
+    @override
     def _show_message_dialog(self, **kwargs: object) -> None:
         """Display a message dialog with the given options."""
         if self._message_dialog is None:
@@ -1323,6 +1306,7 @@ class ApplicationWindow(
         self._message_dialog.destroy()
         self._message_dialog = None
 
+    @override
     def _process_error_callback(
         self, widget: Gtk.Widget, process: str, msg: str, signal: int | None
     ) -> None:

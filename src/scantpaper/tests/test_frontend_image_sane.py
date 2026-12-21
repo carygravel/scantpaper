@@ -149,7 +149,7 @@ def test_error_handling() -> None:
     assert asserts == 1, "checked all expected responses #1"
 
 
-def test_2() -> None:
+def test_get_devices() -> None:
     """Test frontend/image_sane.py #2."""
     thread = SaneThread()
     thread.start()
@@ -178,7 +178,7 @@ def _check_scan_response(response: Response, *labels: str) -> None:
     assert response.info.size[1] > 0, labels[2]
 
 
-def test_3() -> None:
+def test_open_and_scan_pages() -> None:
     """Test frontend/image_sane.py #3."""
     thread = SaneThread()
     thread.start()
@@ -255,7 +255,7 @@ def test_3() -> None:
     assert asserts == 6, "checked all expected responses #6"
 
 
-def test_4() -> None:
+def test_get_and_set_options() -> None:
     """Test frontend/image_sane.py #4."""
     thread = SaneThread()
     thread.start()
@@ -324,7 +324,7 @@ def test_4() -> None:
     assert asserts == 4, "checked all expected responses #10"
 
 
-def test_5_edge_cases_part_1() -> None:
+def test_set_option_readonly_and_inactive() -> None:
     """Test frontend/image_sane.py edge cases part 1."""
     thread = SaneThread()
     thread.start()
@@ -369,7 +369,7 @@ def test_5_edge_cases_part_1() -> None:
     mlp.run()
 
 
-def test_5_edge_cases_part_2() -> None:
+def test_set_option_nonexistent_fixed_and_enable() -> None:
     """Test frontend/image_sane.py edge cases part 2."""
     thread = SaneThread()
     thread.start()
@@ -429,7 +429,7 @@ def test_5_edge_cases_part_2() -> None:
 
 
 def _make_test_options() -> dict[str, SimpleNamespace]:
-    """Return a dict of mock SANE options for test_6."""
+    """Return a dict of mock SANE options for the mock-device option reload tests."""
     opt_group = SimpleNamespace(
         name="group-option",
         type=enums.TYPE_GROUP,
@@ -461,7 +461,7 @@ def _set_option_side_effect(index: int, _value: object) -> int:
     return cast("int", (enums.INFO_RELOAD_OPTIONS))
 
 
-def test_6_mock_device() -> None:
+def test_mock_device_option_reloads() -> None:
     """Test with mocked device for specific edge cases."""
     with patch("sane.open") as mock_open:
         mock_dev_instance = MockDevice()
@@ -486,7 +486,7 @@ def test_6_mock_device() -> None:
         thread.open_device("mock_device", finished_callback=open_cb)
         mlp.run()
 
-        # 1. Test Group Option (Line 103)
+        # 1. Test Group Option
         def error_cb_group(response: Response) -> None:
             nonlocal asserts
             assert "Groups don't have values: group_option" in cast(
@@ -498,7 +498,7 @@ def test_6_mock_device() -> None:
         thread.set_option("group-option", "val", error_callback=error_cb_group)
         mlp.run()
 
-        # 2. Test Unsettable Option (Line 107)
+        # 2. Test Unsettable Option
         def error_cb_unsettable(response: Response) -> None:
             nonlocal asserts
             assert "Option can't be set by software: unsettable_option" in cast(
@@ -512,7 +512,7 @@ def test_6_mock_device() -> None:
         )
         mlp.run()
 
-        # 3. Test Reload Option with __load_option_dict (Line 116)
+        # 3. Test Reload Option with __load_option_dict
         def finished_cb_reload(_response: Response) -> None:
             nonlocal asserts
             asserts += 1
@@ -529,7 +529,7 @@ def test_6_mock_device() -> None:
         mock_dev_instance.dev.set_option.reset_mock()
         mock_dev_instance.dev.set_option.side_effect = _set_option_side_effect
 
-        # 4. Test Reload Option with _SaneDev__load_option_dict (Line 117-118)
+        # 4. Test Reload Option with _SaneDev__load_option_dict
         # Remove __load_option_dict and aliases
         del mock_dev_instance.__dict__["__load_option_dict"]
         del mock_dev_instance.__dict__["_SaneThread__load_option_dict"]
@@ -549,8 +549,8 @@ def test_6_mock_device() -> None:
         mlp.run()
 
 
-def test_7_close_device_not_open() -> None:
-    """Test do_close_device when device is not open (line 145)."""
+def test_close_device_not_open() -> None:
+    """Test do_close_device when device is not open."""
     thread = SaneThread()
     thread.start()
 
@@ -578,8 +578,8 @@ def test_7_close_device_not_open() -> None:
     mlp.run()
 
 
-def test_8_cancel_empties_queue() -> None:
-    """Test cancel() empties the requests queue (line 240)."""
+def test_cancel_empties_queue() -> None:
+    """Test cancel() empties the requests queue."""
     thread = SaneThread()
     # Don't start the thread yet, so requests stay in the queue
 
@@ -626,8 +626,8 @@ def test_queued_job_reports_cancelled(mocker: pytest.MockerFixture) -> None:
     mlp.run()
 
 
-def test_9_quit_handles_sane_exit_exception() -> None:
-    """Test do_quit handles exception from sane.exit() (lines 78-79)."""
+def test_quit_handles_sane_exit_exception() -> None:
+    """Test do_quit handles exception from sane.exit()."""
     with patch("sane.exit") as mock_exit:
         # Make sane.exit() raise an exception
         mock_exit.side_effect = RuntimeError("sane.exit() failed")

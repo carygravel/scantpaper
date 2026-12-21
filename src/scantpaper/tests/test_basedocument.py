@@ -2113,6 +2113,6 @@ def test_open_session_error_callback() -> None:
 
 
 def test_typeahead_search_disabled() -> None:
-    """The document list inherits the typeahead-search disable from SimpleList."""
+    """The document list inherits the typeahead-search disable from ListView."""
     slist = Document()
     assert slist.get_enable_search() is False, "document list disables typeahead search"

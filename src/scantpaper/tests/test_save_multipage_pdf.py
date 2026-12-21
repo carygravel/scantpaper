@@ -132,7 +132,7 @@ def test_save_multipage_pdf_as_ps(
         slist.save_pdf(
             path=temp_pdf.name,
             list_of_pages=[1, 2],
-            # metadata and timestamp should be ignored: debian #962151
+            # metadata and timestamp should be ignored for Postscript output
             metadata={},
             options={
                 "ps": temp_ps.name,
@@ -169,7 +169,7 @@ def test_save_multipage_pdf_as_ps2(
         slist.save_pdf(
             path=temp_pdf.name,
             list_of_pages=[1, 2],
-            # metadata and timestamp should be ignored: debian #962151
+            # metadata and timestamp should be ignored for Postscript output
             metadata={},
             options={
                 "ps": temp_ps.name,

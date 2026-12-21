@@ -82,3 +82,11 @@ those surfaces SHALL present it without raising.
 
 - **WHEN** the application starts while the unknown-version string is resolved
 - **THEN** the main window opens
+
+#### Scenario: Canvas hOCR export reports the resolved version
+
+- **WHEN** a page's text layer is exported as hOCR and the resolved version is
+  `4.0.4`
+- **THEN** the hOCR header's `ocr-system` metadata names `scantpaper 4.0.4`
+- **AND** the header does not contain the literal placeholder
+  `$Gscan2pdf::Canvas::VERSION`

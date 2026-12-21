@@ -5,23 +5,21 @@ from __future__ import annotations
 import os
 import re
 from types import SimpleNamespace
-from typing import TYPE_CHECKING
 from unittest.mock import MagicMock
 
 import gi
 import pytest
+from typing_extensions import override
 
 from scantpaper import scan_menu_item_mixins
 from scantpaper.scan_menu_item_mixins import (
     ScanMenuItemMixins,
     _filter_blacklisted_devices,
 )
+from scantpaper.window_contract import WindowContract
 
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk  # noqa: E402
-
-if TYPE_CHECKING:
-    from typing import ClassVar
 
 
 @pytest.fixture
@@ -35,28 +33,15 @@ def mock_scan_window(mocker: pytest.MockerFixture) -> object:
     mocker.patch("scantpaper.scan_menu_item_mixins.Gtk")
     mocker.patch("scantpaper.scan_menu_item_mixins._", side_effect=lambda x: x)
 
-    class MockWindow(ScanMenuItemMixins):
+    class MockWindow(ScanMenuItemMixins, WindowContract):
         """Test class to hold mixin."""
-
-        slist = None
-        post_process_progress = None
-        settings: dict[str, object]
-        _windows = None
-        _scan_progress = None
-        _rotate_controls = None
-        _scan_udt_cmbx = None
-        _scan_udt_hbox = None
-        _scan_udt_button = None
-        _unpaper = None
-        _dependencies: dict[str, object]
-        session = None
-        _ocr_engine: ClassVar[list[list[str]]] = [["tesseract", "Tesseract"]]
 
         # Callbacks
         _error_callback = mocker.Mock()
         _finished_process_callback = mocker.Mock()
         _process_error_callback = mocker.Mock()
 
+        @override
         def get_application(self, *args: object, **kwargs: object) -> object:
             """Mock."""
             del args, kwargs
@@ -64,6 +49,7 @@ def mock_scan_window(mocker: pytest.MockerFixture) -> object:
 
     # Instantiate
     window = MockWindow()
+    window._ocr_engine = [["tesseract", "Tesseract"]]
 
     # Common mocks
     mocker.patch(
@@ -459,7 +445,7 @@ def test_add_postprocessing_options_clicked_cb(
     # Setup settings
     mock_scan_window.settings["user_defined_tools"] = ["my_tool"]
 
-    mock_combo_cls = mocker.patch("scantpaper.scan_menu_item_mixins.ComboBoxText")
+    mock_combo_cls = mocker.patch("scantpaper.scan_menu_item_mixins.DropDown")
     mock_combo = mock_combo_cls.return_value
     mock_combo.get_active_text.return_value = "my_tool"
 

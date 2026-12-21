@@ -114,7 +114,7 @@ EXPECTED = [
 ]
 
 
-def test_1() -> None:
+def test_basethread_callbacks() -> None:
     """Test baseprocess class."""
     n_callbacks = 0
 

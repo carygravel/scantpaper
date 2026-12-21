@@ -10,14 +10,16 @@ from typing import TYPE_CHECKING
 
 import gi
 import pytest
+from typing_extensions import override
 
-from scantpaper.comboboxtext import ComboBoxText
+from scantpaper.dropdown import DropDown
 from scantpaper.file_menu_mixins import (
     FileMenuMixins,
     add_filter,
     file_exists,
     launch_default_for_file,
 )
+from scantpaper.window_contract import WindowContract
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -120,7 +122,7 @@ class MockWindows:
         return unittest.mock.Mock()
 
 
-class MockApp(unittest.mock.Mock, FileMenuMixins):
+class MockApp(unittest.mock.Mock, FileMenuMixins, WindowContract):
     """A mock application class."""
 
     def __init__(self, **kwargs: object) -> None:
@@ -151,14 +153,17 @@ class MockApp(unittest.mock.Mock, FileMenuMixins):
         self._windowi = None
         self._windowe = None
 
+    @override
     def get_width(self) -> int:
         """Mock get_width."""
         return 800
 
+    @override
     def get_height(self) -> int:
         """Mock get_height."""
         return 600
 
+    @override
     def _show_message_dialog(self, **kwargs: object) -> None:
         """Mock _show_message_dialog."""
 
@@ -886,9 +891,9 @@ class TestFileMenuMixins:
         """Test save_dialog creates and shows SaveDialog."""
         app._windowi = None
         mock_dialog = unittest.mock.Mock()
-        # Provide a real ComboBoxText for the dialog so packing into a
+        # Provide a real DropDown for the dialog so packing into a
         # ScrolledWindow (in the production code) works during tests.
-        mock_dialog.comboboxpsh = ComboBoxText()
+        mock_dialog.comboboxpsh = DropDown()
         mock_save_dialog.return_value = mock_dialog
         mock_datetime.datetime.now.return_value = dt.datetime(
             2025, 1, 1, tzinfo=_LOCAL_TZ
@@ -1428,7 +1433,7 @@ class TestFileMenuMixins:
         mock_op.run.assert_called()
         assert app.print_settings == "new_settings"
 
-    @unittest.mock.patch("scantpaper.file_menu_mixins.ComboBoxText")
+    @unittest.mock.patch("scantpaper.file_menu_mixins.DropDown")
     def test_update_post_save_hooks(
         self, mock_combobox: MagicMock, app: MockApp
     ) -> None:

@@ -1,4 +1,4 @@
-"""tests for SimpleList."""
+"""tests for ListView."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from unittest.mock import MagicMock
 import gi
 import pytest
 
-from scantpaper.simplelist import SimpleList, _DropIndicator
+from scantpaper.listview import ListView, _DropIndicator
 
 gi.require_version("GdkPixbuf", "2.0")
 gi.require_version("Gtk", "4.0")
@@ -21,8 +21,8 @@ if TYPE_CHECKING:
 
 def test_basic() -> None:
     """Basic data and selection operations."""
-    slist = SimpleList(col1="text")
-    assert isinstance(slist, SimpleList), "Created simplelist"
+    slist = ListView(col1="text")
+    assert isinstance(slist, ListView), "Created listview"
     assert list(slist.data) == [], "empty data"
 
     slist.data.append(["row1"])
@@ -81,28 +81,28 @@ def test_basic() -> None:
 
 def test_iterators() -> None:
     """Iterate over the data and the list."""
-    slist = SimpleList(col1="text")
+    slist = ListView(col1="text")
     slist.data = [["new data"]]
     assert list(slist.data) == [["new data"]], "iterated over data"
     assert list(slist) == [["new data"]], "iterated over slist"
 
 
 def test_error() -> None:
-    """Test error handling in SimpleList."""
+    """Test error handling in ListView."""
     with pytest.raises(TypeError):
-        SimpleList()
+        ListView()
 
     with pytest.raises(TypeError):
-        SimpleList(col=None)
+        ListView(col=None)
 
-    SimpleList.add_column_type(new={})
+    ListView.add_column_type(new={})
     with pytest.warns(UserWarning, match="column type 'new' has no 'type' field"):
-        slist = SimpleList(col1="new", col2="markup", col3="bool", col4="scalar")
+        slist = ListView(col1="new", col2="markup", col3="bool", col4="scalar")
     assert slist.get_column_types()["new"]["type"] is str, (
         "unknown custom renderers default to str"
     )
 
-    slist = SimpleList(col1="text")
+    slist = ListView(col1="text")
     with pytest.raises(ValueError, match="invalid column index"):
         slist.get_column_editable(1)
 
@@ -143,7 +143,7 @@ def test_error() -> None:
 
 def test_columns_and_editability() -> None:
     """Columns expose their titles and editability per instance."""
-    slist = SimpleList(col1="text", col2="bool")
+    slist = ListView(col1="text", col2="bool")
     assert [column.get_title() for column in slist.get_columns()] == [
         "col1",
         "col2",
@@ -153,13 +153,13 @@ def test_columns_and_editability() -> None:
     slist.set_column_editable(0, editable=True)
     assert slist.get_column_editable(0), "set editable"
 
-    other = SimpleList(col1="text")
+    other = ListView(col1="text")
     assert not other.get_column_editable(0), "editability is per instance"
 
 
 def test_headerless_list_view() -> None:
     """set_headers_visible(False) switches to a ListView."""
-    slist = SimpleList(col1="text", col2="pixbuf")
+    slist = ListView(col1="text", col2="pixbuf")
     assert len(slist.get_columns()) == 2
 
     slist.set_headers_visible(visible=False)
@@ -174,7 +174,7 @@ def test_headerless_list_view() -> None:
 
 def test_text_and_bool_edits() -> None:
     """Edits are parsed and stored in the row."""
-    slist = SimpleList(col1="int", col2="double", col3="bool")
+    slist = ListView(col1="int", col2="double", col3="bool")
     slist.data.append([1, 1.0, False])
     item = MagicMock()
     item.get_position.return_value = 0
@@ -200,7 +200,7 @@ def test_text_and_bool_edits() -> None:
 
 def test_mm_display() -> None:
     """An mm cell formats whole and fractional values."""
-    slist = SimpleList(col="mm")
+    slist = ListView(col="mm")
     column = slist._columns[0]
     assert slist._display(210.0, column) == "210"
     assert slist._display(115.2, column) == "115.2"
@@ -210,7 +210,7 @@ def test_mm_display() -> None:
 def test_mm_display_with_comma_locale(comma_locale: str) -> None:
     """An mm cell uses the locale decimal separator."""
     assert comma_locale == ","
-    slist = SimpleList(col="mm")
+    slist = ListView(col="mm")
     assert slist._display(115.2, slist._columns[0]) == "115,2"
 
 
@@ -223,11 +223,11 @@ def test_pixbuf_and_scalar_columns() -> None:
         width=2,
         height=2,
     )
-    pixlist = SimpleList(col="pixbuf")
+    pixlist = ListView(col="pixbuf")
     pixlist.data.append([pixbuf])
     assert pixlist.data[0][0] is pixbuf
 
-    scalar = SimpleList(col="scalar")
+    scalar = ListView(col="scalar")
     scalar.data.append(["row1"])
     assert scalar._display("row1", scalar._columns[0]) == "row1"
     assert scalar._display(None, scalar._columns[0]) == ""
@@ -235,7 +235,7 @@ def test_pixbuf_and_scalar_columns() -> None:
 
 def test_enable_search_is_false() -> None:
     """The supported list views have no typeahead search."""
-    assert SimpleList(col1="text").get_enable_search() is False
+    assert ListView(col1="text").get_enable_search() is False
 
 
 def _wait_for(condition: Callable[[], bool], timeout_ms: int = 2000) -> None:
@@ -253,7 +253,7 @@ def _wait_for(condition: Callable[[], bool], timeout_ms: int = 2000) -> None:
     loop.run()
 
 
-def _present(slist: SimpleList) -> Gtk.Window:
+def _present(slist: ListView) -> Gtk.Window:
     """Present *slist* and wait for it to be mapped and allocated."""
     window = Gtk.Window()
     window.set_child(slist)
@@ -295,7 +295,7 @@ def test_cells_bind_and_edit() -> None:
         width=2,
         height=2,
     )
-    slist = SimpleList(
+    slist = ListView(
         text="text",
         number="int",
         fraction="double",
@@ -342,7 +342,7 @@ def test_cells_bind_and_edit() -> None:
 
 def test_headerless_cells_bind() -> None:
     """The headerless ListView row factory binds every visible cell."""
-    slist = SimpleList(col1="text", col2="bool")
+    slist = ListView(col1="text", col2="bool")
     slist.data.append(["row", True])
     slist.set_headers_visible(visible=False)
     slist.set_headers_visible(visible=False)  # early return
@@ -358,7 +358,7 @@ def test_headerless_cells_bind() -> None:
 
 def test_row_changed_signal_reports_column() -> None:
     """An in-place value change notifies observers with its column index."""
-    slist = SimpleList(first="int", second="int")
+    slist = ListView(first="int", second="int")
     slist.data.append([1, 2])
     row = slist._store.get_item(0)
     assert row is not None
@@ -371,7 +371,7 @@ def test_row_changed_signal_reports_column() -> None:
 
 def test_in_place_value_repaints_cell() -> None:
     """An in-place row change repaints the bound entry."""
-    slist = SimpleList(number="int")
+    slist = ListView(number="int")
     slist.data.append([1])
     window = _present(slist)
     try:
@@ -387,7 +387,7 @@ def test_in_place_value_repaints_cell() -> None:
 
 def test_rebinding_row_disconnects_old_handler() -> None:
     """A rebind stops updates from the row the cell no longer shows."""
-    slist = SimpleList(number="int")
+    slist = ListView(number="int")
     slist.data = [[1], [2]]
     widget = Gtk.Entry()
     item = MagicMock()
@@ -407,7 +407,7 @@ def test_rebinding_row_disconnects_old_handler() -> None:
 
 def test_renumber_repaints_and_keeps_selection() -> None:
     """Renumbering after a delete and an insert repaints 1..n."""
-    slist = SimpleList(number="int")
+    slist = ListView(number="int")
     slist.set_selection_mode(multiple=True)
     slist.data = [[1], [2], [3]]
     slist.select([1])
@@ -440,7 +440,7 @@ def test_renumber_repaints_and_keeps_selection() -> None:
 
 def test_selection_mode_and_scroll() -> None:
     """Selection mode switches and scroll helpers are exercised."""
-    slist = SimpleList(col1="text")
+    slist = ListView(col1="text")
     slist.data.append(["row"])
     slist.data.append(["row2"])
     slist.select([0])
@@ -471,7 +471,7 @@ def test_selection_mode_and_scroll() -> None:
 
 def test_scroll_to_row_headerless_list() -> None:
     """A headerless ListView scrolls with its own scroll_to signature."""
-    slist = SimpleList(col1="text")
+    slist = ListView(col1="text")
     slist.data.append(["row"])
     slist.set_headers_visible(visible=False)
     assert isinstance(slist._view, Gtk.ListView)
@@ -484,7 +484,7 @@ def test_scroll_to_row_headerless_list() -> None:
 
 def test_drop_index_with_a_real_row(mocker: pytest.MockerFixture) -> None:
     """A picked row yields its position and the before/after side."""
-    slist = SimpleList(col1="text")
+    slist = ListView(col1="text")
     slist.data.append(["row"])
     window = _present(slist)
     try:
@@ -503,7 +503,7 @@ def test_drop_index_with_a_real_row(mocker: pytest.MockerFixture) -> None:
 
 def test_drop_index_without_bounds(mocker: pytest.MockerFixture) -> None:
     """A picked widget without a usable bounds still yields its row."""
-    slist = SimpleList(col1="text")
+    slist = ListView(col1="text")
     slist.data.append(["row"])
     widget = mocker.MagicMock(spec=Gtk.Widget)
     widget.compute_bounds.return_value = (False, None)
@@ -514,7 +514,7 @@ def test_drop_index_without_bounds(mocker: pytest.MockerFixture) -> None:
 
 def test_get_row_at_walks_to_the_bound_row(mocker: pytest.MockerFixture) -> None:
     """A picked child resolves to the row widget that owns its position."""
-    slist = SimpleList(col1="text")
+    slist = ListView(col1="text")
     slist.data.append(["row"])
     row = mocker.MagicMock(spec=Gtk.Widget)
     child = mocker.MagicMock(spec=Gtk.Widget)
@@ -528,7 +528,7 @@ def test_get_row_at_returns_none_outside_a_row(
     mocker: pytest.MockerFixture,
 ) -> None:
     """Picking nothing, or a widget outside every row, yields None."""
-    slist = SimpleList(col1="text")
+    slist = ListView(col1="text")
     slist.data.append(["row"])
 
     mocker.patch.object(slist, "pick", return_value=None)
@@ -543,7 +543,7 @@ def test_get_row_at_returns_none_outside_a_row(
 
 def test_get_row_at_on_realized_headerless_row() -> None:
     """A child of a realized ListView row resolves to the row position."""
-    slist = SimpleList(col1="text", col2="pixbuf")
+    slist = ListView(col1="text", col2="pixbuf")
     slist.set_headers_visible(visible=False)
     slist.data.append(["row1", None])
     slist.data.append(["row2", None])
@@ -627,7 +627,7 @@ def _row_with_bounds(
 
 def test_show_drop_indicator_before_row(mocker: pytest.MockerFixture) -> None:
     """The upper half of a row marks the gap above it."""
-    slist = SimpleList(col1="text")
+    slist = ListView(col1="text")
     slist._positions[_row_with_bounds(mocker)] = 0
     mocker.patch.object(slist, "get_drop_index", return_value=(0, False))
     mocker.patch.object(slist, "get_height", return_value=100)
@@ -639,7 +639,7 @@ def test_show_drop_indicator_before_row(mocker: pytest.MockerFixture) -> None:
 
 def test_show_drop_indicator_after_row(mocker: pytest.MockerFixture) -> None:
     """The lower half of a row marks the gap below it."""
-    slist = SimpleList(col1="text")
+    slist = ListView(col1="text")
     slist._positions[_row_with_bounds(mocker)] = 0
     mocker.patch.object(slist, "get_drop_index", return_value=(0, True))
     mocker.patch.object(slist, "get_height", return_value=100)
@@ -653,7 +653,7 @@ def test_show_drop_indicator_below_the_last_row(
     mocker: pytest.MockerFixture,
 ) -> None:
     """A drop with no row marks the gap after the last visible row."""
-    slist = SimpleList(col1="text")
+    slist = ListView(col1="text")
     slist._positions[_row_with_bounds(mocker, y=40, height=20)] = 1
     mocker.patch.object(slist, "get_drop_index", return_value=None)
     mocker.patch.object(slist, "get_height", return_value=100)
@@ -667,7 +667,7 @@ def test_show_drop_indicator_hides_without_rows(
     mocker: pytest.MockerFixture,
 ) -> None:
     """An empty list has no gap to mark."""
-    slist = SimpleList(col1="text")
+    slist = ListView(col1="text")
     slist._drop_indicator.set_y(5)
     mocker.patch.object(slist, "get_drop_index", return_value=None)
 
@@ -680,7 +680,7 @@ def test_show_drop_indicator_hides_without_bounds(
     mocker: pytest.MockerFixture,
 ) -> None:
     """A picked row with no usable bounds hides the line."""
-    slist = SimpleList(col1="text")
+    slist = ListView(col1="text")
     row = mocker.MagicMock()
     row.compute_bounds.return_value = (False, None)
     slist._positions[row] = 0
@@ -695,7 +695,7 @@ def test_show_drop_indicator_hides_without_bounds_result(
     mocker: pytest.MockerFixture,
 ) -> None:
     """A row whose bounds cannot be computed hides the line."""
-    slist = SimpleList(col1="text")
+    slist = ListView(col1="text")
     row = mocker.MagicMock()
     row.compute_bounds.return_value = None
     slist._positions[row] = 0
@@ -710,7 +710,7 @@ def test_row_widget_returns_none_for_an_unknown_position(
     mocker: pytest.MockerFixture,
 ) -> None:
     """An unknown position has no widget, even when rows are bound."""
-    slist = SimpleList(col1="text")
+    slist = ListView(col1="text")
     assert slist._row_widget(0) is None
 
     slist._positions[mocker.MagicMock()] = 0
@@ -721,7 +721,7 @@ def test_show_drop_indicator_hides_without_the_row_widget(
     mocker: pytest.MockerFixture,
 ) -> None:
     """A drop index with no bound widget hides the line."""
-    slist = SimpleList(col1="text")
+    slist = ListView(col1="text")
     slist._drop_indicator.set_y(5)
     mocker.patch.object(slist, "get_drop_index", return_value=(99, False))
 
@@ -734,7 +734,7 @@ def test_show_drop_indicator_clamps_to_the_viewport(
     mocker: pytest.MockerFixture,
 ) -> None:
     """The line stays inside the visible height."""
-    slist = SimpleList(col1="text")
+    slist = ListView(col1="text")
     slist._positions[_row_with_bounds(mocker, y=-20, height=10)] = 0
     mocker.patch.object(slist, "get_drop_index", return_value=(0, False))
     mocker.patch.object(slist, "get_height", return_value=100)
@@ -751,7 +751,7 @@ def test_show_drop_indicator_skips_an_unchanged_gap(
     mocker: pytest.MockerFixture,
 ) -> None:
     """Repeated motion over the same gap does not queue another redraw."""
-    slist = SimpleList(col1="text")
+    slist = ListView(col1="text")
     slist._positions[_row_with_bounds(mocker)] = 0
     mocker.patch.object(slist, "get_drop_index", return_value=(0, False))
     mocker.patch.object(slist, "get_height", return_value=100)
@@ -767,7 +767,7 @@ def test_show_drop_indicator_without_allocation_keeps_the_y(
     mocker: pytest.MockerFixture,
 ) -> None:
     """An unallocated list stores the row edge without clamping."""
-    slist = SimpleList(col1="text")
+    slist = ListView(col1="text")
     slist._positions[_row_with_bounds(mocker)] = 0
     mocker.patch.object(slist, "get_drop_index", return_value=(0, False))
     mocker.patch.object(slist, "get_height", return_value=0)
@@ -779,7 +779,7 @@ def test_show_drop_indicator_without_allocation_keeps_the_y(
 
 def test_overlay_keeps_the_indicator_across_a_view_rebuild() -> None:
     """The indicator stays parented to the overlay when headers toggle."""
-    slist = SimpleList(col1="text")
+    slist = ListView(col1="text")
     assert slist._overlay.get_child() is slist._view
     assert slist._drop_indicator.get_parent() is slist._overlay
 
@@ -792,7 +792,7 @@ def test_overlay_keeps_the_indicator_across_a_view_rebuild() -> None:
 
 def test_scroll_to_row_fallback() -> None:
     """The toolkit-floor fallback scrolls through the scrolled window."""
-    slist = SimpleList(col1="text")
+    slist = ListView(col1="text")
     slist.data.append(["row"])
     slist._scroll_to_row_fallback(0)
     scroll = Gtk.ScrolledWindow()
@@ -810,7 +810,7 @@ def test_scroll_to_row_fallback() -> None:
 
 def test_row_iteration_and_edit_guards() -> None:
     """Rows iterate, compare to lists, and edit guards tolerate a missing item."""
-    slist = SimpleList(col1="text")
+    slist = ListView(col1="text")
     slist.data.append(["row"])
     row = slist.data[0]
     assert list(row) == ["row"]

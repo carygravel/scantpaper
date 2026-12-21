@@ -16,7 +16,7 @@ from gi.repository import Gtk  # noqa: E402
 
 @pytest.fixture
 def mock_slist() -> MagicMock:
-    """Fixture for mock simplelist."""
+    """Fixture for mock listview."""
     slist = MagicMock()
     # Mock data structure: [page_number, ?, page_object]
     page1 = MagicMock()

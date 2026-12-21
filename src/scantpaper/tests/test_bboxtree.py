@@ -21,7 +21,7 @@ from scantpaper.bboxtree import (
 from scantpaper.const import POINTS_PER_INCH
 
 
-def test_1() -> None:
+def test_bboxtree_hocr_conversion() -> None:
     """Tests for bboxtree."""
     tree = Bboxtree()
     tree.from_hocr(None)
@@ -302,7 +302,7 @@ HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">
     assert tree.to_hocr() == expected, "to_hocr with par and style"
 
 
-def test_2() -> None:
+def test_bboxtree_from_hocr() -> None:
     """Tests for bboxtree."""
     hocr = """<!DOCTYPE html PUBLIC "-//W3C//DTD
 HTML 4.01 Transitional//EN" "http://www.w3.org/TR/html4/loose.dtd">

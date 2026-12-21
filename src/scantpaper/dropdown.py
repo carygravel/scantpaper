@@ -13,12 +13,12 @@ from gi.repository import (  # noqa: E402
 )
 
 
-class ComboBoxText(Gtk.DropDown):
+class DropDown(Gtk.DropDown):
     """A Gtk.DropDown with an index column and a ``changed`` signal.
 
     ``Gtk.DropDown`` always keeps a selection when its model is non-empty,
     so this wrapper tracks ``-1`` (no active item) itself and reports it
-    through the same methods ``Gtk.ComboBoxText`` provided.
+    through the same methods ``Gtk.DropDown`` provided.
 
     When *placeholder* is given, it is inserted as the first row and
     represents "no selection". Selecting that row makes ``get_active()``
@@ -49,7 +49,7 @@ class ComboBoxText(Gtk.DropDown):
     )
 
     def __init__(self, *args: object, **kwargs: object) -> None:
-        """Create a ComboBoxText from keyword arguments."""
+        """Create a DropDown from keyword arguments."""
         data = kwargs.pop("data", None)
         placeholder = cast("str | None", kwargs.pop("placeholder", None))
         self._strings: Gtk.StringList = Gtk.StringList()

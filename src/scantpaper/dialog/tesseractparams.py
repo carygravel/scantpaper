@@ -9,7 +9,7 @@ from typing_extensions import override
 
 from scantpaper.dialog import Dialog
 from scantpaper.i18n import _
-from scantpaper.simplelist import SimpleList
+from scantpaper.listview import ListView
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
@@ -61,7 +61,7 @@ class TesseractParametersDialog(Dialog):
         self._status.set_visible(False)
         content.append(self._status)
 
-        self._list = SimpleList(
+        self._list = ListView(
             **{
                 _("Name"): "text",
                 _("Default"): "text",

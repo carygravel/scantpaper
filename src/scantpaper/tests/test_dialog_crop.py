@@ -14,7 +14,7 @@ from gi.repository import (  # noqa: E402
 )
 
 
-def test_1() -> None:
+def test_crop_dialog_defaults_and_selection() -> None:
     """Test dialog."""
     dialog = Crop(transient_for=Gtk.Window(), page_width=100, page_height=100)
     assert isinstance(dialog, Crop), "Created dialog"
@@ -51,24 +51,24 @@ def test_coverage() -> None:
     """Test coverage for edge cases."""
     dialog = Crop(transient_for=Gtk.Window(), page_width=100, page_height=100)
 
-    # Line 72: page_width.setter early return
+    # page_width.setter early return
     dialog.page_width = 100
     dialog.page_width = 100
 
-    # Line 92: page_height.setter early return
+    # page_height.setter early return
     dialog.page_height = 100
     dialog.page_height = 100
 
-    # Line 50: selection.setter early return
+    # selection.setter early return
     rect = Gdk.Rectangle()
     rect.x, rect.y, rect.width, rect.height = 1, 1, 1, 1
     dialog.selection = rect
     dialog.selection = rect
 
-    # Line 142: on_sb_selector_value_changed if self.selection is None
+    # on_sb_selector_value_changed when self.selection is None
     dialog._selection = None
     # This should trigger on_sb_selector_value_changed which sets self.selection
-    # We call it directly to hit line 142
+    # Call it directly to exercise this branch
     dialog.on_sb_selector_value_changed(dialog._sb_x, "x")
     assert dialog.selection is not None
 

@@ -7,10 +7,10 @@ from typing import ClassVar, cast
 
 import gi
 
-from scantpaper.comboboxtext import ComboBoxText
 from scantpaper.const import DIALOG_ROW_SPACING
 from scantpaper.dependencies import jbig2_available
 from scantpaper.dialog import Dialog, pad_action_area
+from scantpaper.dropdown import DropDown
 from scantpaper.helpers import (
     chooser_path,
     configure_fractional_spinbutton,
@@ -352,7 +352,7 @@ All document date codes use strftime codes with a leading D, e.g.:
             ["prepend", _("Prepend"), _("Prepend the OCR output to the text buffer.")],
             ["append", _("Append"), _("Append the OCR output to the text buffer.")],
         ]
-        self._comboo = ComboBoxText(data=ocr_function)
+        self._comboo = DropDown(data=ocr_function)
         self._comboo.set_active_index(self.settings["OCR output"])
         pack_box(hbox, self._comboo, expand=True)
 
@@ -392,7 +392,7 @@ All document date codes use strftime codes with a leading D, e.g.:
                     _("Compress bilevel images with JBIG2 encoding."),
                 ]
             )
-        self._combobc = ComboBoxText(data=bilevel_function)
+        self._combobc = DropDown(data=bilevel_function)
         self._combobc.set_active_index(self.settings["bilevel compression"])
         hbox.append(self._combobc)
         self._combobc.set_hexpand(True)

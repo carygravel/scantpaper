@@ -23,24 +23,6 @@ if TYPE_CHECKING:
 
     from scantpaper.basethread import Response
 
-logger = logging.getLogger(__name__)
-
-STRING_FORMAT = 8
-YEAR = 5
-BOX_TOLERANCE = 5
-ALL_PENDING_ZOMBIE_PROCESSES = -1
-INFINITE = -1
-SIGNAL_MASK = 127
-MONTHS_PER_YEAR = 12
-DAYS_PER_MONTH = 31
-HOURS_PER_DAY = 24
-MINUTES_PER_HOUR = 60
-SECONDS_PER_MINUTE = 60
-STRFTIME_YEAR_OFFSET = -1900
-STRFTIME_MONTH_OFFSET = -1
-MIN_YEAR_FOR_DATECALC = 1970
-LAST_ELEMENT = -1
-
 
 class Document(BaseDocument):
     """More methods."""

@@ -8,9 +8,9 @@ from typing import TYPE_CHECKING, Any, cast
 
 import gi
 
-from scantpaper.comboboxtext import ComboBoxText
 from scantpaper.const import DIALOG_ROW_SPACING
 from scantpaper.dependencies import probe_unpaper
+from scantpaper.dropdown import DropDown
 from scantpaper.helpers import configure_fractional_spinbutton
 from scantpaper.i18n import _
 
@@ -348,7 +348,7 @@ class Unpaper:
         combobl = self.add_widget(vbox, options, "layout")
         outpages = self.add_widget(vbox, options, "output-pages")
 
-        def combobl_changed_cb(_widget: ComboBoxText) -> None:
+        def combobl_changed_cb(_widget: DropDown) -> None:
             if self.get_option("layout") == "double":
                 outpages.set_range(1, 2)
             else:
@@ -410,12 +410,12 @@ class Unpaper:
 
     def _add_combobox(
         self, vbox: Gtk.Box, hashref: dict[str, Any], option: str
-    ) -> ComboBoxText:
+    ) -> DropDown:
         hbox = Gtk.Box(spacing=DIALOG_ROW_SPACING)
         vbox.append(hbox)
         label = Gtk.Label(label=hashref[option]["string"])
         hbox.append(label)
-        widget = ComboBoxText()
+        widget = DropDown()
         hbox.append(widget)
 
         # Add text and tooltips
@@ -425,7 +425,7 @@ class Unpaper:
             tooltip.append(hashref[option]["options"][key]["tooltip"])
             hashref[option]["options"][key]["index"] = i
 
-        def combobox_changed_cb(_widget: ComboBoxText) -> None:
+        def combobox_changed_cb(_widget: DropDown) -> None:
             if 0 <= widget.get_active() < len(tooltip):
                 widget.set_tooltip_text(tooltip[widget.get_active()])
 

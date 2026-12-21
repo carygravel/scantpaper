@@ -23,6 +23,7 @@ from scantpaper.const import (
     SELECTORDRAGGER_TOOL,
     SPACE,
     STYLE_CLASS_RUBBERBAND,
+    VERSION,
     VIEWER_MIN_SIZE,
 )
 from scantpaper.gobject import property_
@@ -58,17 +59,16 @@ FULLPAGE_OCR_SCALE = 0.8
 COLOR_GREEN = 2
 COLOR_CYAN = 3
 COLOR_BLUE = 4
-COLOR_YELLOW = 6
 _360_DEGREES = 360
 BATCH_SIZE = 100
 LAYOUT_FONT_DESCRIPTION = "Sans 10"
-HOCR_HEADER = """<?xml version="1.0" encoding="UTF-8"?>
+HOCR_HEADER = f"""<?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN"
  "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
 <html xmlns="http://www.w3.org/1999/xhtml" xml:lang="en" lang="en">
  <head>
   <meta http-equiv="Content-Type" content="text/html;charset=utf-8" />
-  <meta name='ocr-system' content='scantpaper $Gscan2pdf::Canvas::VERSION' />
+  <meta name='ocr-system' content='scantpaper {VERSION}' />
   <meta name='ocr-capabilities' content='ocr_page ocr_carea ocr_par ocr_line ocr_word'/>
  </head>
 """

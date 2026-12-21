@@ -870,7 +870,7 @@ def test_imageview_click_gesture_listens_to_any_button() -> None:
 def test_imageview_draw(rose_png: str) -> None:
     """Test the ImageView draw function."""
     view = ImageView()
-    # Use a pixbuf with alpha to hit line 518
+    # Use a pixbuf with alpha
     pixbuf = GdkPixbuf.Pixbuf.new_from_file(rose_png)
     # Ensure it has alpha
     # GdkPixbuf.Pixbuf.add_alpha() takes position-only args; PyGObject rejects keywords
@@ -1416,12 +1416,12 @@ def test_dragger_coverage(rose_png: str, mock_view: ImageView) -> None:
     dragger = Dragger(view)
     view.set_tool(dragger)
 
-    # Cover line 91: motion when not dragging
+    # motion when not dragging
     event = MockEvent(button=1, x=10, y=10)
     dragger.dragging = False
-    dragger.motion(event.x, event.y)  # Should return early (line 91)
+    dragger.motion(event.x, event.y)  # Should return early
 
-    # Cover line 104: motion when dragging but not dnd_eligible
+    # motion when dragging but not dnd_eligible
     dragger.dragging = True
     dragger.drag_start = {"x": 10, "y": 10}
     dragger.dnd_eligible = False
@@ -1429,15 +1429,15 @@ def test_dragger_coverage(rose_png: str, mock_view: ImageView) -> None:
     # Mock view methods to verify behavior
     # We need offset to be returned by view.get_offset(). set_pixbuf sets it.
 
-    # We want to verify that we return at line 104.
-    # Line 115 calls view.drag_check_threshold.
+    # We want to verify that we return early.
+    # Otherwise view.drag_check_threshold would be called.
     view.drag_check_threshold = MagicMock()
 
     event.x, event.y = 20, 20
     dragger.motion(event.x, event.y)
 
-    # Should have called set_offset (lines 98-101) - implicitly verified by the fact that code runs
-    # But should NOT have called drag_check_threshold (line 115) because of return at line 104
+    # Should have called set_offset - implicitly verified by the fact that code runs
+    # But should NOT have called drag_check_threshold because of the early return
     view.drag_check_threshold.assert_not_called()
 
 
@@ -1471,7 +1471,7 @@ def test_update_dragged_edge_coverage(rose_png: str, mock_view: ImageView) -> No
     selector.h_edge = "upper"
     selector.drag_start = {}
     selector._update_dragged_edge("x", 20, 5, 30)
-    assert selector.drag_start["x"] == 5  # line 312
+    assert selector.drag_start["x"] == 5
     assert selector.h_edge == "upper"
 
 
@@ -1500,23 +1500,23 @@ def test_imageview_coverage_complex(rose_png: str, mock_view: ImageView) -> None
     view_no_offset._motion(None, 10, 10)
     assert view_no_offset._scroll(None, 0.0, -1.0) is False
 
-    # 3. Line 637: to_image_coords return None, None if offset is None
+    # 3. to_image_coords returns None, None if offset is None
     view.set_property("offset", None)
     assert view.to_image_coords(10, 10) == (None, None)
 
-    # 4. Line 668: setzoom_is_fit with limit
+    # 4. setzoom_is_fit with limit
     view.setzoom_is_fit(zoom_to_fit=True, limit=5.0)
     assert view.zoom_to_fit_limit == 5.0
 
-    # 5. Line 756: set_tool raise ValueError
+    # 5. set_tool raises TypeError
     with pytest.raises(TypeError, match="invalid set_tool call"):
         view.set_tool(cast("Tool", cast("object", "Not a tool")))
 
-    # 6. Line 770: set_selection return if pixbuf_size is None
+    # 6. set_selection returns if pixbuf_size is None
     view.set_pixbuf(None)
-    view.set_selection(selection)  # Should return early at 770
+    view.set_selection(selection)  # Should return early
 
-    # 7. Line 836: _clamp_direction offset < allocation - pixbuf_size
+    # 7. _clamp_direction offset < allocation - pixbuf_size
     # Use a fresh view to ensure clean state
     view7 = ImageView()
     view7.set_pixbuf(GdkPixbuf.Pixbuf.new_from_file(rose_png), zoom_to_fit=False)

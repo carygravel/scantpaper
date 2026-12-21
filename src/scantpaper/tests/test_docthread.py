@@ -1541,7 +1541,7 @@ def test_do_threshold_percent(mocker: pytest.MockerFixture) -> None:
 
 
 def test_executemany_no_params(mocker: pytest.MockerFixture) -> None:
-    """Test _executemany when params is None to cover line 111."""
+    """Test _executemany when params is None."""
     thread = DocThread(db=":memory:")
     tid = threading.get_native_id()
 
@@ -1551,7 +1551,7 @@ def test_executemany_no_params(mocker: pytest.MockerFixture) -> None:
     thread._con[tid] = mocker.Mock()
     thread._cur[tid] = mock_cur
 
-    # This should trigger line 111: self._cur[tid].executemany(query)
+    # This should call self._cur[tid].executemany(query)
     thread._executemany("dummy query")
 
     mock_cur.executemany.assert_called_once_with("dummy query")

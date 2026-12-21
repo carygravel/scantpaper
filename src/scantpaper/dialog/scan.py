@@ -11,7 +11,6 @@ from typing import TYPE_CHECKING, Any, ClassVar, cast
 from gi.repository import Gdk, GLib, GObject, Gtk, Pango
 from typing_extensions import override
 
-from scantpaper.comboboxtext import ComboBoxText
 from scantpaper.const import (
     DIALOG_ROW_SPACING,
     PERCENT,
@@ -23,6 +22,7 @@ from scantpaper.dialog import Dialog, pad_action_area, pad_content_area
 from scantpaper.dialog.pagecontrols import MAX_PAGES, PageControls
 from scantpaper.dialog.paperlist import PaperList
 from scantpaper.docthread import INSERT_AT_START
+from scantpaper.dropdown import DropDown
 from scantpaper.frontend import enums
 from scantpaper.gobject import property_
 from scantpaper.helpers import (
@@ -49,10 +49,6 @@ if TYPE_CHECKING:
 
 PAPER_TOLERANCE = 1
 OPTION_TOLERANCE = 0.001
-CANVAS_SIZE = 200
-CANVAS_BORDER = 10
-CANVAS_POINT_SIZE = 10
-CANVAS_MIN_WIDTH = 1
 NO_INDEX = -1
 MAX_REVERTED_OPTION_COUNT = 2
 FIXED_PAPER_SIZES = 2
@@ -475,7 +471,7 @@ class Scan(PageControls):
             orientation=Gtk.Orientation.VERTICAL, spacing=DIALOG_ROW_SPACING
         )
         framesp.set_child(vboxsp)
-        self.combobsp = ComboBoxText(placeholder=_("No profile"))
+        self.combobsp = DropDown(placeholder=_("No profile"))
         for profile in profiles:
             self._add_profile(
                 profile,
@@ -546,12 +542,12 @@ class Scan(PageControls):
         self.hboxd = Gtk.Box(spacing=DIALOG_ROW_SPACING)
         labeld = Gtk.Label(label=_("Device"))
         self.hboxd.append(labeld)
-        self.combobd = ComboBoxText()
+        self.combobd = DropDown()
         self.combobd.append_text(_("Rescan for devices"))
 
         ref = weakref.ref(self)
 
-        def do_device_dropdown_changed(_arg: ComboBoxText) -> None:
+        def do_device_dropdown_changed(_arg: DropDown) -> None:
             self = ref()
             if self is None:
                 return
@@ -674,7 +670,7 @@ class Scan(PageControls):
         """Show whether the Scan action can run now."""
         self.scan_button.set_sensitive(self._scan_available and not self._scan_running)
 
-    def _do_profile_changed(self, combobsp: ComboBoxText) -> None:
+    def _do_profile_changed(self, combobsp: DropDown) -> None:
         self.num_reloads = 0  # num-reloads is read-only
         self.profile = combobsp.get_active_text()
 
@@ -808,7 +804,7 @@ class Scan(PageControls):
         # Paper list
         label = Gtk.Label(label=_("Paper size"))
         hboxp.append(label)
-        self.combobp = ComboBoxText()
+        self.combobp = DropDown()
         self.combobp.append_text(_("Manual"))
         self.combobp.append_text(_("Edit"))
         self.combobp.set_tooltip_text(_("Selects or edits the paper size"))
@@ -979,7 +975,7 @@ class Scan(PageControls):
             widget.set_value(value)
 
     def _set_combobox_widget(
-        self, widget: ComboBoxText, value: object, opt: Option
+        self, widget: DropDown, value: object, opt: Option
     ) -> None:
         widget.remove_all()
         index = 0
@@ -1627,7 +1623,7 @@ class Scan(PageControls):
             widget.set_value(val)
 
     def _set_combobox_value(
-        self, widget: Gtk.ComboBoxText | ComboBoxText, opt: Option, val: object
+        self, widget: Gtk.DropDown | DropDown, opt: Option, val: object
     ) -> None:
         constraint = cast("list[Any]", opt.constraint)
         if constraint[widget.get_active()] != val:

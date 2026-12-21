@@ -18,7 +18,7 @@ from scantpaper.basethread import Request, Response, ResponseType
 from scantpaper.docthread import INSERT_AT_START, DocThread
 from scantpaper.helpers import _weak_callback, remove_session_snapshot, slurp
 from scantpaper.i18n import _
-from scantpaper.simplelist import SimpleList
+from scantpaper.listview import ListView
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -43,7 +43,7 @@ class _RowDrag(GObject.Object):
     __gtype_name__ = "ScantpaperRowDrag"
 
 
-class BaseDocument(SimpleList):
+class BaseDocument(ListView):
     """a Document is a simple list of pages, backed by SQLite."""
 
     jobs_completed = 0

@@ -51,7 +51,7 @@ def test_version() -> None:
     assert unpaper.program_version() is not None, "version"
 
 
-def test_1() -> None:
+def test_unpaper_defaults_and_cmdline() -> None:
     """Test unpaper dialog."""
     unpaper = Unpaper()
 

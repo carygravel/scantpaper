@@ -322,7 +322,7 @@ def test_unfocused_entry_does_not_preview() -> None:
     assert entry._preview_suffix == ""
 
 
-def test_1() -> None:
+def test_add_to_suggestions() -> None:
     """Test EntryCompletion."""
     suggestions = ["one", "two", "three"]
     entry = EntryCompletion()

@@ -9,16 +9,18 @@ from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
 import gi
+from typing_extensions import override
 
-from scantpaper.comboboxtext import ComboBoxText
 from scantpaper.const import DIALOG_ROW_SPACING
 from scantpaper.dialog import Dialog
 from scantpaper.dialog.sane import SaneScanDialog
+from scantpaper.dropdown import DropDown
 from scantpaper.helpers import run_dialog, set_margins
 from scantpaper.i18n import _
 from scantpaper.postprocess_controls import OCRControls, RotateControls
 from scantpaper.scanner.profile import Profile
 from scantpaper.tesseract import osd_available
+from scantpaper.window_contract import WindowContract
 
 if TYPE_CHECKING:
     from gi.repository import Gio, GLib
@@ -137,11 +139,8 @@ def _confirm_libusb_caching(
     return False
 
 
-class ScanMenuItemMixins:
+class ScanMenuItemMixins(WindowContract):
     """provide methods called from scan menu item."""
-
-    _scan_progress_cancel_signal: int | None = None
-    _device_list_from_cache: bool = False
 
     def _set_cached_device_list(
         self, widget: SaneScanDialog, device_list: list[SimpleNamespace]
@@ -484,7 +483,7 @@ class ScanMenuItemMixins:
 
     def _add_postprocessing_udt(
         self, vboxp: Gtk.Box
-    ) -> tuple[Gtk.CheckButton, ComboBoxText]:
+    ) -> tuple[Gtk.CheckButton, DropDown]:
         """Add a user-defined tool (UDT) post-processing option to the given VBox."""
         hboxudt = Gtk.Box(spacing=DIALOG_ROW_SPACING)
         vboxp.append(hboxudt)
@@ -503,11 +502,12 @@ class ScanMenuItemMixins:
 
         return udtbutton, self._add_udt_combobox(hboxudt)
 
-    def _add_udt_combobox(self, hbox: Gtk.Box) -> ComboBoxText:
-        """Add a ComboBoxText widget to the given hbox containing user-defined tools."""
+    @override
+    def _add_udt_combobox(self, hbox: Gtk.Box) -> DropDown:
+        """Add a DropDown widget to the given hbox containing user-defined tools."""
         toolarray = [[t, t] for t in self.settings["user_defined_tools"]]
 
-        combobox = ComboBoxText(data=toolarray)
+        combobox = DropDown(data=toolarray)
         combobox.set_active_index(self.settings["current_udt"])
         hbox.append(combobox)
         combobox.set_hexpand(True)

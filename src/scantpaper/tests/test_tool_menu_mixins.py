@@ -8,14 +8,15 @@ from typing import TYPE_CHECKING, cast
 
 import gi
 import pytest
+from typing_extensions import override
 
 from scantpaper.const import _90_DEGREES, _180_DEGREES, DIALOG_ROW_SPACING
 from scantpaper.helpers import Proc
 from scantpaper.tools_menu_mixins import ToolsMenuMixins, _translator_sort_key
+from scantpaper.window_contract import WindowContract
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Generator
-    from typing import ClassVar
     from unittest.mock import MagicMock
 
     from scantpaper.loop_helpers import _MainLoopWrapper
@@ -37,35 +38,19 @@ def mock_tool_window(
     """Fixture to provide a configured MockWindow."""
     mock_app = mocker.Mock()
 
-    class MockWindow(Gtk.Window, ToolsMenuMixins):
+    class MockWindow(Gtk.Window, ToolsMenuMixins, WindowContract):
         """Test class to hold mixin."""
 
-        slist = None
-        post_process_progress = None
-        _display_callback = None
-        _error_callback = None
-        settings: ClassVar[dict[str, object]] = {}
-        _dependencies: ClassVar[dict[str, object]] = {}
-
-        # Attributes often used across tests, defined here to avoid AttributeError
-        _windowc = None
-        _windowu = None
-        _windowo = None
-        _windowe = None
-        _current_page = None
-        view = None
-        _unpaper = None
-        _ocr_engine = None
-        _pref_udt_cmbx = None
-        session = None
-
+        @override
         def get_application(self, *_args: object, **_kwargs: object) -> object:
             """Mock."""
             return mock_app
 
+        @override
         def _show_message_dialog(self, **kwargs: object) -> None:
             """Mock."""
 
+        @override
         def _update_uimanager(self) -> None:
             """Mock."""
 
@@ -77,6 +62,9 @@ def mock_tool_window(
         "scantpaper.tools_menu_mixins.osd_available",
         return_value=True,
     )
+    window.settings = {}
+    window._dependencies = {}
+    window._ocr_engine = []
     window.slist = mocker.MagicMock()
     window.post_process_progress = mocker.Mock()
     window.view = mocker.Mock()
@@ -708,8 +696,8 @@ def test_split_dialog_interaction(
     # Patch Gtk.Box to avoid TypeError when packing mock widgets
     mocker.patch("scantpaper.tools_menu_mixins.Gtk.Box")
 
-    # Mock ComboBoxText which is imported in tools_menu_mixins
-    mock_combo_cls = mocker.patch("scantpaper.tools_menu_mixins.ComboBoxText")
+    # Mock DropDown which is imported in tools_menu_mixins
+    mock_combo_cls = mocker.patch("scantpaper.tools_menu_mixins.DropDown")
     mock_combo = mock_combo_cls.return_value
 
     # Mock SpinButton
@@ -728,7 +716,7 @@ def test_split_dialog_interaction(
     mock_tool_window.split_dialog(None, None)
 
     # Extract callbacks
-    # ComboBox changed
+    # DropDown changed
     combo_changed_cb = mock_combo.connect.call_args_list[0][0][1]
 
     # 2. Test Horizontal change
@@ -772,7 +760,7 @@ def test_split_dialog_interaction(
 def test_split_no_pages(mocker: pytest.MockerFixture, mock_tool_window: object) -> None:
     """Test split with no pages."""
     mock_dialog_cls = mocker.patch("scantpaper.tools_menu_mixins.Dialog")
-    mocker.patch("scantpaper.tools_menu_mixins.ComboBoxText")
+    mocker.patch("scantpaper.tools_menu_mixins.DropDown")
     mocker.patch("scantpaper.tools_menu_mixins.Gtk.Box")
 
     mock_tool_window._current_page = mocker.Mock()
@@ -792,7 +780,7 @@ def test_split_selection_changed(
 ) -> None:
     """Test split dialog selection changed on view."""
     mocker.patch("scantpaper.tools_menu_mixins.Dialog")
-    mock_combo_cls = mocker.patch("scantpaper.tools_menu_mixins.ComboBoxText")
+    mock_combo_cls = mocker.patch("scantpaper.tools_menu_mixins.DropDown")
     mock_combo = mock_combo_cls.return_value
     mock_combo.get_active.return_value = 0
     mocker.patch("scantpaper.tools_menu_mixins.Gtk.Box")
@@ -823,7 +811,7 @@ def test_split_selection_changed_h(
 ) -> None:
     """Test split dialog selection changed on view."""
     mocker.patch("scantpaper.tools_menu_mixins.Dialog")
-    mock_combo_cls = mocker.patch("scantpaper.tools_menu_mixins.ComboBoxText")
+    mock_combo_cls = mocker.patch("scantpaper.tools_menu_mixins.DropDown")
     mock_combo = mock_combo_cls.return_value
     mock_combo.get_active.return_value = 1
     mocker.patch("scantpaper.tools_menu_mixins.Gtk.Box")

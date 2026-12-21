@@ -22,7 +22,7 @@ class SignalCatch:
         self.signal_emitted = True
 
 
-def test_1() -> None:
+def test_pagerange_active_state() -> None:
     """Test pagerange widget."""
     prg = PageRange()
     assert isinstance(prg, PageRange), "Created PageRange widget"

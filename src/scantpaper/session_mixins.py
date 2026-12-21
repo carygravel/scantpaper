@@ -11,6 +11,7 @@ from pathlib import Path, PurePath
 from typing import TYPE_CHECKING, cast
 
 import gi
+from typing_extensions import override
 
 from scantpaper.bboxtree import Bboxtree
 from scantpaper.const import (
@@ -33,7 +34,8 @@ from scantpaper.dialog import (
 from scantpaper.helpers import get_tmp_dir, remove_session_snapshot, run_dialog
 from scantpaper.i18n import _, ngettext
 from scantpaper.layer import LayerEditor
-from scantpaper.simplelist import SimpleList
+from scantpaper.listview import ListView
+from scantpaper.window_contract import WindowContract
 
 if TYPE_CHECKING:
     from typing import TextIO
@@ -54,7 +56,7 @@ from gi.repository import (  # noqa: E402
 logger = logging.getLogger(__name__)
 
 
-class SessionMixins:
+class SessionMixins(WindowContract):
     """provide methods around session files."""
 
     def _create_temp_directory(self) -> None:
@@ -97,7 +99,7 @@ class SessionMixins:
     def _create_lockfile(self, session: str | None = None) -> object:
         """Create a lockfile in the session directory."""
         if session is None:
-            session = self.session.name
+            session = cast("str", self.session.name)
         # SIM115: cross-scope file handle used intentionally
         lockfile = Path(session) / "lockfile"
         lockfd = lockfile.open("w", encoding="utf-8")
@@ -154,6 +156,7 @@ class SessionMixins:
         self._crashed_session_locks = locks
         return crashed
 
+    @override
     def _show_crashed_sessions(self, *, report_empty: bool = False) -> None:
         """List crashed snapshots and let the user restore or discard them."""
         crashed = self._find_crashed_sessions()
@@ -183,7 +186,7 @@ class SessionMixins:
         pad_content_area(box)
         box.append(label)
         columns = {_("Session"): "text"}
-        sessionlist = SimpleList(**columns)
+        sessionlist = ListView(**columns)
         sessionlist.set_selection_mode(multiple=True)
         for db in crashed:
             sessionlist.data.append([db])
@@ -321,6 +324,7 @@ class SessionMixins:
                 ["tesseract", _("Tesseract"), _("Process image with Tesseract.")]
             )
 
+    @override
     def _finished_process_callback(self, widget: SaneScanDialog, process: str) -> None:
         """Handle the completion of a process."""
         logger.debug("signal 'finished-process' emitted with data: %s", process)
@@ -350,6 +354,7 @@ class SessionMixins:
 
             GLib.idle_add(prompt_reverse_sides)
 
+    @override
     def _display_callback(self, response: Response) -> None:
         """Find the page from the input uuid and display it."""
         if isinstance(response.info, dict) and "row" in response.info:
@@ -360,6 +365,7 @@ class SessionMixins:
             else:
                 self._display_image(self.slist.data[i][2])
 
+    @override
     def _display_image(self, pageid: str) -> None:
         """Display the image in the view."""
         # Find the index for this pageid to get the thumbnail
@@ -456,6 +462,7 @@ class SessionMixins:
         self._text_editor.set_extent(width, height, self.view.get_offset())
         self._ann_editor.set_extent(width, height, self.view.get_offset())
 
+    @override
     def _error_callback(self, response: Response) -> None:
         """Handle errors."""
         args = response.request.args
@@ -501,6 +508,7 @@ class SessionMixins:
         GLib.idle_add(show_message_dialog_wrapper)
         self.post_process_progress.set_visible(False)
 
+    @override
     def _ask_question(self, **kwargs: object) -> object:
         """Display a message dialog, wait for a response, and return it."""
         # replace any numbers with metacharacters to compare to filter

@@ -8,7 +8,7 @@ from scantpaper.frontend import enums
 from scantpaper.scanner.options import Option, Options
 
 
-def test_1() -> None:
+def test_options_from_data() -> None:
     """Options from data."""
     data = [
         Option(

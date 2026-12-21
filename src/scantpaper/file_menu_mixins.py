@@ -14,13 +14,14 @@ import tempfile
 from typing import TYPE_CHECKING, Any, cast
 
 import gi
+from typing_extensions import override
 
 from scantpaper import config
-from scantpaper.comboboxtext import ComboBoxText
 from scantpaper.const import _LOCAL_TZ, ASTERISK, DIALOG_ROW_SPACING, EMPTY, EMPTY_LIST
 from scantpaper.dialog import Dialog, pad_action_area, pad_content_area
 from scantpaper.dialog.importhocr import ImportHocrDialog
 from scantpaper.dialog.save import Save as SaveDialog
+from scantpaper.dropdown import DropDown
 from scantpaper.helpers import (
     add_filter,
     chooser_path,
@@ -31,6 +32,7 @@ from scantpaper.helpers import (
 )
 from scantpaper.i18n import _
 from scantpaper.print_operation import PrintOperation
+from scantpaper.window_contract import WindowContract
 
 if TYPE_CHECKING:
     from scantpaper.basethread import Response
@@ -70,7 +72,7 @@ def launch_default_for_file(filename: str) -> None:
         logger.exception("Unable to launch viewer")
 
 
-class FileMenuMixins:
+class FileMenuMixins(WindowContract):
     """provide methods called from file menu."""
 
     def _chdir_cwd(self) -> None:
@@ -235,7 +237,9 @@ class FileMenuMixins:
         for dialog in (self._windowi, self._windowe):
             if dialog is not None:
                 dialog.update_from_import_metadata(metadata)
-        config.update_config_from_imported_metadata(self.settings, metadata)
+        config.update_config_from_imported_metadata(
+            cast("Any", self.settings), metadata
+        )
 
     def _import_files(self, filenames: list[str], *, all_pages: bool = False) -> None:
         """Import given files."""
@@ -536,6 +540,7 @@ class FileMenuMixins:
         # cd back to tempdir
         os.chdir(self.session.name)
 
+    @override
     def _list_of_page_uuids(self) -> list[str]:
         """Compile list of pages."""
         pagelist = self.slist.get_page_index(
@@ -926,6 +931,7 @@ class FileMenuMixins:
 
         logger.debug("Finished saving %s", filename)
 
+    @override
     def _update_post_save_hooks(self) -> None:
         """Update the post-save hooks."""
         if cast("SaveDialog | None", self._windowi) is not None:
@@ -936,7 +942,7 @@ class FileMenuMixins:
 
             else:
                 # create it
-                self._windowi.comboboxpsh = ComboBoxText()
+                self._windowi.comboboxpsh = DropDown()
 
             # fill it again
             for tool in self.settings["user_defined_tools"]:
@@ -1023,6 +1029,7 @@ class FileMenuMixins:
             file.unlink(missing_ok=True)
         session_path.rmdir()
 
+    @override
     def _restart(self) -> None:
         """Restart the application."""
         self._can_quit()
@@ -1030,6 +1037,7 @@ class FileMenuMixins:
             sys.executable, ["python", *sys.argv]
         )
 
+    @override
     def _pages_saved(self, message: str) -> bool:
         """Check that all pages have been saved."""
         if not self.slist.thread.pages_saved():

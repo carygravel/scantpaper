@@ -8,9 +8,9 @@ from typing import ClassVar
 
 from gi.repository import GObject, Gtk
 
-from scantpaper.comboboxtext import ComboBoxText
 from scantpaper.const import DIALOG_ROW_SPACING, Sided, SideToScan
 from scantpaper.dialog import Dialog
+from scantpaper.dropdown import DropDown
 from scantpaper.gobject import property_
 from scantpaper.helpers import pack_box, set_margins
 from scantpaper.i18n import _
@@ -393,7 +393,7 @@ class PageControls(Dialog):
         vboxs.append(hboxs)
         labels = Gtk.Label(label=_("Side to scan"))
         hboxs.append(labels)
-        self.combobs = ComboBoxText()
+        self.combobs = DropDown()
         for text in (_("Facing"), _("Reverse")):
             self.combobs.append_text(text)
         self.combobs.connect("changed", self._do_side_to_scan_combo_changed)
@@ -479,7 +479,7 @@ class PageControls(Dialog):
     def _do_buttons_clicked(self, buttons: Gtk.CheckButton) -> None:
         self.sided = Sided.SINGLE if buttons.get_active() == 1 else Sided.DOUBLE
 
-    def _do_side_to_scan_combo_changed(self, combobs: ComboBoxText) -> None:
+    def _do_side_to_scan_combo_changed(self, combobs: DropDown) -> None:
         self.buttond.set_active(True)  # Set the radiobutton active
         self.side_to_scan = (
             SideToScan.FACING if combobs.get_active() == 0 else SideToScan.REVERSE

@@ -10,6 +10,7 @@ from unittest.mock import MagicMock
 
 import gi
 import pytest
+from typing_extensions import override
 
 from scantpaper.basethread import Request, Response, ResponseType
 from scantpaper.canvas import Canvas
@@ -23,10 +24,10 @@ from scantpaper.document import Document
 from scantpaper.file_menu_mixins import FileMenuMixins
 from scantpaper.imageview import Dragger, ImageView
 from scantpaper.session_mixins import SessionMixins
+from scantpaper.window_contract import WindowContract
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Generator
-    from typing import ClassVar
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Gdk", "4.0")
@@ -40,29 +41,8 @@ def mock_session_window(
     """Fixture to provide a configured MockWindow."""
     mock_app = mocker.Mock()
 
-    class MockWindow(Gtk.Window, SessionMixins):
+    class MockWindow(Gtk.Window, SessionMixins, WindowContract):
         """Test class to hold mixin."""
-
-        slist = None
-        settings: dict[str, object]
-        _dependencies: ClassVar[dict[str, object]] = {}
-        _ocr_engine: ClassVar[list[list[str]]] = []
-        _actions: ClassVar[dict[str, object]] = {}
-        session = None
-        _lockfd = None
-        view = None
-        builder = None
-        t_canvas = None
-        a_canvas = None
-        _windowc = None
-        _windowi = None
-        _windowe = None
-        _current_page = None
-        _text_editor = None
-        _ann_editor = None
-        _scan_progress = None
-        post_process_progress = None
-        _configfile = "/tmp/config"
 
         # Callbacks
         _show_message_dialog = mocker.Mock()
@@ -84,12 +64,17 @@ def mock_session_window(
         rotate_270 = mocker.Mock()
         _pack_viewer_tools = mocker.Mock()
 
+        @override
         def get_application(self, *_args: object, **_kwargs: object) -> object:
             """Mock."""
             return mock_app
 
     # Instantiate
     window = MockWindow()
+    window._configfile = "/tmp/config"
+    window._dependencies = {}
+    window._ocr_engine = []
+    window._actions = {}
     window.settings = {
         "TMPDIR": "/tmp",
         "message": {},
@@ -463,9 +448,9 @@ def test_show_crashed_sessions_restore(
     mocker.patch(
         "scantpaper.session_mixins.run_dialog", return_value=Gtk.ResponseType.OK
     )
-    mock_simplelist_cls = mocker.patch("scantpaper.session_mixins.SimpleList")
-    mock_simplelist = mock_simplelist_cls.return_value
-    mock_simplelist.get_selected_indices.return_value = [0]
+    mock_listview_cls = mocker.patch("scantpaper.session_mixins.ListView")
+    mock_listview = mock_listview_cls.return_value
+    mock_listview.get_selected_indices.return_value = [0]
 
     mock_session_window._show_crashed_sessions()
 
@@ -490,9 +475,9 @@ def test_show_crashed_sessions_discard(
     mocker.patch(
         "scantpaper.session_mixins.run_dialog", return_value=Gtk.ResponseType.REJECT
     )
-    mock_simplelist_cls = mocker.patch("scantpaper.session_mixins.SimpleList")
-    mock_simplelist = mock_simplelist_cls.return_value
-    mock_simplelist.get_selected_indices.return_value = [0, 1]
+    mock_listview_cls = mocker.patch("scantpaper.session_mixins.ListView")
+    mock_listview = mock_listview_cls.return_value
+    mock_listview.get_selected_indices.return_value = [0, 1]
 
     mock_session_window._show_crashed_sessions()
 
@@ -519,8 +504,8 @@ def test_show_crashed_sessions_cancel(
     mocker.patch(
         "scantpaper.session_mixins.run_dialog", return_value=Gtk.ResponseType.CANCEL
     )
-    mock_simplelist_cls = mocker.patch("scantpaper.session_mixins.SimpleList")
-    mock_simplelist_cls.return_value.get_selected_indices.return_value = []
+    mock_listview_cls = mocker.patch("scantpaper.session_mixins.ListView")
+    mock_listview_cls.return_value.get_selected_indices.return_value = []
 
     mock_session_window._show_crashed_sessions()
 
@@ -571,7 +556,7 @@ def test_show_crashed_sessions_releases_on_error(
     mocker.patch(
         "scantpaper.session_mixins.run_dialog", side_effect=RuntimeError("boom")
     )
-    mocker.patch("scantpaper.session_mixins.SimpleList")
+    mocker.patch("scantpaper.session_mixins.ListView")
 
     with pytest.raises(RuntimeError, match="boom"):
         mock_session_window._show_crashed_sessions()
@@ -1139,7 +1124,7 @@ def test_import_files_session_opens_full_resolution(
     """File→Open of a saved session releases suppression and loads full-res."""
     mocker.patch("scantpaper.basedocument.DocThread")
 
-    class ImportWindow(Gtk.Window, SessionMixins, FileMenuMixins):
+    class ImportWindow(Gtk.Window, SessionMixins, FileMenuMixins, WindowContract):
         """Window combining the mixins used to drive a session import."""
 
     window = ImportWindow()
@@ -1501,7 +1486,7 @@ def test_edit_mode_callback(
     mock_session_window._set_active_layer.assert_called_once_with("annotation")
 
 
-class MockApp(SessionMixins):
+class MockApp(SessionMixins, WindowContract):
     """mock application class for testing SessionMixins methods."""
 
     def __init__(self) -> None:
