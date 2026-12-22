@@ -38,6 +38,49 @@
     {
       "language": "pt_BR",
       "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values",
+      "translation_sha256": "184434025f2a882646a8f249bf64b5adad89cc76deec23a64fc30c9e6c5337ba",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "minimax"
+          ]
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "backtranslation": {},
+        "high_impact": false,
+        "prompt_hash": "sha256:50f4b0df2b7bae35"
+      },
+      "evidence_sha256": "bdedf74878d558503d862e65a3e855c13986209e887d1ab9670214c8a4c7a05a",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-19",
+      "msgstr_plural": {
+        "0": "%(count)d valor",
+        "1": "%(count)d valores"
+      }
+    },
+    {
+      "language": "pt_BR",
+      "msgctxt": null,
       "msgid": "%(language)s (not installed)",
       "msgid_plural": null,
       "translation_sha256": "831b36a7b3e3ca5ee0594839283481c3b388ddc6b2e682e6a1ab2157cac53bd9",
@@ -1282,6 +1325,120 @@
     {
       "language": "pt_BR",
       "msgctxt": null,
+      "msgid": "Auto-rotate pages",
+      "msgid_plural": null,
+      "translation_sha256": "02f06f5e694c63166fef6eca3f6fdf3fb30b52b0a2bc35426070e7a068fd5d25",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "minimax"
+          ]
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "1879d36d892046252e651efbf8dee7fbfe382f0de40b951024474ac18a700949",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-19",
+      "msgstr": "Girar páginas automaticamente"
+    },
+    {
+      "language": "pt_BR",
+      "msgctxt": null,
+      "msgid": "Auto-rotate requires the tesseract osd language data",
+      "msgid_plural": null,
+      "translation_sha256": "c8b8563b4050ca2ad20b376013794d3fbe2d77c9ef703d4ddd93e63a7524760c",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "deployment": "opencode/glm-5.3",
+          "verdict": "A"
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "backtranslation": true,
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "9d96733d1743f8adddad42cd2adb6048b28489453466d3c2485fbbddc8cfe3fc",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-19",
+      "msgstr": "A rotação automática requer os dados de idioma osd do tesseract"
+    },
+    {
+      "language": "pt_BR",
+      "msgctxt": null,
+      "msgid": "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged",
+      "msgid_plural": null,
+      "translation_sha256": "92586dcb6da29c412771fb9a436b92fd4b64358521f3275dfa958a0ec8292af4",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "deployment": "opencode/glm-5.3",
+          "verdict": "A"
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "backtranslation": true,
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "e14cb79a40dd850e6d6ef65c13ffeb67626ea99e83eabb71ed664b3f8854b24d",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-19",
+      "msgstr": "Rotação automática: %(rotated)i rotacionadas, %(unchanged)i mantidas inalteradas"
+    },
+    {
+      "language": "pt_BR",
+      "msgctxt": null,
       "msgid": "Automatic",
       "msgid_plural": null,
       "translation_sha256": "29f71a267f5dbb36d029b77bda37fcaefbb4b3ea55e04db1dfe508959de25c96",
@@ -1797,6 +1954,42 @@
     {
       "language": "pt_BR",
       "msgctxt": null,
+      "msgid": "C_ut",
+      "msgid_plural": null,
+      "translation_sha256": "bdaaa62b27a3533df92e11b3d0452ba98ae04c6dee34eb735ed74aa83e8f2853",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "deployment": "opencode/glm-5.3",
+          "verdict": "A"
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "5fa95b1e9af5866ae0c53948d531fa0b0e0cf21272925300c408cc2942b858bd",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-12",
+      "msgstr": "_Recortar"
+    },
+    {
+      "language": "pt_BR",
+      "msgctxt": null,
       "msgid": "Cache device list",
       "msgid_plural": null,
       "translation_sha256": "ef046e664e05cc2ad59b81717110d99e59fe1cfa9ad190920a7d16da38850b1e",
@@ -2024,6 +2217,47 @@
     {
       "language": "pt_BR",
       "msgctxt": null,
+      "msgid": "Checking the orientation of page %(current)i of %(total)i",
+      "msgid_plural": null,
+      "translation_sha256": "1b555803d31a5f2621ceacf53b150860b74b2f5c3b8ff77a574250e11982426a",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "minimax"
+          ]
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "backtranslation": true,
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "3d3c71746727941b341f6b11b9460eb30f3d79eba0237bc47780e3c03ac8e24d",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-19",
+      "msgstr": "Verificando a orientação da página %(current)i de %(total)i"
+    },
+    {
+      "language": "pt_BR",
+      "msgctxt": null,
       "msgid": "Choose the tessdata directory",
       "msgid_plural": null,
       "translation_sha256": "7a76972231fb03fc9e47c732928a8f256577251e82fe5198e493c5cc29aa86e5",
@@ -2061,6 +2295,42 @@
       "deployment": "opencode/deepseek-v4.1-flash",
       "approval_date": "2026-11-23",
       "msgstr": "Escolha o diretório tessdata"
+    },
+    {
+      "language": "pt_BR",
+      "msgctxt": null,
+      "msgid": "Clea_r OCR",
+      "msgid_plural": null,
+      "translation_sha256": "2ee1ad9db41b49d882a42cc8519c22e5f65cab807a1be5b906a454c566d6f202",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "deployment": "opencode/glm-5.3",
+          "verdict": "A"
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "high_impact": true,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "e3b0bb7a4372e200e4e1d94a1485ac102b34ea78939d96e9c5d01bd18d3b5ca3",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-12",
+      "msgstr": "Limpa_r OCR"
     },
     {
       "language": "pt_BR",
@@ -2205,6 +2475,46 @@
       "deployment": null,
       "approval_date": "2026-02-28",
       "msgstr": "Fechar diálogo ao salvar"
+    },
+    {
+      "language": "pt_BR",
+      "msgctxt": null,
+      "msgid": "Colours",
+      "msgid_plural": null,
+      "translation_sha256": "64cbd2ccce4b1837676d1aaa3fb1defaea92edfae2c0bef9cab434811e4fbf93",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "minimax"
+          ]
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "1f2ad18a86758f8963cda2e409efc287b05d714c65398f10f3947ba78c46ae37",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-05",
+      "msgstr": "Cores"
     },
     {
       "language": "pt_BR",
@@ -2679,6 +2989,42 @@
       "deployment": null,
       "approval_date": "2026-02-28",
       "msgstr": "Convertendo para PS"
+    },
+    {
+      "language": "pt_BR",
+      "msgctxt": null,
+      "msgid": "Cop_y",
+      "msgid_plural": null,
+      "translation_sha256": "a6ed6b24d7f139c3e37493a56f5526ac82cabe569acab4629cc3daf6c86f6968",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "deployment": "opencode/glm-5.3",
+          "verdict": "B"
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "19d36482c480d0207509df6f45cfde58fdadee8eed335840ff2618b9216afafb",
+      "model_release": "minimax/minimax-m3@2026-06-01",
+      "deployment": "opencode/minimax-m3",
+      "approval_date": "2026-12-12",
+      "msgstr": "Cop_iar"
     },
     {
       "language": "pt_BR",
@@ -4541,6 +4887,129 @@
     {
       "language": "pt_BR",
       "msgctxt": null,
+      "msgid": "Error adding the annotation layer to the DjVu: %(detail)s",
+      "msgid_plural": null,
+      "translation_sha256": "82c61ce00ecbeed806288cff95e4c677bcfce4e12219af2f9bc740c9dca1e405",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "minimax"
+          ]
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "backtranslation": true,
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "244c69f8c556e28e9cf5402673d538178afe87844ca19d9a6ddb1608c916d1ff",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-12",
+      "msgstr": "Erro ao adicionar a camada de anotação ao DjVu: %(detail)s"
+    },
+    {
+      "language": "pt_BR",
+      "msgctxt": null,
+      "msgid": "Error adding the metadata to the DjVu: %(detail)s",
+      "msgid_plural": null,
+      "translation_sha256": "43a5fd9af8f054df3d2f74ee3db3953e2b94f3e1d824a35dbbfdc52856324b69",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "minimax"
+          ]
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "backtranslation": true,
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "23a0b18c3a554ee6e179b170756efc19ac603a3ac484045561a32826c480c64a",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-12",
+      "msgstr": "Erro ao adicionar os metadados ao DjVu: %(detail)s"
+    },
+    {
+      "language": "pt_BR",
+      "msgctxt": null,
+      "msgid": "Error adding the text layer to the DjVu: %(detail)s",
+      "msgid_plural": null,
+      "translation_sha256": "df332ddd19c0a5f64718339af3633f32516117233b3b1d109536f72ad973778f",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "minimax"
+          ]
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "backtranslation": true,
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "c3dcce0d9fe0ef8087a7b31b565495b5c79c65570d018e3f5fa06778d5e537c7",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-12",
+      "msgstr": "Erro ao adicionar a camada de texto ao DjVu: %(detail)s"
+    },
+    {
+      "language": "pt_BR",
+      "msgctxt": null,
       "msgid": "Error appending PDF: %s",
       "msgid_plural": null,
       "translation_sha256": "73e5579dc5703e0704eddc81f1d048cd9dda6df5189e1af0ac3033e145096e1f",
@@ -5600,6 +6069,47 @@
     {
       "language": "pt_BR",
       "msgctxt": null,
+      "msgid": "Fill the metadata fields from the selected pages' OCR text",
+      "msgid_plural": null,
+      "translation_sha256": "a02f341b50b9df653cfec705de670dfc2f15c03ec2e6135b87a81f4b83f27931",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "minimax"
+          ]
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "backtranslation": true,
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "ab2e9b801c3e28b86010e5c6897e6e7501d74cd38541fb2c67310e48d945ec89",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-22",
+      "msgstr": "Preencher os campos de metadados a partir do texto OCR das páginas selecionadas"
+    },
+    {
+      "language": "pt_BR",
+      "msgctxt": null,
       "msgid": "Filter parameters",
       "msgid_plural": null,
       "translation_sha256": "1b061a2e2bf202c79fe29813afcd579d1f65916f6a463f987b3c34cfeb104222",
@@ -6062,6 +6572,43 @@
       "deployment": null,
       "approval_date": "2026-02-28",
       "msgstr": "GIF"
+    },
+    {
+      "language": "pt_BR",
+      "msgctxt": null,
+      "msgid": "GUI to produce PDFs or DjVus from scanned documents",
+      "msgid_plural": null,
+      "translation_sha256": "af47d44f61c478152a46dd060e210d7f39618114f55e7ba01f9c8edac0045c4e",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax-m"
+          }
+        ],
+        "judge": {
+          "deployment": "opencode/glm-5.3",
+          "verdict": "A"
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "backtranslation": true,
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "35bcbb314ef61d3e74d9d02a14498f778e953124fdad632871f95d57a3e4ec43",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-11-26",
+      "msgstr": "Interface gráfica para gerar PDFs ou DjVus a partir de documentos digitalizados"
     },
     {
       "language": "pt_BR",
@@ -7169,6 +7716,43 @@
     {
       "language": "pt_BR",
       "msgctxt": null,
+      "msgid": "It presents a thumbnail view of scanned pages, and permits simple operations such as cropping, rotating and deleting pages.",
+      "msgid_plural": null,
+      "translation_sha256": "013f5fb3085a17167828239739422b52038e69a6dbb0567626c01452d9789611",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax-m"
+          }
+        ],
+        "judge": {
+          "deployment": "opencode/glm-5.3",
+          "verdict": "A"
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "backtranslation": true,
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "7d33fb07c576cfa3baba50d081fa84c3877e7e50f627538b1a847bd972650388",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-11-26",
+      "msgstr": "Apresenta uma visualização em miniatura das páginas digitalizadas e permite operações simples, como cortar, girar e excluir páginas."
+    },
+    {
+      "language": "pt_BR",
+      "msgctxt": null,
       "msgid": "JBIG2",
       "msgid_plural": null,
       "translation_sha256": "f05b808113d5dd73d317893ac49a6e769ca830c5977bf2ef2f1e58785428aad5",
@@ -7971,6 +8555,43 @@
     {
       "language": "pt_BR",
       "msgctxt": null,
+      "msgid": "No OCR text was found in the selected pages.",
+      "msgid_plural": null,
+      "translation_sha256": "5c20bcfd7e27dbf046eee7c196aee3ea20793ae9b0d6b4d7418595cc2290c89e",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "deployment": "opencode/glm-5.3",
+          "verdict": "A"
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "backtranslation": true,
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "3e69011c021229319621dba675aded0388310bb7f3de3f009e7015e5a9a486b5",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-22",
+      "msgstr": "Nenhum texto de OCR foi encontrado nas páginas selecionadas."
+    },
+    {
+      "language": "pt_BR",
+      "msgctxt": null,
       "msgid": "No Tesseract language data was found in the tessdata directory: %(path)s",
       "msgid_plural": null,
       "translation_sha256": "4917dfdebfedcfcc4b8c30e7ca2a5821a7e42a4b4a2edf6ce17c179598064bb9",
@@ -8508,6 +9129,42 @@
     {
       "language": "pt_BR",
       "msgctxt": null,
+      "msgid": "No profile",
+      "msgid_plural": null,
+      "translation_sha256": "2edb9b73d23ea7a53541484dca7b63604ad8c640b4e9b7e88298f6a2e528c048",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "deployment": "opencode/glm-5.3",
+          "verdict": "A"
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "0f4f16e4770eb65ce1e920b13579be02cde5cea9d940b17f8b635dffc6ecc08a",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-19",
+      "msgstr": "Nenhum perfil"
+    },
+    {
+      "language": "pt_BR",
+      "msgctxt": null,
       "msgid": "No tesseract language specified",
       "msgid_plural": null,
       "translation_sha256": "0c11917884d49a542a0fdfb90ca6a5074b1ea87db44b9706fef85bcdb222ee71",
@@ -8605,6 +9262,46 @@
     {
       "language": "pt_BR",
       "msgctxt": null,
+      "msgid": "Number of pages",
+      "msgid_plural": null,
+      "translation_sha256": "b6544ccc64f171e87b44cad0f7e819ddebba1b30969f174172b7e6133fb5d087",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "minimax"
+          ]
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "6c63932998352907ed26359e78960138b4dd5de33094760c34b5c1fbe3ac0471",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-19",
+      "msgstr": "Número de páginas"
+    },
+    {
+      "language": "pt_BR",
+      "msgctxt": null,
       "msgid": "Number of pages to output.",
       "msgid_plural": null,
       "translation_sha256": "16f48df55087ea43f4b939320a960af0a3ac8c3a4805df925310b02b65ec52e7",
@@ -8633,6 +9330,43 @@
       "deployment": null,
       "approval_date": "2026-02-28",
       "msgstr": "OCR"
+    },
+    {
+      "language": "pt_BR",
+      "msgctxt": null,
+      "msgid": "OCR can be used to recognise text in the scans, and the output embedded in the PDF or DjVu.",
+      "msgid_plural": null,
+      "translation_sha256": "287e9868d11aa9854bb5407e3c0539ec1315e70862d16dcccd98ed2f2ad2fc9a",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax-m"
+          }
+        ],
+        "judge": {
+          "deployment": "opencode/glm-5.3",
+          "verdict": "A"
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "backtranslation": true,
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "d120429db42d34dde52226af162c78c91a154ea1f714aa2ce556285e4277014a",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-11-26",
+      "msgstr": "O OCR pode ser usado para reconhecer texto nas digitalizações, e a saída incorporada no PDF ou DjVu."
     },
     {
       "language": "pt_BR",
@@ -8809,6 +9543,82 @@
     {
       "language": "pt_BR",
       "msgctxt": null,
+      "msgid": "Off",
+      "msgid_plural": null,
+      "translation_sha256": "d6859b4f747cc26d94e45f78390867375e800571852c8281032a2637315b5516",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "minimax"
+          ]
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "34e98bf88c356e6bc81afdadc35ecb16dcdf90f431aea3c2a9702c3d1dd1eb15",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-19",
+      "msgstr": "Desligado"
+    },
+    {
+      "language": "pt_BR",
+      "msgctxt": null,
+      "msgid": "On",
+      "msgid_plural": null,
+      "translation_sha256": "64792b42bbb54f84f90b45085ab43d1085d3b4fd53e280ada0ebee6760fb83eb",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "deployment": "opencode/glm-5.3",
+          "verdict": "B"
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "d8b74cdf60a396178025c74f82df24a3c34df387f4f17b5048bdbab03681fd67",
+      "model_release": "minimax/minimax-m3@2026-06-01",
+      "deployment": "opencode/minimax-m3",
+      "approval_date": "2026-12-19",
+      "msgstr": "Ligado"
+    },
+    {
+      "language": "pt_BR",
+      "msgctxt": null,
       "msgid": "One name=value engine parameter per line, e.g. user_words_file=/path/to/words.txt. Write engine parameters, not command-line options such as --user-words.",
       "msgid_plural": null,
       "translation_sha256": "e8af0a08ff1601e3d1df678011f809b35de0149b72737614aad0f1ae97282296",
@@ -8858,6 +9668,43 @@
       "deployment": null,
       "approval_date": "2026-02-28",
       "msgstr": "Uma página por folha, orientada para cima e sem giro"
+    },
+    {
+      "language": "pt_BR",
+      "msgctxt": null,
+      "msgid": "Only two clicks are required to scan several pages and then save all or a selection as a PDF or DjVu file, including metadata if required.",
+      "msgid_plural": null,
+      "translation_sha256": "fb542452043932f91116b121bd9d7e44f5c44f46efbf801a81758df32600f868",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax-m"
+          }
+        ],
+        "judge": {
+          "deployment": "opencode/glm-5.3",
+          "verdict": "B"
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "backtranslation": true,
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "f5047d01ab26904bcf3bc4d425f479bc817f01b313120f739bbb6c650d2e0063",
+      "model_release": "minimax/minimax-m3@2026-06-01",
+      "deployment": "opencode/minimax-m3",
+      "approval_date": "2026-11-26",
+      "msgstr": "São necessários apenas dois cliques para digitalizar várias páginas e depois salvar todas ou uma seleção como um arquivo PDF ou DjVu, incluindo metadados se necessário."
     },
     {
       "language": "pt_BR",
@@ -9601,6 +10448,42 @@
       "deployment": null,
       "approval_date": "2026-02-28",
       "msgstr": "Tamanho do papel"
+    },
+    {
+      "language": "pt_BR",
+      "msgctxt": null,
+      "msgid": "Pas_te",
+      "msgid_plural": null,
+      "translation_sha256": "e62c80852d992d1701e442cad24b7fbb32aaa1c1d3acc9a550774fd1a5f8596d",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "deployment": "opencode/glm-5.3",
+          "verdict": "B"
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "1792ab058acd66cb7a1c8aa55b51f2bd18816ede496549e9601d649b59a05765",
+      "model_release": "minimax/minimax-m3@2026-06-01",
+      "deployment": "opencode/minimax-m3",
+      "approval_date": "2026-12-12",
+      "msgstr": "Col_ar"
     },
     {
       "language": "pt_BR",
@@ -10907,6 +11790,46 @@
     {
       "language": "pt_BR",
       "msgctxt": null,
+      "msgid": "Propertie_s",
+      "msgid_plural": null,
+      "translation_sha256": "0ccce56a6564556c8cd773f923b82594f7c453e742db5cc2c91c9d7f9225aa14",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "minimax"
+          ]
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "cbdf2673efe1c3ffa32a9775fc083ac22a6ebe3e3d8ef52775db38a857905a66",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-12",
+      "msgstr": "Propriedade_s"
+    },
+    {
+      "language": "pt_BR",
+      "msgctxt": null,
       "msgid": "Properties",
       "msgid_plural": null,
       "translation_sha256": "445d06b11ae9b196658227b9257e074400be89d5879adade8b993e34279fcccd",
@@ -11084,6 +12007,87 @@
       "deployment": null,
       "approval_date": "2026-02-28",
       "msgstr": "Refazer"
+    },
+    {
+      "language": "pt_BR",
+      "msgctxt": null,
+      "msgid": "Reduce Colours",
+      "msgid_plural": null,
+      "translation_sha256": "5d7cc952a01acb85e7b2c49c1f05cf8bb286000eec1ad07b468200a44423d395",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "minimax"
+          ]
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "a89396b5e45c5249229e7d48106ba0d34513b796c7dcbbe43d842c9a723dcf05",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-05",
+      "msgstr": "Reduzir Cores"
+    },
+    {
+      "language": "pt_BR",
+      "msgctxt": null,
+      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
+      "msgid_plural": null,
+      "translation_sha256": "895bfe9956c2278d82ee20dd0f69c004de06ead5ff6056ed51439c712d954d83",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "minimax"
+          ]
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "backtranslation": true,
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "e084fffb31b214959a1b460218b5705d7840d1d494adeaae2ee3340cfdd37af6",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-05",
+      "msgstr": "Reduza cada página para no máximo esta quantidade de cores. Menos cores geram PDFs menores; 2, 4 e 16 cores são as escolhas mais eficientes."
     },
     {
       "language": "pt_BR",
@@ -11885,6 +12889,43 @@
     {
       "language": "pt_BR",
       "msgctxt": null,
+      "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
+      "msgid_plural": null,
+      "translation_sha256": "2e02738ec5ce3afa4b999ff1d72c65b6bf8f8862cb0c2d93ae1a87140647f410",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "deployment": "opencode/glm-5.3",
+          "verdict": "A"
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "backtranslation": true,
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "a30941d3b2dc623a8c74755d6e34589c1c99dbee2f21940d82b4478807d29f6d",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-19",
+      "msgstr": "Rotacione páginas digitalizadas para a posição vertical usando a detecção de orientação do Tesseract. Páginas cuja orientação não estiver clara são deixadas como digitalizadas."
+    },
+    {
+      "language": "pt_BR",
+      "msgctxt": null,
       "msgid": "Rotate text anticlockwise",
       "msgid_plural": null,
       "translation_sha256": "fcfbacd050af22d14d083ef08d7782c270f5d8273f3749f54295b6e3b45d03d1",
@@ -12519,6 +13560,46 @@
     {
       "language": "pt_BR",
       "msgctxt": null,
+      "msgid": "Select & p_an",
+      "msgid_plural": null,
+      "translation_sha256": "19ff70e850f57035f180dd2814096b3bfe299e0198a5945d83b394c016c30e28",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "minimax"
+          ]
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "5d815ddf841f8e4ce6fb615f2dda9ae62ceccb91e9a9dd15d4e5c8962a693847",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-12",
+      "msgstr": "Selecionar & p_an"
+    },
+    {
+      "language": "pt_BR",
+      "msgctxt": null,
       "msgid": "Select & pan",
       "msgid_plural": null,
       "translation_sha256": "1f5755655c2192e7f8b9b180efaeecfe53fe809ec7ab3c4b84908e5f512cfa57",
@@ -12607,6 +13688,42 @@
     {
       "language": "pt_BR",
       "msgctxt": null,
+      "msgid": "Select E_ven",
+      "msgid_plural": null,
+      "translation_sha256": "6d54d50754d62696e027f57a64e54a7bf4cfa425af9bb380724e22a3cc897d58",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "deployment": "opencode/glm-5.3",
+          "verdict": "A"
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "f6ff9bf2729b3874d47de5faf7965cd778ddc0b820e059a889bb9035f93139f1",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-12",
+      "msgstr": "Selecionar _Par"
+    },
+    {
+      "language": "pt_BR",
+      "msgctxt": null,
       "msgid": "Select Even",
       "msgid_plural": null,
       "translation_sha256": "17045fddcc6bb87704d5a275373e6b4a65ffafc0afef75b17c0f4f13dd4b07ec",
@@ -12683,6 +13800,82 @@
       "deployment": "opencode/deepseek-v4.1-flash",
       "approval_date": "2026-11-23",
       "msgstr": "Selecionar Ímpar"
+    },
+    {
+      "language": "pt_BR",
+      "msgctxt": null,
+      "msgid": "Select _All",
+      "msgid_plural": null,
+      "translation_sha256": "b5b57b747d9ca8124a6f36a21a1273221e93bc0d45f4e09a013e4f557edf1b97",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "deployment": "opencode/glm-5.3",
+          "verdict": "A"
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "1dc74028129a5e167816dffbc7cec0dc7694713957b9616e5e3fd9172551fd16",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-12",
+      "msgstr": "Selecionar _Tudo"
+    },
+    {
+      "language": "pt_BR",
+      "msgctxt": null,
+      "msgid": "Select _Odd",
+      "msgid_plural": null,
+      "translation_sha256": "55a7ec7b09b97d878babdb51ae0711fabf2127759c60701ed8db32f43e74c107",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "minimax"
+          ]
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "3afbb913938c5a0d8ca6c62d0f8b54dca49a9d2db498c67e2016e324b67cbac4",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-12",
+      "msgstr": "Selecionar _Ímpar"
     },
     {
       "language": "pt_BR",
@@ -13936,6 +15129,42 @@
     {
       "language": "pt_BR",
       "msgctxt": null,
+      "msgid": "Suggest from OCR",
+      "msgid_plural": null,
+      "translation_sha256": "9a278a6610269e772f72f404ab79cf1946966e5dd7c470290263bcb23329d4a8",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "deployment": "opencode/glm-5.3",
+          "verdict": "A"
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "d3669c965409d85cf57726cf31d4eb54c8ce16ed300d8e6274db1d59ea385fc1",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-22",
+      "msgstr": "Sugerir a partir do OCR"
+    },
+    {
+      "language": "pt_BR",
+      "msgctxt": null,
       "msgid": "TIFF",
       "msgid_plural": null,
       "translation_sha256": "18a2d91cc7ffded5269b0b3da426690cc3b82325fca124e7e9f78ffc7a966e04",
@@ -14643,6 +15872,47 @@
       "deployment": "opencode/deepseek-v4.1-flash",
       "approval_date": "2026-11-23",
       "msgstr": "A imagem é uma única palavra."
+    },
+    {
+      "language": "pt_BR",
+      "msgctxt": null,
+      "msgid": "The resulting document may be saved as a PDF, DjVu, multipage TIFF file, or single page image file.",
+      "msgid_plural": null,
+      "translation_sha256": "9dfb165c022e224de33d7ade6369caf404b91b21d73ffaf181ec1ea81e46e2b6",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax-m"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "minimax-m"
+          ]
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "backtranslation": true,
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "a22e181c7d9d04b618eb31916ea239c1c15d4ab57e5b934876c377b653872c9e",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-11-26",
+      "msgstr": "O documento resultante pode ser salvo como um arquivo PDF, DjVu, TIFF de várias páginas ou arquivo de imagem de página única."
     },
     {
       "language": "pt_BR",
@@ -17408,6 +18678,42 @@
     {
       "language": "pt_BR",
       "msgctxt": null,
+      "msgid": "_Auto-rotate",
+      "msgid_plural": null,
+      "translation_sha256": "e5d99df8d6db2f86488fc9cb973a5c7ca4a2492463c04e9a30d39e9055cb5212",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "deployment": "opencode/glm-5.3",
+          "verdict": "B"
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "70bca5913877edd76b5e1c6900d8d4fa318eee901fcd4f860a0e9ed76b2c6c4d",
+      "model_release": "minimax/minimax-m3@2026-06-01",
+      "deployment": "opencode/minimax-m3",
+      "approval_date": "2026-12-19",
+      "msgstr": "_Rotação automática"
+    },
+    {
+      "language": "pt_BR",
+      "msgctxt": null,
       "msgid": "_Available parameters",
       "msgid_plural": null,
       "translation_sha256": "f3e25a9a1be7ea5e8c4641c74885509c182f1aa6ddb2e19c53ff06831ba8ccd7",
@@ -17896,6 +19202,46 @@
     {
       "language": "pt_BR",
       "msgctxt": null,
+      "msgid": "_Invert selection",
+      "msgid_plural": null,
+      "translation_sha256": "54889cef923748272787faca342f6dee864ddd4ba755024ce88327b9420ddf9d",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "minimax"
+          ]
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "c2a9cdf0e806857ae93bbde90f76e4a807f18863c4d0a9ff4b078a5009930ce0",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-12",
+      "msgstr": "_Inverter seleção"
+    },
+    {
+      "language": "pt_BR",
+      "msgctxt": null,
       "msgid": "_Modified",
       "msgid_plural": null,
       "translation_sha256": "8cf828733ad622a04c429d5cf92c3c229a41c1912f0f49c1e0a1f7aa0ed0c6fe",
@@ -18144,6 +19490,46 @@
       "deployment": null,
       "approval_date": "2026-02-28",
       "msgstr": "_Refazer"
+    },
+    {
+      "language": "pt_BR",
+      "msgctxt": null,
+      "msgid": "_Reduce Colours",
+      "msgid_plural": null,
+      "translation_sha256": "abdadb8cb375009e43fcb67cd235e088e6db8a664ab3e8efb1b195f56871bc32",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "minimax"
+          ]
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "ead3021473f19d042683d71b5cd632d1db847d7adb2e4334cd763fd82ad1748c",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-12-05",
+      "msgstr": "_Reduzir Cores"
     },
     {
       "language": "pt_BR",
@@ -18964,6 +20350,43 @@
     {
       "language": "pt_BR",
       "msgctxt": null,
+      "msgid": "scantpaper can control regular or sheet-fed (ADF) scanners with SANE via libimage-sane-perl, scanimage or scanadf, and can scan multiple pages at once.",
+      "msgid_plural": null,
+      "translation_sha256": "373cdadc57de17049179fba18edc92ff724be39612bf8699a0a15ca0badc3fd8",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax-m"
+          }
+        ],
+        "judge": {
+          "deployment": "opencode/glm-5.3",
+          "verdict": "A"
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "backtranslation": true,
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "df512974a31fb155c841f5188b9193488f3d5208669c8cbbaf6b322b2ea1ee87",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2026-11-26",
+      "msgstr": "O scantpaper pode controlar scanners convencionais ou com alimentador de folhas (ADF) com SANE via libimage-sane-perl, scanimage ou scanadf, e pode digitalizar várias páginas de uma vez."
+    },
+    {
+      "language": "pt_BR",
+      "msgctxt": null,
       "msgid": "scantpaper does not currently know which tesseract language package would be necessary for that locale.",
       "msgid_plural": null,
       "translation_sha256": "c16cfd18094e652c05a59e5ff5316d423fb528ca1c6a7301995e8869267c72e4",
@@ -19247,1315 +20670,6 @@
       "deployment": "opencode/deepseek-v4.1-flash",
       "approval_date": "2026-11-23",
       "msgstr": "μs"
-    },
-    {
-      "language": "pt_BR",
-      "msgctxt": null,
-      "msgid": "GUI to produce PDFs or DjVus from scanned documents",
-      "msgid_plural": null,
-      "translation_sha256": "af47d44f61c478152a46dd060e210d7f39618114f55e7ba01f9c8edac0045c4e",
-      "provenance_class": "machine-strong",
-      "evidence": {
-        "proposals": [
-          {
-            "deployment": "opencode/deepseek-v4.1-flash",
-            "family": "deepseek-flash"
-          },
-          {
-            "deployment": "opencode/minimax-m3",
-            "family": "minimax-m"
-          }
-        ],
-        "judge": {
-          "deployment": "opencode/glm-5.3",
-          "verdict": "A"
-        },
-        "checks": {
-          "opencode/deepseek-v4.1-flash": [],
-          "opencode/minimax-m3": []
-        },
-        "backtranslation": true,
-        "high_impact": false,
-        "prompt_version": "2026-11-01",
-        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
-      },
-      "evidence_sha256": "35bcbb314ef61d3e74d9d02a14498f778e953124fdad632871f95d57a3e4ec43",
-      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
-      "deployment": "opencode/deepseek-v4.1-flash",
-      "approval_date": "2026-11-26",
-      "msgstr": "Interface gráfica para gerar PDFs ou DjVus a partir de documentos digitalizados"
-    },
-    {
-      "language": "pt_BR",
-      "msgctxt": null,
-      "msgid": "It presents a thumbnail view of scanned pages, and permits simple operations such as cropping, rotating and deleting pages.",
-      "msgid_plural": null,
-      "translation_sha256": "013f5fb3085a17167828239739422b52038e69a6dbb0567626c01452d9789611",
-      "provenance_class": "machine-strong",
-      "evidence": {
-        "proposals": [
-          {
-            "deployment": "opencode/deepseek-v4.1-flash",
-            "family": "deepseek-flash"
-          },
-          {
-            "deployment": "opencode/minimax-m3",
-            "family": "minimax-m"
-          }
-        ],
-        "judge": {
-          "deployment": "opencode/glm-5.3",
-          "verdict": "A"
-        },
-        "checks": {
-          "opencode/deepseek-v4.1-flash": [],
-          "opencode/minimax-m3": []
-        },
-        "backtranslation": true,
-        "high_impact": false,
-        "prompt_version": "2026-11-01",
-        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
-      },
-      "evidence_sha256": "7d33fb07c576cfa3baba50d081fa84c3877e7e50f627538b1a847bd972650388",
-      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
-      "deployment": "opencode/deepseek-v4.1-flash",
-      "approval_date": "2026-11-26",
-      "msgstr": "Apresenta uma visualização em miniatura das páginas digitalizadas e permite operações simples, como cortar, girar e excluir páginas."
-    },
-    {
-      "language": "pt_BR",
-      "msgctxt": null,
-      "msgid": "OCR can be used to recognise text in the scans, and the output embedded in the PDF or DjVu.",
-      "msgid_plural": null,
-      "translation_sha256": "287e9868d11aa9854bb5407e3c0539ec1315e70862d16dcccd98ed2f2ad2fc9a",
-      "provenance_class": "machine-strong",
-      "evidence": {
-        "proposals": [
-          {
-            "deployment": "opencode/deepseek-v4.1-flash",
-            "family": "deepseek-flash"
-          },
-          {
-            "deployment": "opencode/minimax-m3",
-            "family": "minimax-m"
-          }
-        ],
-        "judge": {
-          "deployment": "opencode/glm-5.3",
-          "verdict": "A"
-        },
-        "checks": {
-          "opencode/deepseek-v4.1-flash": [],
-          "opencode/minimax-m3": []
-        },
-        "backtranslation": true,
-        "high_impact": false,
-        "prompt_version": "2026-11-01",
-        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
-      },
-      "evidence_sha256": "d120429db42d34dde52226af162c78c91a154ea1f714aa2ce556285e4277014a",
-      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
-      "deployment": "opencode/deepseek-v4.1-flash",
-      "approval_date": "2026-11-26",
-      "msgstr": "O OCR pode ser usado para reconhecer texto nas digitalizações, e a saída incorporada no PDF ou DjVu."
-    },
-    {
-      "language": "pt_BR",
-      "msgctxt": null,
-      "msgid": "Only two clicks are required to scan several pages and then save all or a selection as a PDF or DjVu file, including metadata if required.",
-      "msgid_plural": null,
-      "translation_sha256": "fb542452043932f91116b121bd9d7e44f5c44f46efbf801a81758df32600f868",
-      "provenance_class": "machine-strong",
-      "evidence": {
-        "proposals": [
-          {
-            "deployment": "opencode/deepseek-v4.1-flash",
-            "family": "deepseek-flash"
-          },
-          {
-            "deployment": "opencode/minimax-m3",
-            "family": "minimax-m"
-          }
-        ],
-        "judge": {
-          "deployment": "opencode/glm-5.3",
-          "verdict": "B"
-        },
-        "checks": {
-          "opencode/deepseek-v4.1-flash": [],
-          "opencode/minimax-m3": []
-        },
-        "backtranslation": true,
-        "high_impact": false,
-        "prompt_version": "2026-11-01",
-        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
-      },
-      "evidence_sha256": "f5047d01ab26904bcf3bc4d425f479bc817f01b313120f739bbb6c650d2e0063",
-      "model_release": "minimax/minimax-m3@2026-06-01",
-      "deployment": "opencode/minimax-m3",
-      "approval_date": "2026-11-26",
-      "msgstr": "São necessários apenas dois cliques para digitalizar várias páginas e depois salvar todas ou uma seleção como um arquivo PDF ou DjVu, incluindo metadados se necessário."
-    },
-    {
-      "language": "pt_BR",
-      "msgctxt": null,
-      "msgid": "The resulting document may be saved as a PDF, DjVu, multipage TIFF file, or single page image file.",
-      "msgid_plural": null,
-      "translation_sha256": "9dfb165c022e224de33d7ade6369caf404b91b21d73ffaf181ec1ea81e46e2b6",
-      "provenance_class": "machine-strong",
-      "evidence": {
-        "proposals": [
-          {
-            "deployment": "opencode/deepseek-v4.1-flash",
-            "family": "deepseek-flash"
-          },
-          {
-            "deployment": "opencode/minimax-m3",
-            "family": "minimax-m"
-          }
-        ],
-        "judge": {
-          "tie": true,
-          "verdict": "identical",
-          "families": [
-            "deepseek-flash",
-            "minimax-m"
-          ]
-        },
-        "checks": {
-          "opencode/deepseek-v4.1-flash": [],
-          "opencode/minimax-m3": []
-        },
-        "backtranslation": true,
-        "high_impact": false,
-        "prompt_version": "2026-11-01",
-        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
-      },
-      "evidence_sha256": "a22e181c7d9d04b618eb31916ea239c1c15d4ab57e5b934876c377b653872c9e",
-      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
-      "deployment": "opencode/deepseek-v4.1-flash",
-      "approval_date": "2026-11-26",
-      "msgstr": "O documento resultante pode ser salvo como um arquivo PDF, DjVu, TIFF de várias páginas ou arquivo de imagem de página única."
-    },
-    {
-      "language": "pt_BR",
-      "msgctxt": null,
-      "msgid": "scantpaper can control regular or sheet-fed (ADF) scanners with SANE via libimage-sane-perl, scanimage or scanadf, and can scan multiple pages at once.",
-      "msgid_plural": null,
-      "translation_sha256": "373cdadc57de17049179fba18edc92ff724be39612bf8699a0a15ca0badc3fd8",
-      "provenance_class": "machine-strong",
-      "evidence": {
-        "proposals": [
-          {
-            "deployment": "opencode/deepseek-v4.1-flash",
-            "family": "deepseek-flash"
-          },
-          {
-            "deployment": "opencode/minimax-m3",
-            "family": "minimax-m"
-          }
-        ],
-        "judge": {
-          "deployment": "opencode/glm-5.3",
-          "verdict": "A"
-        },
-        "checks": {
-          "opencode/deepseek-v4.1-flash": [],
-          "opencode/minimax-m3": []
-        },
-        "backtranslation": true,
-        "high_impact": false,
-        "prompt_version": "2026-11-01",
-        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
-      },
-      "evidence_sha256": "df512974a31fb155c841f5188b9193488f3d5208669c8cbbaf6b322b2ea1ee87",
-      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
-      "deployment": "opencode/deepseek-v4.1-flash",
-      "approval_date": "2026-11-26",
-      "msgstr": "O scantpaper pode controlar scanners convencionais ou com alimentador de folhas (ADF) com SANE via libimage-sane-perl, scanimage ou scanadf, e pode digitalizar várias páginas de uma vez."
-    },
-    {
-      "language": "pt_BR",
-      "msgctxt": null,
-      "msgid": "Colours",
-      "msgid_plural": null,
-      "translation_sha256": "64cbd2ccce4b1837676d1aaa3fb1defaea92edfae2c0bef9cab434811e4fbf93",
-      "provenance_class": "machine-strong",
-      "evidence": {
-        "proposals": [
-          {
-            "deployment": "opencode/deepseek-v4.1-flash",
-            "family": "deepseek-flash"
-          },
-          {
-            "deployment": "opencode/minimax-m3",
-            "family": "minimax"
-          }
-        ],
-        "judge": {
-          "tie": true,
-          "verdict": "identical",
-          "families": [
-            "deepseek-flash",
-            "minimax"
-          ]
-        },
-        "checks": {
-          "opencode/deepseek-v4.1-flash": [],
-          "opencode/minimax-m3": []
-        },
-        "high_impact": false,
-        "prompt_version": "2026-11-01",
-        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
-      },
-      "evidence_sha256": "1f2ad18a86758f8963cda2e409efc287b05d714c65398f10f3947ba78c46ae37",
-      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
-      "deployment": "opencode/deepseek-v4.1-flash",
-      "approval_date": "2026-12-05",
-      "msgstr": "Cores"
-    },
-    {
-      "language": "pt_BR",
-      "msgctxt": null,
-      "msgid": "Reduce Colours",
-      "msgid_plural": null,
-      "translation_sha256": "5d7cc952a01acb85e7b2c49c1f05cf8bb286000eec1ad07b468200a44423d395",
-      "provenance_class": "machine-strong",
-      "evidence": {
-        "proposals": [
-          {
-            "deployment": "opencode/deepseek-v4.1-flash",
-            "family": "deepseek-flash"
-          },
-          {
-            "deployment": "opencode/minimax-m3",
-            "family": "minimax"
-          }
-        ],
-        "judge": {
-          "tie": true,
-          "verdict": "identical",
-          "families": [
-            "deepseek-flash",
-            "minimax"
-          ]
-        },
-        "checks": {
-          "opencode/deepseek-v4.1-flash": [],
-          "opencode/minimax-m3": []
-        },
-        "high_impact": false,
-        "prompt_version": "2026-11-01",
-        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
-      },
-      "evidence_sha256": "a89396b5e45c5249229e7d48106ba0d34513b796c7dcbbe43d842c9a723dcf05",
-      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
-      "deployment": "opencode/deepseek-v4.1-flash",
-      "approval_date": "2026-12-05",
-      "msgstr": "Reduzir Cores"
-    },
-    {
-      "language": "pt_BR",
-      "msgctxt": null,
-      "msgid": "Reduce each page to at most this many colours. Fewer colours make smaller PDFs; 2, 4 and 16 colours are the most efficient choices.",
-      "msgid_plural": null,
-      "translation_sha256": "895bfe9956c2278d82ee20dd0f69c004de06ead5ff6056ed51439c712d954d83",
-      "provenance_class": "machine-strong",
-      "evidence": {
-        "proposals": [
-          {
-            "deployment": "opencode/deepseek-v4.1-flash",
-            "family": "deepseek-flash"
-          },
-          {
-            "deployment": "opencode/minimax-m3",
-            "family": "minimax"
-          }
-        ],
-        "judge": {
-          "tie": true,
-          "verdict": "identical",
-          "families": [
-            "deepseek-flash",
-            "minimax"
-          ]
-        },
-        "checks": {
-          "opencode/deepseek-v4.1-flash": [],
-          "opencode/minimax-m3": []
-        },
-        "backtranslation": true,
-        "high_impact": false,
-        "prompt_version": "2026-11-01",
-        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
-      },
-      "evidence_sha256": "e084fffb31b214959a1b460218b5705d7840d1d494adeaae2ee3340cfdd37af6",
-      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
-      "deployment": "opencode/deepseek-v4.1-flash",
-      "approval_date": "2026-12-05",
-      "msgstr": "Reduza cada página para no máximo esta quantidade de cores. Menos cores geram PDFs menores; 2, 4 e 16 cores são as escolhas mais eficientes."
-    },
-    {
-      "language": "pt_BR",
-      "msgctxt": null,
-      "msgid": "_Reduce Colours",
-      "msgid_plural": null,
-      "translation_sha256": "abdadb8cb375009e43fcb67cd235e088e6db8a664ab3e8efb1b195f56871bc32",
-      "provenance_class": "machine-strong",
-      "evidence": {
-        "proposals": [
-          {
-            "deployment": "opencode/deepseek-v4.1-flash",
-            "family": "deepseek-flash"
-          },
-          {
-            "deployment": "opencode/minimax-m3",
-            "family": "minimax"
-          }
-        ],
-        "judge": {
-          "tie": true,
-          "verdict": "identical",
-          "families": [
-            "deepseek-flash",
-            "minimax"
-          ]
-        },
-        "checks": {
-          "opencode/deepseek-v4.1-flash": [],
-          "opencode/minimax-m3": []
-        },
-        "high_impact": false,
-        "prompt_version": "2026-11-01",
-        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
-      },
-      "evidence_sha256": "ead3021473f19d042683d71b5cd632d1db847d7adb2e4334cd763fd82ad1748c",
-      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
-      "deployment": "opencode/deepseek-v4.1-flash",
-      "approval_date": "2026-12-05",
-      "msgstr": "_Reduzir Cores"
-    },
-    {
-      "language": "pt_BR",
-      "msgctxt": null,
-      "msgid": "C_ut",
-      "msgid_plural": null,
-      "translation_sha256": "bdaaa62b27a3533df92e11b3d0452ba98ae04c6dee34eb735ed74aa83e8f2853",
-      "provenance_class": "machine-strong",
-      "evidence": {
-        "proposals": [
-          {
-            "deployment": "opencode/deepseek-v4.1-flash",
-            "family": "deepseek-flash"
-          },
-          {
-            "deployment": "opencode/minimax-m3",
-            "family": "minimax"
-          }
-        ],
-        "judge": {
-          "deployment": "opencode/glm-5.3",
-          "verdict": "A"
-        },
-        "checks": {
-          "opencode/deepseek-v4.1-flash": [],
-          "opencode/minimax-m3": []
-        },
-        "high_impact": false,
-        "prompt_version": "2026-11-01",
-        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
-      },
-      "evidence_sha256": "5fa95b1e9af5866ae0c53948d531fa0b0e0cf21272925300c408cc2942b858bd",
-      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
-      "deployment": "opencode/deepseek-v4.1-flash",
-      "approval_date": "2026-12-12",
-      "msgstr": "_Recortar"
-    },
-    {
-      "language": "pt_BR",
-      "msgctxt": null,
-      "msgid": "Clea_r OCR",
-      "msgid_plural": null,
-      "translation_sha256": "2ee1ad9db41b49d882a42cc8519c22e5f65cab807a1be5b906a454c566d6f202",
-      "provenance_class": "machine-strong",
-      "evidence": {
-        "proposals": [
-          {
-            "deployment": "opencode/deepseek-v4.1-flash",
-            "family": "deepseek-flash"
-          },
-          {
-            "deployment": "opencode/minimax-m3",
-            "family": "minimax"
-          }
-        ],
-        "judge": {
-          "deployment": "opencode/glm-5.3",
-          "verdict": "A"
-        },
-        "checks": {
-          "opencode/deepseek-v4.1-flash": [],
-          "opencode/minimax-m3": []
-        },
-        "high_impact": true,
-        "prompt_version": "2026-11-01",
-        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
-      },
-      "evidence_sha256": "e3b0bb7a4372e200e4e1d94a1485ac102b34ea78939d96e9c5d01bd18d3b5ca3",
-      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
-      "deployment": "opencode/deepseek-v4.1-flash",
-      "approval_date": "2026-12-12",
-      "msgstr": "Limpa_r OCR"
-    },
-    {
-      "language": "pt_BR",
-      "msgctxt": null,
-      "msgid": "Cop_y",
-      "msgid_plural": null,
-      "translation_sha256": "a6ed6b24d7f139c3e37493a56f5526ac82cabe569acab4629cc3daf6c86f6968",
-      "provenance_class": "machine-strong",
-      "evidence": {
-        "proposals": [
-          {
-            "deployment": "opencode/deepseek-v4.1-flash",
-            "family": "deepseek-flash"
-          },
-          {
-            "deployment": "opencode/minimax-m3",
-            "family": "minimax"
-          }
-        ],
-        "judge": {
-          "deployment": "opencode/glm-5.3",
-          "verdict": "B"
-        },
-        "checks": {
-          "opencode/deepseek-v4.1-flash": [],
-          "opencode/minimax-m3": []
-        },
-        "high_impact": false,
-        "prompt_version": "2026-11-01",
-        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
-      },
-      "evidence_sha256": "19d36482c480d0207509df6f45cfde58fdadee8eed335840ff2618b9216afafb",
-      "model_release": "minimax/minimax-m3@2026-06-01",
-      "deployment": "opencode/minimax-m3",
-      "approval_date": "2026-12-12",
-      "msgstr": "Cop_iar"
-    },
-    {
-      "language": "pt_BR",
-      "msgctxt": null,
-      "msgid": "Error adding the annotation layer to the DjVu: %(detail)s",
-      "msgid_plural": null,
-      "translation_sha256": "82c61ce00ecbeed806288cff95e4c677bcfce4e12219af2f9bc740c9dca1e405",
-      "provenance_class": "machine-strong",
-      "evidence": {
-        "proposals": [
-          {
-            "deployment": "opencode/deepseek-v4.1-flash",
-            "family": "deepseek-flash"
-          },
-          {
-            "deployment": "opencode/minimax-m3",
-            "family": "minimax"
-          }
-        ],
-        "judge": {
-          "tie": true,
-          "verdict": "identical",
-          "families": [
-            "deepseek-flash",
-            "minimax"
-          ]
-        },
-        "checks": {
-          "opencode/deepseek-v4.1-flash": [],
-          "opencode/minimax-m3": []
-        },
-        "backtranslation": true,
-        "high_impact": false,
-        "prompt_version": "2026-11-01",
-        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
-      },
-      "evidence_sha256": "244c69f8c556e28e9cf5402673d538178afe87844ca19d9a6ddb1608c916d1ff",
-      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
-      "deployment": "opencode/deepseek-v4.1-flash",
-      "approval_date": "2026-12-12",
-      "msgstr": "Erro ao adicionar a camada de anotação ao DjVu: %(detail)s"
-    },
-    {
-      "language": "pt_BR",
-      "msgctxt": null,
-      "msgid": "Error adding the metadata to the DjVu: %(detail)s",
-      "msgid_plural": null,
-      "translation_sha256": "43a5fd9af8f054df3d2f74ee3db3953e2b94f3e1d824a35dbbfdc52856324b69",
-      "provenance_class": "machine-strong",
-      "evidence": {
-        "proposals": [
-          {
-            "deployment": "opencode/deepseek-v4.1-flash",
-            "family": "deepseek-flash"
-          },
-          {
-            "deployment": "opencode/minimax-m3",
-            "family": "minimax"
-          }
-        ],
-        "judge": {
-          "tie": true,
-          "verdict": "identical",
-          "families": [
-            "deepseek-flash",
-            "minimax"
-          ]
-        },
-        "checks": {
-          "opencode/deepseek-v4.1-flash": [],
-          "opencode/minimax-m3": []
-        },
-        "backtranslation": true,
-        "high_impact": false,
-        "prompt_version": "2026-11-01",
-        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
-      },
-      "evidence_sha256": "23a0b18c3a554ee6e179b170756efc19ac603a3ac484045561a32826c480c64a",
-      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
-      "deployment": "opencode/deepseek-v4.1-flash",
-      "approval_date": "2026-12-12",
-      "msgstr": "Erro ao adicionar os metadados ao DjVu: %(detail)s"
-    },
-    {
-      "language": "pt_BR",
-      "msgctxt": null,
-      "msgid": "Error adding the text layer to the DjVu: %(detail)s",
-      "msgid_plural": null,
-      "translation_sha256": "df332ddd19c0a5f64718339af3633f32516117233b3b1d109536f72ad973778f",
-      "provenance_class": "machine-strong",
-      "evidence": {
-        "proposals": [
-          {
-            "deployment": "opencode/deepseek-v4.1-flash",
-            "family": "deepseek-flash"
-          },
-          {
-            "deployment": "opencode/minimax-m3",
-            "family": "minimax"
-          }
-        ],
-        "judge": {
-          "tie": true,
-          "verdict": "identical",
-          "families": [
-            "deepseek-flash",
-            "minimax"
-          ]
-        },
-        "checks": {
-          "opencode/deepseek-v4.1-flash": [],
-          "opencode/minimax-m3": []
-        },
-        "backtranslation": true,
-        "high_impact": false,
-        "prompt_version": "2026-11-01",
-        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
-      },
-      "evidence_sha256": "c3dcce0d9fe0ef8087a7b31b565495b5c79c65570d018e3f5fa06778d5e537c7",
-      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
-      "deployment": "opencode/deepseek-v4.1-flash",
-      "approval_date": "2026-12-12",
-      "msgstr": "Erro ao adicionar a camada de texto ao DjVu: %(detail)s"
-    },
-    {
-      "language": "pt_BR",
-      "msgctxt": null,
-      "msgid": "Pas_te",
-      "msgid_plural": null,
-      "translation_sha256": "e62c80852d992d1701e442cad24b7fbb32aaa1c1d3acc9a550774fd1a5f8596d",
-      "provenance_class": "machine-strong",
-      "evidence": {
-        "proposals": [
-          {
-            "deployment": "opencode/deepseek-v4.1-flash",
-            "family": "deepseek-flash"
-          },
-          {
-            "deployment": "opencode/minimax-m3",
-            "family": "minimax"
-          }
-        ],
-        "judge": {
-          "deployment": "opencode/glm-5.3",
-          "verdict": "B"
-        },
-        "checks": {
-          "opencode/deepseek-v4.1-flash": [],
-          "opencode/minimax-m3": []
-        },
-        "high_impact": false,
-        "prompt_version": "2026-11-01",
-        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
-      },
-      "evidence_sha256": "1792ab058acd66cb7a1c8aa55b51f2bd18816ede496549e9601d649b59a05765",
-      "model_release": "minimax/minimax-m3@2026-06-01",
-      "deployment": "opencode/minimax-m3",
-      "approval_date": "2026-12-12",
-      "msgstr": "Col_ar"
-    },
-    {
-      "language": "pt_BR",
-      "msgctxt": null,
-      "msgid": "Propertie_s",
-      "msgid_plural": null,
-      "translation_sha256": "0ccce56a6564556c8cd773f923b82594f7c453e742db5cc2c91c9d7f9225aa14",
-      "provenance_class": "machine-strong",
-      "evidence": {
-        "proposals": [
-          {
-            "deployment": "opencode/deepseek-v4.1-flash",
-            "family": "deepseek-flash"
-          },
-          {
-            "deployment": "opencode/minimax-m3",
-            "family": "minimax"
-          }
-        ],
-        "judge": {
-          "tie": true,
-          "verdict": "identical",
-          "families": [
-            "deepseek-flash",
-            "minimax"
-          ]
-        },
-        "checks": {
-          "opencode/deepseek-v4.1-flash": [],
-          "opencode/minimax-m3": []
-        },
-        "high_impact": false,
-        "prompt_version": "2026-11-01",
-        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
-      },
-      "evidence_sha256": "cbdf2673efe1c3ffa32a9775fc083ac22a6ebe3e3d8ef52775db38a857905a66",
-      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
-      "deployment": "opencode/deepseek-v4.1-flash",
-      "approval_date": "2026-12-12",
-      "msgstr": "Propriedade_s"
-    },
-    {
-      "language": "pt_BR",
-      "msgctxt": null,
-      "msgid": "Select & p_an",
-      "msgid_plural": null,
-      "translation_sha256": "19ff70e850f57035f180dd2814096b3bfe299e0198a5945d83b394c016c30e28",
-      "provenance_class": "machine-strong",
-      "evidence": {
-        "proposals": [
-          {
-            "deployment": "opencode/deepseek-v4.1-flash",
-            "family": "deepseek-flash"
-          },
-          {
-            "deployment": "opencode/minimax-m3",
-            "family": "minimax"
-          }
-        ],
-        "judge": {
-          "tie": true,
-          "verdict": "identical",
-          "families": [
-            "deepseek-flash",
-            "minimax"
-          ]
-        },
-        "checks": {
-          "opencode/deepseek-v4.1-flash": [],
-          "opencode/minimax-m3": []
-        },
-        "high_impact": false,
-        "prompt_version": "2026-11-01",
-        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
-      },
-      "evidence_sha256": "5d815ddf841f8e4ce6fb615f2dda9ae62ceccb91e9a9dd15d4e5c8962a693847",
-      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
-      "deployment": "opencode/deepseek-v4.1-flash",
-      "approval_date": "2026-12-12",
-      "msgstr": "Selecionar & p_an"
-    },
-    {
-      "language": "pt_BR",
-      "msgctxt": null,
-      "msgid": "Select E_ven",
-      "msgid_plural": null,
-      "translation_sha256": "6d54d50754d62696e027f57a64e54a7bf4cfa425af9bb380724e22a3cc897d58",
-      "provenance_class": "machine-strong",
-      "evidence": {
-        "proposals": [
-          {
-            "deployment": "opencode/deepseek-v4.1-flash",
-            "family": "deepseek-flash"
-          },
-          {
-            "deployment": "opencode/minimax-m3",
-            "family": "minimax"
-          }
-        ],
-        "judge": {
-          "deployment": "opencode/glm-5.3",
-          "verdict": "A"
-        },
-        "checks": {
-          "opencode/deepseek-v4.1-flash": [],
-          "opencode/minimax-m3": []
-        },
-        "high_impact": false,
-        "prompt_version": "2026-11-01",
-        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
-      },
-      "evidence_sha256": "f6ff9bf2729b3874d47de5faf7965cd778ddc0b820e059a889bb9035f93139f1",
-      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
-      "deployment": "opencode/deepseek-v4.1-flash",
-      "approval_date": "2026-12-12",
-      "msgstr": "Selecionar _Par"
-    },
-    {
-      "language": "pt_BR",
-      "msgctxt": null,
-      "msgid": "Select _All",
-      "msgid_plural": null,
-      "translation_sha256": "b5b57b747d9ca8124a6f36a21a1273221e93bc0d45f4e09a013e4f557edf1b97",
-      "provenance_class": "machine-strong",
-      "evidence": {
-        "proposals": [
-          {
-            "deployment": "opencode/deepseek-v4.1-flash",
-            "family": "deepseek-flash"
-          },
-          {
-            "deployment": "opencode/minimax-m3",
-            "family": "minimax"
-          }
-        ],
-        "judge": {
-          "deployment": "opencode/glm-5.3",
-          "verdict": "A"
-        },
-        "checks": {
-          "opencode/deepseek-v4.1-flash": [],
-          "opencode/minimax-m3": []
-        },
-        "high_impact": false,
-        "prompt_version": "2026-11-01",
-        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
-      },
-      "evidence_sha256": "1dc74028129a5e167816dffbc7cec0dc7694713957b9616e5e3fd9172551fd16",
-      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
-      "deployment": "opencode/deepseek-v4.1-flash",
-      "approval_date": "2026-12-12",
-      "msgstr": "Selecionar _Tudo"
-    },
-    {
-      "language": "pt_BR",
-      "msgctxt": null,
-      "msgid": "Select _Odd",
-      "msgid_plural": null,
-      "translation_sha256": "55a7ec7b09b97d878babdb51ae0711fabf2127759c60701ed8db32f43e74c107",
-      "provenance_class": "machine-strong",
-      "evidence": {
-        "proposals": [
-          {
-            "deployment": "opencode/deepseek-v4.1-flash",
-            "family": "deepseek-flash"
-          },
-          {
-            "deployment": "opencode/minimax-m3",
-            "family": "minimax"
-          }
-        ],
-        "judge": {
-          "tie": true,
-          "verdict": "identical",
-          "families": [
-            "deepseek-flash",
-            "minimax"
-          ]
-        },
-        "checks": {
-          "opencode/deepseek-v4.1-flash": [],
-          "opencode/minimax-m3": []
-        },
-        "high_impact": false,
-        "prompt_version": "2026-11-01",
-        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
-      },
-      "evidence_sha256": "3afbb913938c5a0d8ca6c62d0f8b54dca49a9d2db498c67e2016e324b67cbac4",
-      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
-      "deployment": "opencode/deepseek-v4.1-flash",
-      "approval_date": "2026-12-12",
-      "msgstr": "Selecionar _Ímpar"
-    },
-    {
-      "language": "pt_BR",
-      "msgctxt": null,
-      "msgid": "_Invert selection",
-      "msgid_plural": null,
-      "translation_sha256": "54889cef923748272787faca342f6dee864ddd4ba755024ce88327b9420ddf9d",
-      "provenance_class": "machine-strong",
-      "evidence": {
-        "proposals": [
-          {
-            "deployment": "opencode/deepseek-v4.1-flash",
-            "family": "deepseek-flash"
-          },
-          {
-            "deployment": "opencode/minimax-m3",
-            "family": "minimax"
-          }
-        ],
-        "judge": {
-          "tie": true,
-          "verdict": "identical",
-          "families": [
-            "deepseek-flash",
-            "minimax"
-          ]
-        },
-        "checks": {
-          "opencode/deepseek-v4.1-flash": [],
-          "opencode/minimax-m3": []
-        },
-        "high_impact": false,
-        "prompt_version": "2026-11-01",
-        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
-      },
-      "evidence_sha256": "c2a9cdf0e806857ae93bbde90f76e4a807f18863c4d0a9ff4b078a5009930ce0",
-      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
-      "deployment": "opencode/deepseek-v4.1-flash",
-      "approval_date": "2026-12-12",
-      "msgstr": "_Inverter seleção"
-    },
-    {
-      "language": "pt_BR",
-      "msgctxt": null,
-      "msgid": "%(count)d value",
-      "msgid_plural": "%(count)d values",
-      "translation_sha256": "184434025f2a882646a8f249bf64b5adad89cc76deec23a64fc30c9e6c5337ba",
-      "provenance_class": "machine-strong",
-      "evidence": {
-        "proposals": [
-          {
-            "deployment": "opencode/deepseek-v4.1-flash",
-            "family": "deepseek-flash"
-          },
-          {
-            "deployment": "opencode/minimax-m3",
-            "family": "minimax"
-          }
-        ],
-        "judge": {
-          "tie": true,
-          "verdict": "identical",
-          "families": [
-            "deepseek-flash",
-            "minimax"
-          ]
-        },
-        "checks": {
-          "opencode/deepseek-v4.1-flash": [],
-          "opencode/minimax-m3": []
-        },
-        "backtranslation": {},
-        "high_impact": false,
-        "prompt_hash": "sha256:50f4b0df2b7bae35"
-      },
-      "evidence_sha256": "bdedf74878d558503d862e65a3e855c13986209e887d1ab9670214c8a4c7a05a",
-      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
-      "deployment": "opencode/deepseek-v4.1-flash",
-      "approval_date": "2026-12-19",
-      "msgstr_plural": {
-        "0": "%(count)d valor",
-        "1": "%(count)d valores"
-      }
-    },
-    {
-      "language": "pt_BR",
-      "msgctxt": null,
-      "msgid": "Auto-rotate pages",
-      "msgid_plural": null,
-      "translation_sha256": "02f06f5e694c63166fef6eca3f6fdf3fb30b52b0a2bc35426070e7a068fd5d25",
-      "provenance_class": "machine-strong",
-      "evidence": {
-        "proposals": [
-          {
-            "deployment": "opencode/deepseek-v4.1-flash",
-            "family": "deepseek-flash"
-          },
-          {
-            "deployment": "opencode/minimax-m3",
-            "family": "minimax"
-          }
-        ],
-        "judge": {
-          "tie": true,
-          "verdict": "identical",
-          "families": [
-            "deepseek-flash",
-            "minimax"
-          ]
-        },
-        "checks": {
-          "opencode/deepseek-v4.1-flash": [],
-          "opencode/minimax-m3": []
-        },
-        "high_impact": false,
-        "prompt_version": "2026-11-01",
-        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
-      },
-      "evidence_sha256": "1879d36d892046252e651efbf8dee7fbfe382f0de40b951024474ac18a700949",
-      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
-      "deployment": "opencode/deepseek-v4.1-flash",
-      "approval_date": "2026-12-19",
-      "msgstr": "Girar páginas automaticamente"
-    },
-    {
-      "language": "pt_BR",
-      "msgctxt": null,
-      "msgid": "Auto-rotate requires the tesseract osd language data",
-      "msgid_plural": null,
-      "translation_sha256": "c8b8563b4050ca2ad20b376013794d3fbe2d77c9ef703d4ddd93e63a7524760c",
-      "provenance_class": "machine-strong",
-      "evidence": {
-        "proposals": [
-          {
-            "deployment": "opencode/deepseek-v4.1-flash",
-            "family": "deepseek-flash"
-          },
-          {
-            "deployment": "opencode/minimax-m3",
-            "family": "minimax"
-          }
-        ],
-        "judge": {
-          "deployment": "opencode/glm-5.3",
-          "verdict": "A"
-        },
-        "checks": {
-          "opencode/deepseek-v4.1-flash": [],
-          "opencode/minimax-m3": []
-        },
-        "backtranslation": true,
-        "high_impact": false,
-        "prompt_version": "2026-11-01",
-        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
-      },
-      "evidence_sha256": "9d96733d1743f8adddad42cd2adb6048b28489453466d3c2485fbbddc8cfe3fc",
-      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
-      "deployment": "opencode/deepseek-v4.1-flash",
-      "approval_date": "2026-12-19",
-      "msgstr": "A rotação automática requer os dados de idioma osd do tesseract"
-    },
-    {
-      "language": "pt_BR",
-      "msgctxt": null,
-      "msgid": "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged",
-      "msgid_plural": null,
-      "translation_sha256": "92586dcb6da29c412771fb9a436b92fd4b64358521f3275dfa958a0ec8292af4",
-      "provenance_class": "machine-strong",
-      "evidence": {
-        "proposals": [
-          {
-            "deployment": "opencode/deepseek-v4.1-flash",
-            "family": "deepseek-flash"
-          },
-          {
-            "deployment": "opencode/minimax-m3",
-            "family": "minimax"
-          }
-        ],
-        "judge": {
-          "deployment": "opencode/glm-5.3",
-          "verdict": "A"
-        },
-        "checks": {
-          "opencode/deepseek-v4.1-flash": [],
-          "opencode/minimax-m3": []
-        },
-        "backtranslation": true,
-        "high_impact": false,
-        "prompt_version": "2026-11-01",
-        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
-      },
-      "evidence_sha256": "e14cb79a40dd850e6d6ef65c13ffeb67626ea99e83eabb71ed664b3f8854b24d",
-      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
-      "deployment": "opencode/deepseek-v4.1-flash",
-      "approval_date": "2026-12-19",
-      "msgstr": "Rotação automática: %(rotated)i rotacionadas, %(unchanged)i mantidas inalteradas"
-    },
-    {
-      "language": "pt_BR",
-      "msgctxt": null,
-      "msgid": "Checking the orientation of page %(current)i of %(total)i",
-      "msgid_plural": null,
-      "translation_sha256": "1b555803d31a5f2621ceacf53b150860b74b2f5c3b8ff77a574250e11982426a",
-      "provenance_class": "machine-strong",
-      "evidence": {
-        "proposals": [
-          {
-            "deployment": "opencode/deepseek-v4.1-flash",
-            "family": "deepseek-flash"
-          },
-          {
-            "deployment": "opencode/minimax-m3",
-            "family": "minimax"
-          }
-        ],
-        "judge": {
-          "tie": true,
-          "verdict": "identical",
-          "families": [
-            "deepseek-flash",
-            "minimax"
-          ]
-        },
-        "checks": {
-          "opencode/deepseek-v4.1-flash": [],
-          "opencode/minimax-m3": []
-        },
-        "backtranslation": true,
-        "high_impact": false,
-        "prompt_version": "2026-11-01",
-        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
-      },
-      "evidence_sha256": "3d3c71746727941b341f6b11b9460eb30f3d79eba0237bc47780e3c03ac8e24d",
-      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
-      "deployment": "opencode/deepseek-v4.1-flash",
-      "approval_date": "2026-12-19",
-      "msgstr": "Verificando a orientação da página %(current)i de %(total)i"
-    },
-    {
-      "language": "pt_BR",
-      "msgctxt": null,
-      "msgid": "No profile",
-      "msgid_plural": null,
-      "translation_sha256": "2edb9b73d23ea7a53541484dca7b63604ad8c640b4e9b7e88298f6a2e528c048",
-      "provenance_class": "machine-strong",
-      "evidence": {
-        "proposals": [
-          {
-            "deployment": "opencode/deepseek-v4.1-flash",
-            "family": "deepseek-flash"
-          },
-          {
-            "deployment": "opencode/minimax-m3",
-            "family": "minimax"
-          }
-        ],
-        "judge": {
-          "deployment": "opencode/glm-5.3",
-          "verdict": "A"
-        },
-        "checks": {
-          "opencode/deepseek-v4.1-flash": [],
-          "opencode/minimax-m3": []
-        },
-        "high_impact": false,
-        "prompt_version": "2026-11-01",
-        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
-      },
-      "evidence_sha256": "0f4f16e4770eb65ce1e920b13579be02cde5cea9d940b17f8b635dffc6ecc08a",
-      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
-      "deployment": "opencode/deepseek-v4.1-flash",
-      "approval_date": "2026-12-19",
-      "msgstr": "Nenhum perfil"
-    },
-    {
-      "language": "pt_BR",
-      "msgctxt": null,
-      "msgid": "Number of pages",
-      "msgid_plural": null,
-      "translation_sha256": "b6544ccc64f171e87b44cad0f7e819ddebba1b30969f174172b7e6133fb5d087",
-      "provenance_class": "machine-strong",
-      "evidence": {
-        "proposals": [
-          {
-            "deployment": "opencode/deepseek-v4.1-flash",
-            "family": "deepseek-flash"
-          },
-          {
-            "deployment": "opencode/minimax-m3",
-            "family": "minimax"
-          }
-        ],
-        "judge": {
-          "tie": true,
-          "verdict": "identical",
-          "families": [
-            "deepseek-flash",
-            "minimax"
-          ]
-        },
-        "checks": {
-          "opencode/deepseek-v4.1-flash": [],
-          "opencode/minimax-m3": []
-        },
-        "high_impact": false,
-        "prompt_version": "2026-11-01",
-        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
-      },
-      "evidence_sha256": "6c63932998352907ed26359e78960138b4dd5de33094760c34b5c1fbe3ac0471",
-      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
-      "deployment": "opencode/deepseek-v4.1-flash",
-      "approval_date": "2026-12-19",
-      "msgstr": "Número de páginas"
-    },
-    {
-      "language": "pt_BR",
-      "msgctxt": null,
-      "msgid": "Off",
-      "msgid_plural": null,
-      "translation_sha256": "d6859b4f747cc26d94e45f78390867375e800571852c8281032a2637315b5516",
-      "provenance_class": "machine-strong",
-      "evidence": {
-        "proposals": [
-          {
-            "deployment": "opencode/deepseek-v4.1-flash",
-            "family": "deepseek-flash"
-          },
-          {
-            "deployment": "opencode/minimax-m3",
-            "family": "minimax"
-          }
-        ],
-        "judge": {
-          "tie": true,
-          "verdict": "identical",
-          "families": [
-            "deepseek-flash",
-            "minimax"
-          ]
-        },
-        "checks": {
-          "opencode/deepseek-v4.1-flash": [],
-          "opencode/minimax-m3": []
-        },
-        "high_impact": false,
-        "prompt_version": "2026-11-01",
-        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
-      },
-      "evidence_sha256": "34e98bf88c356e6bc81afdadc35ecb16dcdf90f431aea3c2a9702c3d1dd1eb15",
-      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
-      "deployment": "opencode/deepseek-v4.1-flash",
-      "approval_date": "2026-12-19",
-      "msgstr": "Desligado"
-    },
-    {
-      "language": "pt_BR",
-      "msgctxt": null,
-      "msgid": "On",
-      "msgid_plural": null,
-      "translation_sha256": "64792b42bbb54f84f90b45085ab43d1085d3b4fd53e280ada0ebee6760fb83eb",
-      "provenance_class": "machine-strong",
-      "evidence": {
-        "proposals": [
-          {
-            "deployment": "opencode/deepseek-v4.1-flash",
-            "family": "deepseek-flash"
-          },
-          {
-            "deployment": "opencode/minimax-m3",
-            "family": "minimax"
-          }
-        ],
-        "judge": {
-          "deployment": "opencode/glm-5.3",
-          "verdict": "B"
-        },
-        "checks": {
-          "opencode/deepseek-v4.1-flash": [],
-          "opencode/minimax-m3": []
-        },
-        "high_impact": false,
-        "prompt_version": "2026-11-01",
-        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
-      },
-      "evidence_sha256": "d8b74cdf60a396178025c74f82df24a3c34df387f4f17b5048bdbab03681fd67",
-      "model_release": "minimax/minimax-m3@2026-06-01",
-      "deployment": "opencode/minimax-m3",
-      "approval_date": "2026-12-19",
-      "msgstr": "Ligado"
-    },
-    {
-      "language": "pt_BR",
-      "msgctxt": null,
-      "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
-      "msgid_plural": null,
-      "translation_sha256": "2e02738ec5ce3afa4b999ff1d72c65b6bf8f8862cb0c2d93ae1a87140647f410",
-      "provenance_class": "machine-strong",
-      "evidence": {
-        "proposals": [
-          {
-            "deployment": "opencode/deepseek-v4.1-flash",
-            "family": "deepseek-flash"
-          },
-          {
-            "deployment": "opencode/minimax-m3",
-            "family": "minimax"
-          }
-        ],
-        "judge": {
-          "deployment": "opencode/glm-5.3",
-          "verdict": "A"
-        },
-        "checks": {
-          "opencode/deepseek-v4.1-flash": [],
-          "opencode/minimax-m3": []
-        },
-        "backtranslation": true,
-        "high_impact": false,
-        "prompt_version": "2026-11-01",
-        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
-      },
-      "evidence_sha256": "a30941d3b2dc623a8c74755d6e34589c1c99dbee2f21940d82b4478807d29f6d",
-      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
-      "deployment": "opencode/deepseek-v4.1-flash",
-      "approval_date": "2026-12-19",
-      "msgstr": "Rotacione páginas digitalizadas para a posição vertical usando a detecção de orientação do Tesseract. Páginas cuja orientação não estiver clara são deixadas como digitalizadas."
-    },
-    {
-      "language": "pt_BR",
-      "msgctxt": null,
-      "msgid": "_Auto-rotate",
-      "msgid_plural": null,
-      "translation_sha256": "e5d99df8d6db2f86488fc9cb973a5c7ca4a2492463c04e9a30d39e9055cb5212",
-      "provenance_class": "machine-strong",
-      "evidence": {
-        "proposals": [
-          {
-            "deployment": "opencode/deepseek-v4.1-flash",
-            "family": "deepseek-flash"
-          },
-          {
-            "deployment": "opencode/minimax-m3",
-            "family": "minimax"
-          }
-        ],
-        "judge": {
-          "deployment": "opencode/glm-5.3",
-          "verdict": "B"
-        },
-        "checks": {
-          "opencode/deepseek-v4.1-flash": [],
-          "opencode/minimax-m3": []
-        },
-        "high_impact": false,
-        "prompt_version": "2026-11-01",
-        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
-      },
-      "evidence_sha256": "70bca5913877edd76b5e1c6900d8d4fa318eee901fcd4f860a0e9ed76b2c6c4d",
-      "model_release": "minimax/minimax-m3@2026-06-01",
-      "deployment": "opencode/minimax-m3",
-      "approval_date": "2026-12-19",
-      "msgstr": "_Rotação automática"
     }
   ],
   "qualifications": [
@@ -27887,6 +28001,57 @@
       "total_cost_usd": 0.002293,
       "latency_ms": 11657.691,
       "evidence_sha256": "8181555f67b34167cd926a249ad91e138843128da6288427f3b3c4052f5cb545"
+    },
+    {
+      "action": "gate",
+      "language": "pt_BR",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2026-12-22T07:13:54+00:00",
+      "winning_deployment": "opencode/deepseek-v4.1-flash",
+      "winning_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "proposers": [
+        "opencode/deepseek-v4.1-flash",
+        "opencode/minimax-m3"
+      ],
+      "call_count": 3,
+      "total_cost_usd": 0.002909,
+      "latency_ms": 11905.059,
+      "evidence_sha256": "4be81e38fcc533ec87d1168a47e3a38377783fb6f815732afaa88cdbb270cc39"
+    },
+    {
+      "action": "gate",
+      "language": "pt_BR",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2026-12-22T07:14:11+00:00",
+      "winning_deployment": "opencode/deepseek-v4.1-flash",
+      "winning_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "proposers": [
+        "opencode/deepseek-v4.1-flash",
+        "opencode/minimax-m3"
+      ],
+      "call_count": 4,
+      "total_cost_usd": 0.003749,
+      "latency_ms": 18393.99,
+      "evidence_sha256": "1f1c9bce848fc27edca55fa072fca8c995a2fca09e1918925f5d1a3d1d4424d9"
+    },
+    {
+      "action": "gate",
+      "language": "pt_BR",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2026-12-22T07:14:18+00:00",
+      "winning_deployment": "opencode/deepseek-v4.1-flash",
+      "winning_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "proposers": [
+        "opencode/deepseek-v4.1-flash",
+        "opencode/minimax-m3"
+      ],
+      "call_count": 3,
+      "total_cost_usd": 0.001747,
+      "latency_ms": 7862.797,
+      "evidence_sha256": "500cf9fff24ccf57bc9dc440bc630c6f6f000c75a13d8f1c1a17e55a407177aa"
     }
   ]
 }

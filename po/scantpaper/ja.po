@@ -62,61 +62,61 @@ msgstr "結果のドキュメントは、PDF、DjVu、複数ページのTIFFフ�
 msgid "A GUI to aid the scan-to-PDF process"
 msgstr "PDFへのスキャンを支援するGUI"
 
-#: app_window.py:765
+#: app_window.py:744
 msgid "Warning: missing packages"
 msgstr "警告: パッケージが見つかりません"
 
-#: app_window.py:841
+#: app_window.py:821
 msgid "Image"
 msgstr "画像"
 
-#: app_window.py:842 layer.py:197
+#: app_window.py:822 layer.py:197
 msgid "Text layer"
 msgstr "テキストレイヤー"
 
-#: app_window.py:844
+#: app_window.py:824
 msgid "Annotations"
 msgstr "注釈"
 
-#: app_window.py:1275
+#: app_window.py:1184
 #, python-format
 msgid "%(mb)dMb free in %(name)s."
 msgid_plural "%(mb)dMb free in %(name)s."
 msgstr[0] "%(name)sに%(mb)dMbの空きがあります。"
 
-#: app_window.py:1303 helpers.py:520
+#: app_window.py:1213 helpers.py:520
 msgid "Messages"
 msgstr "メッセージ"
 
-#: app_window.py:1386
+#: app_window.py:1297
 msgid "Error opening the last device used."
 msgstr "最後に使用したデバイスを開く際にエラーが発生しました。"
 
-#: app_window.py:1388
+#: app_window.py:1299
 msgid "There was an error opening the last device used."
 msgstr "最後に使用したデバイスを開く際にエラーが発生しました。"
 
-#: app_window.py:1391
+#: app_window.py:1302
 msgid "Whoops! I forgot to turn it on. Try again now."
 msgstr "おっと！電源を入れるのを忘れていました。今すぐもう一度お試しください。"
 
-#: app_window.py:1397 dialog/scan.py:550
+#: app_window.py:1308 dialog/scan.py:554
 msgid "Rescan for devices"
 msgstr "デバイスの再検索"
 
-#: app_window.py:1400
+#: app_window.py:1311
 msgid "Restart scantpaper."
 msgstr "scantpaper を再起動してください。"
 
-#: app_window.py:1404
+#: app_window.py:1315
 msgid "Just ignore the error. I don't need the scanner yet."
 msgstr "エラーを無視してください。スキャナーはまだ必要ありません。"
 
-#: app_window.py:1408 dialog/preferences.py:189
+#: app_window.py:1319 dialog/preferences.py:189
 msgid "Cache device list"
 msgstr "デバイス一覧をキャッシュ"
 
-#: app_window.py:1411 dialog/__init__.py:275 session_mixins.py:527
+#: app_window.py:1322 dialog/__init__.py:275 session_mixins.py:535
 msgid "Don't show this message again"
 msgstr "次回からこのメッセージを表示しない"
 
@@ -175,7 +175,7 @@ msgstr ""
 "設定ファイル %(filename)s を読み込めなかったため、すべての設定がデフォルトにリセットされました。元のファイルのバックアップが "
 "%(backup)s として保存されました。"
 
-#: dependencies.py:172 tests/test_app_window.py:1004
+#: dependencies.py:172 tests/test_app_window.py:1005
 msgid "Save image and Save as PDF both require imagemagick"
 msgstr "「画像を保存」と「PDFとして保存」にはどちらも imagemagick が必要です。"
 
@@ -184,7 +184,7 @@ msgstr "「画像を保存」と「PDFとして保存」にはどちらも image
 msgid "Save image requires libtiff"
 msgstr "画像の保存にはlibtiffが必要です"
 
-#: dependencies.py:184 tests/test_app_window.py:1005
+#: dependencies.py:184 tests/test_app_window.py:1006
 #, fuzzy
 msgid "Save as DjVu requires djvulibre-bin"
 msgstr "DjVuとして保存するにはdjvulibre-binが必要です"
@@ -194,23 +194,23 @@ msgstr "DjVuとして保存するにはdjvulibre-binが必要です"
 msgid "Email as PDF requires xdg-email"
 msgstr "PDFとしてメール送信するにはxdg-emailが必要です"
 
-#: dependencies.py:195 tests/test_app_window.py:1006
+#: dependencies.py:195 tests/test_app_window.py:1007
 msgid "unpaper missing"
 msgstr "unpaper が見つかりません"
 
-#: dependencies.py:197 tests/test_app_window.py:1007
+#: dependencies.py:197 tests/test_app_window.py:1008
 msgid "OCR requires tesseract"
 msgstr "OCRにはtesseractが必要です"
 
-#: dependencies.py:202 docthread.py:1955 tests/test_app_window.py:1043
+#: dependencies.py:202 docthread.py:1888 tests/test_app_window.py:1044
 msgid "Auto-rotate requires the tesseract osd language data"
 msgstr "自動回転にはtesseractのOSD言語データが必要です"
 
-#: dependencies.py:208 tests/test_app_window.py:1008
+#: dependencies.py:208 tests/test_app_window.py:1009
 msgid "PDF encryption requires qpdf"
 msgstr "PDFの暗号化にはqpdfが必要です"
 
-#: dependencies.py:214 tests/test_app_window.py:1009
+#: dependencies.py:214 tests/test_app_window.py:1010
 msgid "JBIG2 PDF compression requires jbig2"
 msgstr "JBIG2 PDF圧縮にはjbig2が必要です"
 
@@ -250,7 +250,7 @@ msgstr "メッセージ"
 msgid "Hide"
 msgstr "非表示"
 
-#: dialog/__init__.py:284 dialog/scan.py:518 dialog/tesseractparams.py:90
+#: dialog/__init__.py:284 dialog/scan.py:527 dialog/tesseractparams.py:90
 msgid "_Close"
 msgstr "閉じる(_C)"
 
@@ -314,7 +314,7 @@ msgstr "切り抜きの高さ。"
 msgid "Crop"
 msgstr "切り取り"
 
-#: dialog/crop.py:161 tools_menu_mixins.py:406
+#: dialog/crop.py:161 tools_menu_mixins.py:407
 msgid "pixels"
 msgstr "ピクセル"
 
@@ -331,21 +331,21 @@ msgstr "参照"
 msgid "Pages are matched to the hOCR pages in order."
 msgstr "ページはhOCRページと順番に照合されます。"
 
-#: dialog/importhocr.py:62 dialog/preferences.py:84 dialog/save.py:888
-#: edit_menu_mixins.py:124 layer.py:256 scan_menu_item_mixins.py:479
-#: tests/test_dialog_buttons.py:53 tools_menu_mixins.py:770
-#: tools_menu_mixins.py:841 tools_menu_mixins.py:946 tools_menu_mixins.py:1112
+#: dialog/importhocr.py:62 dialog/preferences.py:84 dialog/save.py:1013
+#: edit_menu_mixins.py:125 layer.py:256 scan_menu_item_mixins.py:478
+#: tests/test_dialog_buttons.py:56 tools_menu_mixins.py:771
+#: tools_menu_mixins.py:842 tools_menu_mixins.py:947 tools_menu_mixins.py:1116
 msgid "_OK"
 msgstr "_OK"
 
-#: dialog/importhocr.py:62 dialog/preferences.py:84 dialog/save.py:889
-#: edit_menu_mixins.py:124 file_menu_mixins.py:410 layer.py:259 progress.py:43
-#: scan_menu_item_mixins.py:480 session_mixins.py:176
-#: tests/test_dialog_buttons.py:53 tools_menu_mixins.py:211
-#: tools_menu_mixins.py:277 tools_menu_mixins.py:347 tools_menu_mixins.py:385
-#: tools_menu_mixins.py:488 tools_menu_mixins.py:530 tools_menu_mixins.py:663
-#: tools_menu_mixins.py:770 tools_menu_mixins.py:841 tools_menu_mixins.py:946
-#: tools_menu_mixins.py:1112
+#: dialog/importhocr.py:62 dialog/preferences.py:84 dialog/save.py:1014
+#: edit_menu_mixins.py:125 file_menu_mixins.py:417 layer.py:259 progress.py:43
+#: scan_menu_item_mixins.py:479 session_mixins.py:179
+#: tests/test_dialog_buttons.py:56 tools_menu_mixins.py:212
+#: tools_menu_mixins.py:278 tools_menu_mixins.py:348 tools_menu_mixins.py:386
+#: tools_menu_mixins.py:489 tools_menu_mixins.py:531 tools_menu_mixins.py:664
+#: tools_menu_mixins.py:771 tools_menu_mixins.py:842 tools_menu_mixins.py:947
+#: tools_menu_mixins.py:1116
 msgid "_Cancel"
 msgstr "_キャンセル"
 
@@ -353,105 +353,105 @@ msgstr "_キャンセル"
 msgid "Open hOCR file"
 msgstr "hOCR ファイルを開く"
 
-#: dialog/importhocr.py:74 dialog/preferences.py:284 dialog/scan.py:1226
-#: dialog/scan.py:1756 dialog/scan.py:1783 dialog/scan.py:1824
-#: file_menu_mixins.py:117 file_menu_mixins.py:172 file_menu_mixins.py:504
-#: file_menu_mixins.py:826 postprocess_controls.py:715
+#: dialog/importhocr.py:74 dialog/preferences.py:284 dialog/scan.py:1181
+#: dialog/scan.py:1671 dialog/scan.py:1698 dialog/scan.py:1739
+#: file_menu_mixins.py:119 file_menu_mixins.py:174 file_menu_mixins.py:511
+#: file_menu_mixins.py:834 postprocess_controls.py:715
 msgid "Cancel"
 msgstr "キャンセル"
 
-#: dialog/importhocr.py:76 file_menu_mixins.py:119
+#: dialog/importhocr.py:76 file_menu_mixins.py:121
 msgid "Open"
 msgstr "開く"
 
-#: dialog/importhocr.py:79 file_menu_mixins.py:488
+#: dialog/importhocr.py:79 file_menu_mixins.py:495
 msgid "hOCR files"
 msgstr "hOCR ファイル"
 
-#: dialog/pagecontrols.py:232
+#: dialog/pagecontrols.py:226
 msgid "Page Options"
 msgstr "ページオプション"
 
-#: dialog/pagecontrols.py:246
+#: dialog/pagecontrols.py:240
 msgid "# Pages"
 msgstr "ページ数"
 
-#: dialog/pagecontrols.py:257 pagerange.py:44
+#: dialog/pagecontrols.py:251 pagerange.py:44
 msgid "All"
 msgstr "すべて"
 
-#: dialog/pagecontrols.py:258 dialog/scan.py:1946
-#: tests/test_dialog_scan.py:437
+#: dialog/pagecontrols.py:252 dialog/scan.py:1861
+#: tests/test_dialog_scan.py:468
 msgid "Scan all pages"
 msgstr "すべてのページをスキャン"
 
-#: dialog/pagecontrols.py:269 dialog/pagecontrols.py:274
+#: dialog/pagecontrols.py:263 dialog/pagecontrols.py:268
 msgid "Set number of pages to scan"
 msgstr "スキャンするページ番号を設定"
 
-#: dialog/pagecontrols.py:278
+#: dialog/pagecontrols.py:272
 msgid "No page limit: scanning continues until you cancel."
 msgstr "ページ数制限なし：キャンセルするまでスキャンが続きます。"
 
-#: dialog/pagecontrols.py:312
+#: dialog/pagecontrols.py:306
 msgid "Extended page numbering"
 msgstr "拡張ページ番号付け"
 
-#: dialog/pagecontrols.py:325
+#: dialog/pagecontrols.py:319
 msgid "Page number"
 msgstr "ページ番号"
 
-#: dialog/pagecontrols.py:335
+#: dialog/pagecontrols.py:329
 msgid "Insert before page N"
 msgstr "ページ N の前に挿入"
 
-#: dialog/pagecontrols.py:338
+#: dialog/pagecontrols.py:332
 msgid "Page number before which scans will be inserted"
 msgstr "スキャンを挿入する位置のページ番号"
 
-#: dialog/pagecontrols.py:349
+#: dialog/pagecontrols.py:343
 msgid "Position advance"
 msgstr "位置を進める"
 
-#: dialog/pagecontrols.py:353
+#: dialog/pagecontrols.py:347
 msgid ""
 "Position advance for each subsequent scan (0 = keep inserting before the "
 "same page)"
 msgstr "後続の各スキャンでの位置の進み (0 = 同じページの前に挿入し続ける)"
 
-#: dialog/pagecontrols.py:369
+#: dialog/pagecontrols.py:363
 msgid "Source document"
 msgstr "ソースドキュメント"
 
-#: dialog/pagecontrols.py:378
+#: dialog/pagecontrols.py:372
 msgid "Single sided"
 msgstr "片面"
 
-#: dialog/pagecontrols.py:379
+#: dialog/pagecontrols.py:373
 msgid "Source document is single-sided"
 msgstr "ソースドキュメントは片面です"
 
-#: dialog/pagecontrols.py:386
+#: dialog/pagecontrols.py:380
 msgid "Double sided"
 msgstr "両面"
 
-#: dialog/pagecontrols.py:388
+#: dialog/pagecontrols.py:382
 msgid "Source document is double-sided"
 msgstr "ソースドキュメントは両面です"
 
-#: dialog/pagecontrols.py:394
+#: dialog/pagecontrols.py:388
 msgid "Side to scan"
 msgstr "スキャン面"
 
-#: dialog/pagecontrols.py:397
+#: dialog/pagecontrols.py:391
 msgid "Facing"
 msgstr "表面"
 
-#: dialog/pagecontrols.py:397
+#: dialog/pagecontrols.py:391
 msgid "Reverse"
 msgstr "裏面"
 
-#: dialog/pagecontrols.py:402
+#: dialog/pagecontrols.py:396
 msgid "Sets which side of a double-sided document is scanned"
 msgstr "両面原稿のどちら側をスキャンするかを設定します"
 
@@ -641,8 +641,8 @@ msgstr "一時ディレクトリ"
 msgid "Select temporary directory"
 msgstr "一時ディレクトリを選択してください"
 
-#: dialog/preferences.py:286 dialog/scan.py:1756 dialog/scan.py:1781
-#: dialog/scan.py:1824 file_menu_mixins.py:170 file_menu_mixins.py:506
+#: dialog/preferences.py:286 dialog/scan.py:1671 dialog/scan.py:1696
+#: dialog/scan.py:1739 file_menu_mixins.py:172 file_menu_mixins.py:513
 #: postprocess_controls.py:717
 msgid "OK"
 msgstr "OK"
@@ -705,8 +705,8 @@ msgstr "OCR出力をテキストバッファーの末尾に追加します。"
 msgid "Manage user-defined tools"
 msgstr "ユーザー定義ツールの管理"
 
-#: dialog/preferences.py:370 tests/test_icon_buttons.py:197
-#: tests/test_icon_buttons.py:198
+#: dialog/preferences.py:370 tests/test_icon_buttons.py:200
+#: tests/test_icon_buttons.py:201
 msgid "Add a user-defined tool"
 msgstr "ユーザー定義ツールを追加"
 
@@ -722,7 +722,7 @@ msgstr "グループ 4"
 msgid "Compress bilevel images with CCITT Group 4 encoding."
 msgstr "CCITT Group 4 符号化で2値画像を圧縮します。"
 
-#: dialog/preferences.py:391 dialog/save.py:73
+#: dialog/preferences.py:391 dialog/save.py:74
 msgid "JBIG2"
 msgstr "JBIG2"
 
@@ -763,447 +763,453 @@ msgstr "コマンドがインストールされ、PATH に含まれているこ�
 msgid "User-defined tool not found"
 msgstr "ユーザー定義ツールが見つかりません"
 
-#: dialog/sane.py:95
+#: dialog/sane.py:88
 msgid "Fetching list of devices"
 msgstr "デバイスのリストを取得中"
 
-#: dialog/sane.py:114 scan_menu_item_mixins.py:94
+#: dialog/sane.py:107 scan_menu_item_mixins.py:96
 msgid "No devices found"
 msgstr "デバイスが見つかりません"
 
-#: dialog/sane.py:158
+#: dialog/sane.py:151
 msgid "Opening device"
 msgstr "デバイスを開いています"
 
-#: dialog/sane.py:172
+#: dialog/sane.py:165
 msgid "Error opening device: "
 msgstr "デバイスを開けませんでした:"
 
-#: dialog/sane.py:181 dialog/sane.py:565
+#: dialog/sane.py:174 dialog/sane.py:553
 msgid "Retrieving options"
 msgstr "オプションを取得中"
 
-#: dialog/sane.py:201 dialog/sane.py:579
+#: dialog/sane.py:194 dialog/sane.py:567
 msgid "Error retrieving scanner options: "
 msgstr "スキャナーオプションの取得中にエラーが発生しました:"
 
-#: dialog/sane.py:252
+#: dialog/sane.py:245
 msgid "Scan Options"
 msgstr "スキャンオプション"
 
-#: dialog/sane.py:335
+#: dialog/sane.py:328
 #, python-format
 msgid ""
 "Ignoring scan option '%(name)s', minimum range (%(minimum)s) > maximum "
 "(%(maximum)s)"
 msgstr "スキャン オプション '%(name)s' を無視しています。最小範囲 (%(minimum)s) > 最大 (%(maximum)s)"
 
-#: dialog/sane.py:519
+#: dialog/sane.py:512
 #, python-format
 msgid "Setting option %s"
 msgstr "設定オプション %s"
 
-#: dialog/sane.py:538
+#: dialog/sane.py:531
 msgid "Error setting option: "
 msgstr "オプション設定エラー:"
 
-#: dialog/sane.py:619
+#: dialog/sane.py:605
 msgid "Must scan facing pages first"
 msgstr "表面を最初にスキャンする必要あり"
 
-#: dialog/sane.py:667 tests/test_0610_dialog_scan_sane.py:2068
-#: tests/test_0610_dialog_scan_sane.py:2133
+#: dialog/sane.py:653 tests/test_dialog_scan_sane.py:2079
+#: tests/test_dialog_scan_sane.py:2144
 msgid ""
 "Scanner did not deliver the requested 1-bit output; the page has been "
 "converted to black-and-white"
 msgstr "スキャナーから要求された 1 ビット出力が得られませんでした。ページは白黒に変換されました。"
 
-#: dialog/sane.py:780
+#: dialog/sane.py:759
 msgid ""
 "The scanner did not respond to cancel. Reconnect the scanner or choose "
 "another device."
 msgstr "スキャナーがキャンセルに応答しませんでした。スキャナーを再接続するか、別のデバイスを選択してください。"
 
-#: dialog/save.py:34
+#: dialog/save.py:35
 msgid "PDF"
 msgstr "PDF"
 
-#: dialog/save.py:34
+#: dialog/save.py:35
 msgid "Portable Document Format"
 msgstr "Portable Document Format(PDF)"
 
-#: dialog/save.py:35
+#: dialog/save.py:36
 msgid "GIF"
 msgstr "GIF"
 
-#: dialog/save.py:35
+#: dialog/save.py:36
 msgid "CompuServe graphics interchange format"
 msgstr "CompuServe graphics interchange (GIF)フォーマット"
 
-#: dialog/save.py:36 dialog/save.py:56 dialog/save.py:102
+#: dialog/save.py:37 dialog/save.py:57 dialog/save.py:103
 msgid "JPEG"
 msgstr "JPEG"
 
-#: dialog/save.py:36
+#: dialog/save.py:37
 msgid "Joint Photographic Experts Group JFIF format"
 msgstr "Joint Photographic Experts Group JFIF (JPEG)フォーマット"
 
-#: dialog/save.py:37
+#: dialog/save.py:38
 msgid "PNG"
 msgstr "PNG"
 
-#: dialog/save.py:37
+#: dialog/save.py:38
 msgid "Portable Network Graphics"
 msgstr "Portable Network Graphics(PNG)"
 
-#: dialog/save.py:38
+#: dialog/save.py:39
 msgid "PNM"
 msgstr "PNM"
 
-#: dialog/save.py:38
+#: dialog/save.py:39
 msgid "Portable anymap"
 msgstr "ポータブル・エニーマップ"
 
-#: dialog/save.py:39
+#: dialog/save.py:40
 msgid "PS"
 msgstr "PS"
 
-#: dialog/save.py:39
+#: dialog/save.py:40
 msgid "Postscript"
 msgstr "Postscript"
 
-#: dialog/save.py:40
+#: dialog/save.py:41
 msgid "TIFF"
 msgstr "TIFF"
 
-#: dialog/save.py:40
+#: dialog/save.py:41
 msgid "Tagged Image File Format"
 msgstr "Tagged Image File Format(TIFF)"
 
-#: dialog/save.py:41
+#: dialog/save.py:42
 msgid "Text"
 msgstr "テキスト"
 
-#: dialog/save.py:41
+#: dialog/save.py:42
 msgid "Plain text"
 msgstr "プレーンテキスト"
 
-#: dialog/save.py:42
+#: dialog/save.py:43
 msgid "hOCR"
 msgstr "hOCR"
 
-#: dialog/save.py:42
+#: dialog/save.py:43
 msgid "hOCR markup language"
 msgstr "hOCRマークアップ言語"
 
-#: dialog/save.py:43 session_mixins.py:185
+#: dialog/save.py:44 session_mixins.py:188
 msgid "Session"
 msgstr "セッション"
 
-#: dialog/save.py:43
+#: dialog/save.py:44
 msgid "scantpaper session database"
 msgstr "scantpaper セッションデータベース"
 
-#: dialog/save.py:44
+#: dialog/save.py:45
 msgid "Prepend to PDF"
 msgstr "PDF の先頭に追加"
 
-#: dialog/save.py:44
+#: dialog/save.py:45
 msgid "Prepend to an existing PDF"
 msgstr "既存の PDF の先頭に追加"
 
-#: dialog/save.py:45
+#: dialog/save.py:46
 msgid "Append to PDF"
 msgstr "PDFに追加"
 
-#: dialog/save.py:45
+#: dialog/save.py:46
 msgid "Append to an existing PDF"
 msgstr "既存の PDF に追加"
 
-#: dialog/save.py:46
+#: dialog/save.py:47
 msgid "DjVu"
 msgstr "DjVu"
 
-#: dialog/save.py:46
+#: dialog/save.py:47
 msgid "Deja Vu"
 msgstr "Deja Vu"
 
-#: dialog/save.py:51 tesseract.py:201
+#: dialog/save.py:52 tesseract.py:201
 msgid "Automatic"
 msgstr "自動"
 
-#: dialog/save.py:52
+#: dialog/save.py:53
 msgid "Let scantpaper which type of compression to use."
 msgstr "scantpaper に使用する圧縮の種類を選択させます。"
 
-#: dialog/save.py:54 dialog/save.py:105
+#: dialog/save.py:55 dialog/save.py:106
 msgid "G4"
 msgstr "G4"
 
-#: dialog/save.py:54 dialog/save.py:105
+#: dialog/save.py:55 dialog/save.py:106
 msgid "Compress output with CCITT Group 4 encoding."
 msgstr "CCITT Group 4 (G4)エンコーディングで出力を圧縮します。"
 
-#: dialog/save.py:55
+#: dialog/save.py:56
 msgid "Flate"
 msgstr "Flate"
 
-#: dialog/save.py:55
+#: dialog/save.py:56
 msgid "Compress output with flate encoding."
 msgstr "flate エンコーディングで出力を圧縮します。"
 
-#: dialog/save.py:56
+#: dialog/save.py:57
 msgid "Compress output with JPEG (DCT) encoding."
 msgstr "JPEG (DCT) エンコーディングで出力を圧縮します。"
 
-#: dialog/save.py:57
+#: dialog/save.py:58
 msgid "JPEG 2000"
 msgstr "JPEG 2000"
 
-#: dialog/save.py:57
+#: dialog/save.py:58
 msgid "Compress output with JPEG 2000 encoding."
 msgstr "JPEG 2000 エンコーディングで出力を圧縮します。"
 
-#: dialog/save.py:73
+#: dialog/save.py:74
 msgid "Compress output with JBIG2 encoding."
 msgstr "JBIG2 エンコードで出力を圧縮します。"
 
-#: dialog/save.py:81
+#: dialog/save.py:82
 msgid "LibTIFF"
 msgstr "LibTIFF"
 
-#: dialog/save.py:82
+#: dialog/save.py:83
 msgid "Use LibTIFF (tiff2ps) to create Postscript files from TIFF."
 msgstr "LibTIFF (tiff2ps) を使用して、TIFF から Postscript ファイルを作成します。"
 
-#: dialog/save.py:86
+#: dialog/save.py:87
 msgid "Ghostscript"
 msgstr "Ghostscript"
 
-#: dialog/save.py:87
+#: dialog/save.py:88
 msgid "Use Ghostscript (pdf2ps) to create Postscript files from PDF."
 msgstr "Ghostscript (pdf2ps) を使用して、PDF から Postscript ファイルを作成します。"
 
-#: dialog/save.py:91
+#: dialog/save.py:92
 msgid "Poppler"
 msgstr "Poppler"
 
-#: dialog/save.py:92
+#: dialog/save.py:93
 #, fuzzy
 msgid "Use Poppler (pdftops) to create Postscript files from PDF."
 msgstr "Poppler（pdftops）を使用してPDFからPostscriptファイルを作成します。"
 
-#: dialog/save.py:96
+#: dialog/save.py:97
 msgid "LZW"
 msgstr "LZW"
 
-#: dialog/save.py:96
+#: dialog/save.py:97
 msgid "Compress output with Lempel-Ziv & Welch encoding."
 msgstr "Lempel-Ziv & Welch (LZW)エンコーディングで出力を圧縮します。"
 
-#: dialog/save.py:99
+#: dialog/save.py:100
 msgid "Zip"
 msgstr "Zip"
 
-#: dialog/save.py:100
+#: dialog/save.py:101
 msgid "Compress output with deflate encoding."
 msgstr "deflateエンコーディングで出力を圧縮します。"
 
-#: dialog/save.py:102
+#: dialog/save.py:103
 msgid "Compress output with JPEG encoding."
 msgstr "JPEGエンコーディングで出力を圧縮します。"
 
-#: dialog/save.py:103
+#: dialog/save.py:104
 msgid "Packbits"
 msgstr "Packbits"
 
-#: dialog/save.py:103
+#: dialog/save.py:104
 msgid "Compress output with Packbits encoding."
 msgstr "Packbitsエンコーディングで出力を圧縮します。"
 
-#: dialog/save.py:104
+#: dialog/save.py:105
 msgid "G3"
 msgstr "G3"
 
-#: dialog/save.py:104
+#: dialog/save.py:105
 msgid "Compress output with CCITT Group 3 encoding."
 msgstr "CCITT Group 3 (G3)エンコーディングで出力を圧縮します。"
 
-#: dialog/save.py:106 postprocess_controls.py:644 postprocess_controls.py:906
+#: dialog/save.py:107 postprocess_controls.py:644 postprocess_controls.py:906
 msgid "None"
 msgstr "なし"
 
-#: dialog/save.py:106
+#: dialog/save.py:107
 msgid "Use no compression algorithm on output."
 msgstr "出力する際に圧縮アルゴリズムを使用しません。"
 
-#: dialog/save.py:376
+#: dialog/save.py:397
 msgid "Document Metadata"
 msgstr "ドキュメントのメタデータ"
 
-#: dialog/save.py:387
+#: dialog/save.py:408
 msgid "Date/Time"
 msgstr "日付/時刻"
 
-#: dialog/save.py:399 dialog/save.py:610
+#: dialog/save.py:420 dialog/save.py:735
 msgid "Now"
 msgstr "今"
 
-#: dialog/save.py:400 dialog/save.py:611
+#: dialog/save.py:421 dialog/save.py:736
 msgid "Use current date and time"
 msgstr "現在の日付と時刻を使用"
 
-#: dialog/save.py:407
+#: dialog/save.py:428
 msgid "Specify"
 msgstr "指定"
 
-#: dialog/save.py:409
+#: dialog/save.py:430
 msgid "Specify date and time"
 msgstr "日付と時刻を指定してください"
 
-#: dialog/save.py:417
+#: dialog/save.py:438
 msgid "Year-Month-Day"
 msgstr "年-月-日"
 
-#: dialog/save.py:429 tests/test_icon_buttons.py:213
-#: tests/test_icon_buttons.py:214
+#: dialog/save.py:450 tests/test_icon_buttons.py:216
+#: tests/test_icon_buttons.py:217
 msgid "Select date with calendar"
 msgstr "カレンダーで日付を選択"
 
-#: dialog/save.py:474
+#: dialog/save.py:495
 msgid "Select Date"
 msgstr "日付の選択"
 
-#: dialog/save.py:516 dialog/save.py:617
+#: dialog/save.py:537 dialog/save.py:742
 msgid "Today"
 msgstr "今日"
 
-#: dialog/save.py:584
+#: dialog/save.py:605
 msgid "Title"
 msgstr "タイトル"
 
-#: dialog/save.py:585
+#: dialog/save.py:606
 msgid "Author"
 msgstr "著者"
 
-#: dialog/save.py:586
+#: dialog/save.py:607
 msgid "Subject"
 msgstr "件名"
 
-#: dialog/save.py:587
+#: dialog/save.py:608
 msgid "Keywords"
 msgstr "キーワード"
 
-#: dialog/save.py:618
+#: dialog/save.py:628
+msgid "Suggest from OCR"
+msgstr "OCRから提案"
+
+#: dialog/save.py:630
+msgid "Fill the metadata fields from the selected pages' OCR text"
+msgstr "選択したページのOCRテキストからメタデータフィールドを埋める"
+
+#: dialog/save.py:718
+msgid "No OCR text was found in the selected pages."
+msgstr "選択したページにOCRテキストが見つかりませんでした。"
+
+#: dialog/save.py:743
 msgid "Use today's date"
 msgstr "今日の日付を使用"
 
-#: dialog/save.py:628
+#: dialog/save.py:753
 msgid "Document type"
 msgstr "ドキュメントの種類"
 
-#: dialog/save.py:637
+#: dialog/save.py:762
 msgid "Postscript backend"
 msgstr "PostScript バックエンド"
 
-#: dialog/save.py:654 dialog/save.py:795
+#: dialog/save.py:779 dialog/save.py:920
 msgid "Compression"
 msgstr "圧縮"
 
-#: dialog/save.py:773
+#: dialog/save.py:898
 msgid "Quality"
 msgstr "品質"
 
-#: dialog/save.py:810
+#: dialog/save.py:935
 msgid "Encrypt PDF"
 msgstr "PDFを暗号化"
 
-#: dialog/save.py:827
+#: dialog/save.py:952
 msgid "Downsample to"
 msgstr "ダウンサンプル先"
 
-#: dialog/save.py:831 dialog/scan.py:1871 tests/test_dialog_scan.py:337
-#: tests/test_dialog_scan.py:396 tests/test_dialog_scan.py:411
+#: dialog/save.py:956 dialog/scan.py:1786 tests/test_dialog_scan.py:368
+#: tests/test_dialog_scan.py:427 tests/test_dialog_scan.py:442
 msgid "ppi"
 msgstr "ppi"
 
-#: dialog/save.py:860
+#: dialog/save.py:985
 msgid "Set password"
 msgstr "パスワードを設定"
 
-#: dialog/save.py:869
+#: dialog/save.py:994
 msgid "User password"
 msgstr "ユーザーパスワード"
 
-#: dialog/scan.py:124
-#, python-format
-msgid "%(count)d value"
-msgid_plural "%(count)d values"
-msgstr[0] "%(count)d 個の値"
-
-#: dialog/scan.py:261 dialog/scan.py:690 dialog/scan.py:812 dialog/scan.py:832
-#: dialog/scan.py:1076 dialog/scan.py:1942 tests/test_dialog_scan.py:434
-#: tests/test_dialog_scan.py:435
+#: dialog/scan.py:267 dialog/scan.py:684 dialog/scan.py:806 dialog/scan.py:826
+#: dialog/scan.py:1060 dialog/scan.py:1857 tests/test_dialog_scan.py:465
+#: tests/test_dialog_scan.py:466
 msgid "Manual"
 msgstr "マニュアル"
 
-#: dialog/scan.py:472 tests/test_icon_buttons.py:113
+#: dialog/scan.py:481 tests/test_icon_buttons.py:116
 msgid "Scan profiles"
 msgstr "スキャンプロファイル"
 
-#: dialog/scan.py:478 tests/test_dialog_scan.py:1227
-#: tests/test_dialog_scan.py:1244
+#: dialog/scan.py:487 tests/test_dialog_scan.py:1328
+#: tests/test_dialog_scan.py:1346
 msgid "No profile"
 msgstr "プロフィールなし"
 
-#: dialog/scan.py:496 file_menu_mixins.py:344 file_menu_mixins.py:828
-#: tests/test_icon_buttons.py:118 app.ui:88 app.ui:209 app.ui:507
+#: dialog/scan.py:505 file_menu_mixins.py:348 file_menu_mixins.py:836
+#: tests/test_icon_buttons.py:121 app.ui:88 app.ui:209 app.ui:507
 msgid "Save"
 msgstr "保存"
 
-#: dialog/scan.py:503 dialog/scan.py:813 dialog/scan.py:830
-#: tests/test_icon_buttons.py:119
+#: dialog/scan.py:512 dialog/scan.py:807 dialog/scan.py:824
+#: tests/test_icon_buttons.py:122
 msgid "Edit"
 msgstr "編集"
 
-#: dialog/scan.py:510 tests/test_icon_buttons.py:120
+#: dialog/scan.py:519 tests/test_icon_buttons.py:123
 msgid "Delete"
 msgstr "削除"
 
-#: dialog/scan.py:518
+#: dialog/scan.py:527
 msgid "Scan"
 msgstr "スキャン"
 
-#: dialog/scan.py:547
+#: dialog/scan.py:551
 msgid "Device"
 msgstr "デバイス"
 
-#: dialog/scan.py:575
+#: dialog/scan.py:579
 msgid "Sets the device to be used for the scan"
 msgstr "スキャンに使用するデバイスを設定"
 
-#: dialog/scan.py:578
+#: dialog/scan.py:582
 msgid "Blacklist this device"
 msgstr "このデバイスをブラックリストに登録"
 
-#: dialog/scan.py:580
+#: dialog/scan.py:584
 msgid "Hide the selected device from the device list"
 msgstr "選択したデバイスをデバイス一覧から非表示にする"
 
-#: dialog/scan.py:722
+#: dialog/scan.py:716
 #, python-format
 msgid "Error: unknown device: %s"
 msgstr "エラー: 不明なデバイス: %s"
 
-#: dialog/scan.py:809 dialog/scan.py:1930 tests/test_dialog_scan.py:429
+#: dialog/scan.py:803 dialog/scan.py:1845 tests/test_dialog_scan.py:460
 msgid "Paper size"
 msgstr "用紙サイズ"
 
-#: dialog/scan.py:814
+#: dialog/scan.py:808
 msgid "Selects or edits the paper size"
 msgstr "用紙サイズを選択するか編集してください"
 
-#: dialog/scan.py:893
+#: dialog/scan.py:878
 #, python-format
 msgid ""
 "Reload recursion limit (%(limit)d) exceeded: %(reloads)d reloads for "
@@ -1213,97 +1219,96 @@ msgstr ""
 "再帰読み込みの上限 (%(limit)d) を超えました: %(options)d 個のスキャンオプションで %(reloads)d "
 "回の再読み込みが発生しました。問題を再現するログファイルを添付して、バグを報告してください。"
 
-#: dialog/scan.py:1167
+#: dialog/scan.py:1122
 msgid "Edit paper size"
 msgstr "用紙サイズを編集"
 
-#: dialog/scan.py:1177 tests/test_icon_buttons.py:142
+#: dialog/scan.py:1132 tests/test_icon_buttons.py:145
 msgid "Add a paper size"
 msgstr "用紙サイズを追加"
 
-#: dialog/scan.py:1181 tests/test_icon_buttons.py:142
+#: dialog/scan.py:1136 tests/test_icon_buttons.py:145
 msgid "Remove the selected paper size"
 msgstr "選択した用紙サイズを削除"
 
-#: dialog/scan.py:1196
+#: dialog/scan.py:1151
 msgid "Apply"
 msgstr "適用"
 
-#: dialog/scan.py:1214
+#: dialog/scan.py:1169
 msgid ""
 "The following paper sizes are too big to be scanned by the selected device:"
 msgstr "選択されたデバイスでスキャンするには、以下のページサイズは大きすぎます:"
 
-#: dialog/scan.py:1751 dialog/scan.py:1761 tests/test_06099_dialog_scan.py:882
-#: tests/test_06099_dialog_scan.py:913
-#: tests/test_0621_dialog_scan_edit_save.py:119
+#: dialog/scan.py:1666 dialog/scan.py:1676 tests/test_dialog_scan.py:3789
+#: tests/test_dialog_scan.py:3820 tests/test_dialog_scan.py:4194
 msgid "Name of scan profile"
 msgstr "スキャンプロファイル名"
 
-#: dialog/scan.py:1774 tests/test_0621_dialog_scan_edit_save.py:120
+#: dialog/scan.py:1689 tests/test_dialog_scan.py:4195
 #, python-format
 msgid "Profile '%s' exists. Overwrite?"
 msgstr "プロファイル '%s' は既に存在します。上書きしますか？"
 
-#: dialog/scan.py:1811
+#: dialog/scan.py:1726
 msgid "Editing current scan options"
 msgstr "現在のスキャン オプションを編集中"
 
-#: dialog/scan.py:1815
+#: dialog/scan.py:1730
 #, python-format
 msgid "Editing scan profile \"%s\""
 msgstr "スキャンプロファイル \"%s\" を編集中"
 
-#: dialog/scan.py:1868 tests/test_dialog_scan.py:338
+#: dialog/scan.py:1783 tests/test_dialog_scan.py:369
 msgid "pel"
 msgstr "ピクセル"
 
-#: dialog/scan.py:1869 tests/test_dialog_scan.py:339
+#: dialog/scan.py:1784 tests/test_dialog_scan.py:370
 msgid "bit"
 msgstr "ビット"
 
-#: dialog/scan.py:1870 tests/test_dialog_scan.py:336
-#: tests/test_dialog_scan.py:402
+#: dialog/scan.py:1785 tests/test_dialog_scan.py:367
+#: tests/test_dialog_scan.py:433
 msgid "mm"
 msgstr "mm"
 
-#: dialog/scan.py:1873 tests/test_dialog_scan.py:341
+#: dialog/scan.py:1788 tests/test_dialog_scan.py:372
 msgid "μs"
 msgstr "μs"
 
-#: dialog/scan.py:1902 dialog/scan.py:1917 tests/test_dialog_scan.py:387
-#: tests/test_dialog_scan.py:419
+#: dialog/scan.py:1817 dialog/scan.py:1832 tests/test_dialog_scan.py:418
+#: tests/test_dialog_scan.py:450
 msgid "On"
 msgstr "オン"
 
-#: dialog/scan.py:1902 dialog/scan.py:1917 tests/test_dialog_scan.py:390
+#: dialog/scan.py:1817 dialog/scan.py:1832 tests/test_dialog_scan.py:421
 msgid "Off"
 msgstr "オフ"
 
-#: dialog/scan.py:1931 tests/test_dialog_scan.py:430
+#: dialog/scan.py:1846 tests/test_dialog_scan.py:461
 msgid "Number of pages"
 msgstr "ページ数"
 
-#: dialog/scan.py:1998
+#: dialog/scan.py:1913
 msgid "Backend options"
 msgstr "バックエンドオプション"
 
-#: dialog/scan.py:1999
+#: dialog/scan.py:1914
 msgid "Frontend options"
 msgstr "フロントエンドオプション"
 
-#: dialog/scan.py:2011 dialog/scan.py:2034 tests/test_icon_buttons.py:173
-#: tests/test_icon_buttons.py:174
+#: dialog/scan.py:1926 dialog/scan.py:1949 tests/test_icon_buttons.py:176
+#: tests/test_icon_buttons.py:177
 #, python-format
 msgid "Remove %(option)s from the profile"
 msgstr "プロファイルから %(option)s を削除"
 
-#: dialog/scan.py:2054
+#: dialog/scan.py:1969
 #, python-format
 msgid "Scanning page %(current)d of %(total)d"
 msgstr "%(total)d ページ中 %(current)d ページをスキャンしています"
 
-#: dialog/scan.py:2058
+#: dialog/scan.py:1973
 #, python-format
 msgid "Scanning page %(current)d"
 msgstr "%(current)d ページをスキャン中"
@@ -1343,37 +1348,12 @@ msgstr "%(control)s コントロールで設定"
 msgid "No parameters match"
 msgstr "一致するパラメーターはありません"
 
-#: docthread.py:1298
-#, python-format
-msgid "Error reading hOCR file %(path)s: %(error)s"
-msgstr "hOCR ファイル %(path)s の読み取り中にエラーが発生しました: %(error)s"
-
-#: docthread.py:1306
-#, python-format
-msgid "Error parsing hOCR file %(path)s: %(error)s"
-msgstr "hOCRファイル %(path)s の解析エラー: %(error)s"
-
-#: docthread.py:1312
-msgid "The file contains no hOCR pages."
-msgstr "ファイルには hOCR ページが含まれていません。"
-
-#: docthread.py:1325
-#, python-format
-msgid ""
-"The hOCR file contains %(found)i pages, but %(expected)i pages are selected."
-msgstr "hOCR ファイルには %(found)i ページが含まれていますが、%(expected)i ページが選択されています。"
-
-#: docthread.py:1335
-#, python-format
-msgid "Checking hOCR page %(current)i of %(total)i"
-msgstr "hOCR ページ %(current)i / %(total)i を確認しています"
-
-#: docthread.py:1343
+#: doc_policy.py:174
 #, python-format
 msgid "The hOCR page for page %(page)i has no page box."
 msgstr "ページ %(page)i の hOCR ページにはページボックスがありません。"
 
-#: docthread.py:1355
+#: doc_policy.py:185
 #, python-format
 msgid ""
 "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the"
@@ -1382,68 +1362,93 @@ msgstr ""
 "ページ %(page)i の hOCR ページは %(found_width)ix%(found_height)i ですが、ページは "
 "%(width)ix%(height)i です。"
 
-#: docthread.py:1379
+#: docthread.py:1260
+#, python-format
+msgid "Error reading hOCR file %(path)s: %(error)s"
+msgstr "hOCR ファイル %(path)s の読み取り中にエラーが発生しました: %(error)s"
+
+#: docthread.py:1268
+#, python-format
+msgid "Error parsing hOCR file %(path)s: %(error)s"
+msgstr "hOCRファイル %(path)s の解析エラー: %(error)s"
+
+#: docthread.py:1274
+msgid "The file contains no hOCR pages."
+msgstr "ファイルには hOCR ページが含まれていません。"
+
+#: docthread.py:1287
+#, python-format
+msgid ""
+"The hOCR file contains %(found)i pages, but %(expected)i pages are selected."
+msgstr "hOCR ファイルには %(found)i ページが含まれていますが、%(expected)i ページが選択されています。"
+
+#: docthread.py:1297
+#, python-format
+msgid "Checking hOCR page %(current)i of %(total)i"
+msgstr "hOCR ページ %(current)i / %(total)i を確認しています"
+
+#: docthread.py:1316
 msgid "No pages selected for hOCR import."
 msgstr "hOCRインポート用にページが選択されていません。"
 
-#: docthread.py:1398
+#: docthread.py:1335
 #, python-format
 msgid "Importing hOCR page %(current)i of %(total)i"
 msgstr "hOCR ページ %(current)i / %(total)i をインポートしています"
 
-#: docthread.py:1544
+#: docthread.py:1477
 #, python-format
 msgid "Analysing page %(current)i of %(total)i"
 msgstr "%(total)i ページ中 %(current)i ページ目を分析中"
 
-#: docthread.py:1850
+#: docthread.py:1783
 msgid "No tesseract language specified"
 msgstr "Tesseract の言語が指定されていません"
 
-#: docthread.py:1882
+#: docthread.py:1815
 #, python-format
 msgid "Failed to initialise OCR with the %(mode)s engine mode: %(error)s"
 msgstr "%(mode)sエンジンモードでのOCRの初期化に失敗しました: %(error)s"
 
-#: docthread.py:1894 postprocess_controls.py:605
+#: docthread.py:1827 postprocess_controls.py:605
 #, python-format
 msgid "Unknown Tesseract option: %(variable)s"
 msgstr "不明な Tesseract オプション: %(variable)s"
 
-#: docthread.py:1966
+#: docthread.py:1899
 #, python-format
 msgid "Checking the orientation of page %(current)i of %(total)i"
 msgstr "%(total)i ページ中 %(current)i ページの向きを確認しています"
 
-#: document.py:111
+#: document.py:91
 msgid "Error: cannot open a session file at the same time as another file."
 msgstr "エラー: 別のファイルと同時にセッションファイルを開くことはできません。"
 
-#: document.py:127
+#: document.py:107
 msgid "Error: importing a multipage file at the same time as another file."
 msgstr "エラー：別のファイルと同時にマルチページファイルをインポートしています。"
 
-#: edit_menu_mixins.py:61 app.ui:80
+#: edit_menu_mixins.py:62 app.ui:80
 msgid "Properties"
 msgstr "プロパティ"
 
-#: edit_menu_mixins.py:73 edit_menu_mixins.py:83
+#: edit_menu_mixins.py:74 edit_menu_mixins.py:84
 msgid "dpi"
 msgstr "dpi"
 
-#: edit_menu_mixins.py:378
+#: edit_menu_mixins.py:379
 msgid "Invalid regex. Try without special characters such as '*'"
 msgstr "正規表現が無効です。'*' などの特殊文字を使わずに試してください。"
 
-#: edit_menu_mixins.py:410
+#: edit_menu_mixins.py:411
 msgid "Changes will only take effect after restarting scantpaper."
 msgstr "変更は scantpaper を再起動した後にのみ有効になります。"
 
-#: edit_menu_mixins.py:412
+#: edit_menu_mixins.py:413
 msgid "Restart scantpaper now?"
 msgstr "scantpaper を今すぐ再起動しますか？"
 
-#: file_menu_mixins.py:87
+#: file_menu_mixins.py:89
 msgid ""
 "Some pages have not been saved.\n"
 "Do you really want to clear all pages?"
@@ -1451,127 +1456,127 @@ msgstr ""
 "一部のページは保存されていません。\n"
 "本当にすべてのページをクリアしますか?"
 
-#: file_menu_mixins.py:112
+#: file_menu_mixins.py:114
 msgid "Open image"
 msgstr "画像を開く"
 
-#: file_menu_mixins.py:128 file_menu_mixins.py:480 file_menu_mixins.py:836
+#: file_menu_mixins.py:130 file_menu_mixins.py:487 file_menu_mixins.py:844
 msgid "Image files"
 msgstr "画像ファイル"
 
-#: file_menu_mixins.py:164
+#: file_menu_mixins.py:166
 msgid "Pages to extract"
 msgstr "抽出するページ"
 
-#: file_menu_mixins.py:181
+#: file_menu_mixins.py:183
 msgid "First page to extract"
 msgstr "抽出する最初のページ"
 
-#: file_menu_mixins.py:188
+#: file_menu_mixins.py:190
 msgid "Last page to extract"
 msgstr "抽出する最後のページ"
 
-#: file_menu_mixins.py:201
+#: file_menu_mixins.py:203
 #, python-format
 msgid "Enter user password for PDF %s"
 msgstr "PDF %s のユーザーパスワードを入力してください"
 
-#: file_menu_mixins.py:268
+#: file_menu_mixins.py:272
 msgid "Import hOCR"
 msgstr "hOCRをインポート"
 
-#: file_menu_mixins.py:374
+#: file_menu_mixins.py:381
 msgid "Post-save hook"
 msgstr "保存後フック"
 
-#: file_menu_mixins.py:377
+#: file_menu_mixins.py:384
 #, python-format
 msgid ""
 "Run command on saved file. The available commands are those user-defined "
 "tools that do not specify %o"
 msgstr "保存済みファイルに対してコマンドを実行します。使用可能なコマンドは、%o を指定しないユーザー定義ツールです。"
 
-#: file_menu_mixins.py:399 file_menu_mixins.py:400
+#: file_menu_mixins.py:406 file_menu_mixins.py:407
 msgid "Close dialog on save"
 msgstr "保存時にダイアログを閉じる"
 
-#: file_menu_mixins.py:407 menu.ui:24
+#: file_menu_mixins.py:414 menu.ui:24
 msgid "_Save"
 msgstr "保存(_S)"
 
-#: file_menu_mixins.py:471
+#: file_menu_mixins.py:478
 msgid "PDF filename"
 msgstr "PDFファイル名"
 
-#: file_menu_mixins.py:472
+#: file_menu_mixins.py:479
 msgid "PDF files"
 msgstr "PDFファイル"
 
-#: file_menu_mixins.py:475
+#: file_menu_mixins.py:482
 msgid "DjVu filename"
 msgstr "DjVuファイル名"
 
-#: file_menu_mixins.py:476
+#: file_menu_mixins.py:483
 msgid "DjVu files"
 msgstr "DjVuファイル"
 
-#: file_menu_mixins.py:479
+#: file_menu_mixins.py:486
 msgid "TIFF filename"
 msgstr "TIFFファイル名"
 
-#: file_menu_mixins.py:483
+#: file_menu_mixins.py:490
 msgid "Text filename"
 msgstr "テキストファイル名"
 
-#: file_menu_mixins.py:484
+#: file_menu_mixins.py:491
 msgid "Text files"
 msgstr "テキストファイル"
 
-#: file_menu_mixins.py:487
+#: file_menu_mixins.py:494
 msgid "hOCR filename"
 msgstr "hOCR ファイル名"
 
-#: file_menu_mixins.py:491
+#: file_menu_mixins.py:498
 msgid "PS filename"
 msgstr "PSファイル名"
 
-#: file_menu_mixins.py:492
+#: file_menu_mixins.py:499
 msgid "Postscript files"
 msgstr "Postscriptファイル"
 
-#: file_menu_mixins.py:495
+#: file_menu_mixins.py:502
 msgid "scantpaper session filename"
 msgstr "scantpaperセッションファイル名"
 
-#: file_menu_mixins.py:496
+#: file_menu_mixins.py:503
 msgid "scantpaper session files"
 msgstr "scantpaperセッションファイル"
 
-#: file_menu_mixins.py:604
+#: file_menu_mixins.py:612
 #, python-format
 msgid "Error saving %(filename)s: %(error)s"
 msgstr "%(filename)s の保存中にエラーが発生しました: %(error)s"
 
-#: file_menu_mixins.py:619
+#: file_menu_mixins.py:627
 #, python-format
 msgid "Directory %s is read-only"
 msgstr "ディレクトリ %s は読み取り専用です"
 
-#: file_menu_mixins.py:629
+#: file_menu_mixins.py:637
 #, python-format
 msgid "File %s is read-only"
 msgstr "ファイル %s は読み込み専用です"
 
-#: file_menu_mixins.py:821
+#: file_menu_mixins.py:829
 msgid "Image filename"
 msgstr "画像ファイル名"
 
-#: file_menu_mixins.py:881
+#: file_menu_mixins.py:889
 #, python-format
 msgid "This operation would overwrite %s"
 msgstr "この操作を行うと%sが上書きされます"
 
-#: file_menu_mixins.py:964
+#: file_menu_mixins.py:973
 msgid ""
 "Some pages have not been saved.\n"
 "Do you really want to quit?"
@@ -1579,45 +1584,45 @@ msgstr ""
 "一部のページはまだ保存されていません。\n"
 "本当に終了しますか？"
 
-#: importthread.py:100
+#: importthread.py:122
 #, python-format
 msgid "File %s not found"
 msgstr "ファイル %s が見つかりません"
 
-#: importthread.py:106
+#: importthread.py:128
 #, python-format
 msgid "Error getting file info for %(path)s: %(error)s"
 msgstr "%(path)s のファイル情報取得中にエラーが発生しました: %(error)s"
 
-#: importthread.py:112
+#: importthread.py:134
 #, python-format
 msgid "Error importing zero-length file %s."
 msgstr "長さ 0 のファイル %s のインポート中にエラーが発生しました。"
 
-#: importthread.py:150 importthread.py:193
+#: importthread.py:172 importthread.py:215
 #, python-format
 msgid "Please install djvulibre-bin in order to open DjVu files: %s"
 msgstr "DjVuファイルを開くには、djvulibre-binをインストールしてください: %s"
 
-#: importthread.py:181
+#: importthread.py:203
 msgid "Unknown DjVu file structure. Please contact the author."
 msgstr "不明なDjVuファイル構造です。作者に連絡してください。"
 
-#: importthread.py:281
-#, python-format, fuzzy
+#: importthread.py:303
+#, fuzzy, python-format
 msgid "Please install libtiff-tools in order to open TIFF files: %s"
 msgstr "TIFFファイルを開くにはlibtiff-toolsをインストールしてください: %s"
 
-#: importthread.py:343 importthread.py:403
+#: importthread.py:365 importthread.py:425
 #, python-format
 msgid "Importing page %(current)i of %(total)i"
 msgstr "%(total)i ページ中 %(current)i ページをインポートしています"
 
-#: importthread.py:524
+#: importthread.py:546
 msgid "Error extracting images from PDF"
 msgstr "PDFから画像の抽出中にエラー"
 
-#: importthread.py:536
+#: importthread.py:558
 msgid ""
 "Warning: scantpaper expects one image per page, but this was not satisfied. "
 "It is probable that the PDF has not been correctly imported. If you wish to "
@@ -1628,11 +1633,11 @@ msgstr ""
 "が正しくインポートされていない可能性があります。既存の PDF にスキャンを追加する場合は、保存ダイアログの「PDF "
 "に先頭追加/末尾追加」オプションを使用してください。"
 
-#: importthread.py:575
+#: importthread.py:597
 msgid "Error importing PDF"
 msgstr "PDFのインポートエラー"
 
-#: importthread.py:602
+#: importthread.py:624
 msgid "Error extracting text layer from PDF"
 msgstr "PDFからテキストレイヤーを抽出中にエラーが発生しました"
 
@@ -1823,7 +1828,7 @@ msgid ""
 "passed to the OCR engine, and not the image stored."
 msgstr "OCR を実行する前に画像を二値化します。これは OCR エンジンに渡される画像にのみ影響し、保存されている画像には影響しません。"
 
-#: postprocess_controls.py:520 tools_menu_mixins.py:176
+#: postprocess_controls.py:520 tools_menu_mixins.py:177
 msgid ""
 "Pixels that differ from the paper colour by more than this percentage are "
 "rendered black. Higher values only keep stronger marks."
@@ -1945,146 +1950,146 @@ msgstr "%(total)i 中 %(current)i を処理中"
 msgid "Processing PDF"
 msgstr "PDFを処理中"
 
-#: savethread.py:289
+#: savethread.py:355
 msgid "Embedding text layer"
 msgstr "テキストレイヤーを埋め込み中"
 
-#: savethread.py:347
+#: savethread.py:411
 msgid "Setting up PDF"
 msgstr "PDFの設定"
 
-#: savethread.py:415 tests/test_savethread.py:2101
+#: savethread.py:479 tests/test_savethread.py:2134
 msgid "Converting to JBIG2"
 msgstr "JBIG2に変換中"
 
-#: savethread.py:453 savethread.py:630
+#: savethread.py:517 savethread.py:701
 #, python-format
 msgid "Writing page %(current)i of %(total)i"
 msgstr "%(total)i ページ中 %(current)i ページ目を書き出し中"
 
-#: savethread.py:513
+#: savethread.py:577
 #, python-format
 msgid ""
 "The estimated PDF size (%.1f GiB) exceeds 2 GiB. Please save fewer pages."
 msgstr "推定 PDF サイズ (%.1f GiB) が 2 GiB を超えています。保存するページ数を減らしてください。"
 
-#: savethread.py:536 tests/test_savethread.py:1878
+#: savethread.py:600 tests/test_savethread.py:1909
 msgid "Writing PDF"
 msgstr "PDFを作成中"
 
-#: savethread.py:586
+#: savethread.py:650
 msgid "Converting to PS"
 msgstr "PSに変換中"
 
-#: savethread.py:599
+#: savethread.py:663
 #, python-format
 msgid "Error converting PDF to PS: %s"
 msgstr "PDFからPSへの変換エラー: %s"
 
-#: savethread.py:644
+#: savethread.py:715
 msgid "Merging DjVu"
 msgstr "DjVu を結合しています"
 
-#: savethread.py:651
+#: savethread.py:722
 #, python-format
 msgid "Error merging DjVu: %s"
 msgstr "DjVu のマージ中にエラーが発生しました: %s"
 
-#: savethread.py:670
+#: savethread.py:746
 #, python-format
 msgid "Error adding the text layer to the DjVu: %(detail)s"
 msgstr "DjVuにテキストレイヤーを追加する際にエラーが発生しました: %(detail)s"
 
-#: savethread.py:677
+#: savethread.py:753
 #, python-format
 msgid "Error adding the annotation layer to the DjVu: %(detail)s"
 msgstr "DjVuに注釈レイヤーを追加する際にエラーが発生しました: %(detail)s"
 
-#: savethread.py:741
+#: savethread.py:817
 #, python-format
 msgid "Error adding the metadata to the DjVu: %(detail)s"
 msgstr "DjVu へのメタデータの追加中にエラーが発生しました: %(detail)s"
 
-#: savethread.py:786
+#: savethread.py:862
 #, python-format
 msgid "Error converting TIFF to PS: %s"
 msgstr "TIFF から PS への変換エラー: %s"
 
-#: savethread.py:934
+#: savethread.py:1023
 msgid "Error copying page"
 msgstr "ページのコピー中にエラー"
 
-#: savethread.py:1005 tools_menu_mixins.py:962
+#: savethread.py:1094 tools_menu_mixins.py:963
 #, python-format
 msgid ""
 "Batch mode cannot be used with '%(tool)s' because it uses %(variable)s. Run "
 "it one page at a time instead."
 msgstr "バッチモードは'%(tool)s'では使用できません。%(variable)sを使用しているため、代わりに1ページずつ実行してください。"
 
-#: savethread.py:1066
+#: savethread.py:1155
 msgid ""
 "No pages were modified. If the tool was already running (for example GIMP), "
 "it may have opened the images in the existing instance."
 msgstr "ページは変更されませんでした。ツールがすでに実行されている場合（たとえば GIMP）、既存のインスタンスで画像が開かれた可能性があります。"
 
-#: savethread.py:1075
+#: savethread.py:1164
 #, python-format
 msgid "'%(tool)s' failed with status %(status)s."
 msgstr "'%(tool)s' はステータス %(status)s で失敗しました。"
 
-#: savethread.py:1081
+#: savethread.py:1170
 #, python-format
 msgid "Error running '%(tool)s': %(error)s."
 msgstr "'%(tool)s' の実行中にエラーが発生しました: %(error)s。"
 
-#: savethread.py:1379
+#: savethread.py:1474
 #, python-format
 msgid "Error prepending PDF: %s"
 msgstr "PDFの先頭への追加中にエラーが発生しました: %s"
 
-#: savethread.py:1387
+#: savethread.py:1482
 #, python-format
 msgid "Error appending PDF: %s"
 msgstr "PDFの追加中にエラーが発生しました: %s"
 
-#: savethread.py:1396
+#: savethread.py:1491
 #, fuzzy
 msgid "Error creating backup of PDF"
 msgstr "PDFのバックアップ作成中にエラー"
 
-#: savethread.py:1470
+#: savethread.py:1578
 #, python-format
 msgid "Error encrypting PDF: %s"
 msgstr "PDFの暗号化エラー: %s"
 
-#: scan_menu_item_mixins.py:119
+#: scan_menu_item_mixins.py:121
 msgid "Really cache libusb device names?"
 msgstr "本当にlibusbデバイス名をキャッシュしますか？"
 
-#: scan_menu_item_mixins.py:123
+#: scan_menu_item_mixins.py:125
 msgid ""
 "Caching the device list with libusb devices is not recommended, as they can "
 "change between reboots. Cache them anyway?"
 msgstr ""
 "libusbデバイスを含むデバイスリストをキャッシュすることは、再起動時に変更される可能性があるため推奨されません。それでもキャッシュしますか？"
 
-#: scan_menu_item_mixins.py:128
+#: scan_menu_item_mixins.py:130
 msgid "Don't ask again"
 msgstr "今後確認しない"
 
-#: scan_menu_item_mixins.py:177
+#: scan_menu_item_mixins.py:176
 msgid "Scan Document"
 msgstr "ドキュメントをスキャン"
 
-#: scan_menu_item_mixins.py:292
+#: scan_menu_item_mixins.py:291
 msgid "Postprocessing"
 msgstr "後処理"
 
-#: scan_menu_item_mixins.py:406
+#: scan_menu_item_mixins.py:405
 msgid "Alternate rotation every 2nd page"
 msgstr "2ページごとに交互回転"
 
-#: scan_menu_item_mixins.py:409
+#: scan_menu_item_mixins.py:408
 msgid ""
 "Rotate odd pages by the chosen angle and even pages by that angle plus 180 "
 "degrees. Use when scanning a book where every sheet is aligned to the same "
@@ -2093,72 +2098,78 @@ msgid ""
 msgstr ""
 "奇数ページを選択した角度だけ回転し、偶数ページをその角度に180度を加えた角度だけ回転します。すべての用紙が同じ端に揃っている本をスキャンするときに使用します。この場合、各用紙の裏面は表面に対して180度回転しています。"
 
-#: scan_menu_item_mixins.py:430
+#: scan_menu_item_mixins.py:429
 msgid "Auto-rotate pages"
 msgstr "ページを自動回転"
 
-#: scan_menu_item_mixins.py:433
+#: scan_menu_item_mixins.py:432
 msgid ""
 "Rotate scanned pages upright using Tesseract orientation detection. Pages "
 "whose orientation is not clear are left as scanned."
 msgstr "Tesseractの向き検出を使用して、スキャンしたページを正しい向きに回転します。向きが明確でないページはスキャン時のままにします。"
 
-#: scan_menu_item_mixins.py:449
+#: scan_menu_item_mixins.py:448
 msgid "Clean up images"
 msgstr "画像をクリーンアップ"
 
-#: scan_menu_item_mixins.py:450
+#: scan_menu_item_mixins.py:449
 msgid "Clean up scanned images with unpaper"
 msgstr "unpaperでスキャン済みの画像のゴミ取りをします"
 
-#: scan_menu_item_mixins.py:459
+#: scan_menu_item_mixins.py:458
 msgid "Options"
 msgstr "オプション"
 
-#: scan_menu_item_mixins.py:460
+#: scan_menu_item_mixins.py:459
 msgid "Set unpaper options"
 msgstr "unpaperのオプションを設定"
 
-#: scan_menu_item_mixins.py:469
+#: scan_menu_item_mixins.py:468
 msgid "unpaper options"
 msgstr "unpaperのオプション"
 
-#: scan_menu_item_mixins.py:492
+#: scan_menu_item_mixins.py:491
 msgid "Process with user-defined tool"
 msgstr "ユーザー定義ツールで処理"
 
-#: scan_menu_item_mixins.py:493
+#: scan_menu_item_mixins.py:492
 msgid "Process scanned images with user-defined tool"
 msgstr "スキャン画像をユーザー定義ツールで処理する"
 
-#: session_mixins.py:87
+#: scanner/policy.py:167
+#, python-format
+msgid "%(count)d value"
+msgid_plural "%(count)d values"
+msgstr[0] "%(count)d 個の値"
+
+#: session_mixins.py:89
 #, python-format
 msgid ""
 "Warning: unable to use %(configured)s for temporary storage. Defaulting to "
 "%(default)s instead."
 msgstr "警告: 一時ストレージに %(configured)s を使用できません。代わりに %(default)s を既定として使用します。"
 
-#: session_mixins.py:166
+#: session_mixins.py:169
 msgid "No crashed sessions found."
 msgstr "クラッシュしたセッションが見つかりません。"
 
-#: session_mixins.py:172
+#: session_mixins.py:175
 msgid "Crashed sessions"
 msgstr "クラッシュしたセッション"
 
-#: session_mixins.py:177
+#: session_mixins.py:180
 msgid "_Discard"
 msgstr "_破棄"
 
-#: session_mixins.py:178
+#: session_mixins.py:181
 msgid "_Restore"
 msgstr "_復元"
 
-#: session_mixins.py:181
+#: session_mixins.py:184
 msgid "Restore or discard a crashed session"
 msgstr "クラッシュしたセッションを復元または破棄"
 
-#: session_mixins.py:210
+#: session_mixins.py:213
 msgid ""
 "Some pages have not been saved.\n"
 "Do you really want to restore a crashed session?"
@@ -2166,48 +2177,48 @@ msgstr ""
 "一部のページは保存されていません。\n"
 "クラッシュしたセッションを本当に復元しますか？"
 
-#: session_mixins.py:245
+#: session_mixins.py:248
 msgid "Restore file"
 msgstr "ファイルを復元"
 
-#: session_mixins.py:261
+#: session_mixins.py:264
 #, python-format
 msgid "Discard %(count)d crashed session?"
 msgid_plural "Discard %(count)d crashed sessions?"
 msgstr[0] "クラッシュしたセッション %(count)d 件を破棄しますか？"
 
-#: session_mixins.py:283
+#: session_mixins.py:286
 #, python-format
 msgid "Could not remove %(count)d crashed session."
 msgid_plural "Could not remove %(count)d crashed sessions."
 msgstr[0] "%(count)d 件のクラッシュしたセッションを削除できませんでした。"
 
-#: session_mixins.py:304
+#: session_mixins.py:307
 msgid "GraphicsMagick is being used in ImageMagick compatibility mode."
 msgstr "GraphicsMagick が ImageMagick 互換モードで使用されています。"
 
-#: session_mixins.py:306
+#: session_mixins.py:309
 msgid "Whilst this might work, it is not currently supported."
 msgstr "これは動作する可能性がありますが、現在サポートされていません。"
 
-#: session_mixins.py:308
+#: session_mixins.py:311
 #, fuzzy
 msgid "Please switch to ImageMagick in case of problems."
 msgstr "問題が発生した場合はImageMagickに切り替えてください。"
 
-#: session_mixins.py:321
+#: session_mixins.py:324
 msgid "Tesseract"
 msgstr "Tesseract"
 
-#: session_mixins.py:321
+#: session_mixins.py:324
 msgid "Process image with Tesseract."
 msgstr "Tesseractで画像を処理"
 
-#: session_mixins.py:333
+#: session_mixins.py:337
 msgid "Finished scanning facing pages. Scan reverse pages?"
 msgstr "見開きページのスキャンが完了しました。裏面ページをスキャンしますか？"
 
-#: session_mixins.py:336
+#: session_mixins.py:340
 #, fuzzy
 msgid "Finished scanning reverse pages. Scan facing pages?"
 msgstr "裏面のスキャンが完了しました。表面をスキャンしますか？"
@@ -2380,149 +2391,149 @@ msgstr "%s 用の tesseract パッケージがありません"
 msgid "If this is in error, please contact the scantpaper developers."
 msgstr "これが誤りである場合は、scantpaper の開発者にご連絡ください。"
 
-#: tests/test_dialog_scan.py:340
+#: tests/test_dialog_scan.py:371
 msgid "%"
 msgstr "%"
 
-#: tests/test_savethread.py:1868
+#: tests/test_savethread.py:1899
 msgid "Writing page"
 msgstr "執筆ページ"
 
-#: tools_menu_mixins.py:134
+#: tools_menu_mixins.py:135
 #, python-format
 msgid "Auto-rotate: %(rotated)i rotated, %(unchanged)i left unchanged"
 msgstr "自動回転: %(rotated)i 件回転、%(unchanged)i 件変更なし"
 
-#: tools_menu_mixins.py:159 tools_menu_mixins.py:418
+#: tools_menu_mixins.py:160 tools_menu_mixins.py:419
 msgid "Threshold"
 msgstr "しきい値"
 
-#: tools_menu_mixins.py:169
+#: tools_menu_mixins.py:170
 msgid "Ink strength"
 msgstr "インクの濃さ"
 
-#: tools_menu_mixins.py:210 tools_menu_mixins.py:276 tools_menu_mixins.py:346
-#: tools_menu_mixins.py:385 tools_menu_mixins.py:488 tools_menu_mixins.py:530
-#: tools_menu_mixins.py:653
+#: tools_menu_mixins.py:211 tools_menu_mixins.py:277 tools_menu_mixins.py:347
+#: tools_menu_mixins.py:386 tools_menu_mixins.py:489 tools_menu_mixins.py:531
+#: tools_menu_mixins.py:654
 msgid "_Apply"
 msgstr "_適用"
 
-#: tools_menu_mixins.py:222
+#: tools_menu_mixins.py:223
 msgid "Reduce Colours"
 msgstr "色を減らす"
 
-#: tools_menu_mixins.py:230
+#: tools_menu_mixins.py:231
 msgid "Colours"
 msgstr "色"
 
-#: tools_menu_mixins.py:236
+#: tools_menu_mixins.py:237
 msgid ""
 "Reduce each page to at most this many colours. Fewer colours make smaller "
 "PDFs; 2, 4 and 16 colours are the most efficient choices."
 msgstr "各ページの色をこの数以下に減らします。色を少なくするとPDFサイズが小さくなります。2色、4色、16色が最も効率的な選択肢です。"
 
-#: tools_menu_mixins.py:288
+#: tools_menu_mixins.py:289
 msgid "Brightness / Contrast"
 msgstr "明るさ / コントラスト"
 
-#: tools_menu_mixins.py:299
+#: tools_menu_mixins.py:300
 msgid "Brightness"
 msgstr "明るさ"
 
-#: tools_menu_mixins.py:310
+#: tools_menu_mixins.py:311
 msgid "Contrast"
 msgstr "コントラスト"
 
-#: tools_menu_mixins.py:356
+#: tools_menu_mixins.py:357
 msgid "Negate"
 msgstr "否定"
 
-#: tools_menu_mixins.py:393
+#: tools_menu_mixins.py:394
 msgid "Unsharp mask"
 msgstr "アンシャープマスク"
 
-#: tools_menu_mixins.py:404
+#: tools_menu_mixins.py:405
 msgid "Radius"
 msgstr "半径"
 
-#: tools_menu_mixins.py:408
+#: tools_menu_mixins.py:409
 msgid "Blur Radius."
 msgstr "ぼかし半径。"
 
-#: tools_menu_mixins.py:411
+#: tools_menu_mixins.py:412
 msgid "Percentage"
 msgstr "パーセンテージ"
 
-#: tools_menu_mixins.py:415
+#: tools_menu_mixins.py:416
 msgid "Unsharp strength, in percent."
 msgstr "アンシャープマスクの強さ（％）"
 
-#: tools_menu_mixins.py:423
+#: tools_menu_mixins.py:424
 msgid ""
 "Threshold controls the minimum brightness change that will be sharpened."
 msgstr "しきい値は、シャープ化される最小の明るさ変化を制御します。"
 
-#: tools_menu_mixins.py:579
+#: tools_menu_mixins.py:580
 msgid "Split"
 msgstr "分割"
 
-#: tools_menu_mixins.py:588
+#: tools_menu_mixins.py:589
 msgid "Direction"
 msgstr "方向"
 
-#: tools_menu_mixins.py:593
+#: tools_menu_mixins.py:594
 msgid "Vertically"
 msgstr "垂直方向に"
 
-#: tools_menu_mixins.py:594
+#: tools_menu_mixins.py:595
 msgid "Split the page vertically into left and right pages."
 msgstr "ページを縦に分割して、左右のページにします。"
 
-#: tools_menu_mixins.py:598
+#: tools_menu_mixins.py:599
 msgid "Horizontally"
 msgstr "水平方向"
 
-#: tools_menu_mixins.py:599
+#: tools_menu_mixins.py:600
 msgid "Split the page horizontally into top and bottom pages."
 msgstr "ページを水平方向に上下のページに分割します。"
 
-#: tools_menu_mixins.py:622
+#: tools_menu_mixins.py:623
 msgid "Position"
 msgstr "位置"
 
-#: tools_menu_mixins.py:725
+#: tools_menu_mixins.py:726
 msgid "unpaper"
 msgstr "unpaper"
 
-#: tools_menu_mixins.py:784
+#: tools_menu_mixins.py:785
 msgid "OCR"
 msgstr "OCR"
 
-#: tools_menu_mixins.py:899
+#: tools_menu_mixins.py:900
 msgid "User-defined tools"
 msgstr "ユーザー定義ツール"
 
-#: tools_menu_mixins.py:908
+#: tools_menu_mixins.py:909
 msgid "Selected tool"
 msgstr "選択中のツール"
 
-#: tools_menu_mixins.py:912
+#: tools_menu_mixins.py:913
 msgid "Process selected pages at once"
 msgstr "選択したページを一括処理"
 
-#: tools_menu_mixins.py:1013
+#: tools_menu_mixins.py:1014
 msgid "Email as PDF"
 msgstr "PDFとしてメール送信"
 
-#: tools_menu_mixins.py:1092
+#: tools_menu_mixins.py:1096
 msgid "Error creating email"
 msgstr "メールの作成中にエラー"
 
-#: tools_menu_mixins.py:1148
+#: tools_menu_mixins.py:1152
 msgid "To aid the scan-to-PDF process"
 msgstr "スキャンからPDFへの変換プロセスを支援するため"
 
-#: tools_menu_mixins.py:1149
+#: tools_menu_mixins.py:1153
 msgid "Copyright 2006--2026 Jeffrey Ratcliffe"
 msgstr "著作権 2006--2026 Jeffrey Ratcliffe"
 

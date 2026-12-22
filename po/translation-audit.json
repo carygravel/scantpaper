@@ -3,12 +3,12 @@
   "snapshot": "1a3037183eadc10004f7f4d6228bd7f9192aa2ec",
   "snapshot_date": "2026-02-28",
   "totals": {
-    "shipped": 23296,
+    "shipped": 23395,
     "unchanged": 9654,
     "model-changed": 3275,
-    "model-added": 10367,
+    "model-added": 10466,
     "approved": 9672,
-    "pending": 13624,
+    "pending": 13723,
     "restored": 7
   },
   "languages": {
@@ -33,132 +33,132 @@
       "has_snapshot": 1
     },
     "ca": {
-      "shipped": 688,
+      "shipped": 691,
       "unchanged": 212,
       "model-changed": 252,
-      "model-added": 224,
+      "model-added": 227,
       "approved": 212,
-      "pending": 476,
+      "pending": 479,
       "restored": 0,
       "has_snapshot": 1
     },
     "cs": {
-      "shipped": 689,
+      "shipped": 692,
       "unchanged": 405,
       "model-changed": 59,
-      "model-added": 225,
+      "model-added": 228,
       "approved": 406,
-      "pending": 283,
+      "pending": 286,
       "restored": 1,
       "has_snapshot": 1
     },
     "da": {
-      "shipped": 688,
+      "shipped": 691,
       "unchanged": 313,
       "model-changed": 9,
-      "model-added": 366,
+      "model-added": 369,
       "approved": 313,
-      "pending": 375,
-      "restored": 0,
-      "has_snapshot": 1
-    },
-    "de": {
-      "shipped": 693,
-      "unchanged": 463,
-      "model-changed": 0,
-      "model-added": 230,
-      "approved": 463,
-      "pending": 230,
-      "restored": 0,
-      "has_snapshot": 1
-    },
-    "el": {
-      "shipped": 690,
-      "unchanged": 282,
-      "model-changed": 40,
-      "model-added": 368,
-      "approved": 282,
-      "pending": 408,
-      "restored": 0,
-      "has_snapshot": 1
-    },
-    "en_GB": {
-      "shipped": 693,
-      "unchanged": 407,
-      "model-changed": 0,
-      "model-added": 286,
-      "approved": 407,
-      "pending": 286,
-      "restored": 0,
-      "has_snapshot": 1
-    },
-    "en_US": {
-      "shipped": 693,
-      "unchanged": 0,
-      "model-changed": 0,
-      "model-added": 693,
-      "approved": 0,
-      "pending": 693,
-      "restored": 0,
-      "has_snapshot": 0
-    },
-    "es": {
-      "shipped": 692,
-      "unchanged": 440,
-      "model-changed": 23,
-      "model-added": 229,
-      "approved": 440,
-      "pending": 252,
-      "restored": 0,
-      "has_snapshot": 1
-    },
-    "eu": {
-      "shipped": 689,
-      "unchanged": 311,
-      "model-changed": 11,
-      "model-added": 367,
-      "approved": 311,
       "pending": 378,
       "restored": 0,
       "has_snapshot": 1
     },
+    "de": {
+      "shipped": 696,
+      "unchanged": 463,
+      "model-changed": 0,
+      "model-added": 233,
+      "approved": 463,
+      "pending": 233,
+      "restored": 0,
+      "has_snapshot": 1
+    },
+    "el": {
+      "shipped": 693,
+      "unchanged": 282,
+      "model-changed": 40,
+      "model-added": 371,
+      "approved": 282,
+      "pending": 411,
+      "restored": 0,
+      "has_snapshot": 1
+    },
+    "en_GB": {
+      "shipped": 696,
+      "unchanged": 407,
+      "model-changed": 0,
+      "model-added": 289,
+      "approved": 407,
+      "pending": 289,
+      "restored": 0,
+      "has_snapshot": 1
+    },
+    "en_US": {
+      "shipped": 696,
+      "unchanged": 0,
+      "model-changed": 0,
+      "model-added": 696,
+      "approved": 0,
+      "pending": 696,
+      "restored": 0,
+      "has_snapshot": 0
+    },
+    "es": {
+      "shipped": 695,
+      "unchanged": 440,
+      "model-changed": 23,
+      "model-added": 232,
+      "approved": 440,
+      "pending": 255,
+      "restored": 0,
+      "has_snapshot": 1
+    },
+    "eu": {
+      "shipped": 692,
+      "unchanged": 311,
+      "model-changed": 11,
+      "model-added": 370,
+      "approved": 311,
+      "pending": 381,
+      "restored": 0,
+      "has_snapshot": 1
+    },
     "fa": {
-      "shipped": 690,
+      "shipped": 693,
       "unchanged": 20,
       "model-changed": 302,
-      "model-added": 368,
+      "model-added": 371,
       "approved": 20,
-      "pending": 670,
+      "pending": 673,
       "restored": 0,
       "has_snapshot": 1
     },
     "fi": {
-      "shipped": 690,
+      "shipped": 693,
       "unchanged": 465,
       "model-changed": 0,
-      "model-added": 225,
+      "model-added": 228,
       "approved": 465,
-      "pending": 225,
+      "pending": 228,
       "restored": 0,
       "has_snapshot": 1
     },
     "fr": {
-      "shipped": 690,
+      "shipped": 693,
       "unchanged": 357,
       "model-changed": 105,
-      "model-added": 228,
+      "model-added": 231,
       "approved": 357,
-      "pending": 333,
+      "pending": 336,
       "restored": 0,
       "has_snapshot": 1
     },
     "gl": {
-      "shipped": 689,
+      "shipped": 692,
       "unchanged": 343,
       "model-changed": 121,
-      "model-added": 225,
+      "model-added": 228,
       "approved": 343,
-      "pending": 346,
+      "pending": 349,
       "restored": 0,
       "has_snapshot": 1
     },
@@ -173,32 +173,32 @@
       "has_snapshot": 1
     },
     "he": {
-      "shipped": 687,
+      "shipped": 690,
       "unchanged": 138,
       "model-changed": 183,
-      "model-added": 366,
+      "model-added": 369,
       "approved": 138,
-      "pending": 549,
+      "pending": 552,
       "restored": 0,
       "has_snapshot": 1
     },
     "hr": {
-      "shipped": 686,
+      "shipped": 689,
       "unchanged": 114,
       "model-changed": 205,
-      "model-added": 367,
+      "model-added": 370,
       "approved": 114,
-      "pending": 572,
+      "pending": 575,
       "restored": 0,
       "has_snapshot": 1
     },
     "hu": {
-      "shipped": 686,
+      "shipped": 689,
       "unchanged": 465,
       "model-changed": 0,
-      "model-added": 221,
+      "model-added": 224,
       "approved": 465,
-      "pending": 221,
+      "pending": 224,
       "restored": 0,
       "has_snapshot": 1
     },
@@ -213,172 +213,172 @@
       "has_snapshot": 0
     },
     "it": {
-      "shipped": 689,
+      "shipped": 692,
       "unchanged": 398,
       "model-changed": 64,
-      "model-added": 227,
+      "model-added": 230,
       "approved": 410,
-      "pending": 279,
+      "pending": 282,
       "restored": 1,
       "has_snapshot": 1
     },
     "ja": {
-      "shipped": 682,
+      "shipped": 685,
       "unchanged": 218,
       "model-changed": 104,
-      "model-added": 360,
+      "model-added": 363,
       "approved": 218,
-      "pending": 464,
+      "pending": 467,
       "restored": 0,
       "has_snapshot": 1
     },
     "ko": {
-      "shipped": 681,
+      "shipped": 684,
       "unchanged": 127,
       "model-changed": 195,
-      "model-added": 359,
+      "model-added": 362,
       "approved": 127,
-      "pending": 554,
+      "pending": 557,
       "restored": 0,
       "has_snapshot": 1
     },
     "nb": {
-      "shipped": 689,
+      "shipped": 692,
       "unchanged": 227,
       "model-changed": 95,
-      "model-added": 367,
+      "model-added": 370,
       "approved": 227,
-      "pending": 462,
+      "pending": 465,
       "restored": 0,
       "has_snapshot": 1
     },
     "nl": {
-      "shipped": 688,
+      "shipped": 691,
       "unchanged": 277,
       "model-changed": 45,
-      "model-added": 366,
+      "model-added": 369,
       "approved": 277,
-      "pending": 411,
+      "pending": 414,
       "restored": 0,
       "has_snapshot": 1
     },
     "oc": {
-      "shipped": 688,
+      "shipped": 691,
       "unchanged": 36,
       "model-changed": 426,
-      "model-added": 226,
+      "model-added": 229,
       "approved": 36,
-      "pending": 652,
+      "pending": 655,
       "restored": 0,
       "has_snapshot": 1
     },
     "pl": {
-      "shipped": 686,
+      "shipped": 689,
       "unchanged": 290,
       "model-changed": 32,
-      "model-added": 364,
+      "model-added": 367,
       "approved": 290,
-      "pending": 396,
+      "pending": 399,
       "restored": 0,
       "has_snapshot": 1
     },
     "pt": {
-      "shipped": 688,
+      "shipped": 691,
       "unchanged": 146,
       "model-changed": 175,
-      "model-added": 367,
+      "model-added": 370,
       "approved": 146,
-      "pending": 542,
+      "pending": 545,
       "restored": 0,
       "has_snapshot": 1
     },
     "pt_BR": {
-      "shipped": 688,
+      "shipped": 691,
       "unchanged": 296,
       "model-changed": 167,
-      "model-added": 225,
+      "model-added": 228,
       "approved": 296,
-      "pending": 392,
+      "pending": 395,
       "restored": 0,
       "has_snapshot": 1
     },
     "ru": {
-      "shipped": 690,
+      "shipped": 693,
       "unchanged": 461,
       "model-changed": 4,
-      "model-added": 225,
+      "model-added": 228,
       "approved": 465,
-      "pending": 225,
+      "pending": 228,
       "restored": 4,
       "has_snapshot": 1
     },
     "sk": {
-      "shipped": 688,
+      "shipped": 691,
       "unchanged": 429,
       "model-changed": 34,
-      "model-added": 225,
+      "model-added": 228,
       "approved": 429,
-      "pending": 259,
+      "pending": 262,
       "restored": 0,
       "has_snapshot": 1
     },
     "sl": {
-      "shipped": 687,
+      "shipped": 690,
       "unchanged": 225,
       "model-changed": 97,
-      "model-added": 365,
+      "model-added": 368,
       "approved": 225,
-      "pending": 462,
+      "pending": 465,
       "restored": 0,
       "has_snapshot": 1
     },
     "sv": {
-      "shipped": 684,
+      "shipped": 687,
       "unchanged": 278,
       "model-changed": 126,
-      "model-added": 280,
+      "model-added": 283,
       "approved": 278,
-      "pending": 406,
+      "pending": 409,
       "restored": 0,
       "has_snapshot": 1
     },
     "tr": {
-      "shipped": 687,
+      "shipped": 690,
       "unchanged": 407,
       "model-changed": 35,
-      "model-added": 245,
+      "model-added": 248,
       "approved": 407,
-      "pending": 280,
+      "pending": 283,
       "restored": 0,
       "has_snapshot": 1
     },
     "uk": {
-      "shipped": 690,
+      "shipped": 693,
       "unchanged": 464,
       "model-changed": 1,
-      "model-added": 225,
+      "model-added": 228,
       "approved": 465,
-      "pending": 225,
+      "pending": 228,
       "restored": 1,
       "has_snapshot": 1
     },
     "zh_CN": {
-      "shipped": 685,
+      "shipped": 688,
       "unchanged": 247,
       "model-changed": 73,
-      "model-added": 365,
+      "model-added": 368,
       "approved": 247,
-      "pending": 438,
+      "pending": 441,
       "restored": 0,
       "has_snapshot": 1
     },
     "zh_TW": {
-      "shipped": 686,
+      "shipped": 689,
       "unchanged": 53,
       "model-changed": 292,
-      "model-added": 341,
+      "model-added": 344,
       "approved": 53,
-      "pending": 633,
+      "pending": 636,
       "restored": 0,
       "has_snapshot": 1
     }
@@ -1642,6 +1642,30 @@
     },
     {
       "language": "ca",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Suggest from OCR",
+      "msgid_plural": null
+    },
+    {
+      "language": "ca",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Fill the metadata fields from the selected pages' OCR text",
+      "msgid_plural": null
+    },
+    {
+      "language": "ca",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No OCR text was found in the selected pages.",
+      "msgid_plural": null
+    },
+    {
+      "language": "ca",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
@@ -1703,14 +1727,6 @@
       "msgctxt": null,
       "msgid": "User password",
       "msgid_plural": null
-    },
-    {
-      "language": "ca",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "%(count)d value",
-      "msgid_plural": "%(count)d values"
     },
     {
       "language": "ca",
@@ -2021,6 +2037,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i has no page box.",
+      "msgid_plural": null
+    },
+    {
+      "language": "ca",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
+      "msgid_plural": null
+    },
+    {
+      "language": "ca",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Error reading hOCR file %(path)s: %(error)s",
       "msgid_plural": null
     },
@@ -2054,22 +2086,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Checking hOCR page %(current)i of %(total)i",
-      "msgid_plural": null
-    },
-    {
-      "language": "ca",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i has no page box.",
-      "msgid_plural": null
-    },
-    {
-      "language": "ca",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
       "msgid_plural": null
     },
     {
@@ -3007,6 +3023,14 @@
       "msgctxt": null,
       "msgid": "unpaper options",
       "msgid_plural": null
+    },
+    {
+      "language": "ca",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
     },
     {
       "language": "ca",
@@ -4749,7 +4773,7 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
-      "msgid": "Quality",
+      "msgid": "Suggest from OCR",
       "msgid_plural": null
     },
     {
@@ -4757,8 +4781,24 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
-      "msgid": "%(count)d value",
-      "msgid_plural": "%(count)d values"
+      "msgid": "Fill the metadata fields from the selected pages' OCR text",
+      "msgid_plural": null
+    },
+    {
+      "language": "cs",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No OCR text was found in the selected pages.",
+      "msgid_plural": null
+    },
+    {
+      "language": "cs",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Quality",
+      "msgid_plural": null
     },
     {
       "language": "cs",
@@ -4957,6 +4997,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i has no page box.",
+      "msgid_plural": null
+    },
+    {
+      "language": "cs",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
+      "msgid_plural": null
+    },
+    {
+      "language": "cs",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Error reading hOCR file %(path)s: %(error)s",
       "msgid_plural": null
     },
@@ -4990,22 +5046,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Checking hOCR page %(current)i of %(total)i",
-      "msgid_plural": null
-    },
-    {
-      "language": "cs",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i has no page box.",
-      "msgid_plural": null
-    },
-    {
-      "language": "cs",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
       "msgid_plural": null
     },
     {
@@ -5735,6 +5775,14 @@
       "msgctxt": null,
       "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
       "msgid_plural": null
+    },
+    {
+      "language": "cs",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
     },
     {
       "language": "cs",
@@ -7325,6 +7373,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Suggest from OCR",
+      "msgid_plural": null
+    },
+    {
+      "language": "da",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Fill the metadata fields from the selected pages' OCR text",
+      "msgid_plural": null
+    },
+    {
+      "language": "da",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No OCR text was found in the selected pages.",
+      "msgid_plural": null
+    },
+    {
+      "language": "da",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Use today's date",
       "msgid_plural": null
     },
@@ -7383,14 +7455,6 @@
       "msgctxt": null,
       "msgid": "User password",
       "msgid_plural": null
-    },
-    {
-      "language": "da",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "%(count)d value",
-      "msgid_plural": "%(count)d values"
     },
     {
       "language": "da",
@@ -7645,6 +7709,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i has no page box.",
+      "msgid_plural": null
+    },
+    {
+      "language": "da",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
+      "msgid_plural": null
+    },
+    {
+      "language": "da",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Error reading hOCR file %(path)s: %(error)s",
       "msgid_plural": null
     },
@@ -7678,22 +7758,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Checking hOCR page %(current)i of %(total)i",
-      "msgid_plural": null
-    },
-    {
-      "language": "da",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i has no page box.",
-      "msgid_plural": null
-    },
-    {
-      "language": "da",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
       "msgid_plural": null
     },
     {
@@ -8575,6 +8639,14 @@
       "msgctxt": null,
       "msgid": "Process scanned images with user-defined tool",
       "msgid_plural": null
+    },
+    {
+      "language": "da",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
     },
     {
       "language": "da",
@@ -9917,7 +9989,7 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
-      "msgid": "Quality",
+      "msgid": "Suggest from OCR",
       "msgid_plural": null
     },
     {
@@ -9925,8 +9997,24 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
-      "msgid": "%(count)d value",
-      "msgid_plural": "%(count)d values"
+      "msgid": "Fill the metadata fields from the selected pages' OCR text",
+      "msgid_plural": null
+    },
+    {
+      "language": "de",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No OCR text was found in the selected pages.",
+      "msgid_plural": null
+    },
+    {
+      "language": "de",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Quality",
+      "msgid_plural": null
     },
     {
       "language": "de",
@@ -10109,6 +10197,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i has no page box.",
+      "msgid_plural": null
+    },
+    {
+      "language": "de",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
+      "msgid_plural": null
+    },
+    {
+      "language": "de",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Error reading hOCR file %(path)s: %(error)s",
       "msgid_plural": null
     },
@@ -10142,22 +10246,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Checking hOCR page %(current)i of %(total)i",
-      "msgid_plural": null
-    },
-    {
-      "language": "de",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i has no page box.",
-      "msgid_plural": null
-    },
-    {
-      "language": "de",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
       "msgid_plural": null
     },
     {
@@ -10743,6 +10831,14 @@
       "msgctxt": null,
       "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
       "msgid_plural": null
+    },
+    {
+      "language": "de",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
     },
     {
       "language": "de",
@@ -12341,6 +12437,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Suggest from OCR",
+      "msgid_plural": null
+    },
+    {
+      "language": "el",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Fill the metadata fields from the selected pages' OCR text",
+      "msgid_plural": null
+    },
+    {
+      "language": "el",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No OCR text was found in the selected pages.",
+      "msgid_plural": null
+    },
+    {
+      "language": "el",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Use today's date",
       "msgid_plural": null
     },
@@ -12399,14 +12519,6 @@
       "msgctxt": null,
       "msgid": "User password",
       "msgid_plural": null
-    },
-    {
-      "language": "el",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "%(count)d value",
-      "msgid_plural": "%(count)d values"
     },
     {
       "language": "el",
@@ -12669,6 +12781,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i has no page box.",
+      "msgid_plural": null
+    },
+    {
+      "language": "el",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
+      "msgid_plural": null
+    },
+    {
+      "language": "el",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Error reading hOCR file %(path)s: %(error)s",
       "msgid_plural": null
     },
@@ -12702,22 +12830,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Checking hOCR page %(current)i of %(total)i",
-      "msgid_plural": null
-    },
-    {
-      "language": "el",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i has no page box.",
-      "msgid_plural": null
-    },
-    {
-      "language": "el",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
       "msgid_plural": null
     },
     {
@@ -13655,6 +13767,14 @@
       "msgctxt": null,
       "msgid": "Process scanned images with user-defined tool",
       "msgid_plural": null
+    },
+    {
+      "language": "el",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
     },
     {
       "language": "el",
@@ -15149,7 +15269,7 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
-      "msgid": "Quality",
+      "msgid": "Suggest from OCR",
       "msgid_plural": null
     },
     {
@@ -15157,8 +15277,24 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
-      "msgid": "%(count)d value",
-      "msgid_plural": "%(count)d values"
+      "msgid": "Fill the metadata fields from the selected pages' OCR text",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_GB",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No OCR text was found in the selected pages.",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_GB",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Quality",
+      "msgid_plural": null
     },
     {
       "language": "en_GB",
@@ -15341,6 +15477,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i has no page box.",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_GB",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_GB",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Error reading hOCR file %(path)s: %(error)s",
       "msgid_plural": null
     },
@@ -15374,22 +15526,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Checking hOCR page %(current)i of %(total)i",
-      "msgid_plural": null
-    },
-    {
-      "language": "en_GB",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i has no page box.",
-      "msgid_plural": null
-    },
-    {
-      "language": "en_GB",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
       "msgid_plural": null
     },
     {
@@ -16127,6 +16263,14 @@
       "msgctxt": null,
       "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
       "msgid_plural": null
+    },
+    {
+      "language": "en_GB",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
     },
     {
       "language": "en_GB",
@@ -18733,6 +18877,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Suggest from OCR",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_US",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Fill the metadata fields from the selected pages' OCR text",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_US",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No OCR text was found in the selected pages.",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_US",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Use today's date",
       "msgid_plural": null
     },
@@ -18807,14 +18975,6 @@
       "msgctxt": null,
       "msgid": "User password",
       "msgid_plural": null
-    },
-    {
-      "language": "en_US",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "%(count)d value",
-      "msgid_plural": "%(count)d values"
     },
     {
       "language": "en_US",
@@ -19173,6 +19333,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i has no page box.",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_US",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
+      "msgid_plural": null
+    },
+    {
+      "language": "en_US",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Error reading hOCR file %(path)s: %(error)s",
       "msgid_plural": null
     },
@@ -19206,22 +19382,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Checking hOCR page %(current)i of %(total)i",
-      "msgid_plural": null
-    },
-    {
-      "language": "en_US",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i has no page box.",
-      "msgid_plural": null
-    },
-    {
-      "language": "en_US",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
       "msgid_plural": null
     },
     {
@@ -20543,6 +20703,14 @@
       "msgctxt": null,
       "msgid": "Process scanned images with user-defined tool",
       "msgid_plural": null
+    },
+    {
+      "language": "en_US",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
     },
     {
       "language": "en_US",
@@ -22901,7 +23069,7 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
-      "msgid": "Quality",
+      "msgid": "Suggest from OCR",
       "msgid_plural": null
     },
     {
@@ -22909,8 +23077,24 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
-      "msgid": "%(count)d value",
-      "msgid_plural": "%(count)d values"
+      "msgid": "Fill the metadata fields from the selected pages' OCR text",
+      "msgid_plural": null
+    },
+    {
+      "language": "es",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No OCR text was found in the selected pages.",
+      "msgid_plural": null
+    },
+    {
+      "language": "es",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Quality",
+      "msgid_plural": null
     },
     {
       "language": "es",
@@ -23093,6 +23277,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i has no page box.",
+      "msgid_plural": null
+    },
+    {
+      "language": "es",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
+      "msgid_plural": null
+    },
+    {
+      "language": "es",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Error reading hOCR file %(path)s: %(error)s",
       "msgid_plural": null
     },
@@ -23126,22 +23326,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Checking hOCR page %(current)i of %(total)i",
-      "msgid_plural": null
-    },
-    {
-      "language": "es",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i has no page box.",
-      "msgid_plural": null
-    },
-    {
-      "language": "es",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
       "msgid_plural": null
     },
     {
@@ -23783,6 +23967,14 @@
       "msgctxt": null,
       "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
       "msgid_plural": null
+    },
+    {
+      "language": "es",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
     },
     {
       "language": "es",
@@ -25293,6 +25485,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Suggest from OCR",
+      "msgid_plural": null
+    },
+    {
+      "language": "eu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Fill the metadata fields from the selected pages' OCR text",
+      "msgid_plural": null
+    },
+    {
+      "language": "eu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No OCR text was found in the selected pages.",
+      "msgid_plural": null
+    },
+    {
+      "language": "eu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Use today's date",
       "msgid_plural": null
     },
@@ -25351,14 +25567,6 @@
       "msgctxt": null,
       "msgid": "User password",
       "msgid_plural": null
-    },
-    {
-      "language": "eu",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "%(count)d value",
-      "msgid_plural": "%(count)d values"
     },
     {
       "language": "eu",
@@ -25613,6 +25821,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i has no page box.",
+      "msgid_plural": null
+    },
+    {
+      "language": "eu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
+      "msgid_plural": null
+    },
+    {
+      "language": "eu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Error reading hOCR file %(path)s: %(error)s",
       "msgid_plural": null
     },
@@ -25646,22 +25870,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Checking hOCR page %(current)i of %(total)i",
-      "msgid_plural": null
-    },
-    {
-      "language": "eu",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i has no page box.",
-      "msgid_plural": null
-    },
-    {
-      "language": "eu",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
       "msgid_plural": null
     },
     {
@@ -26551,6 +26759,14 @@
       "msgctxt": null,
       "msgid": "Process scanned images with user-defined tool",
       "msgid_plural": null
+    },
+    {
+      "language": "eu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
     },
     {
       "language": "eu",
@@ -29269,6 +29485,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Suggest from OCR",
+      "msgid_plural": null
+    },
+    {
+      "language": "fa",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Fill the metadata fields from the selected pages' OCR text",
+      "msgid_plural": null
+    },
+    {
+      "language": "fa",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No OCR text was found in the selected pages.",
+      "msgid_plural": null
+    },
+    {
+      "language": "fa",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Use today's date",
       "msgid_plural": null
     },
@@ -29335,14 +29575,6 @@
       "msgctxt": null,
       "msgid": "User password",
       "msgid_plural": null
-    },
-    {
-      "language": "fa",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "%(count)d value",
-      "msgid_plural": "%(count)d values"
     },
     {
       "language": "fa",
@@ -29693,6 +29925,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i has no page box.",
+      "msgid_plural": null
+    },
+    {
+      "language": "fa",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
+      "msgid_plural": null
+    },
+    {
+      "language": "fa",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Error reading hOCR file %(path)s: %(error)s",
       "msgid_plural": null
     },
@@ -29726,22 +29974,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Checking hOCR page %(current)i of %(total)i",
-      "msgid_plural": null
-    },
-    {
-      "language": "fa",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i has no page box.",
-      "msgid_plural": null
-    },
-    {
-      "language": "fa",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
       "msgid_plural": null
     },
     {
@@ -31063,6 +31295,14 @@
       "msgctxt": null,
       "msgid": "Process scanned images with user-defined tool",
       "msgid_plural": null
+    },
+    {
+      "language": "fa",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
     },
     {
       "language": "fa",
@@ -33245,7 +33485,7 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
-      "msgid": "Quality",
+      "msgid": "Suggest from OCR",
       "msgid_plural": null
     },
     {
@@ -33253,8 +33493,24 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
-      "msgid": "%(count)d value",
-      "msgid_plural": "%(count)d values"
+      "msgid": "Fill the metadata fields from the selected pages' OCR text",
+      "msgid_plural": null
+    },
+    {
+      "language": "fi",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No OCR text was found in the selected pages.",
+      "msgid_plural": null
+    },
+    {
+      "language": "fi",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Quality",
+      "msgid_plural": null
     },
     {
       "language": "fi",
@@ -33437,6 +33693,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i has no page box.",
+      "msgid_plural": null
+    },
+    {
+      "language": "fi",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
+      "msgid_plural": null
+    },
+    {
+      "language": "fi",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Error reading hOCR file %(path)s: %(error)s",
       "msgid_plural": null
     },
@@ -33470,22 +33742,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Checking hOCR page %(current)i of %(total)i",
-      "msgid_plural": null
-    },
-    {
-      "language": "fi",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i has no page box.",
-      "msgid_plural": null
-    },
-    {
-      "language": "fi",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
       "msgid_plural": null
     },
     {
@@ -34055,6 +34311,14 @@
       "msgctxt": null,
       "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
       "msgid_plural": null
+    },
+    {
+      "language": "fi",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
     },
     {
       "language": "fi",
@@ -35530,6 +35794,30 @@
     },
     {
       "language": "fr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Suggest from OCR",
+      "msgid_plural": null
+    },
+    {
+      "language": "fr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Fill the metadata fields from the selected pages' OCR text",
+      "msgid_plural": null
+    },
+    {
+      "language": "fr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No OCR text was found in the selected pages.",
+      "msgid_plural": null
+    },
+    {
+      "language": "fr",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
@@ -35559,14 +35847,6 @@
       "msgctxt": null,
       "msgid": "Encrypt PDF",
       "msgid_plural": null
-    },
-    {
-      "language": "fr",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "%(count)d value",
-      "msgid_plural": "%(count)d values"
     },
     {
       "language": "fr",
@@ -35789,6 +36069,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i has no page box.",
+      "msgid_plural": null
+    },
+    {
+      "language": "fr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
+      "msgid_plural": null
+    },
+    {
+      "language": "fr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Error reading hOCR file %(path)s: %(error)s",
       "msgid_plural": null
     },
@@ -35822,22 +36118,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Checking hOCR page %(current)i of %(total)i",
-      "msgid_plural": null
-    },
-    {
-      "language": "fr",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i has no page box.",
-      "msgid_plural": null
-    },
-    {
-      "language": "fr",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
       "msgid_plural": null
     },
     {
@@ -36543,6 +36823,14 @@
       "msgctxt": null,
       "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
       "msgid_plural": null
+    },
+    {
+      "language": "fr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
     },
     {
       "language": "fr",
@@ -38146,6 +38434,30 @@
     },
     {
       "language": "gl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Suggest from OCR",
+      "msgid_plural": null
+    },
+    {
+      "language": "gl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Fill the metadata fields from the selected pages' OCR text",
+      "msgid_plural": null
+    },
+    {
+      "language": "gl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No OCR text was found in the selected pages.",
+      "msgid_plural": null
+    },
+    {
+      "language": "gl",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
@@ -38183,14 +38495,6 @@
       "msgctxt": null,
       "msgid": "Set password",
       "msgid_plural": null
-    },
-    {
-      "language": "gl",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "%(count)d value",
-      "msgid_plural": "%(count)d values"
     },
     {
       "language": "gl",
@@ -38429,6 +38733,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i has no page box.",
+      "msgid_plural": null
+    },
+    {
+      "language": "gl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
+      "msgid_plural": null
+    },
+    {
+      "language": "gl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Error reading hOCR file %(path)s: %(error)s",
       "msgid_plural": null
     },
@@ -38462,22 +38782,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Checking hOCR page %(current)i of %(total)i",
-      "msgid_plural": null
-    },
-    {
-      "language": "gl",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i has no page box.",
-      "msgid_plural": null
-    },
-    {
-      "language": "gl",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
       "msgid_plural": null
     },
     {
@@ -39303,6 +39607,14 @@
       "msgctxt": null,
       "msgid": "Process scanned images with user-defined tool",
       "msgid_plural": null
+    },
+    {
+      "language": "gl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
     },
     {
       "language": "gl",
@@ -41621,6 +41933,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Suggest from OCR",
+      "msgid_plural": null
+    },
+    {
+      "language": "he",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Fill the metadata fields from the selected pages' OCR text",
+      "msgid_plural": null
+    },
+    {
+      "language": "he",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No OCR text was found in the selected pages.",
+      "msgid_plural": null
+    },
+    {
+      "language": "he",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Use today's date",
       "msgid_plural": null
     },
@@ -41687,14 +42023,6 @@
       "msgctxt": null,
       "msgid": "User password",
       "msgid_plural": null
-    },
-    {
-      "language": "he",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "%(count)d value",
-      "msgid_plural": "%(count)d values"
     },
     {
       "language": "he",
@@ -42045,6 +42373,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i has no page box.",
+      "msgid_plural": null
+    },
+    {
+      "language": "he",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
+      "msgid_plural": null
+    },
+    {
+      "language": "he",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Error reading hOCR file %(path)s: %(error)s",
       "msgid_plural": null
     },
@@ -42078,22 +42422,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Checking hOCR page %(current)i of %(total)i",
-      "msgid_plural": null
-    },
-    {
-      "language": "he",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i has no page box.",
-      "msgid_plural": null
-    },
-    {
-      "language": "he",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
       "msgid_plural": null
     },
     {
@@ -43359,6 +43687,14 @@
       "msgctxt": null,
       "msgid": "Process scanned images with user-defined tool",
       "msgid_plural": null
+    },
+    {
+      "language": "he",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
     },
     {
       "language": "he",
@@ -45949,6 +46285,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Suggest from OCR",
+      "msgid_plural": null
+    },
+    {
+      "language": "hr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Fill the metadata fields from the selected pages' OCR text",
+      "msgid_plural": null
+    },
+    {
+      "language": "hr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No OCR text was found in the selected pages.",
+      "msgid_plural": null
+    },
+    {
+      "language": "hr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Use today's date",
       "msgid_plural": null
     },
@@ -46015,14 +46375,6 @@
       "msgctxt": null,
       "msgid": "User password",
       "msgid_plural": null
-    },
-    {
-      "language": "hr",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "%(count)d value",
-      "msgid_plural": "%(count)d values"
     },
     {
       "language": "hr",
@@ -46325,6 +46677,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i has no page box.",
+      "msgid_plural": null
+    },
+    {
+      "language": "hr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
+      "msgid_plural": null
+    },
+    {
+      "language": "hr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Error reading hOCR file %(path)s: %(error)s",
       "msgid_plural": null
     },
@@ -46358,22 +46726,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Checking hOCR page %(current)i of %(total)i",
-      "msgid_plural": null
-    },
-    {
-      "language": "hr",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i has no page box.",
-      "msgid_plural": null
-    },
-    {
-      "language": "hr",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
       "msgid_plural": null
     },
     {
@@ -47615,6 +47967,14 @@
       "msgctxt": null,
       "msgid": "Process scanned images with user-defined tool",
       "msgid_plural": null
+    },
+    {
+      "language": "hr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
     },
     {
       "language": "hr",
@@ -49405,7 +49765,7 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
-      "msgid": "Quality",
+      "msgid": "Suggest from OCR",
       "msgid_plural": null
     },
     {
@@ -49413,8 +49773,24 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
-      "msgid": "%(count)d value",
-      "msgid_plural": "%(count)d values"
+      "msgid": "Fill the metadata fields from the selected pages' OCR text",
+      "msgid_plural": null
+    },
+    {
+      "language": "hu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No OCR text was found in the selected pages.",
+      "msgid_plural": null
+    },
+    {
+      "language": "hu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Quality",
+      "msgid_plural": null
     },
     {
       "language": "hu",
@@ -49597,6 +49973,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i has no page box.",
+      "msgid_plural": null
+    },
+    {
+      "language": "hu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
+      "msgid_plural": null
+    },
+    {
+      "language": "hu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Error reading hOCR file %(path)s: %(error)s",
       "msgid_plural": null
     },
@@ -49630,22 +50022,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Checking hOCR page %(current)i of %(total)i",
-      "msgid_plural": null
-    },
-    {
-      "language": "hu",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i has no page box.",
-      "msgid_plural": null
-    },
-    {
-      "language": "hu",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
       "msgid_plural": null
     },
     {
@@ -50215,6 +50591,14 @@
       "msgctxt": null,
       "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
       "msgid_plural": null
+    },
+    {
+      "language": "hu",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
     },
     {
       "language": "hu",
@@ -53293,7 +53677,7 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
-      "msgid": "Quality",
+      "msgid": "Suggest from OCR",
       "msgid_plural": null
     },
     {
@@ -53301,8 +53685,24 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
-      "msgid": "%(count)d value",
-      "msgid_plural": "%(count)d values"
+      "msgid": "Fill the metadata fields from the selected pages' OCR text",
+      "msgid_plural": null
+    },
+    {
+      "language": "it",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No OCR text was found in the selected pages.",
+      "msgid_plural": null
+    },
+    {
+      "language": "it",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Quality",
+      "msgid_plural": null
     },
     {
       "language": "it",
@@ -53517,6 +53917,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i has no page box.",
+      "msgid_plural": null
+    },
+    {
+      "language": "it",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
+      "msgid_plural": null
+    },
+    {
+      "language": "it",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Error reading hOCR file %(path)s: %(error)s",
       "msgid_plural": null
     },
@@ -53550,22 +53966,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Checking hOCR page %(current)i of %(total)i",
-      "msgid_plural": null
-    },
-    {
-      "language": "it",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i has no page box.",
-      "msgid_plural": null
-    },
-    {
-      "language": "it",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
       "msgid_plural": null
     },
     {
@@ -54223,6 +54623,14 @@
       "msgctxt": null,
       "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
       "msgid_plural": null
+    },
+    {
+      "language": "it",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
     },
     {
       "language": "it",
@@ -56069,6 +56477,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Suggest from OCR",
+      "msgid_plural": null
+    },
+    {
+      "language": "ja",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Fill the metadata fields from the selected pages' OCR text",
+      "msgid_plural": null
+    },
+    {
+      "language": "ja",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No OCR text was found in the selected pages.",
+      "msgid_plural": null
+    },
+    {
+      "language": "ja",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Use today's date",
       "msgid_plural": null
     },
@@ -56135,14 +56567,6 @@
       "msgctxt": null,
       "msgid": "User password",
       "msgid_plural": null
-    },
-    {
-      "language": "ja",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "%(count)d value",
-      "msgid_plural": "%(count)d values"
     },
     {
       "language": "ja",
@@ -56413,6 +56837,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i has no page box.",
+      "msgid_plural": null
+    },
+    {
+      "language": "ja",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
+      "msgid_plural": null
+    },
+    {
+      "language": "ja",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Error reading hOCR file %(path)s: %(error)s",
       "msgid_plural": null
     },
@@ -56446,22 +56886,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Checking hOCR page %(current)i of %(total)i",
-      "msgid_plural": null
-    },
-    {
-      "language": "ja",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i has no page box.",
-      "msgid_plural": null
-    },
-    {
-      "language": "ja",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
       "msgid_plural": null
     },
     {
@@ -57431,6 +57855,14 @@
       "msgctxt": null,
       "msgid": "Process scanned images with user-defined tool",
       "msgid_plural": null
+    },
+    {
+      "language": "ja",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
     },
     {
       "language": "ja",
@@ -60117,6 +60549,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Suggest from OCR",
+      "msgid_plural": null
+    },
+    {
+      "language": "ko",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Fill the metadata fields from the selected pages' OCR text",
+      "msgid_plural": null
+    },
+    {
+      "language": "ko",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No OCR text was found in the selected pages.",
+      "msgid_plural": null
+    },
+    {
+      "language": "ko",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Use today's date",
       "msgid_plural": null
     },
@@ -60191,14 +60647,6 @@
       "msgctxt": null,
       "msgid": "User password",
       "msgid_plural": null
-    },
-    {
-      "language": "ko",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "%(count)d value",
-      "msgid_plural": "%(count)d values"
     },
     {
       "language": "ko",
@@ -60501,6 +60949,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i has no page box.",
+      "msgid_plural": null
+    },
+    {
+      "language": "ko",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
+      "msgid_plural": null
+    },
+    {
+      "language": "ko",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Error reading hOCR file %(path)s: %(error)s",
       "msgid_plural": null
     },
@@ -60534,22 +60998,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Checking hOCR page %(current)i of %(total)i",
-      "msgid_plural": null
-    },
-    {
-      "language": "ko",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i has no page box.",
-      "msgid_plural": null
-    },
-    {
-      "language": "ko",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
       "msgid_plural": null
     },
     {
@@ -61727,6 +62175,14 @@
       "msgctxt": null,
       "msgid": "Process scanned images with user-defined tool",
       "msgid_plural": null
+    },
+    {
+      "language": "ko",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
     },
     {
       "language": "ko",
@@ -64381,6 +64837,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Suggest from OCR",
+      "msgid_plural": null
+    },
+    {
+      "language": "nb",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Fill the metadata fields from the selected pages' OCR text",
+      "msgid_plural": null
+    },
+    {
+      "language": "nb",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No OCR text was found in the selected pages.",
+      "msgid_plural": null
+    },
+    {
+      "language": "nb",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Use today's date",
       "msgid_plural": null
     },
@@ -64439,14 +64919,6 @@
       "msgctxt": null,
       "msgid": "User password",
       "msgid_plural": null
-    },
-    {
-      "language": "nb",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "%(count)d value",
-      "msgid_plural": "%(count)d values"
     },
     {
       "language": "nb",
@@ -64717,6 +65189,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i has no page box.",
+      "msgid_plural": null
+    },
+    {
+      "language": "nb",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
+      "msgid_plural": null
+    },
+    {
+      "language": "nb",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Error reading hOCR file %(path)s: %(error)s",
       "msgid_plural": null
     },
@@ -64750,22 +65238,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Checking hOCR page %(current)i of %(total)i",
-      "msgid_plural": null
-    },
-    {
-      "language": "nb",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i has no page box.",
-      "msgid_plural": null
-    },
-    {
-      "language": "nb",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
       "msgid_plural": null
     },
     {
@@ -65791,6 +66263,14 @@
       "msgctxt": null,
       "msgid": "Process scanned images with user-defined tool",
       "msgid_plural": null
+    },
+    {
+      "language": "nb",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
     },
     {
       "language": "nb",
@@ -67861,6 +68341,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Suggest from OCR",
+      "msgid_plural": null
+    },
+    {
+      "language": "nl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Fill the metadata fields from the selected pages' OCR text",
+      "msgid_plural": null
+    },
+    {
+      "language": "nl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No OCR text was found in the selected pages.",
+      "msgid_plural": null
+    },
+    {
+      "language": "nl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Use today's date",
       "msgid_plural": null
     },
@@ -67919,14 +68423,6 @@
       "msgctxt": null,
       "msgid": "User password",
       "msgid_plural": null
-    },
-    {
-      "language": "nl",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "%(count)d value",
-      "msgid_plural": "%(count)d values"
     },
     {
       "language": "nl",
@@ -68189,6 +68685,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i has no page box.",
+      "msgid_plural": null
+    },
+    {
+      "language": "nl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
+      "msgid_plural": null
+    },
+    {
+      "language": "nl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Error reading hOCR file %(path)s: %(error)s",
       "msgid_plural": null
     },
@@ -68222,22 +68734,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Checking hOCR page %(current)i of %(total)i",
-      "msgid_plural": null
-    },
-    {
-      "language": "nl",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i has no page box.",
-      "msgid_plural": null
-    },
-    {
-      "language": "nl",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
       "msgid_plural": null
     },
     {
@@ -69199,6 +69695,14 @@
       "msgctxt": null,
       "msgid": "Process scanned images with user-defined tool",
       "msgid_plural": null
+    },
+    {
+      "language": "nl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
     },
     {
       "language": "nl",
@@ -71898,6 +72402,30 @@
     },
     {
       "language": "oc",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Suggest from OCR",
+      "msgid_plural": null
+    },
+    {
+      "language": "oc",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Fill the metadata fields from the selected pages' OCR text",
+      "msgid_plural": null
+    },
+    {
+      "language": "oc",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No OCR text was found in the selected pages.",
+      "msgid_plural": null
+    },
+    {
+      "language": "oc",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
@@ -71975,14 +72503,6 @@
       "msgctxt": null,
       "msgid": "User password",
       "msgid_plural": null
-    },
-    {
-      "language": "oc",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "%(count)d value",
-      "msgid_plural": "%(count)d values"
     },
     {
       "language": "oc",
@@ -72333,6 +72853,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i has no page box.",
+      "msgid_plural": null
+    },
+    {
+      "language": "oc",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
+      "msgid_plural": null
+    },
+    {
+      "language": "oc",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Error reading hOCR file %(path)s: %(error)s",
       "msgid_plural": null
     },
@@ -72366,22 +72902,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Checking hOCR page %(current)i of %(total)i",
-      "msgid_plural": null
-    },
-    {
-      "language": "oc",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i has no page box.",
-      "msgid_plural": null
-    },
-    {
-      "language": "oc",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
       "msgid_plural": null
     },
     {
@@ -73671,6 +74191,14 @@
       "msgctxt": null,
       "msgid": "Process scanned images with user-defined tool",
       "msgid_plural": null
+    },
+    {
+      "language": "oc",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
     },
     {
       "language": "oc",
@@ -76285,6 +76813,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Suggest from OCR",
+      "msgid_plural": null
+    },
+    {
+      "language": "pl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Fill the metadata fields from the selected pages' OCR text",
+      "msgid_plural": null
+    },
+    {
+      "language": "pl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No OCR text was found in the selected pages.",
+      "msgid_plural": null
+    },
+    {
+      "language": "pl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Use today's date",
       "msgid_plural": null
     },
@@ -76343,14 +76895,6 @@
       "msgctxt": null,
       "msgid": "User password",
       "msgid_plural": null
-    },
-    {
-      "language": "pl",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "%(count)d value",
-      "msgid_plural": "%(count)d values"
     },
     {
       "language": "pl",
@@ -76605,6 +77149,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i has no page box.",
+      "msgid_plural": null
+    },
+    {
+      "language": "pl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
+      "msgid_plural": null
+    },
+    {
+      "language": "pl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Error reading hOCR file %(path)s: %(error)s",
       "msgid_plural": null
     },
@@ -76638,22 +77198,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Checking hOCR page %(current)i of %(total)i",
-      "msgid_plural": null
-    },
-    {
-      "language": "pl",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i has no page box.",
-      "msgid_plural": null
-    },
-    {
-      "language": "pl",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
       "msgid_plural": null
     },
     {
@@ -77567,6 +78111,14 @@
       "msgctxt": null,
       "msgid": "Process scanned images with user-defined tool",
       "msgid_plural": null
+    },
+    {
+      "language": "pl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
     },
     {
       "language": "pl",
@@ -79869,6 +80421,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Suggest from OCR",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Fill the metadata fields from the selected pages' OCR text",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No OCR text was found in the selected pages.",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Use today's date",
       "msgid_plural": null
     },
@@ -79935,14 +80511,6 @@
       "msgctxt": null,
       "msgid": "User password",
       "msgid_plural": null
-    },
-    {
-      "language": "pt",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "%(count)d value",
-      "msgid_plural": "%(count)d values"
     },
     {
       "language": "pt",
@@ -80245,6 +80813,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i has no page box.",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Error reading hOCR file %(path)s: %(error)s",
       "msgid_plural": null
     },
@@ -80278,22 +80862,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Checking hOCR page %(current)i of %(total)i",
-      "msgid_plural": null
-    },
-    {
-      "language": "pt",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i has no page box.",
-      "msgid_plural": null
-    },
-    {
-      "language": "pt",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
       "msgid_plural": null
     },
     {
@@ -81543,6 +82111,14 @@
       "msgctxt": null,
       "msgid": "Process scanned images with user-defined tool",
       "msgid_plural": null
+    },
+    {
+      "language": "pt",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
     },
     {
       "language": "pt",
@@ -83946,6 +84522,30 @@
     },
     {
       "language": "pt_BR",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Suggest from OCR",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt_BR",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Fill the metadata fields from the selected pages' OCR text",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt_BR",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No OCR text was found in the selected pages.",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt_BR",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
@@ -84007,14 +84607,6 @@
       "msgctxt": null,
       "msgid": "User password",
       "msgid_plural": null
-    },
-    {
-      "language": "pt_BR",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "%(count)d value",
-      "msgid_plural": "%(count)d values"
     },
     {
       "language": "pt_BR",
@@ -84277,6 +84869,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i has no page box.",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt_BR",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
+      "msgid_plural": null
+    },
+    {
+      "language": "pt_BR",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Error reading hOCR file %(path)s: %(error)s",
       "msgid_plural": null
     },
@@ -84310,22 +84918,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Checking hOCR page %(current)i of %(total)i",
-      "msgid_plural": null
-    },
-    {
-      "language": "pt_BR",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i has no page box.",
-      "msgid_plural": null
-    },
-    {
-      "language": "pt_BR",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
       "msgid_plural": null
     },
     {
@@ -85135,6 +85727,14 @@
       "msgctxt": null,
       "msgid": "Process scanned images with user-defined tool",
       "msgid_plural": null
+    },
+    {
+      "language": "pt_BR",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
     },
     {
       "language": "pt_BR",
@@ -86397,7 +86997,7 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
-      "msgid": "Quality",
+      "msgid": "Suggest from OCR",
       "msgid_plural": null
     },
     {
@@ -86405,8 +87005,24 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
-      "msgid": "%(count)d value",
-      "msgid_plural": "%(count)d values"
+      "msgid": "Fill the metadata fields from the selected pages' OCR text",
+      "msgid_plural": null
+    },
+    {
+      "language": "ru",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No OCR text was found in the selected pages.",
+      "msgid_plural": null
+    },
+    {
+      "language": "ru",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Quality",
+      "msgid_plural": null
     },
     {
       "language": "ru",
@@ -86589,6 +87205,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i has no page box.",
+      "msgid_plural": null
+    },
+    {
+      "language": "ru",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
+      "msgid_plural": null
+    },
+    {
+      "language": "ru",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Error reading hOCR file %(path)s: %(error)s",
       "msgid_plural": null
     },
@@ -86622,22 +87254,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Checking hOCR page %(current)i of %(total)i",
-      "msgid_plural": null
-    },
-    {
-      "language": "ru",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i has no page box.",
-      "msgid_plural": null
-    },
-    {
-      "language": "ru",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
       "msgid_plural": null
     },
     {
@@ -87207,6 +87823,14 @@
       "msgctxt": null,
       "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
       "msgid_plural": null
+    },
+    {
+      "language": "ru",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
     },
     {
       "language": "ru",
@@ -88365,6 +88989,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Suggest from OCR",
+      "msgid_plural": null
+    },
+    {
+      "language": "sk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Fill the metadata fields from the selected pages' OCR text",
+      "msgid_plural": null
+    },
+    {
+      "language": "sk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No OCR text was found in the selected pages.",
+      "msgid_plural": null
+    },
+    {
+      "language": "sk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Quality",
       "msgid_plural": null
     },
@@ -88383,14 +89031,6 @@
       "msgctxt": null,
       "msgid": "Set password",
       "msgid_plural": null
-    },
-    {
-      "language": "sk",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "%(count)d value",
-      "msgid_plural": "%(count)d values"
     },
     {
       "language": "sk",
@@ -88589,6 +89229,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i has no page box.",
+      "msgid_plural": null
+    },
+    {
+      "language": "sk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
+      "msgid_plural": null
+    },
+    {
+      "language": "sk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Error reading hOCR file %(path)s: %(error)s",
       "msgid_plural": null
     },
@@ -88622,22 +89278,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Checking hOCR page %(current)i of %(total)i",
-      "msgid_plural": null
-    },
-    {
-      "language": "sk",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i has no page box.",
-      "msgid_plural": null
-    },
-    {
-      "language": "sk",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
       "msgid_plural": null
     },
     {
@@ -89223,6 +89863,14 @@
       "msgctxt": null,
       "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
       "msgid_plural": null
+    },
+    {
+      "language": "sk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
     },
     {
       "language": "sk",
@@ -91101,6 +91749,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Suggest from OCR",
+      "msgid_plural": null
+    },
+    {
+      "language": "sl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Fill the metadata fields from the selected pages' OCR text",
+      "msgid_plural": null
+    },
+    {
+      "language": "sl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No OCR text was found in the selected pages.",
+      "msgid_plural": null
+    },
+    {
+      "language": "sl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Use today's date",
       "msgid_plural": null
     },
@@ -91167,14 +91839,6 @@
       "msgctxt": null,
       "msgid": "User password",
       "msgid_plural": null
-    },
-    {
-      "language": "sl",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "%(count)d value",
-      "msgid_plural": "%(count)d values"
     },
     {
       "language": "sl",
@@ -91453,6 +92117,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i has no page box.",
+      "msgid_plural": null
+    },
+    {
+      "language": "sl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
+      "msgid_plural": null
+    },
+    {
+      "language": "sl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Error reading hOCR file %(path)s: %(error)s",
       "msgid_plural": null
     },
@@ -91486,22 +92166,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Checking hOCR page %(current)i of %(total)i",
-      "msgid_plural": null
-    },
-    {
-      "language": "sl",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i has no page box.",
-      "msgid_plural": null
-    },
-    {
-      "language": "sl",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
       "msgid_plural": null
     },
     {
@@ -92535,6 +93199,14 @@
       "msgctxt": null,
       "msgid": "Process scanned images with user-defined tool",
       "msgid_plural": null
+    },
+    {
+      "language": "sl",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
     },
     {
       "language": "sl",
@@ -94610,6 +95282,30 @@
     },
     {
       "language": "sv",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Suggest from OCR",
+      "msgid_plural": null
+    },
+    {
+      "language": "sv",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Fill the metadata fields from the selected pages' OCR text",
+      "msgid_plural": null
+    },
+    {
+      "language": "sv",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No OCR text was found in the selected pages.",
+      "msgid_plural": null
+    },
+    {
+      "language": "sv",
       "category": "model-changed",
       "reason": "model-changed with no human text",
       "msgctxt": null,
@@ -94671,14 +95367,6 @@
       "msgctxt": null,
       "msgid": "User password",
       "msgid_plural": null
-    },
-    {
-      "language": "sv",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "%(count)d value",
-      "msgid_plural": "%(count)d values"
     },
     {
       "language": "sv",
@@ -94933,6 +95621,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i has no page box.",
+      "msgid_plural": null
+    },
+    {
+      "language": "sv",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
+      "msgid_plural": null
+    },
+    {
+      "language": "sv",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Error reading hOCR file %(path)s: %(error)s",
       "msgid_plural": null
     },
@@ -94966,22 +95670,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Checking hOCR page %(current)i of %(total)i",
-      "msgid_plural": null
-    },
-    {
-      "language": "sv",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i has no page box.",
-      "msgid_plural": null
-    },
-    {
-      "language": "sv",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
       "msgid_plural": null
     },
     {
@@ -95903,6 +96591,14 @@
       "msgctxt": null,
       "msgid": "Process scanned images with user-defined tool",
       "msgid_plural": null
+    },
+    {
+      "language": "sv",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
     },
     {
       "language": "sv",
@@ -97341,7 +98037,7 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
-      "msgid": "Quality",
+      "msgid": "Suggest from OCR",
       "msgid_plural": null
     },
     {
@@ -97349,8 +98045,24 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
-      "msgid": "%(count)d value",
-      "msgid_plural": "%(count)d values"
+      "msgid": "Fill the metadata fields from the selected pages' OCR text",
+      "msgid_plural": null
+    },
+    {
+      "language": "tr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No OCR text was found in the selected pages.",
+      "msgid_plural": null
+    },
+    {
+      "language": "tr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Quality",
+      "msgid_plural": null
     },
     {
       "language": "tr",
@@ -97533,6 +98245,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i has no page box.",
+      "msgid_plural": null
+    },
+    {
+      "language": "tr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
+      "msgid_plural": null
+    },
+    {
+      "language": "tr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Error reading hOCR file %(path)s: %(error)s",
       "msgid_plural": null
     },
@@ -97566,22 +98294,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Checking hOCR page %(current)i of %(total)i",
-      "msgid_plural": null
-    },
-    {
-      "language": "tr",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i has no page box.",
-      "msgid_plural": null
-    },
-    {
-      "language": "tr",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
       "msgid_plural": null
     },
     {
@@ -98279,6 +98991,14 @@
       "msgctxt": null,
       "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
       "msgid_plural": null
+    },
+    {
+      "language": "tr",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
     },
     {
       "language": "tr",
@@ -99453,7 +100173,7 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
-      "msgid": "Quality",
+      "msgid": "Suggest from OCR",
       "msgid_plural": null
     },
     {
@@ -99461,8 +100181,24 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
-      "msgid": "%(count)d value",
-      "msgid_plural": "%(count)d values"
+      "msgid": "Fill the metadata fields from the selected pages' OCR text",
+      "msgid_plural": null
+    },
+    {
+      "language": "uk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No OCR text was found in the selected pages.",
+      "msgid_plural": null
+    },
+    {
+      "language": "uk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Quality",
+      "msgid_plural": null
     },
     {
       "language": "uk",
@@ -99645,6 +100381,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i has no page box.",
+      "msgid_plural": null
+    },
+    {
+      "language": "uk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
+      "msgid_plural": null
+    },
+    {
+      "language": "uk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Error reading hOCR file %(path)s: %(error)s",
       "msgid_plural": null
     },
@@ -99678,22 +100430,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Checking hOCR page %(current)i of %(total)i",
-      "msgid_plural": null
-    },
-    {
-      "language": "uk",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i has no page box.",
-      "msgid_plural": null
-    },
-    {
-      "language": "uk",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
       "msgid_plural": null
     },
     {
@@ -100263,6 +100999,14 @@
       "msgctxt": null,
       "msgid": "Rotate scanned pages upright using Tesseract orientation detection. Pages whose orientation is not clear are left as scanned.",
       "msgid_plural": null
+    },
+    {
+      "language": "uk",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
     },
     {
       "language": "uk",
@@ -101997,6 +102741,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Suggest from OCR",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_CN",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Fill the metadata fields from the selected pages' OCR text",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_CN",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No OCR text was found in the selected pages.",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_CN",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Use today's date",
       "msgid_plural": null
     },
@@ -102063,14 +102831,6 @@
       "msgctxt": null,
       "msgid": "User password",
       "msgid_plural": null
-    },
-    {
-      "language": "zh_CN",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "%(count)d value",
-      "msgid_plural": "%(count)d values"
     },
     {
       "language": "zh_CN",
@@ -102341,6 +103101,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i has no page box.",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_CN",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_CN",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Error reading hOCR file %(path)s: %(error)s",
       "msgid_plural": null
     },
@@ -102374,22 +103150,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Checking hOCR page %(current)i of %(total)i",
-      "msgid_plural": null
-    },
-    {
-      "language": "zh_CN",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i has no page box.",
-      "msgid_plural": null
-    },
-    {
-      "language": "zh_CN",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
       "msgid_plural": null
     },
     {
@@ -103335,6 +104095,14 @@
       "msgctxt": null,
       "msgid": "Process scanned images with user-defined tool",
       "msgid_plural": null
+    },
+    {
+      "language": "zh_CN",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
     },
     {
       "language": "zh_CN",
@@ -105973,6 +106741,30 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Suggest from OCR",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_TW",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Fill the metadata fields from the selected pages' OCR text",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_TW",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "No OCR text was found in the selected pages.",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_TW",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Use today's date",
       "msgid_plural": null
     },
@@ -106039,14 +106831,6 @@
       "msgctxt": null,
       "msgid": "User password",
       "msgid_plural": null
-    },
-    {
-      "language": "zh_TW",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "%(count)d value",
-      "msgid_plural": "%(count)d values"
     },
     {
       "language": "zh_TW",
@@ -106365,6 +107149,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i has no page box.",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_TW",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
+      "msgid_plural": null
+    },
+    {
+      "language": "zh_TW",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "Error reading hOCR file %(path)s: %(error)s",
       "msgid_plural": null
     },
@@ -106398,22 +107198,6 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Checking hOCR page %(current)i of %(total)i",
-      "msgid_plural": null
-    },
-    {
-      "language": "zh_TW",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i has no page box.",
-      "msgid_plural": null
-    },
-    {
-      "language": "zh_TW",
-      "category": "model-added",
-      "reason": "model-added",
-      "msgctxt": null,
-      "msgid": "The hOCR page for page %(page)i is %(found_width)ix%(found_height)i, but the page is %(width)ix%(height)i.",
       "msgid_plural": null
     },
     {
@@ -107703,6 +108487,14 @@
       "msgctxt": null,
       "msgid": "Process scanned images with user-defined tool",
       "msgid_plural": null
+    },
+    {
+      "language": "zh_TW",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "%(count)d value",
+      "msgid_plural": "%(count)d values"
     },
     {
       "language": "zh_TW",
@@ -109450,6 +110242,6 @@
     }
   ],
   "notes": [
-    "The planning estimate of 13,615 shipped, 2,240 model-added and 1,467 model-changed covered the catalogs with a pre-2026 snapshot. The measured snapshot-covered total is 22356 with 9427 model-added and 3275 model-changed; the remaining difference is a boundary in the estimate, not an unaccounted entry. The report also measures 693 entries in en_US and 247 entries in ie, which have no snapshot, so the grand total is 23296."
+    "The planning estimate of 13,615 shipped, 2,240 model-added and 1,467 model-changed covered the catalogs with a pre-2026 snapshot. The measured snapshot-covered total is 22452 with 9523 model-added and 3275 model-changed; the remaining difference is a boundary in the estimate, not an unaccounted entry. The report also measures 696 entries in en_US and 247 entries in ie, which have no snapshot, so the grand total is 23395."
   ]
 }
