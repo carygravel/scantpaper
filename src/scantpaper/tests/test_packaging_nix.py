@@ -169,6 +169,8 @@ def test_nix_workflow_builds_the_flake_without_publishing() -> None:
     assert "type: string" in text
     assert "ref: ${{ inputs.source_ref || github.sha }}" in text
     assert "fetch-depth: 0" in text
+    assert "uses: cachix/install-nix-action@v32.1.1" in text
+    assert "container:" not in text
     assert "nix" in text
     assert "build .#scantpaper -L" in text
     normalized = " ".join(text.split())
