@@ -1213,6 +1213,47 @@ for the site-packages directory of the interpreter that runs scantpaper; on
 Leap 16 it is `/usr/lib/python3.13/site-packages`. The command deletes only
 empty directories, so the current release's metadata is left alone.
 
+#### From a Nix flake
+
+The repository provides a Nix flake for Nix and NixOS users. Install it
+imperatively with:
+
+```sh
+nix profile install github:carygravel/scantpaper
+```
+
+or run it without installing:
+
+```sh
+nix run github:carygravel/scantpaper
+```
+
+On NixOS, add the repository as a flake input and install the package
+declaratively:
+
+```nix
+{
+  inputs.scantpaper.url = "github:carygravel/scantpaper";
+
+  # in your NixOS module:
+  environment.systemPackages = [
+    inputs.scantpaper.packages.${pkgs.system}.default
+  ];
+
+  hardware.sane.enable = true;
+  users.users.<your-user>.extraGroups = [ "scanner" "lp" ];
+}
+```
+
+Log out and back in after adding the group. The package wraps the
+external tools (ImageMagick, Tesseract, Ghostscript, `jbig2enc`, poppler,
+qpdf, unpaper, DjVuLibre and XDG utilities) and the patched `python-sane`
+used by Epson `epsonscan2` scanners. CI publishes no Nix binary: Nix
+fetches every dependency from `cache.nixos.org` as a prebuilt path and
+builds only scantpaper and the patched `python-sane` locally.
+`nixpkgs#scantpaper` is an alternative once nixpkgs carries the current
+release, using Hydra-built binaries from the cache.
+
 #### From a wheel file
 
 Download `.whl` from [Github](https://github.com/carygravel/scantpaper/releases/).

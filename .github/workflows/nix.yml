@@ -1,0 +1,41 @@
+name: Build Nix package
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      source_ref:
+        description: "Git revision to build (default: github.sha)"
+        required: false
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container:
+      image: nixos/nix:2.36.1
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.source_ref || github.sha }}
+          fetch-depth: 0
+
+      # The job container runs as a different user from the workspace owner,
+      # so git refuses to read the checkout unless it is marked safe.
+      - name: Trust the checkout
+        run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+
+      - name: Check Nix formatting
+        run: |
+          nix --extra-experimental-features 'nix-command flakes' \
+            fmt flake.nix packaging/nix/package.nix -- --check
+
+      - name: Build and test package
+        run: |
+          nix --extra-experimental-features 'nix-command flakes' \
+            build .#scantpaper -L

@@ -392,6 +392,16 @@ def test_ok() -> None:
     assert True
 """
 
+PRESERVE_PYTHONPATH_TESTS = """
+import os
+
+
+def test_pythonpath_is_preserved() -> None:
+    parts = os.environ["PYTHONPATH"].split(os.pathsep)
+    assert parts[0].endswith("/src")
+    assert any("existing-site-packages" in part for part in parts[1:])
+"""
+
 XFAIL_TESTS = """
 import pytest
 
@@ -423,7 +433,11 @@ def _run(
     env = dict(os.environ)
     env.pop("PYTEST_ADDOPTS", None)
     env.pop(ROOT_CONFTEST._ENV_VAR, None)
-    env["PYTHONPATH"] = str(REPO_ROOT / "src")
+    pythonpath = [str(REPO_ROOT / "src")]
+    existing = env.get("PYTHONPATH")
+    if existing is not None and existing != "":
+        pythonpath.append(existing)
+    env["PYTHONPATH"] = os.pathsep.join(pythonpath)
     if strict:
         env[ROOT_CONFTEST._ENV_VAR] = "1"
     out = io.StringIO()
@@ -479,5 +493,15 @@ def test_ignored_test_does_not_fail(tmp_path: Path) -> None:
 def test_expected_failure_does_not_fail(tmp_path: Path) -> None:
     """An xfailed test is not a skip."""
     project = _prepare(tmp_path, {"test_xfail.py": XFAIL_TESTS})
+    result = _run(project, "--fail-on-skip")
+    assert result.returncode == 0, result.stdout
+
+
+def test_run_preserves_existing_pythonpath(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The repository path is prepended without discarding injected paths."""
+    monkeypatch.setenv("PYTHONPATH", "/existing-site-packages")
+    project = _prepare(tmp_path, {"test_pythonpath.py": PRESERVE_PYTHONPATH_TESTS})
     result = _run(project, "--fail-on-skip")
     assert result.returncode == 0, result.stdout
