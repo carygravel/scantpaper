@@ -43,7 +43,7 @@ from scantpaper.const import (
     VIEWER_MIN_SIZE,
 )
 from scantpaper.gobject import property_
-from scantpaper.helpers import widget_allocation
+from scantpaper.helpers import saved_style_context, widget_allocation
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -916,11 +916,9 @@ class Canvas(Gtk.DrawingArea):
         wy = (rect.y + self._offset.y) * sy
         ww = rect.width * sx
         wh = rect.height * sy
-        self.add_css_class(STYLE_CLASS_RUBBERBAND)
-        style = self.get_style_context()
-        Gtk.render_background(style, ctx, wx, wy, ww, wh)
-        Gtk.render_frame(style, ctx, wx, wy, ww, wh)
-        self.remove_css_class(STYLE_CLASS_RUBBERBAND)
+        with saved_style_context(self, STYLE_CLASS_RUBBERBAND) as style:
+            Gtk.render_background(style, ctx, wx, wy, ww, wh)
+            Gtk.render_frame(style, ctx, wx, wy, ww, wh)
 
     def _draw_tree(self, ctx: object, item: _CanvasRoot | Bbox | None) -> None:
         """Recursively draw bbox tree."""

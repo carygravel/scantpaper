@@ -797,13 +797,18 @@ PYTHONPATH=src python3 -m scantpaper.app --debug
 
 Kubuntu 26.04 and 26.10 ship GTK 4.22 and the Breeze GTK theme. Breeze gives
 the scrollbar and slider negative margins, which GTK reports as
-`GtkGizmo (slider) reported min width/height -2` and can mishandle during a
-redraw, causing a segmentation fault while opening a scanner, scanning, or
-importing pages. See KDE bugs
+`GtkGizmo (slider) reported min width/height -2`; see KDE bugs
 [486766](https://bugs.kde.org/show_bug.cgi?id=486766) and
-[524251](https://bugs.kde.org/show_bug.cgi?id=524251).
+[524251](https://bugs.kde.org/show_bug.cgi?id=524251). That warning is
+separate from the segmentation fault reported in issue #132, and applying a
+Breeze scrollbar patch does not fix that SIGSEGV.
 
-Until `breeze-gtk` is fixed, start scantpaper with the Adwaita theme:
+The issue #132 coredump showed a use-after-free of a GTK CSS style while the
+ImageView was being snapshot. Its draw callback added and removed CSS classes
+on the widget itself, invalidating the style GTK had captured for the frame;
+the Canvas selection draw did the same. Scantpaper now paints those temporary
+styles from saved style-context state, so the crash no longer occurs with
+Breeze. If you use an older version, start scantpaper with the Adwaita theme:
 
 ```sh
 GTK_THEME=Adwaita scantpaper

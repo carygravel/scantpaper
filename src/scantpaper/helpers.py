@@ -10,6 +10,7 @@ import re
 import shutil
 import subprocess
 import weakref
+from contextlib import contextmanager
 from dataclasses import dataclass
 from functools import lru_cache
 from typing import TYPE_CHECKING, Any, cast
@@ -29,7 +30,7 @@ from gi.repository import (  # noqa: E402
 )
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterable
+    from collections.abc import Callable, Generator, Iterable
     from os import PathLike
     from typing import BinaryIO, TextIO
 
@@ -596,6 +597,28 @@ def widget_allocation(widget: Gtk.Widget) -> Gdk.Rectangle:
     allocation.width = widget.get_width()
     allocation.height = widget.get_height()
     return allocation
+
+
+@contextmanager
+def saved_style_context(
+    widget: Gtk.Widget, *classes: str
+) -> Generator[Gtk.StyleContext]:
+    """Yield a saved style context with temporary CSS classes applied.
+
+    The classes are attached to a transient CSS node created by saving the
+    style context, not to the widget's own CSS node. This lets a draw or
+    snapshot callback paint a styled variant without invalidating the
+    widget's captured style. The saved state is restored even if the caller
+    raises.
+    """
+    style = widget.get_style_context()
+    style.save()
+    try:
+        for class_name in classes:
+            style.add_class(class_name)
+        yield style
+    finally:
+        style.restore()
 
 
 def slurp(file: str | PathLike[str] | TextIO | BinaryIO) -> str:

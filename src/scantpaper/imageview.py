@@ -15,11 +15,13 @@ from scantpaper.const import (
     SELECTOR_TOOL,
     SELECTORDRAGGER_TOOL,
     STYLE_CLASS_BACKGROUND,
+    STYLE_CLASS_IMAGEVIEW,
     STYLE_CLASS_RUBBERBAND,
+    STYLE_CLASS_TRANSPARENT,
     VIEWER_MIN_SIZE,
 )
 from scantpaper.gobject import property_
-from scantpaper.helpers import widget_allocation
+from scantpaper.helpers import saved_style_context, widget_allocation
 
 gi.require_version("Gtk", "4.0")
 gi.require_version("Gdk", "4.0")
@@ -623,18 +625,15 @@ class ImageView(Gtk.DrawingArea):
         allocation = widget_allocation(self)
         pixbuf = self.get_pixbuf()
         ratio = self.get_resolution_ratio()
-        self.add_css_class("imageview")
-        self.add_css_class(STYLE_CLASS_BACKGROUND)
-        style = self.get_style_context()
-        Gtk.render_background(
-            style,
-            context,
-            allocation.x,
-            allocation.y,
-            allocation.width,
-            allocation.height,
-        )
-        self.remove_css_class(STYLE_CLASS_BACKGROUND)
+        with saved_style_context(self, STYLE_CLASS_BACKGROUND) as style:
+            Gtk.render_background(
+                style,
+                context,
+                allocation.x,
+                allocation.y,
+                allocation.width,
+                allocation.height,
+            )
         offset = self.get_offset()
         if pixbuf is None or offset is None:
             # Without an offset the image position is undefined; render the
@@ -652,12 +651,10 @@ class ImageView(Gtk.DrawingArea):
             # have no effect there. Probably a bug in Gtk? Either way, this is
             # why need a special class 'transparent' to match the correct area
             # inside the image where both image and color work.
-            self.add_css_class("transparent")
-            style = self.get_style_context()
             x1, y1 = self.to_widget_coords(0, 0)
             x2, y2 = self.to_widget_coords(pixbuf.get_width(), pixbuf.get_height())
-            Gtk.render_background(style, context, x1, y1, x2 - x1, y2 - y1)
-            self.remove_css_class("transparent")
+            with saved_style_context(self, STYLE_CLASS_TRANSPARENT) as style:
+                Gtk.render_background(style, context, x1, y1, x2 - x1, y2 - y1)
 
         zoom = self.get_zoom() / self.get_scale_factor()
         context.scale(zoom / ratio, zoom)
@@ -678,11 +675,9 @@ class ImageView(Gtk.DrawingArea):
             h = y2 - y
             if w <= 0 or h <= 0:
                 return
-            self.add_css_class(STYLE_CLASS_RUBBERBAND)
-            style = self.get_style_context()
-            Gtk.render_background(style, context, x, y, w, h)
-            Gtk.render_frame(style, context, x, y, w, h)
-            self.remove_css_class(STYLE_CLASS_RUBBERBAND)
+            with saved_style_context(self, STYLE_CLASS_RUBBERBAND) as style:
+                Gtk.render_background(style, context, x, y, w, h)
+                Gtk.render_frame(style, context, x, y, w, h)
 
     def _button_pressed(
         self, gesture: Gtk.GestureClick, _n_press: int, x: float, y: float
@@ -785,6 +780,7 @@ class ImageView(Gtk.DrawingArea):
 
         # GTK4: draw via a draw function and handle input with controllers
         # (the GTK3 draw/button/motion/scroll/configure signals are gone).
+        self.add_css_class(STYLE_CLASS_IMAGEVIEW)
         self.set_draw_func(self._draw_func)
 
         # button=0 listens to any button; the default (primary only) silently
