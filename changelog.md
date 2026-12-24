@@ -1,5 +1,10 @@
 ## 4.3.0 (unreleased)
 
+* Scantpaper no longer crashes with a segmentation fault while redrawing the
+  image view or canvas under the Breeze GTK theme. Adding and removing CSS
+  classes during a draw could invalidate the widget's GTK style while it was
+  still being rendered; the temporary background, transparency and selection
+  styles now use saved style-context state instead. Closes #132
 * The save dialog, including the email flow, now has a **Suggest from OCR**
   button that fills the title, author, subject, keywords and date fields from
   the OCR text layer already present on the pages in the current page range.

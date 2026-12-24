@@ -15,6 +15,11 @@ import gi
 import pytest
 
 from scantpaper import helpers
+from scantpaper.const import (
+    STYLE_CLASS_BACKGROUND,
+    STYLE_CLASS_IMAGEVIEW,
+    STYLE_CLASS_RUBBERBAND,
+)
 from scantpaper.dialog import Dialog
 from scantpaper.helpers import (
     PROCESS_FAILED,
@@ -38,6 +43,7 @@ from scantpaper.helpers import (
     program_version,
     recursive_slurp,
     run_dialog,
+    saved_style_context,
     show_message_dialog,
     slurp,
     spin_step,
@@ -624,3 +630,32 @@ def test_strip_mnemonic_markers_matches_gtk() -> None:
         rendered = Gtk.Label.new_with_mnemonic(label).get_layout()
         assert rendered is not None
         assert helpers.strip_mnemonic_markers(label) == rendered.get_text()
+
+
+@pytest.mark.integration
+def test_saved_style_context_restores_state() -> None:
+    """Temporary classes stay on the saved context, not the widget."""
+    widget = Gtk.DrawingArea()
+    widget.add_css_class(STYLE_CLASS_IMAGEVIEW)
+    original_classes = list(widget.get_css_classes())
+
+    with saved_style_context(widget, STYLE_CLASS_RUBBERBAND) as style:
+        assert style.has_class(STYLE_CLASS_RUBBERBAND)
+        assert not widget.has_css_class(STYLE_CLASS_RUBBERBAND)
+        assert widget.get_css_classes() == original_classes
+
+    assert not style.has_class(STYLE_CLASS_RUBBERBAND)
+    assert widget.get_css_classes() == original_classes
+
+
+@pytest.mark.integration
+def test_saved_style_context_restores_after_exception() -> None:
+    """A failure inside the block still detaches the transient style state."""
+    widget = Gtk.DrawingArea()
+    with saved_style_context(widget, STYLE_CLASS_BACKGROUND) as style:
+        assert style.has_class(STYLE_CLASS_BACKGROUND)
+        with pytest.raises(RuntimeError):
+            raise RuntimeError
+
+    assert not style.has_class(STYLE_CLASS_BACKGROUND)
+    assert not widget.has_css_class(STYLE_CLASS_BACKGROUND)

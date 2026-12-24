@@ -55,6 +55,24 @@ _FLOOR_ENTRIES = [
     # colours. Gtk.Widget.get_color arrives in GTK 4.10, and the pixbuf
     # source needs libglycin, so these stay floor-pinned.
     _floor("Gtk.Widget.get_style_context", "Gtk.Widget.get_color", "GTK 4.10"),
+    # Temporary draw-time classes must use saved style-context state: the
+    # GTK 4.10 widget-class API mutates the widget style during snapshot and
+    # can free the style GTK is still rendering.
+    _floor(
+        "Gtk.StyleContext.save",
+        "Gtk.Widget-owned CSS state",
+        "GTK 4.10",
+    ),
+    _floor(
+        "Gtk.StyleContext.add_class",
+        "Gtk.Widget.add_css_class",
+        "GTK 4.10",
+    ),
+    _floor(
+        "Gtk.StyleContext.restore",
+        "Gtk.Widget-owned CSS state",
+        "GTK 4.10",
+    ),
     _floor(
         "Gtk.render_background",
         "Gtk.Snapshot + Gtk.Widget.get_color",

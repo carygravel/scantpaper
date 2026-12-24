@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from contextlib import contextmanager
 from typing import TYPE_CHECKING, TypeVar
 
 import gi
@@ -10,9 +11,27 @@ gi.require_version("Gtk", "4.0")
 from gi.repository import Gdk, Gtk  # noqa: E402
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable
+    from collections.abc import Generator, Iterable
 
 WidgetT = TypeVar("WidgetT", bound=Gtk.Widget)
+
+
+@contextmanager
+def css_provider(
+    css: bytes,
+    *,
+    priority: int = Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION,
+) -> Generator[Gtk.CssProvider]:
+    """Install a stylesheet on the default display for the block's duration."""
+    display = Gdk.Display.get_default()
+    assert display is not None
+    provider = Gtk.CssProvider()
+    provider.load_from_data(css)
+    Gtk.StyleContext.add_provider_for_display(display, provider, priority)
+    try:
+        yield provider
+    finally:
+        Gtk.StyleContext.remove_provider_for_display(display, provider)
 
 
 def emit_spinbutton_enter(widget: Gtk.SpinButton) -> None:

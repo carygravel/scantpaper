@@ -36,11 +36,13 @@ from scantpaper.const import (
     POINTS_PER_INCH,
     SELECTOR_TOOL,
     SELECTORDRAGGER_TOOL,
+    STYLE_CLASS_RUBBERBAND,
     VERSION,
 )
 from scantpaper.loop_helpers import safe_mainloop
 from scantpaper.page import Page
 from scantpaper.tests.pixel_helpers import argb32_rgb
+from scantpaper.tests.widget_helpers import css_provider
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Generator
@@ -54,6 +56,15 @@ from gi.repository import (  # noqa: E402
     Gtk,
     Pango,
     PangoCairo,
+)
+
+_RUBBERBAND_STYLE_CSS = b"""
+.rubberband { color: rgb(50, 60, 220); }
+"""
+
+_requires_widget_color = pytest.mark.skipif(
+    not hasattr(Gtk.Widget, "get_color"),
+    reason="Gtk.Widget.get_color requires GTK 4.10",
 )
 
 
@@ -3519,6 +3530,71 @@ def test_canvas_draw_scene_renders_selection(
 
     render_bg.assert_called()
     render_frame.assert_called()
+
+
+@pytest.mark.parametrize("in_progress", [False, True])
+@pytest.mark.integration
+def test_canvas_rubberband_does_not_mutate_widget_css(
+    mocker: pytest.MockerFixture, *, in_progress: bool
+) -> None:
+    """The selection style stays on a saved context, not the Canvas node."""
+    canvas = _canvas_with_page(mocker)
+    if in_progress:
+        canvas._button_pressed(_gesture(1), 1, 10, 10)
+        canvas._motion(None, 40, 30)
+    else:
+        canvas.selection = Rectangle(x=5, y=5, width=10, height=10)
+    original_classes = tuple(canvas.get_css_classes())
+    rendered = []
+
+    def record_style(style: Gtk.StyleContext, _context: object, *_args: object) -> None:
+        assert style.has_class(STYLE_CLASS_RUBBERBAND)
+        assert not canvas.has_css_class(STYLE_CLASS_RUBBERBAND)
+        assert tuple(canvas.get_css_classes()) == original_classes
+        rendered.append(True)
+
+    mocker.patch("gi.repository.Gtk.render_background", side_effect=record_style)
+    mocker.patch("gi.repository.Gtk.render_frame", side_effect=record_style)
+
+    canvas._draw_scene(MagicMock())
+
+    assert len(rendered) == 2
+    assert tuple(canvas.get_css_classes()) == original_classes
+    assert not canvas.has_css_class(STYLE_CLASS_RUBBERBAND)
+
+
+@_requires_widget_color
+@pytest.mark.parametrize("in_progress", [False, True])
+@pytest.mark.integration
+def test_canvas_rubberband_preserves_widget_style(
+    mocker: pytest.MockerFixture, *, in_progress: bool
+) -> None:
+    """The saved rubberband style paints while the Canvas style stays fixed."""
+    with css_provider(_RUBBERBAND_STYLE_CSS):
+        canvas = _canvas_with_page(mocker)
+        if in_progress:
+            canvas._button_pressed(_gesture(1), 1, 10, 10)
+            canvas._motion(None, 40, 30)
+        else:
+            canvas.selection = Rectangle(x=5, y=5, width=10, height=10)
+        baseline = canvas.get_color().to_string()
+        assert baseline != "rgb(50,60,220)"
+        rendered = []
+
+        def record_style(
+            style: Gtk.StyleContext, _context: object, *_args: object
+        ) -> None:
+            assert style.get_color().to_string() == "rgb(50,60,220)"
+            assert canvas.get_color().to_string() == baseline
+            rendered.append(True)
+
+        mocker.patch("gi.repository.Gtk.render_background", side_effect=record_style)
+        mocker.patch("gi.repository.Gtk.render_frame", side_effect=record_style)
+
+        canvas._draw_scene(MagicMock())
+
+        assert len(rendered) == 2
+        assert canvas.get_color().to_string() == baseline
 
 
 @pytest.mark.parametrize(

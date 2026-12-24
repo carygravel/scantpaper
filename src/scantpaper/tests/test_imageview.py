@@ -16,7 +16,10 @@ from scantpaper.const import (
     FOCUS_TEXT_HEIGHT,
     SELECTOR_TOOL,
     SELECTORDRAGGER_TOOL,
+    STYLE_CLASS_BACKGROUND,
+    STYLE_CLASS_IMAGEVIEW,
     STYLE_CLASS_RUBBERBAND,
+    STYLE_CLASS_TRANSPARENT,
 )
 from scantpaper.imageview import (
     MIN_ZOOM,
@@ -27,6 +30,7 @@ from scantpaper.imageview import (
     Tool,
 )
 from scantpaper.tests.pixel_helpers import argb32_rgb
+from scantpaper.tests.widget_helpers import css_provider
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -42,6 +46,18 @@ from gi.repository import (  # noqa: E402
 )
 
 pytestmark = pytest.mark.integration
+
+_DRAW_STYLE_CSS = b"""
+.imageview { color: rgb(1, 2, 3); }
+.background { color: rgb(200, 10, 20); }
+.imageview.transparent { color: rgb(30, 200, 40); }
+.rubberband { color: rgb(50, 60, 220); }
+"""
+
+_requires_widget_color = pytest.mark.skipif(
+    not hasattr(Gtk.Widget, "get_color"),
+    reason="Gtk.Widget.get_color requires GTK 4.10",
+)
 
 
 @dataclass
@@ -892,6 +908,123 @@ def test_imageview_draw(rose_png: str) -> None:
     view._draw_func(view, context, 1, 1)
 
 
+def test_imageview_draw_does_not_mutate_widget_css() -> None:
+    """Draw-time style variants stay off the ImageView's own CSS node."""
+    view = ImageView()
+    assert view.has_css_class(STYLE_CLASS_IMAGEVIEW)
+    _mock_allocation(view, 100, 100)
+    pixbuf = GdkPixbuf.Pixbuf.new(
+        GdkPixbuf.Colorspace.RGB,
+        has_alpha=True,
+        bits_per_sample=8,
+        width=50,
+        height=50,
+    )
+    pixbuf.fill(0xFFFFFFFF)
+    view.set_pixbuf(pixbuf, zoom_to_fit=False)
+    view.set_zoom(1.0)
+    selection = Gdk.Rectangle()
+    selection.x, selection.y, selection.width, selection.height = 10, 10, 20, 20
+    view.set_selection(selection)
+
+    original_classes = tuple(view.get_css_classes())
+    rendered_classes: list[str] = []
+
+    def record_style(style: Gtk.StyleContext, _context: object, *_args: object) -> None:
+        matched = [
+            css_class
+            for css_class in (
+                STYLE_CLASS_BACKGROUND,
+                STYLE_CLASS_TRANSPARENT,
+                STYLE_CLASS_RUBBERBAND,
+            )
+            if style.has_class(css_class)
+        ]
+        assert len(matched) == 1, "each paint uses one saved temporary class"
+        assert not view.has_css_class(matched[0])
+        assert tuple(view.get_css_classes()) == original_classes
+        rendered_classes.append(matched[0])
+
+    with (
+        patch("gi.repository.Gtk.render_background", side_effect=record_style),
+        patch("gi.repository.Gtk.render_frame", side_effect=record_style),
+    ):
+        surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, 100, 100)
+        context = cairo.Context(surface)
+        view._draw_func(view, context, 100, 100)
+
+    assert rendered_classes == [
+        STYLE_CLASS_BACKGROUND,
+        STYLE_CLASS_TRANSPARENT,
+        STYLE_CLASS_RUBBERBAND,
+        STYLE_CLASS_RUBBERBAND,
+    ]
+    assert tuple(view.get_css_classes()) == original_classes
+    for css_class in (
+        STYLE_CLASS_BACKGROUND,
+        STYLE_CLASS_TRANSPARENT,
+        STYLE_CLASS_RUBBERBAND,
+    ):
+        assert not view.has_css_class(css_class)
+
+
+@_requires_widget_color
+def test_imageview_draw_preserves_widget_style() -> None:
+    """Each paint uses its saved style while the widget style stays fixed."""
+    with css_provider(_DRAW_STYLE_CSS):
+        view = ImageView()
+        assert view.get_color().to_string() == "rgb(1,2,3)"
+        _mock_allocation(view, 100, 100)
+        pixbuf = GdkPixbuf.Pixbuf.new(
+            GdkPixbuf.Colorspace.RGB,
+            has_alpha=True,
+            bits_per_sample=8,
+            width=50,
+            height=50,
+        )
+        pixbuf.fill(0xFFFFFFFF)
+        view.set_pixbuf(pixbuf, zoom_to_fit=False)
+        view.set_zoom(1.0)
+        selection = Gdk.Rectangle()
+        selection.x, selection.y, selection.width, selection.height = 10, 10, 20, 20
+        view.set_selection(selection)
+
+        baseline = view.get_color().to_string()
+        paints: list[tuple[str, str]] = []
+
+        def record_style(
+            style: Gtk.StyleContext, _context: object, *_args: object
+        ) -> None:
+            matched = [
+                css_class
+                for css_class in (
+                    STYLE_CLASS_BACKGROUND,
+                    STYLE_CLASS_TRANSPARENT,
+                    STYLE_CLASS_RUBBERBAND,
+                )
+                if style.has_class(css_class)
+            ]
+            assert len(matched) == 1
+            assert view.get_color().to_string() == baseline
+            paints.append((matched[0], style.get_color().to_string()))
+
+        with (
+            patch("gi.repository.Gtk.render_background", side_effect=record_style),
+            patch("gi.repository.Gtk.render_frame", side_effect=record_style),
+        ):
+            surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, 100, 100)
+            context = cairo.Context(surface)
+            view._draw_func(view, context, 100, 100)
+
+        assert paints == [
+            (STYLE_CLASS_BACKGROUND, "rgb(200,10,20)"),
+            (STYLE_CLASS_TRANSPARENT, "rgb(30,200,40)"),
+            (STYLE_CLASS_RUBBERBAND, "rgb(50,60,220)"),
+            (STYLE_CLASS_RUBBERBAND, "rgb(50,60,220)"),
+        ]
+        assert view.get_color().to_string() == baseline
+
+
 def test_imageview_coordinate_conversions(rose_png: str) -> None:
     """Test ImageView coordinate conversion methods."""
     view = ImageView()
@@ -1580,7 +1713,7 @@ def test_selection_drawing_coordinates() -> None:
     rubberband_calls = []
 
     def capture_render_background(
-        _style_ctx: Gtk.StyleContext,
+        style_ctx: Gtk.StyleContext,
         cr: object,
         x: float,
         y: float,
@@ -1588,7 +1721,7 @@ def test_selection_drawing_coordinates() -> None:
         h: float,
     ) -> None:
         del cr
-        if view.has_css_class(STYLE_CLASS_RUBBERBAND):
+        if style_ctx.has_class(STYLE_CLASS_RUBBERBAND):
             rubberband_calls.append((x, y, w, h))
 
     with (

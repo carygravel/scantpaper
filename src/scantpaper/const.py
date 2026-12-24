@@ -76,7 +76,9 @@ ANNOTATION_COLOR = "cccf00"
 # GTK4 removed the Gtk.STYLE_CLASS_* constants; the CSS class names are the
 # same strings in the default theme.
 STYLE_CLASS_BACKGROUND = "background"
+STYLE_CLASS_IMAGEVIEW = "imageview"
 STYLE_CLASS_RUBBERBAND = "rubberband"
+STYLE_CLASS_TRANSPARENT = "transparent"
 
 CM_PER_INCH = 2.54
 MM_PER_CM = 10
