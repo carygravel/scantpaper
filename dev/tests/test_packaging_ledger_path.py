@@ -10,6 +10,7 @@ PACKAGING_FILES = (
     REPO_ROOT / "packaging" / "debian" / "rules",
     REPO_ROOT / "packaging" / "fedora" / "scantpaper.spec",
     REPO_ROOT / "packaging" / "opensuse" / "scantpaper.spec",
+    REPO_ROOT / "packaging" / "nix" / "package.nix",
 )
 
 
