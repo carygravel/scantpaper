@@ -46,7 +46,8 @@ makedepends=(
     'gettext'
     'help2man'
 )
-source=("git+https://github.com/carygravel/scantpaper.git#tag=v$pkgver")
+_source_ref=${_source_ref:-tag=v$pkgver}
+source=("git+https://github.com/carygravel/scantpaper.git#${_source_ref}")
 sha256sums=('SKIP')
 
 build() {

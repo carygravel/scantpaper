@@ -56,7 +56,7 @@ def _project_version() -> str:
 
 
 def test_arch_recipe_shape() -> None:
-    """Keep the source recipe distribution-native and tag-pinned."""
+    """Keep the recipe distribution-native with a tag-pinned default source."""
     text = SCANTPAPER.read_text(encoding="utf-8")
 
     assert "pkgname=scantpaper" in text
@@ -64,8 +64,11 @@ def test_arch_recipe_shape() -> None:
     assert _scalar(text, "pkgrel") == "1"
     assert "arch=('any')" in text
     assert "license=('GPL-3.0-only')" in text
-    assert 'source=("git+https://github.com/carygravel/scantpaper.git' in text
-    assert "#tag=v$pkgver" in text
+    assert "_source_ref=${_source_ref:-tag=v$pkgver}" in text
+    assert (
+        'source=("git+https://github.com/carygravel/scantpaper.git#${_source_ref}")'
+    ) in text
+    assert not re.search(r"commit=[0-9a-fA-F]{7,40}", text)
     assert "sha256sums=('SKIP')" in text
 
 
@@ -171,6 +174,9 @@ def test_arch_workflow_builds_the_committed_recipes() -> None:
     assert "ref: ${{ inputs.source_ref || github.sha }}" in text
     assert "cp -a packaging/arch/scantpaper /home/builder/arch/" in text
     assert "cp -a packaging/arch/python-sane-snap /home/builder/arch/" in text
+    assert 'source_commit=$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)' in text
+    assert '_source_ref="commit=${source_commit}"' in text
+    assert text.count("_source_ref=") == 1
     assert "makepkg --noconfirm --nodeps" in text
     for name in (
         "python-python-iso639",
@@ -248,3 +254,6 @@ def test_arch_readme_documents_publication() -> None:
     assert "python-fpdf2`, `jbig2enc` and `ocrmypdf`" in text
     assert "python-iso639" in text
     assert "Manjaro" in text
+    assert "selected checked-out commit" in text
+    assert "_source_ref=commit=<sha>" in text
+    assert "tag-pinned" in text
