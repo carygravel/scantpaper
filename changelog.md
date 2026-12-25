@@ -1,4 +1,4 @@
-## 4.3.0 (unreleased)
+## 4.3.0 (2026-12-25)
 
 * Scantpaper no longer crashes with a segmentation fault while redrawing the
   image view or canvas under the Breeze GTK theme. Adding and removing CSS
