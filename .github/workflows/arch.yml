@@ -134,11 +134,14 @@ jobs:
           cp -a packaging/arch/scantpaper /home/builder/arch/
           cp -a packaging/arch/python-sane-snap /home/builder/arch/
           chown -R builder:builder /home/builder/arch
-          for package in python-sane-snap scantpaper; do
-            runuser -u builder -- env HOME=/home/builder \
-              makepkg --noconfirm --nodeps \
-              --dir "/home/builder/arch/${package}"
-          done
+          source_commit=$(git -C "$GITHUB_WORKSPACE" rev-parse HEAD)
+          runuser -u builder -- env HOME=/home/builder \
+            makepkg --noconfirm --nodeps \
+            --dir /home/builder/arch/python-sane-snap
+          runuser -u builder -- env HOME=/home/builder \
+            _source_ref="commit=${source_commit}" \
+            makepkg --noconfirm --nodeps \
+            --dir /home/builder/arch/scantpaper
 
       - name: Remove the container documentation exclusions
         run: |
