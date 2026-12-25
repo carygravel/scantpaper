@@ -1,237 +1,237 @@
 {
   "series": "trunk",
   "pot": "scantpaper",
-  "captured": "2026-12-19T17:21:07.936226+00:00",
+  "captured": "2026-12-25T17:59:43.775351+00:00",
   "template": {
-    "date_last_updated": "2026-12-19T17:19:47.057647+00:00",
-    "etag": "\"103606743f89ba0bd54938d9ae6878b16e047b28-2173212e12cc893b5273c7e9f5b84a45099a2b56\"",
-    "message_count": 693
+    "date_last_updated": "2026-12-25T17:49:11.494525+00:00",
+    "etag": "\"e94ea96f9d3f86efd23032ffe21e1902fa9d9381-2378de61bbd08e0ab7268e56496ed02db08b7411\"",
+    "message_count": 696
   },
   "languages": {
     "ab": {
       "last_changed": "2026-07-10 20:20:50",
-      "untranslated": 693,
+      "untranslated": 696,
       "suggestions": 0
     },
     "af": {
-      "last_changed": "2026-12-19 17:15:29",
-      "untranslated": 693,
+      "last_changed": "2026-12-25 17:42:19",
+      "untranslated": 696,
       "suggestions": 0
     },
     "ar": {
-      "last_changed": "2026-12-19 17:15:33",
-      "untranslated": 693,
+      "last_changed": "2026-12-25 17:42:23",
+      "untranslated": 696,
       "suggestions": 0
     },
     "be": {
-      "last_changed": "2026-12-19 17:15:37",
-      "untranslated": 637,
+      "last_changed": "2026-12-25 17:42:26",
+      "untranslated": 640,
       "suggestions": 0
     },
     "bg": {
-      "last_changed": "2026-12-19 17:15:41",
-      "untranslated": 547,
+      "last_changed": "2026-12-25 17:42:30",
+      "untranslated": 550,
       "suggestions": 0
     },
     "ca": {
-      "last_changed": "2026-12-19 17:15:47",
+      "last_changed": "2026-12-25 17:42:35",
       "untranslated": 1,
       "suggestions": 137
     },
     "cs": {
-      "last_changed": "2026-12-19 17:15:55",
+      "last_changed": "2026-12-25 17:42:42",
       "untranslated": 1,
-      "suggestions": 56
+      "suggestions": 57
     },
     "da": {
-      "last_changed": "2026-12-19 17:16:05",
+      "last_changed": "2026-12-25 17:42:49",
       "untranslated": 0,
       "suggestions": 96
     },
     "de": {
-      "last_changed": "2026-12-19 17:16:16",
+      "last_changed": "2026-12-25 17:42:58",
       "untranslated": 0,
       "suggestions": 0
     },
     "el": {
-      "last_changed": "2026-12-19 17:16:24",
+      "last_changed": "2026-12-25 17:43:04",
       "untranslated": 3,
       "suggestions": 0
     },
     "en_GB": {
-      "last_changed": "2026-12-19 17:16:30",
+      "last_changed": "2026-12-25 17:43:10",
       "untranslated": 0,
       "suggestions": 0
     },
     "es": {
-      "last_changed": "2026-12-19 17:16:33",
+      "last_changed": "2026-12-25 17:43:12",
       "untranslated": 1,
       "suggestions": 42
     },
     "eu": {
-      "last_changed": "2026-12-19 17:16:39",
+      "last_changed": "2026-12-25 17:43:19",
       "untranslated": 4,
       "suggestions": 0
     },
     "fa": {
-      "last_changed": "2026-12-19 17:20:53",
+      "last_changed": "2026-12-25 17:43:26",
       "untranslated": 3,
       "suggestions": 0
     },
     "fi": {
-      "last_changed": "2026-12-19 17:17:37",
+      "last_changed": "2026-12-25 17:43:27",
       "untranslated": 3,
       "suggestions": 0
     },
     "fr": {
-      "last_changed": "2026-12-19 17:17:45",
+      "last_changed": "2026-12-25 17:43:34",
       "untranslated": 1,
       "suggestions": 93
     },
     "gl": {
-      "last_changed": "2026-12-19 17:17:54",
+      "last_changed": "2026-12-25 17:43:40",
       "untranslated": 4,
       "suggestions": 0
     },
     "gu": {
-      "last_changed": "2026-12-19 17:18:00",
-      "untranslated": 555,
+      "last_changed": "2026-12-25 17:43:46",
+      "untranslated": 558,
       "suggestions": 0
     },
     "he": {
-      "last_changed": "2026-12-19 17:18:07",
+      "last_changed": "2026-12-25 17:43:52",
       "untranslated": 6,
       "suggestions": 0
     },
     "hi": {
-      "last_changed": "2026-12-19 17:18:10",
-      "untranslated": 693,
+      "last_changed": "2026-12-25 17:43:54",
+      "untranslated": 696,
       "suggestions": 0
     },
     "hr": {
-      "last_changed": "2026-12-19 17:18:15",
+      "last_changed": "2026-12-25 17:43:57",
       "untranslated": 7,
       "suggestions": 0
     },
     "hu": {
-      "last_changed": "2026-12-19 17:18:18",
+      "last_changed": "2026-12-25 17:44:00",
       "untranslated": 7,
       "suggestions": 0
     },
     "id": {
-      "last_changed": "2026-12-19 17:18:23",
-      "untranslated": 693,
+      "last_changed": "2026-12-25 17:44:07",
+      "untranslated": 696,
       "suggestions": 0
     },
     "ie": {
-      "last_changed": "2026-12-19 17:18:27",
-      "untranslated": 446,
+      "last_changed": "2026-12-25 17:44:11",
+      "untranslated": 449,
       "suggestions": 0
     },
     "it": {
-      "last_changed": "2026-12-19 17:18:29",
+      "last_changed": "2026-12-25 17:44:13",
       "untranslated": 1,
-      "suggestions": 69
+      "suggestions": 70
     },
     "ja": {
-      "last_changed": "2026-12-19 17:18:37",
+      "last_changed": "2026-12-25 17:44:20",
       "untranslated": 1,
       "suggestions": 163
     },
     "ko": {
-      "last_changed": "2026-12-19 17:18:47",
+      "last_changed": "2026-12-25 17:44:29",
       "untranslated": 1,
       "suggestions": 174
     },
     "nb": {
-      "last_changed": "2026-12-19 17:18:56",
+      "last_changed": "2026-12-25 17:48:10",
       "untranslated": 4,
       "suggestions": 0
     },
     "nl": {
-      "last_changed": "2026-12-19 17:18:59",
+      "last_changed": "2026-12-25 17:48:17",
       "untranslated": 0,
       "suggestions": 111
     },
     "oc": {
-      "last_changed": "2026-12-19 17:19:07",
+      "last_changed": "2026-12-25 17:48:26",
       "untranslated": 5,
       "suggestions": 0
     },
     "pl": {
-      "last_changed": "2026-12-19 17:19:08",
+      "last_changed": "2026-12-25 17:48:27",
       "untranslated": 1,
       "suggestions": 100
     },
     "pt": {
-      "last_changed": "2026-12-19 17:19:18",
+      "last_changed": "2026-12-25 17:48:41",
       "untranslated": 1,
       "suggestions": 202
     },
     "pt_BR": {
-      "last_changed": "2026-12-19 17:19:27",
+      "last_changed": "2026-12-25 17:48:49",
       "untranslated": 1,
       "suggestions": 100
     },
     "ro": {
-      "last_changed": "2026-12-19 17:19:33",
-      "untranslated": 693,
+      "last_changed": "2026-12-25 17:48:56",
+      "untranslated": 696,
       "suggestions": 0
     },
     "ru": {
-      "last_changed": "2026-12-19 17:19:38",
+      "last_changed": "2026-12-25 17:49:01",
       "untranslated": 0,
-      "suggestions": 23
+      "suggestions": 24
     },
     "sk": {
-      "last_changed": "2026-12-19 17:19:55",
+      "last_changed": "2026-12-25 17:49:22",
       "untranslated": 5,
       "suggestions": 0
     },
     "sl": {
-      "last_changed": "2026-12-19 17:20:00",
+      "last_changed": "2026-12-25 17:49:28",
       "untranslated": 6,
       "suggestions": 0
     },
     "sr": {
-      "last_changed": "2026-12-19 17:20:16",
-      "untranslated": 693,
+      "last_changed": "2026-12-25 17:49:31",
+      "untranslated": 696,
       "suggestions": 0
     },
     "sv": {
-      "last_changed": "2026-12-19 17:20:21",
+      "last_changed": "2026-12-25 17:49:35",
       "untranslated": 1,
       "suggestions": 96
     },
     "tr": {
-      "last_changed": "2026-12-19 17:20:28",
+      "last_changed": "2026-12-25 17:49:42",
       "untranslated": 6,
       "suggestions": 0
     },
     "uk": {
-      "last_changed": "2026-12-19 17:20:33",
+      "last_changed": "2026-12-25 17:49:47",
       "untranslated": 1,
-      "suggestions": 23
+      "suggestions": 24
     },
     "vi": {
-      "last_changed": "2026-12-19 17:20:38",
-      "untranslated": 693,
+      "last_changed": "2026-12-25 17:49:54",
+      "untranslated": 696,
       "suggestions": 0
     },
     "zh_CN": {
-      "last_changed": "2026-12-19 17:20:42",
+      "last_changed": "2026-12-25 17:49:57",
       "untranslated": 1,
       "suggestions": 147
     },
     "zh_TW": {
-      "last_changed": "2026-12-19 17:20:55",
+      "last_changed": "2026-12-25 17:50:16",
       "untranslated": 7,
       "suggestions": 0
     }
   },
   "uploaded_pot": {
-    "msgid_count": 693,
-    "digest": "e88ac7156c99bd258d73e1a854b269c187667ad6fe7cb40617493ffcfc8755a4",
+    "msgid_count": 696,
+    "digest": "408d15c875a931eb231404e2b4eb6e9b4898afd8db72e82ca9016fde4557087c",
     "msgids": [
       "# Output pages",
       "# Pages",
@@ -433,6 +433,7 @@
       "Fetching list of devices",
       "File %s is read-only",
       "File %s not found",
+      "Fill the metadata fields from the selected pages' OCR text",
       "Filter parameters",
       "Filters",
       "Find as much text as possible, in no order.",
@@ -513,6 +514,7 @@
       "Name of scan profile",
       "Negate",
       "No OCR language selected.",
+      "No OCR text was found in the selected pages.",
       "No Tesseract language data was found in the tessdata directory: %(path)s",
       "No additional languages",
       "No black filter",
@@ -730,6 +732,7 @@
       "Split the page horizontally into top and bottom pages.",
       "Split the page vertically into left and right pages.",
       "Subject",
+      "Suggest from OCR",
       "TIFF",
       "TIFF filename",
       "Tagged Image File Format",
@@ -927,7 +930,7 @@
       "y",
       "μs"
     ],
-    "recorded_at": "2026-12-19T17:19:49.648187+00:00",
-    "uploaded_at": "2026-12-19 17:13:45"
+    "recorded_at": "2026-12-25T17:59:34.471340+00:00",
+    "uploaded_at": "2026-12-25 17:14:19"
   }
 }
