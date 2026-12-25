@@ -102,32 +102,20 @@
    package at `Release: 1`, without an `Epoch`. Only builds launched from a tag
    are attached to a GitHub release; branch and pull-request builds are not
    published.
-1. Publish the AUR packages after the tag is pushed. Copy the committed
-   recipes into their AUR repositories, generate `.SRCINFO`, and push both:
-   ```sh
-   git clone ssh://aur@aur.archlinux.org/scantpaper.git ~/aur/scantpaper
-   cp packaging/arch/scantpaper/PKGBUILD ~/aur/scantpaper/
-   cd ~/aur/scantpaper
-   makepkg --printsrcinfo > .SRCINFO
-   git add PKGBUILD .SRCINFO
-   git commit -m "Update to $(sed -n 's/^pkgver=//p' PKGBUILD)"
-   git push
-   ```
-   Repeat for `python-sane-snap`, also copying
-   `python-sane-snap-params-cache.patch`. The source is the pushed
-   `vx.x.x` tag, so no checksum update is needed. CI builds the recipes but
-   never pushes to the AUR; see
-   [packaging/arch/README.md](packaging/arch/README.md).
 1. Rebuild an already-tagged release. Dispatch the Fedora, openSUSE Leap,
-   openSUSE Tumbleweed and Debian workflows from `main` with
+   openSUSE Tumbleweed, Arch and Debian workflows from `main` with
    `source_ref=vx.x.x`. The dispatch input
    defaults to `github.sha`; setting it makes the renderer read the version,
    source and commit date from the selected tag instead of `main`. The run is
    a branch run, so its artifacts are not attached automatically; download
    each target's archive (`fedora-43`, `fedora-44`, `fedora-45`,
    `opensuse-leap-16.0` and `opensuse-tumbleweed`) and replace the
-   corresponding archive on the release. Replace the Debian `.deb` on its
-   own. The release body is static and needs no edit.
+   corresponding archive on the release. For Arch, download the
+   `scantpaper-arch` package artifact, rebuild the archive with
+   `python3 dev/make_release_bundle.py --target arch-x86_64`, and replace the
+   `scantpaper-<version>-arch-x86_64.tar.gz` asset; see
+   [packaging/arch/README.md](packaging/arch/README.md). Replace the Debian
+   `.deb` on its own. The release body is static and needs no edit.
 1. The Debian `.deb` attached to the release is built by
    [deb.yml](.github/workflows/deb.yml) from the pushed tag, in the same way.
    Its packaging is maintained in

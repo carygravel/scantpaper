@@ -1,8 +1,8 @@
-"""Create a per-distribution release bundle from a directory of RPMs.
+"""Create a per-distribution release bundle from a directory of packages.
 
-The bundle keeps the canonical RPM filenames, adds a checksum file and an
+The bundle keeps the canonical package filenames, adds a checksum file and an
 install note, and wraps the set in one archive so a user downloads one file
-per distribution instead of a flat list of RPMs.
+per distribution instead of a flat list of packages.
 """
 
 from __future__ import annotations
@@ -17,16 +17,22 @@ import tempfile
 from pathlib import Path
 from typing import Final, NoReturn
 
+ARCH_TARGET: Final = "arch-x86_64"
 INSTALL_COMMANDS: Final = {
     "fedora-43": "sudo dnf install ./*.rpm",
     "fedora-44": "sudo dnf install ./*.rpm",
     "fedora-45": "sudo dnf install ./*.rpm",
     "opensuse-leap-16.0": "sudo zypper install --allow-unsigned-rpm ./*.rpm",
     "opensuse-tumbleweed": "sudo zypper install --allow-unsigned-rpm ./*.rpm",
+    ARCH_TARGET: "sudo pacman -U ./*.pkg.tar.zst",
 }
-DEBUG_MARKERS: Final = ("-debuginfo-", "-debugsource-")
+PACKAGE_SUFFIXES: Final = {ARCH_TARGET: ".pkg.tar.zst"}
+DEBUG_MARKERS: Final = {ARCH_TARGET: ("-debug-",)}
+RPM_DEBUG_MARKERS: Final = ("-debuginfo-", "-debugsource-")
+PACKAGE_TERMS: Final = {ARCH_TARGET: ("package", "packages")}
 CHUNK_SIZE: Final = 1024 * 1024
 RPM_FILENAME_PARTS: Final = 3
+ARCH_FILENAME_PARTS: Final = 4
 
 
 class BundleError(Exception):
@@ -38,44 +44,68 @@ def _fail(message: str) -> NoReturn:
     raise BundleError(message)
 
 
-def _rpm_files(directory: Path) -> list[Path]:
-    """Return the RPM files in a directory, sorted by name."""
+def _package_terms(target: str) -> tuple[str, str]:
+    """Return the singular and plural package nouns for a target."""
+    return PACKAGE_TERMS.get(target, ("RPM", "RPMs"))
+
+
+def _package_files(directory: Path, target: str) -> list[Path]:
+    """Return the target's package files in a directory, sorted by name."""
+    suffix = PACKAGE_SUFFIXES.get(target, ".rpm")
     try:
         entries = list(directory.iterdir())
     except OSError as error:
         _fail(f"cannot read input directory {directory}: {error}")
     return sorted(
-        (entry for entry in entries if entry.is_file() and entry.suffix == ".rpm"),
+        (entry for entry in entries if entry.is_file() and entry.name.endswith(suffix)),
         key=lambda path: path.name,
     )
 
 
-def _is_debug(path: Path) -> bool:
-    """Return whether an RPM is a debug or debug-source package."""
-    return any(marker in path.name for marker in DEBUG_MARKERS)
+def _is_debug(path: Path, target: str) -> bool:
+    """Return whether a package is a debug package."""
+    markers = DEBUG_MARKERS.get(target, RPM_DEBUG_MARKERS)
+    return any(marker in path.name for marker in markers)
 
 
-def _runtime_rpms(directory: Path) -> list[Path]:
-    """Return the runtime RPMs, excluding debug packages."""
-    rpms = [path for path in _rpm_files(directory) if not _is_debug(path)]
-    if not rpms:
-        _fail(f"input directory {directory} contains no runtime RPMs")
-    return rpms
+def _runtime_packages(directory: Path, target: str) -> list[Path]:
+    """Return the runtime packages, excluding debug packages."""
+    packages = [
+        path
+        for path in _package_files(directory, target)
+        if not _is_debug(path, target)
+    ]
+    if not packages:
+        plural = _package_terms(target)[1]
+        _fail(f"input directory {directory} contains no runtime {plural}")
+    return packages
 
 
-def _application_rpm(rpms: list[Path]) -> Path:
-    """Return the single ScantPaper application RPM."""
-    applications = [path for path in rpms if path.name.startswith("scantpaper-")]
+def _application_package(packages: list[Path], target: str) -> Path:
+    """Return the single ScantPaper application package."""
+    applications = [path for path in packages if path.name.startswith("scantpaper-")]
+    singular = _package_terms(target)[0]
     if not applications:
-        _fail("input contains no scantpaper application RPM")
+        _fail(f"input contains no scantpaper application {singular}")
     if len(applications) > 1:
         names = ", ".join(path.name for path in applications)
-        _fail(f"input contains more than one scantpaper application RPM: {names}")
+        _fail(
+            f"input contains more than one scantpaper application {singular}: {names}"
+        )
     return applications[0]
 
 
-def _version_from_rpm(path: Path) -> str:
-    """Read the upstream version from an RPM filename."""
+def _version_from_package(path: Path, target: str) -> str:
+    """Read the upstream version from an application package filename."""
+    if target == ARCH_TARGET:
+        parts = path.name.split("-")
+        if (
+            len(parts) != ARCH_FILENAME_PARTS
+            or parts[0] != "scantpaper"
+            or not parts[1]
+        ):
+            _fail(f"cannot derive the version from Arch package filename {path.name}")
+        return parts[1]
     parts = path.name.split("-", 2)
     if len(parts) != RPM_FILENAME_PARTS or parts[0] != "scantpaper" or not parts[1]:
         _fail(f"cannot derive the version from RPM filename {path.name}")
@@ -104,7 +134,7 @@ def _install_note(target: str, version: str, stem: str) -> str:
         f"    cd {stem}",
         f"    {INSTALL_COMMANDS[target]}",
         "",
-        "Verify the RPMs first:",
+        f"Verify the {_package_terms(target)[1]} first:",
         "",
         "    sha256sum -c SHA256SUMS",
     ]
@@ -118,15 +148,20 @@ def _install_note(target: str, version: str, stem: str) -> str:
     return "\n".join(lines) + "\n"
 
 
-def _stage(*, target: str, version: str, rpms: list[Path], staging_root: Path) -> str:
-    """Copy the runtime RPMs and metadata into the bundle directory."""
+def _stage(
+    *, target: str, version: str, packages: list[Path], staging_root: Path
+) -> str:
+    """Copy the runtime packages and metadata into the bundle directory."""
     stem = f"scantpaper-{version}-{target}"
     bundle_dir = staging_root / stem
     try:
         bundle_dir.mkdir(parents=True)
-        for rpm in rpms:
-            shutil.copy2(rpm, bundle_dir / rpm.name)
-        checksums = "\n".join(f"{_sha256(rpm)}  {rpm.name}" for rpm in rpms) + "\n"
+        for package in packages:
+            shutil.copy2(package, bundle_dir / package.name)
+        checksums = (
+            "\n".join(f"{_sha256(package)}  {package.name}" for package in packages)
+            + "\n"
+        )
         (bundle_dir / "SHA256SUMS").write_text(checksums, encoding="utf-8")
         note = _install_note(target, version, stem)
         (bundle_dir / "INSTALL.txt").write_text(note, encoding="utf-8")
@@ -200,9 +235,9 @@ def build(
         _fail(f"unknown target {target}; expected one of: {supported}")
     if not input_dir.is_dir():
         _fail(f"input directory does not exist: {input_dir}")
-    rpms = _runtime_rpms(input_dir)
-    application = _application_rpm(rpms)
-    resolved_version = version or _version_from_rpm(application)
+    packages = _runtime_packages(input_dir, target)
+    application = _application_package(packages, target)
+    resolved_version = version or _version_from_package(application, target)
     if not resolved_version:
         _fail("version must not be empty")
     try:
@@ -219,7 +254,7 @@ def build(
             staged = _stage(
                 target=target,
                 version=resolved_version,
-                rpms=rpms,
+                packages=packages,
                 staging_root=staging_root,
             )
             if staged != stem:
@@ -243,7 +278,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         "--input",
         type=Path,
         required=True,
-        help="directory containing the target's runtime RPMs",
+        help="directory containing the target's runtime packages",
     )
     parser.add_argument(
         "--output",
@@ -253,7 +288,7 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
     )
     parser.add_argument(
         "--version",
-        help="override the version derived from the application RPM",
+        help="override the version derived from the application package",
     )
     return parser.parse_args(argv)
 

@@ -11,7 +11,7 @@ on:
         type: string
 
 permissions:
-  contents: read
+  contents: write
 
 jobs:
   build:
@@ -179,6 +179,18 @@ jobs:
           print("imports ok", sane.__version__)
           PY
 
+      - name: Verify the built package matches the release tag
+        if: github.ref_type == 'tag'
+        run: |
+          installed=$(scantpaper --version)
+          echo "${installed}"
+          expected="scantpaper ${GITHUB_REF_NAME#v}"
+          if [ "${installed}" != "${expected}" ]; then
+            echo "::error::installed version '${installed}' does not match" \
+              "tag '${expected}'"
+            exit 1
+          fi
+
       - name: Verify the patched python-sane companion
         run: |
           # Replacing the distribution package is the user-visible action of
@@ -231,7 +243,7 @@ jobs:
       - name: Copy packages
         run: |
           mkdir -p artifacts
-          find /home/builder/arch -maxdepth 2 -type f \
+          find /home/builder/aur /home/builder/arch -maxdepth 2 -type f \
             -name '*.pkg.tar.zst' ! -name '*-debug-*' \
             -exec cp {} artifacts/ \;
 
@@ -240,3 +252,17 @@ jobs:
         with:
           name: scantpaper-arch
           path: artifacts/*.pkg.tar.zst
+
+      - name: Build release bundle
+        run: |
+          python dev/make_release_bundle.py \
+            --target arch-x86_64 \
+            --input artifacts \
+            --output dist
+
+      - name: Release bundle
+        uses: softprops/action-gh-release@v3
+        if: github.ref_type == 'tag'
+        with:
+          files: dist/*.tar.gz
+          body_path: .github/release-notes.md

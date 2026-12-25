@@ -16,6 +16,7 @@ RELEASE_WORKFLOWS = (
     "test.yml",
     "deb.yml",
     "fedora.yml",
+    "arch.yml",
     "opensuse.yml",
     "opensuse-tumbleweed.yml",
 )
@@ -63,6 +64,21 @@ def test_rpm_workflow_builds_and_releases_a_bundle(
     assert "path: artifacts/*.rpm" in text
 
 
+def test_arch_workflow_builds_and_releases_a_bundle() -> None:
+    """Build one Arch archive and keep the package CI artifact."""
+    text = _workflow("arch.yml")
+
+    assert "python dev/make_release_bundle.py" in text
+    assert "--target arch-x86_64" in text
+    assert "--input artifacts" in text
+    assert "--output dist" in text
+    assert "files: dist/*.tar.gz" in text
+    assert "files: artifacts/*.pkg.tar.zst" not in text
+    assert "if: github.ref_type == 'tag'" in text
+    assert "name: scantpaper-arch" in text
+    assert "path: artifacts/*.pkg.tar.zst" in text
+
+
 @pytest.mark.parametrize(
     "workflow", ["fedora.yml", "opensuse.yml", "opensuse-tumbleweed.yml"]
 )
@@ -88,8 +104,11 @@ def test_release_body_names_every_target() -> None:
         "fedora-45",
         "opensuse-leap-16.0",
         "opensuse-tumbleweed",
+        "arch-x86_64",
     ):
         assert target in text
+    assert "tar -xf scantpaper-*-arch-x86_64.tar.gz" in text
+    assert "sudo pacman -U scantpaper-*-arch-x86_64/*.pkg.tar.zst" in text
     assert ".deb" in text
     assert ".whl" in text
     assert "--allow-unsigned-rpm" in text

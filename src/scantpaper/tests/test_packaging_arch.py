@@ -199,6 +199,15 @@ def test_arch_workflow_builds_the_committed_recipes() -> None:
     assert "desktop-file-validate" in text
     assert "appstreamcli validate" in text
     assert "namcap" in text
+    assert "contents: write" in text
+    assert "find /home/builder/aur /home/builder/arch -maxdepth 2" in text
+    assert "! -name '*-debug-*'" in text
+    assert "python dev/make_release_bundle.py" in text
+    assert "--target arch-x86_64" in text
+    assert "softprops/action-gh-release@v3" in text
+    assert "files: dist/*.tar.gz" in text
+    assert "body_path: .github/release-notes.md" in text
+    assert 'expected="scantpaper ${GITHUB_REF_NAME#v}"' in text
     assert "actions/upload-artifact@v7" in text
     assert "name: scantpaper-arch" in text
     assert "artifacts/*.pkg.tar.zst" in text
@@ -229,28 +238,39 @@ def test_arch_workflow_checks_the_installed_payload() -> None:
 
 
 def test_readme_documents_the_arch_install() -> None:
-    """Give Arch, Manjaro and EndeavourOS users the AUR route."""
+    """Give Arch, Manjaro and EndeavourOS users the release archive route."""
     text = README.read_text(encoding="utf-8")
 
     assert "#### Arch Linux, Manjaro and EndeavourOS" in text
-    assert "yay -S scantpaper" in text
-    assert "pamac build scantpaper" in text
-    assert "yay -S python-sane-snap" in text
-    assert "AUR helper also installs" in text
-    assert "`jbig2enc` from the AUR" in text
+    assert "arch-x86_64" in text
+    assert "tar -xf scantpaper-*-arch-x86_64.tar.gz" in text
+    assert "sudo pacman -U scantpaper-*-arch-x86_64/*.pkg.tar.zst" in text
+    assert "python-sane-snap" in text
+    assert "`jbig2enc`" in text
     assert "python-python-iso639" in text
+    assert "python-iso639" in text
+    assert "rolling-release" in text
     assert "ocrmypdf>=16.10.0" in text
     assert "packaging/arch/README.md" in text
+    assert "yay -S scantpaper" not in text
+    assert "pamac build scantpaper" not in text
+    assert "AUR helper also installs" not in text
 
 
 def test_arch_readme_documents_publication() -> None:
-    """Tell the maintainer how to copy a release into the AUR."""
+    """Tell the maintainer how the tag-built archive is published."""
     text = ARCH_README.read_text(encoding="utf-8")
 
-    assert "makepkg --printsrcinfo > .SRCINFO" in text
-    assert "git clone ssh://aur@aur.archlinux.org/scantpaper.git" in text
+    assert "makepkg --printsrcinfo > .SRCINFO" not in text
+    assert "git clone ssh://aur@aur.archlinux.org/scantpaper.git" not in text
+    assert "dev/make_release_bundle.py" in text
+    assert "--target arch-x86_64" in text
+    assert "SHA256SUMS" in text
+    assert "INSTALL.txt" in text
+    assert "replace the release's `scantpaper-<version>-arch-x86_64.tar.gz`" in text
     assert "python-sane-snap-params-cache.patch" in text
-    assert "`jbig2enc` is a hard dependency from the AUR" in text
+    assert "`jbig2enc` is a hard dependency" in text
+    assert "from the AUR" in text
     assert "python-fpdf2`, `jbig2enc` and `ocrmypdf`" in text
     assert "python-iso639" in text
     assert "Manjaro" in text

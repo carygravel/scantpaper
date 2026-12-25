@@ -29,9 +29,20 @@ sudo zypper install --allow-unsigned-rpm \
   scantpaper-*-opensuse-tumbleweed/*.rpm
 ```
 
+Arch Linux, Manjaro and EndeavourOS use the `arch-x86_64` archive:
+
+```sh
+tar -xf scantpaper-*-arch-x86_64.tar.gz
+sudo pacman -U scantpaper-*-arch-x86_64/*.pkg.tar.zst
+```
+
+The Arch archive includes the patched `python-sane-snap` companion and
+`jbig2enc`, the JBIG2 encoder, so Epson `epsonscan2` scanners and lossless
+JBIG2 PDF compression work without a separate build.
+
 Each archive contains the complete runtime set, a `SHA256SUMS` file and
-an `INSTALL.txt`. The Fedora and openSUSE archives also include `jbig2enc`,
-the JBIG2 encoder, so lossless JBIG2 PDF compression works without building
-the encoder separately. The `.deb` and `.whl` are single files; Debian sid
-and Ubuntu users should prefer apt and the PPA. See the [installation
-guide](https://github.com/carygravel/scantpaper#download-installation--removal).
+an `INSTALL.txt`. The Fedora, openSUSE and Arch archives also include
+`jbig2enc`, the JBIG2 encoder, so lossless JBIG2 PDF compression works
+without building the encoder separately. The `.deb` and `.whl` are single
+files; Debian sid and Ubuntu users should prefer apt and the PPA. See the
+[installation guide](https://github.com/carygravel/scantpaper#download-installation--removal).

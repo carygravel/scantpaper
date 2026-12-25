@@ -18,6 +18,11 @@ SANE_RPM = "python3-sane-2.9.2-1.fc43.x86_64.rpm"
 DEBUGINFO_RPM = "python3-sane-debuginfo-2.9.2-1.fc43.x86_64.rpm"
 DEBUGSOURCE_RPM = "python3-sane-debugsource-2.9.2-1.fc43.x86_64.rpm"
 
+ARCH_APP = "scantpaper-4.3.0-1-any.pkg.tar.zst"
+ARCH_SANE = "python-sane-snap-2.9.2-1-x86_64.pkg.tar.zst"
+ARCH_JBIG2 = "jbig2enc-0.29-1-x86_64.pkg.tar.zst"
+ARCH_DEBUG = "scantpaper-debug-4.3.0-1-x86_64.pkg.tar.zst"
+
 
 pytestmark = pytest.mark.integration
 
@@ -35,6 +40,22 @@ def _input_dir(tmp_path: Path) -> Path:
     directory.mkdir()
     _write_rpm(directory, APP_RPM)
     _write_rpm(directory, SANE_RPM)
+    return directory
+
+
+def _write_arch_package(directory: Path, name: str, content: bytes = b"pkg") -> Path:
+    """Write a fake Arch package whose name is enough for the builder."""
+    path = directory / name
+    path.write_bytes(content + name.encode("utf-8"))
+    return path
+
+
+def _arch_input_dir(tmp_path: Path, *extra: str) -> Path:
+    """Create an input directory with the Arch runtime package set."""
+    directory = tmp_path / "input"
+    directory.mkdir()
+    for name in (ARCH_APP, ARCH_SANE, ARCH_JBIG2, *extra):
+        _write_arch_package(directory, name)
     return directory
 
 
@@ -240,6 +261,89 @@ def test_install_note_names_the_target_command(
     assert command in note
     if target.startswith("opensuse-"):
         assert "--allow-unsigned-rpm is required" in note
+
+
+def test_arch_version_is_read_from_the_application_package(tmp_path: Path) -> None:
+    """Name an Arch archive from the application package version."""
+    input_dir = _arch_input_dir(tmp_path)
+    output_dir = tmp_path / "out"
+
+    result = _run(input_dir=input_dir, output_dir=output_dir, target="arch-x86_64")
+
+    assert result.returncode == 0, result.stderr
+    archive = output_dir / "scantpaper-4.3.0-arch-x86_64.tar.gz"
+    assert archive.is_file()
+    with tarfile.open(archive) as tar:
+        names = tar.getnames()
+    stem = "scantpaper-4.3.0-arch-x86_64"
+    assert stem in names
+    assert f"{stem}/{ARCH_APP}" in names
+
+
+def test_arch_debug_packages_are_excluded(tmp_path: Path) -> None:
+    """Leave Arch debug packages out of the archive."""
+    input_dir = _arch_input_dir(tmp_path, ARCH_DEBUG)
+    output_dir = tmp_path / "out"
+
+    result = _run(input_dir=input_dir, output_dir=output_dir, target="arch-x86_64")
+
+    assert result.returncode == 0, result.stderr
+    archive = output_dir / "scantpaper-4.3.0-arch-x86_64.tar.gz"
+    with tarfile.open(archive) as tar:
+        names = tar.getnames()
+    assert not any("-debug-" in name for name in names)
+    checksums = _read_member(archive, "scantpaper-4.3.0-arch-x86_64/SHA256SUMS")
+    assert "-debug-" not in checksums
+
+
+def test_arch_bundle_layout_checksums_and_install_note(tmp_path: Path) -> None:
+    """Extract the Arch bundle and verify its checksums and install command."""
+    input_dir = _arch_input_dir(tmp_path)
+    output_dir = tmp_path / "out"
+    result = _run(input_dir=input_dir, output_dir=output_dir, target="arch-x86_64")
+    assert result.returncode == 0, result.stderr
+
+    archive = output_dir / "scantpaper-4.3.0-arch-x86_64.tar.gz"
+    stem = "scantpaper-4.3.0-arch-x86_64"
+    destination = tmp_path / "extracted"
+    destination.mkdir()
+    subprocess.run(
+        ["tar", "-xf", str(archive), "-C", str(destination)],
+        check=True,
+        capture_output=True,
+        text=True,
+    )
+    bundle_dir = destination / stem
+    assert sorted(path.name for path in bundle_dir.iterdir()) == sorted(
+        [ARCH_APP, ARCH_JBIG2, ARCH_SANE, "INSTALL.txt", "SHA256SUMS"]
+    )
+
+    checksum_result = subprocess.run(
+        ["sha256sum", "-c", "SHA256SUMS"],
+        cwd=bundle_dir,
+        check=False,
+        capture_output=True,
+        text=True,
+    )
+    assert checksum_result.returncode == 0, checksum_result.stderr
+
+    note = (bundle_dir / "INSTALL.txt").read_text(encoding="utf-8")
+    assert f"cd {stem}" in note
+    assert "sudo pacman -U ./*.pkg.tar.zst" in note
+    assert "Verify the packages first:" in note
+
+
+def test_arch_missing_application_package_is_rejected(tmp_path: Path) -> None:
+    """Fail with an Arch package noun when the application package is missing."""
+    input_dir = tmp_path / "input"
+    input_dir.mkdir()
+    _write_arch_package(input_dir, ARCH_SANE)
+    output_dir = tmp_path / "out"
+
+    result = _run(input_dir=input_dir, output_dir=output_dir, target="arch-x86_64")
+
+    assert result.returncode == 1
+    assert "no scantpaper application package" in result.stderr
 
 
 def test_member_order_and_metadata_are_normalized(tmp_path: Path) -> None:

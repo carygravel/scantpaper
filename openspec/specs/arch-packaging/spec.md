@@ -3,14 +3,15 @@
 ## Purpose
 
 Defines how scantpaper is packaged for Arch Linux, Manjaro and EndeavourOS
-from committed AUR recipes, including the companion patched `python-sane`
-package and the CI that proves the built packages install and run.
+from committed recipes into a tag-built binary release archive, including the
+companion patched `python-sane` package and the CI that proves the built
+packages install and run.
 
 ## Requirements
 
-### Requirement: AUR recipes are version-controlled
+### Requirement: Arch recipes are version-controlled
 
-The AUR package recipes SHALL be tracked under `packaging/arch/` as
+The Arch package recipes SHALL be tracked under `packaging/arch/` as
 `scantpaper/PKGBUILD` and `python-sane-snap/PKGBUILD`. A workflow SHALL build
 those committed files and MUST NOT author a PKGBUILD inline, with a heredoc,
 `sed` or `printf`.
@@ -206,49 +207,63 @@ entry and AppStream metainfo.
 - **THEN** the build overrides the source reference to that commit and
   `scantpaper --version` reports the bumped version
 
-### Requirement: Arch installation is documented
+### Requirement: Arch archive installation is documented
 
-`README.md` SHALL document installing from the AUR on Arch, Manjaro and
-EndeavourOS, name `python-sane-snap` for affected Epson scanners, and state
-the Manjaro `stable` lag caveat. `packaging/arch/README.md` SHALL describe
-the AUR publication steps.
+`README.md` SHALL document installing from the GitHub release archive on Arch,
+Manjaro and EndeavourOS, name the `python-sane-snap` companion for affected
+Epson scanners, and state the rolling-release caveat.
+`packaging/arch/README.md` SHALL describe the archive build and release steps
+instead of AUR publication.
 
-#### Scenario: User finds the AUR route
+#### Scenario: User finds the release archive route
 
 - **WHEN** a user reads the installation section for Arch Linux
-- **THEN** it gives the AUR package name and the companion package for Epson
-  scanners
+- **THEN** it gives the GitHub release archive and the `pacman -U` install
+  command
 
-#### Scenario: Manjaro lag is explained
+#### Scenario: Companion package is explained
 
-- **WHEN** a Manjaro `stable` user reads the installation notes
-- **THEN** the notes state that AUR dependencies can temporarily lag a
-  version floor until the branch syncs
+- **WHEN** a user with an affected Epson scanner reads the installation notes
+- **THEN** the notes state that `python-sane-snap` provides the patched
+  `python-sane`
+
+#### Scenario: Rolling-release caveat is explained
+
+- **WHEN** an Arch, Manjaro or EndeavourOS user reads the installation notes
+- **THEN** the notes state that a later repository update can outpace a
+  release archive until the next release is built
 
 #### Scenario: Maintainer publishes a release
 
 - **WHEN** a maintainer reads `packaging/arch/README.md`
-- **THEN** it names `makepkg --printsrcinfo > .SRCINFO` and copying each
-  package directory to its AUR repository
+- **THEN** it describes the tag-built archive, its `SHA256SUMS` and
+  `INSTALL.txt`, and how to replace it on a tag rebuild
 
-### Requirement: JBIG2 encoder is an AUR dependency
+### Requirement: JBIG2 encoder is a runtime dependency
 
-The `scantpaper` recipe SHALL declare the AUR `jbig2enc` package in `depends`
-so the `jbig2` encoder required for lossless JBIG2 PDF compression is
-installed with ScantPaper. The recipe MUST NOT bundle a private `jbig2enc`
-build in the package.
+The `scantpaper` recipe SHALL declare `jbig2enc` in `depends` so the `jbig2`
+encoder required for lossless JBIG2 PDF compression is installed with
+ScantPaper. The recipe MUST NOT fetch or build jbig2enc sources or install
+its own `/usr/bin/jbig2`; the release archive supplies the separately built
+`jbig2enc` package.
 
 #### Scenario: Encoder is installed with the package
 
-- **WHEN** an AUR helper installs `scantpaper` from the committed recipe
-- **THEN** it resolves and installs the AUR `jbig2enc` package, and
-  `jbig2 --version` reports the encoder version
+- **WHEN** the archive's `scantpaper` and `jbig2enc` packages are installed
+  together
+- **THEN** `pacman -Q jbig2enc` succeeds and `jbig2 --version` reports the
+  encoder
 
 #### Scenario: No private encoder build
 
+- **WHEN** the installed package file list is inspected
+- **THEN** it does not contain `/usr/bin/jbig2`
+
+#### Scenario: Encoder is declared as a dependency
+
 - **WHEN** `packaging/arch/scantpaper/PKGBUILD` is inspected
 - **THEN** it depends on `jbig2enc` and does not fetch or build jbig2enc
-  sources or install its own `/usr/bin/jbig2`
+  sources
 
 ### Requirement: Arch CI builds and verifies the encoder
 
@@ -267,17 +282,17 @@ the installed `jbig2` executable before checking ScantPaper.
 - **WHEN** building, installing or probing `jbig2enc` fails
 - **THEN** the Arch workflow job fails
 
-### Requirement: Arch JBIG2 dependency is documented
+### Requirement: Arch JBIG2 support is documented
 
 `README.md` and `packaging/arch/README.md` SHALL state that JBIG2 compression
-uses the AUR `jbig2enc` package, that AUR helpers install it with
-`scantpaper`, and that plain `makepkg -si` users must install it beforehand.
+uses the `jbig2enc` package, that the release archive includes it, and that
+local `makepkg -si` users must install the AUR `jbig2enc` package beforehand.
 
-#### Scenario: AUR helper user finds the encoder provision
+#### Scenario: Release archive user finds the encoder provision
 
 - **WHEN** a user reads the Arch installation section of `README.md`
-- **THEN** the text names the AUR `jbig2enc` package and says AUR helpers
-  install it with `scantpaper`
+- **THEN** the text says the archive includes `jbig2enc` so no separate build
+  is needed
 
 #### Scenario: Plain makepkg user is warned
 
