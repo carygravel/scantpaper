@@ -1529,7 +1529,7 @@ def _post_save_hook(
     *,
     tools: ToolBoundary | None = None,
 ) -> None:
-    if options is not None and "post_save_hook" in options:
+    if options is not None and options.get("post_save_hook"):
         args = options["post_save_hook"].split(" ")
         for i, arg in enumerate(args):
             args[i] = re.sub(

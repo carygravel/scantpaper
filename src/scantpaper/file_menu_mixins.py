@@ -949,7 +949,13 @@ class FileMenuMixins(WindowContract):
                 if not re.search(r"%o", tool, re.MULTILINE | re.DOTALL | re.VERBOSE):
                     self._windowi.comboboxpsh.append_text(tool)
 
-            self._windowi.comboboxpsh.set_active_by_text(self.settings["current_psh"])
+            # Gtk.DropDown shows the first tool when none is active, so make the
+            # displayed tool the active one.
+            self._windowi.comboboxpsh.set_active(0)
+            if self.settings["current_psh"] is not None:
+                self._windowi.comboboxpsh.set_active_by_text(
+                    self.settings["current_psh"]
+                )
 
     def print_dialog(
         self, _action: Gio.SimpleAction, _param: GLib.Variant | None
