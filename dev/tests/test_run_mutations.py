@@ -628,6 +628,25 @@ def test_a_failed_baseline_exits_run(
     assert code == 4
 
 
+def test_a_skipped_baseline_names_the_cause(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+) -> None:
+    """The tool's skip notice names the red baseline, not a missing report."""
+    root = _repo(tmp_path)
+    _write_manifest(root, ["src/scantpaper/savethread.py"])
+    notice = (
+        "pytest-gremlins: skipping mutation testing because "
+        "1 baseline test(s) failed; mutation scores need a passing suite"
+    )
+    code, _ = _run(monkeypatch, root, output=notice)
+    assert code == 4
+    error = capsys.readouterr().err
+    assert "[FAIL]" in error
+    assert "baseline suite was not green" in error
+
+
 def test_an_unreadable_report_exits_report(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,

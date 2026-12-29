@@ -47,6 +47,7 @@ GREMLINS_JSON = Path("coverage") / "gremlins" / "gremlins.json"
 
 TOOL = "pytest-gremlins"
 COVERAGE_DISABLED_NOTICE = "coverage-guided test selection disabled"
+BASELINE_SKIPPED_NOTICE = "skipping mutation testing because"
 MAX_SURVIVORS = 20
 VERSION_TIMEOUT_SECONDS = 60
 
@@ -787,13 +788,18 @@ def _run_command(
 
 
 def _check_result(result: CommandResult) -> None:
-    """Reject a run that did not complete under coverage-guided selection."""
+    """Reject a run whose tool outcome cannot back a report."""
     if result.aborted or COVERAGE_DISABLED_NOTICE in result.output:
         message = (
             "coverage-guided test selection was disabled; the run would "
             "execute the whole suite for every mutant"
         )
         raise MutationError(message, EXIT_COVERAGE)
+    if BASELINE_SKIPPED_NOTICE in result.output:
+        message = (
+            "the mutation tool skipped the run because the baseline suite was not green"
+        )
+        raise MutationError(message, EXIT_RUN)
     if result.returncode != 0:
         message = (
             f"pytest exited with status {result.returncode}; the baseline "

@@ -255,7 +255,9 @@ and pardoned verdicts separate; a verdict is never inferred from the
 
 Survivors are findings, not a failed run: the command exits 0 when the run
 completed, and non-zero only when the manifest, pin, installed tool, baseline
-suite, coverage pre-scan or report is unusable.
+suite, coverage pre-scan or report is unusable. When the mutation tool skips a
+run because the baseline suite was not green, the runner names the skipped
+baseline as the cause in its `[FAIL]` message.
 
 The manifest records the initial target tiers:
 

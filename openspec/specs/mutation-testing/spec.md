@@ -148,6 +148,21 @@ successfully; a run that cannot complete SHALL exit non-zero.
 - **THEN** the existing issue is updated instead of a second issue being
   opened
 
+#### Scenario: The runner's exit status survives the log pipeline
+
+- **WHEN** the mutation runner exits non-zero while its output is piped into a
+  log file
+- **THEN** the mutation check step exits non-zero with the runner's status
+- **AND** the job fails at the mutation check step
+- **AND** the step that creates or updates the findings issue is skipped
+- **AND** the run log is still uploaded as an artifact
+
+#### Scenario: A failed run leaves the issue untouched
+
+- **WHEN** the mutation check step has failed
+- **THEN** no mutation-testing issue is created, edited, closed or commented on
+- **AND** the job summary records that the run did not produce a summary
+
 ### Requirement: A report identifies its environment
 
 Every report SHALL record the mutation-tool version, the Python version,
@@ -166,3 +181,22 @@ report from a different environment.
 - **WHEN** two reports are compared
 - **THEN** the comparison is only made when their recorded environments
   match
+
+### Requirement: A failed run names its cause
+
+The runner SHALL name the cause of a run that produces no usable report,
+using the mutation tool's own diagnostic when one is available. It SHALL NOT
+leave the failure to be discovered by a later consumer of the report.
+
+#### Scenario: The tool skips a red baseline
+
+- **WHEN** the mutation tool reports that it skipped mutation testing because
+  the baseline suite was not green
+- **THEN** the runner exits non-zero and names the skipped baseline as the cause
+- **AND** it writes no summary that could be read as a completed result
+
+#### Scenario: No tool diagnostic is available
+
+- **WHEN** the tool run exits successfully but its report cannot be read
+- **THEN** the runner exits non-zero and names the unreadable report as the
+  cause

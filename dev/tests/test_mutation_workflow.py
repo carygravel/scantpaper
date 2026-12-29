@@ -104,3 +104,15 @@ def test_the_issue_is_not_updated_when_the_run_fails() -> None:
     issue_step = text.split("Report findings in a single issue", 1)[1]
     assert "if: success()" in issue_step
     assert "if: always()" not in issue_step
+
+
+def test_the_check_step_keeps_the_runner_exit_status() -> None:
+    """Piping the runner through tee must not hide a failed run."""
+    text = _workflow()
+    check_step = text.split("- name: Run the mutation check", 1)[1].split(
+        "- name: Publish the job summary", 1
+    )[0]
+    assert "set -o pipefail" in check_step
+    assert "python3 dev/run_mutations.py | tee mutation-run.log" in check_step
+    issue_step = text.split("Report findings in a single issue", 1)[1]
+    assert "if: success()" in issue_step
