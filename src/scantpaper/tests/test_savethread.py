@@ -1403,6 +1403,13 @@ def test_post_save_hook() -> None:
         assert mock_run.call_args.kwargs["check"] is True
 
 
+def test_post_save_hook_without_command() -> None:
+    """A hook that is enabled without a command is skipped."""
+    with patch("scantpaper.savethread.exec_command_run") as mock_run:
+        _post_save_hook("/tmp/file", {"post_save_hook": None})
+        mock_run.assert_not_called()
+
+
 def test_encrypt_pdf() -> None:
     """Test _encrypt_pdf function."""
     request = MagicMock()

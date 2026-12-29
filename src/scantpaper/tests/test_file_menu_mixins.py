@@ -1500,6 +1500,21 @@ class TestFileMenuMixins:
 
         app._windowi.comboboxpsh.append_text.assert_called_once_with("tool1")
 
+    @pytest.mark.parametrize(
+        ("current_psh", "expected"), [(None, "tool1"), ("tool2", "tool2")]
+    )
+    def test_update_post_save_hooks_selection(
+        self, app: MockApp, current_psh: str | None, expected: str
+    ) -> None:
+        """Test that the displayed tool is also the active one."""
+        app.settings["user_defined_tools"] = ["tool1", "tool2"]
+        app.settings["current_psh"] = current_psh
+        app._windowi = unittest.mock.Mock(spec=[])  # No comboboxpsh
+
+        app._update_post_save_hooks()
+
+        assert app._windowi.comboboxpsh.get_active_text() == expected
+
     def test_save_button_clicked_callback_session(self, app: MockApp) -> None:
         """Test _save_button_clicked_callback for session type."""
         app._windowi = unittest.mock.Mock()
