@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime as dt
+from types import MethodType, SimpleNamespace
 from typing import TYPE_CHECKING
 from unittest.mock import MagicMock, call
 
@@ -10,7 +11,9 @@ import gi
 import pytest
 
 from scantpaper.clipboard import Clipboard
+from scantpaper.dropdown import DropDown
 from scantpaper.edit_menu_mixins import EditMenuMixins
+from scantpaper.file_menu_mixins import FileMenuMixins
 from scantpaper.window_contract import WindowContract
 
 if TYPE_CHECKING:
@@ -675,6 +678,27 @@ def test_update_list_user_defined_tools(mock_edit_window: object) -> None:
 
     # Check hooks update
     mock_edit_window._update_post_save_hooks.assert_called_once()
+
+
+def test_update_list_user_defined_tools_clears_ineligible_hook(
+    mock_edit_window: object,
+) -> None:
+    """Editing tools to all contain %o clears the stored post-save command."""
+    mock_edit_window.settings["post_save_hook"] = True
+    mock_edit_window.settings["current_psh"] = "tool1"
+    mock_edit_window.settings["user_defined_tools"] = ["tool1 %o"]
+    mock_edit_window.settings["current_udt"] = "tool1 %o"
+    mock_edit_window._windowi = SimpleNamespace(comboboxpsh=DropDown())
+    mock_edit_window._update_post_save_hooks = MethodType(
+        FileMenuMixins._update_post_save_hooks, mock_edit_window
+    )
+    mock_combobox = MagicMock()
+    mock_combobox.get_num_rows.return_value = 0
+
+    mock_edit_window._update_list_user_defined_tools([mock_combobox])
+
+    assert mock_edit_window.settings["current_psh"] is None
+    assert mock_edit_window._windowi.comboboxpsh.get_num_rows() == 0
 
 
 def test_changed_preferences_updates_tools_before_self_settings(

@@ -56,6 +56,33 @@ def test_save_tiff(
     assert img.size == (70, 46), "post-save hook dimensions"
 
 
+def test_save_tiff_without_hook_command(
+    rose_pnm: str,
+    temp_db: object,
+    temp_tif: object,
+    import_in_mainloop: Callable[[object, list[str]], None],
+) -> None:
+    """A TIFF saved with the hook enabled but no command does not fail."""
+    slist = Document(db=temp_db.name)
+
+    import_in_mainloop(slist, [rose_pnm])
+
+    mlp = safe_mainloop(2000)
+
+    slist.save_tiff(
+        path=temp_tif.name,
+        list_of_pages=[slist.data[0][2]],
+        options={"post_save_hook": None},
+        finished_callback=lambda _response: mlp.quit(),
+        error_callback=lambda response: pytest.fail(f"save failed: {response}"),
+    )
+    mlp.run()
+
+    img = Image.open(temp_tif.name)
+    assert img.format == "TIFF", "valid TIFF created"
+    assert img.size == (70, 46), "valid TIFF dimensions"
+
+
 def test_cancel_save_tiff(
     rose_pnm: str,
     temp_db: object,

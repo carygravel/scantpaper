@@ -226,6 +226,75 @@ def test_save_tiff_and_ps_commands_use_boundary(
     assert save_thread.saved == [([1], True)]
 
 
+def _write_tiff_output(
+    cmd: str | list[str],
+    pidfile: object = None,
+    **_kwargs: object,
+) -> subprocess.CompletedProcess[str]:
+    """Simulate tiffcp writing the destination file."""
+    del pidfile
+    assert isinstance(cmd, list)
+    if cmd[0] == "tiffcp":
+        pathlib.Path(cmd[-1]).write_bytes(b"II*\x00")
+    return subprocess.CompletedProcess(cmd, 0, "", "")
+
+
+def test_save_tiff_without_hook_command_skips_hook(
+    save_thread: StubSaveThread,
+    save_tools: FakeSaveToolBoundary,
+    tmp_path: pathlib.Path,
+) -> None:
+    """A TIFF with the hook enabled but no command saves without a hook."""
+    output = tmp_path / "output.tif"
+    save_tools.checked_side_effect = _write_tiff_output
+    options = {
+        "dir": str(tmp_path),
+        "path": str(output),
+        "list_of_pages": [1],
+        "options": {
+            "compression": "jpeg",
+            "quality": 75,
+            "post_save_hook": None,
+        },
+        "pidfile": None,
+    }
+    request = Request("save_tiff", (options,), save_thread.responses)
+
+    save_thread.do_save_tiff(request)
+
+    assert output.is_file()
+    assert [call[0][0] for call in save_tools.checked_calls] == ["tiffcp"]
+    assert save_thread.saved == [([1], True)]
+
+
+def test_save_tiff_runs_stored_hook_command(
+    save_thread: StubSaveThread,
+    save_tools: FakeSaveToolBoundary,
+    tmp_path: pathlib.Path,
+) -> None:
+    """A TIFF with the hook enabled runs the stored command with the path."""
+    output = tmp_path / "output.tif"
+    save_tools.checked_side_effect = _write_tiff_output
+    options = {
+        "dir": str(tmp_path),
+        "path": str(output),
+        "list_of_pages": [1],
+        "options": {
+            "compression": "jpeg",
+            "quality": 75,
+            "post_save_hook": "echo %i",
+        },
+        "pidfile": None,
+    }
+    request = Request("save_tiff", (options,), save_thread.responses)
+
+    save_thread.do_save_tiff(request)
+
+    assert output.is_file()
+    assert save_tools.checked_calls[-1][0] == ["echo", str(output)]
+    assert save_thread.saved == [([1], True)]
+
+
 def test_save_djvu_merges_and_embeds_layers_with_boundary(
     save_thread: StubSaveThread,
     save_tools: FakeSaveToolBoundary,

@@ -1,9 +1,10 @@
 ## 4.3.1 (unreleased)
 
 * Saving no longer fails with an `AttributeError` when **Post-save hook** is
-  enabled but no command has been stored yet. The command shown in the save
-  dialog is now the one that is used, and the hook is skipped when there is no
-  command. Closes #140
+  enabled but no usable command has been stored. The command shown in the save
+  dialog is the one that is used, the hook is skipped when there is no usable
+  command, and a stored command that is no longer eligible (for example
+  because the tool now uses `%o`) is cleared. Closes #140
 
 
 ## 4.3.0 (2026-12-25)
