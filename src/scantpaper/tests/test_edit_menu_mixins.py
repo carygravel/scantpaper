@@ -680,6 +680,41 @@ def test_update_list_user_defined_tools(mock_edit_window: object) -> None:
     mock_edit_window._update_post_save_hooks.assert_called_once()
 
 
+@pytest.mark.parametrize(
+    ("tools", "stored", "expected"),
+    [
+        (["tool1", "tool2"], None, "tool1"),
+        (["tool1", "tool2"], "removed", "tool1"),
+        (["tool1", "tool2"], "tool2", "tool2"),
+        ([], "old-tool", None),
+    ],
+)
+def test_update_list_user_defined_tools_selects_displayed_tool(
+    mock_edit_window: object,
+    tools: list[str],
+    stored: str | None,
+    expected: str | None,
+) -> None:
+    """Refreshing the selectors makes the displayed tool active."""
+    scan_combobox = DropDown()
+    scan_combobox.append_text("old-tool")
+    scan_combobox.set_active(0)
+    tools_combobox = DropDown()
+    tools_combobox.append_text("old-tool")
+    tools_combobox.set_active(0)
+    mock_edit_window.settings["user_defined_tools"] = tools
+    mock_edit_window.settings["current_udt"] = stored
+
+    mock_edit_window._update_list_user_defined_tools(
+        [scan_combobox, tools_combobox, None]
+    )
+
+    assert scan_combobox.get_active_text() == expected
+    assert tools_combobox.get_active_text() == expected
+    if expected is None:
+        assert mock_edit_window.settings["current_udt"] is None
+
+
 def test_update_list_user_defined_tools_clears_ineligible_hook(
     mock_edit_window: object,
 ) -> None:

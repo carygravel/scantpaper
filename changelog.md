@@ -5,6 +5,14 @@
   dialog is the one that is used, the hook is skipped when there is no usable
   command, and a stored command that is no longer eligible (for example
   because the tool now uses `%o`) is cleared. Closes #140
+  Thanks to adityaanikam for the patch
+* A user-defined tool enabled for scanning is no longer silently skipped when
+  no tool has been stored yet. Each user-defined-tool selector now makes the
+  tool it displays the active selection, falling back to the first configured
+  tool when the stored tool is missing or stale and clearing the selection
+  when no tools remain. A scan runs the displayed tool before OCR, skips the
+  tool step when no usable command is stored, and reports the scan complete
+  once after the remaining postprocessing steps have finished. Closes #144
 
 
 ## 4.3.0 (2026-12-25)

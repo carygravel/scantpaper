@@ -508,7 +508,13 @@ class ScanMenuItemMixins(WindowContract):
         toolarray = [[t, t] for t in self.settings["user_defined_tools"]]
 
         combobox = DropDown(data=toolarray)
-        combobox.set_active_index(self.settings["current_udt"])
+        if toolarray:
+            combobox.set_active(0)
+            stored = self.settings.get("current_udt")
+            if stored is not None:
+                combobox.set_active_by_text(stored)
+        else:
+            self.settings["current_udt"] = None
         hbox.append(combobox)
         combobox.set_hexpand(True)
         return combobox
@@ -713,7 +719,11 @@ class ScanMenuItemMixins(WindowContract):
             options["depth_threshold"] = self.settings["threshold tool"]
 
         if self.settings["udt_on_scan"]:
-            options["udt"] = self.settings["current_udt"]
+            command = self.settings.get("current_udt")
+            if isinstance(command, str) and command:
+                options["udt"] = command
+            else:
+                logger.warning("Skipping user-defined tool on scan: no usable command")
 
         logger.info("Importing scan with resolution=%s,%s", xresolution, yresolution)
         self.slist.import_scan(**options)

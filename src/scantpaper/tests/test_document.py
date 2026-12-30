@@ -229,11 +229,64 @@ def test_post_process_udt() -> None:
     options = {"udt": "cmd", "finished_callback": unittest.mock.Mock()}
     doc._post_process_udt(cast("int", cast("object", "uuid")), options)
     doc.user_defined.assert_called()
+    assert "finished_callback" not in doc.user_defined.call_args[1]
 
     updated_page_callback = doc.user_defined.call_args[1]["updated_page_callback"]
     with unittest.mock.patch.object(doc, "_post_process_scan") as mock_pps:
         updated_page_callback(MockResponse({"type": "page", "row": [0, 0, "new_uuid"]}))
         mock_pps.assert_called()
+
+
+def test_post_process_udt_before_ocr_reports_completion_once() -> None:
+    """A tool step does not report scan completion before OCR finishes."""
+    doc = create_doc()
+    doc.user_defined = unittest.mock.Mock()
+    doc.ocr_pages = unittest.mock.Mock()
+    finished_callback = unittest.mock.Mock()
+    options = {
+        "udt": "cmd",
+        "ocr": True,
+        "engine": "tesseract",
+        "language": "eng",
+        "finished_callback": finished_callback,
+    }
+
+    doc._post_process_scan(cast("int", cast("object", "uuid")), options)
+
+    doc.user_defined.assert_called_once()
+    assert "finished_callback" not in doc.user_defined.call_args[1]
+    doc.ocr_pages.assert_not_called()
+    finished_callback.assert_not_called()
+
+    updated_page_callback = doc.user_defined.call_args[1]["updated_page_callback"]
+    updated_page_callback(MockResponse({"type": "page", "row": [0, 0, "new_uuid"]}))
+
+    doc.ocr_pages.assert_called_once()
+    finished_callback.assert_not_called()
+
+    ocr_finished_callback = doc.ocr_pages.call_args[1]["finished_callback"]
+    ocr_finished_callback(None)
+
+    finished_callback.assert_called_once_with(None)
+
+
+def test_post_process_udt_only_reports_completion_once() -> None:
+    """A tool-only scan completes once through the postprocessing chain."""
+    doc = create_doc()
+    doc.user_defined = unittest.mock.Mock()
+    finished_callback = unittest.mock.Mock()
+    options = {"udt": "cmd", "finished_callback": finished_callback}
+
+    doc._post_process_scan(cast("int", cast("object", "uuid")), options)
+
+    doc.user_defined.assert_called_once()
+    assert "finished_callback" not in doc.user_defined.call_args[1]
+    finished_callback.assert_not_called()
+
+    updated_page_callback = doc.user_defined.call_args[1]["updated_page_callback"]
+    updated_page_callback(MockResponse({"type": "page", "row": [0, 0, "new_uuid"]}))
+
+    finished_callback.assert_called_once_with(None)
 
 
 def test_post_process_ocr() -> None:

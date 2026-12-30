@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import datetime as dt
-from types import SimpleNamespace
+from types import MethodType, SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
 import gi
@@ -12,6 +12,7 @@ from typing_extensions import override
 
 from scantpaper.const import _90_DEGREES, _180_DEGREES, DIALOG_ROW_SPACING
 from scantpaper.helpers import Proc
+from scantpaper.scan_menu_item_mixins import ScanMenuItemMixins
 from scantpaper.tools_menu_mixins import ToolsMenuMixins, _translator_sort_key
 from scantpaper.window_contract import WindowContract
 
@@ -1167,6 +1168,34 @@ def test_user_defined_dialog(
     finished_callback = call_kwargs["finished_callback"]
     finished_callback("response")
     mock_tool_window.post_process_progress.finish.assert_called_with("response")
+
+
+def test_user_defined_dialog_uses_displayed_tool(
+    mocker: pytest.MockerFixture, mock_tool_window: object
+) -> None:
+    """The Tools dialog stores and applies the displayed tool."""
+    mock_dialog_cls = mocker.patch("scantpaper.tools_menu_mixins.Dialog")
+    mock_dialog_instance = mock_dialog_cls.return_value
+    mock_dialog_instance.get_content_area.return_value = mocker.Mock()
+
+    mock_tool_window.settings = {
+        "current_udt": None,
+        "user_defined_tools": ["tool1 %i", "tool2 %i"],
+        "Page range": "selected",
+    }
+    mock_tool_window.slist.get_page_index.return_value = [0]
+    mock_tool_window.slist.indices2pages.return_value = ["pageobject"]
+    mock_tool_window._add_udt_combobox = MethodType(
+        ScanMenuItemMixins._add_udt_combobox, mock_tool_window
+    )
+
+    mock_tool_window.user_defined_dialog(None, None)
+    _trigger_apply(mock_dialog_instance)
+
+    assert mock_tool_window.settings["current_udt"] == "tool1 %i"
+    call_kwargs = mock_tool_window.slist.user_defined.call_args[1]
+    assert call_kwargs["command"] == "tool1 %i"
+    assert call_kwargs["page"] == "pageobject"
 
 
 def test_user_defined_no_pages(

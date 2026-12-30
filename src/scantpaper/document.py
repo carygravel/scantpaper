@@ -269,6 +269,7 @@ class Document(BaseDocument):
         udt_options["page"] = page_id
         udt_options["command"] = options["udt"]
         udt_options["updated_page_callback"] = updated_page_callback
+        del udt_options["finished_callback"]
         self.user_defined(**udt_options)
 
     def _post_process_ocr(self, page_id: int, options: dict[str, Any]) -> None:

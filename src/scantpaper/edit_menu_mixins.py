@@ -28,6 +28,20 @@ from gi.repository import Gtk  # noqa: E402
 logger = logging.getLogger(__name__)
 
 
+def _select_displayed_udt(
+    combobox_array: list[DropDown | None], stored: object
+) -> None:
+    """Make the displayed user-defined tool the active row in each selector."""
+    for combobox in combobox_array:
+        if combobox is None:
+            continue
+        combobox.set_active(0)
+    if stored is not None:
+        for combobox in combobox_array:
+            if combobox is not None:
+                combobox.set_active_by_text(stored)
+
+
 class EditMenuMixins(WindowContract):
     """provide methods called from edit menu."""
 
@@ -426,15 +440,17 @@ class EditMenuMixins(WindowContract):
         for combobox in combobox_array:
             self._clear_combobox(combobox)
 
-        for tool in cast("list[str]", self.settings["user_defined_tools"]):
+        tools = cast("list[str]", self.settings["user_defined_tools"])
+        for tool in tools:
             for combobox in combobox_array:
                 if combobox is not None:
                     combobox.append_text(tool)
 
         self._update_post_save_hooks()
-        for combobox in combobox_array:
-            if combobox is not None:
-                combobox.set_active_by_text(self.settings["current_udt"])
+        if tools:
+            _select_displayed_udt(combobox_array, self.settings.get("current_udt"))
+        else:
+            self.settings["current_udt"] = None
 
         self._set_scan_udt_sensitivity()
 

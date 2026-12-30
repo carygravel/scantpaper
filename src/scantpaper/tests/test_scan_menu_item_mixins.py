@@ -5,6 +5,7 @@ from __future__ import annotations
 import os
 import re
 from types import SimpleNamespace
+from typing import TYPE_CHECKING, cast
 from unittest.mock import MagicMock
 
 import gi
@@ -12,11 +13,16 @@ import pytest
 from typing_extensions import override
 
 from scantpaper import scan_menu_item_mixins
+from scantpaper.document import Document
+from scantpaper.dropdown import DropDown
 from scantpaper.scan_menu_item_mixins import (
     ScanMenuItemMixins,
     _filter_blacklisted_devices,
 )
 from scantpaper.window_contract import WindowContract
+
+if TYPE_CHECKING:
+    from collections.abc import Callable
 
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk  # noqa: E402
@@ -1232,6 +1238,149 @@ def test_new_scan_callback_none_image(mock_scan_window: object) -> None:
     mock_scan_window.slist.import_scan.assert_not_called()
 
 
+_MISSING = object()
+
+
+@pytest.mark.parametrize(
+    ("stored", "expected", "expected_row"),
+    [
+        (_MISSING, "tool1", 0),
+        (None, "tool1", 0),
+        ("tool2", "tool2", 1),
+        ("removed", "tool1", 0),
+    ],
+)
+def test_add_udt_combobox_selects_displayed_tool(
+    mock_scan_window: object,
+    stored: object,
+    expected: str,
+    expected_row: int,
+) -> None:
+    """The tool shown in the selector is the active selection."""
+    mock_scan_window.settings["user_defined_tools"] = ["tool1", "tool2"]
+    if stored is _MISSING:
+        mock_scan_window.settings.pop("current_udt", None)
+    else:
+        mock_scan_window.settings["current_udt"] = stored
+
+    combobox = mock_scan_window._add_udt_combobox(Gtk.Box())
+
+    assert isinstance(combobox, DropDown)
+    assert combobox.get_active_text() == expected
+    assert combobox.get_active() == expected_row
+
+
+def test_add_udt_combobox_empty_list_clears_stored_selection(
+    mock_scan_window: object,
+) -> None:
+    """An empty user-defined-tool list has no active selection."""
+    mock_scan_window.settings["user_defined_tools"] = []
+    mock_scan_window.settings["current_udt"] = "old-tool"
+
+    combobox = mock_scan_window._add_udt_combobox(Gtk.Box())
+
+    assert combobox.get_num_rows() == 0
+    assert combobox.get_active_text() is None
+    assert mock_scan_window.settings["current_udt"] is None
+
+
+def _add_scan_postprocessing_for_udt(
+    mocker: pytest.MockerFixture, mock_scan_window: object
+) -> dict[str, Callable[..., object]]:
+    """Add scan postprocessing controls with OCR and UDT enabled."""
+    mock_widget = mocker.Mock()
+    mock_widget.notebook = mocker.Mock()
+    callbacks: dict[str, Callable[..., object]] = {}
+    mock_widget.connect.side_effect = lambda signal, cb: callbacks.update({signal: cb})
+    mocker.patch("scantpaper.scan_menu_item_mixins.RotateControls")
+    mock_ocr = mocker.patch("scantpaper.scan_menu_item_mixins.OCRControls").return_value
+    mock_ocr.active = True
+    mock_ocr.engine = "tesseract"
+    mock_ocr.language = "eng"
+    mock_ocr.variables = ""
+    mock_ocr.psm = ""
+    mock_ocr.engine_mode = "default"
+    mock_ocr.tessdata_dir = ""
+    mock_ocr.validation_error = None
+    mock_ocr.threshold = False
+    mock_ocr.threshold_value = 0
+    mock_udt_btn = mocker.Mock()
+    mock_udt_btn.get_active.return_value = True
+    scan_menu_item_mixins.Gtk.CheckButton.side_effect = [
+        mocker.Mock(),
+        mocker.Mock(),
+        mocker.Mock(),
+        mock_udt_btn,
+    ]
+    mock_scan_window.settings["user_defined_tools"] = ["tool1 %i"]
+    mock_scan_window.settings["current_udt"] = None
+    mock_scan_window.settings["udt_on_scan"] = True
+    mock_scan_window.settings["OCR on scan"] = True
+    mock_scan_window.add_postprocessing_options(mock_widget)
+    return callbacks
+
+
+def _make_scan_chain_document(
+    mocker: pytest.MockerFixture,
+) -> tuple[Document, list[str]]:
+    """Create a Document whose postprocessing steps record their order."""
+    mock_docthread = mocker.patch("scantpaper.basedocument.DocThread")
+    mock_docthread.return_value.dir = "/tmp"
+    doc = Document()
+    doc.thread = mock_docthread.return_value
+    doc.create_pidfile = mocker.Mock()
+    doc.add_page = mocker.Mock()
+    order: list[str] = []
+
+    def page_response() -> MagicMock:
+        response = MagicMock()
+        response.info = {"type": "page", "row": [1, None, "uuid1"]}
+        return response
+
+    def import_page_side_effect(**kwargs: object) -> None:
+        callback = cast("Callable[..., object]", kwargs["data_callback"])
+        callback(page_response())
+
+    def udt_side_effect(**kwargs: object) -> None:
+        order.append("udt")
+        assert kwargs["command"] == "tool1 %i"
+        assert "finished_callback" not in kwargs
+        callback = cast("Callable[..., object]", kwargs["updated_page_callback"])
+        callback(page_response())
+
+    def ocr_side_effect(**kwargs: object) -> None:
+        order.append("ocr")
+        callback = cast("Callable[..., object]", kwargs["finished_callback"])
+        callback(None)
+
+    doc.thread.import_page.side_effect = import_page_side_effect
+    doc.user_defined = MagicMock(side_effect=udt_side_effect)
+    doc.ocr_pages = MagicMock(side_effect=ocr_side_effect)
+    return doc, order
+
+
+def test_scan_uses_displayed_user_defined_tool_when_no_selection_stored(
+    mocker: pytest.MockerFixture, mock_scan_window: object
+) -> None:
+    """Issue #144: a fresh scan dialog runs the displayed tool before OCR."""
+    callbacks = _add_scan_postprocessing_for_udt(mocker, mock_scan_window)
+    callbacks["clicked-scan-button"](None)
+
+    assert mock_scan_window.settings["current_udt"] == "tool1 %i"
+    mock_scan_window.settings["auto-rotate on scan"] = False
+    mock_scan_window.settings["unpaper on scan"] = False
+    mock_scan_window.settings["rotate facing"] = 0
+    mock_scan_window.settings["rotate reverse"] = 0
+
+    doc, order = _make_scan_chain_document(mocker)
+    mock_scan_window.slist.import_scan = doc.import_scan
+
+    mock_image = MagicMock()
+    mock_scan_window._new_scan_callback(None, mock_image, None, "single", 300, 300)
+
+    assert order == ["udt", "ocr"]
+
+
 def test_new_scan_callback_options(mock_scan_window: object) -> None:
     """Test _new_scan_callback with various options."""
     mock_image = MagicMock()
@@ -1260,6 +1409,46 @@ def test_new_scan_callback_options(mock_scan_window: object) -> None:
     mock_scan_window._new_scan_callback(None, mock_image, None, "facing", 300, 300)
     call_kwargs = mock_scan_window.slist.import_scan.call_args_list[1][1]
     assert call_kwargs["rotate"] == 180
+
+
+@pytest.mark.parametrize("stored", [_MISSING, None, "", 42])
+def test_new_scan_callback_skips_unusable_udt(
+    mock_scan_window: object,
+    stored: object,
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    """Enabled scan UDT with an unusable command is omitted and logged."""
+    mock_image = MagicMock()
+    mock_scan_window.slist.import_scan = MagicMock()
+    mock_scan_window.settings["udt_on_scan"] = True
+    mock_scan_window.settings["OCR on scan"] = True
+    if stored is _MISSING:
+        mock_scan_window.settings.pop("current_udt", None)
+    else:
+        mock_scan_window.settings["current_udt"] = stored
+
+    with caplog.at_level("WARNING"):
+        mock_scan_window._new_scan_callback(None, mock_image, None, "single", 300, 300)
+
+    kwargs = mock_scan_window.slist.import_scan.call_args[1]
+    assert "udt" not in kwargs
+    assert kwargs["ocr"] is True
+    assert "Skipping user-defined tool on scan" in caplog.text
+
+
+def test_new_scan_callback_skips_disabled_udt(mock_scan_window: object) -> None:
+    """A stored command is ignored when the scan UDT option is disabled."""
+    mock_image = MagicMock()
+    mock_scan_window.slist.import_scan = MagicMock()
+    mock_scan_window.settings["udt_on_scan"] = False
+    mock_scan_window.settings["current_udt"] = "tool1"
+    mock_scan_window.settings["OCR on scan"] = True
+
+    mock_scan_window._new_scan_callback(None, mock_image, None, "single", 300, 300)
+
+    kwargs = mock_scan_window.slist.import_scan.call_args[1]
+    assert "udt" not in kwargs
+    assert kwargs["ocr"] is True
 
 
 def test_new_scan_callback_enforce_depth(mock_scan_window: object) -> None:

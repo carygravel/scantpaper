@@ -572,7 +572,16 @@ space-separated, so a tool that edits files in place (such as
 `mogrify -negate %i`) can process the whole selection in one go. Only the
 pages whose file actually changed are replaced, and the whole batch is a
 single undo step, so one undo restores every page. `%o` and `%r` are not
- available in batch mode; a tool that uses them must be run one page at a time.
+available in batch mode; a tool that uses them must be run one page at a time.
+
+The tool shown in a user-defined-tool selector is the tool that is used. When
+tools are configured and no selection has been stored yet, the first tool is
+selected; if the stored tool is no longer available after the tool list
+changes, the selector falls back to the first tool. When the last tool is
+removed, the selection is cleared. If **Process with user-defined tool** is
+enabled in the scan dialog, the selected tool runs on each scanned page before
+OCR. A scan is reported complete only after the remaining postprocessing steps
+have finished.
 
 #### Post-save Hook
 
