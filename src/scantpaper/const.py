@@ -177,6 +177,10 @@ DIALOG_ROW_SPACING = 6
 # between adjacent action buttons.
 DIALOG_BUTTON_SPACING = 6
 
+# The Preferences notebook pages scroll inside this bounded default height, so
+# a long user-defined tool list cannot grow the window past a small screen.
+PREFERENCES_DEFAULT_HEIGHT = 600
+
 APPLICATION_ID = 223562788
 USER_VERSION = 3
 

@@ -9,6 +9,7 @@ import gi
 import pytest
 
 from scantpaper.config import DEFAULTS
+from scantpaper.const import PREFERENCES_DEFAULT_HEIGHT
 from scantpaper.dialog.preferences import PreferencesDialog
 from scantpaper.tests.widget_helpers import emit_spinbutton_enter
 
@@ -460,9 +461,36 @@ def _preferences_notebook(dialog: PreferencesDialog) -> Gtk.Notebook:
     )
 
 
+def _preferences_page(dialog: PreferencesDialog, index: int) -> Gtk.ScrolledWindow:
+    """Return a scrolled Preferences notebook page."""
+    return cast("Gtk.ScrolledWindow", _preferences_notebook(dialog).get_nth_page(index))
+
+
 def _preferences_general_page(dialog: PreferencesDialog) -> Gtk.Box:
-    """Return the General options notebook page."""
-    return cast("Gtk.Box", _preferences_notebook(dialog).get_nth_page(1))
+    """Return the General options notebook page's content box."""
+    page = _preferences_page(dialog, 1)
+    return cast("Gtk.Box", cast("Gtk.Viewport", page.get_child()).get_child())
+
+
+def _assert_row_reachable(
+    page: Gtk.ScrolledWindow,
+    row: Gtk.Widget,
+    wait_until: Callable[[Callable[[], bool]], None],
+) -> None:
+    """Scroll a page to the bottom and check a row becomes visible."""
+    adjustment = page.get_vadjustment()
+
+    def row_is_visible() -> bool:
+        adjustment.set_value(adjustment.get_upper() - adjustment.get_page_size())
+        found, bounds = row.compute_bounds(page)
+        return bool(
+            found
+            and bounds is not None
+            and bounds.get_y() >= -2
+            and bounds.get_y() + bounds.get_height() <= page.get_height() + 2
+        )
+
+    wait_until(row_is_visible)
 
 
 def test_general_options_rows_keep_their_natural_height() -> None:
@@ -500,4 +528,124 @@ def test_general_options_rows_keep_natural_height_in_tall_dialog(
         assert row.get_height() <= natural_height + 2, (
             f"{type(row).__name__} absorbed the surplus dialog height"
         )
+    dialog.destroy()
+
+
+def test_preferences_notebook_pages_scroll() -> None:
+    """Both Preferences pages scroll instead of driving the window height."""
+    settings = DEFAULTS.copy()
+    settings["TMPDIR"] = "/tmp"
+    dialog = PreferencesDialog(settings=settings)
+    notebook = _preferences_notebook(dialog)
+
+    for index in range(notebook.get_n_pages()):
+        page = notebook.get_nth_page(index)
+        assert isinstance(page, Gtk.ScrolledWindow), f"page {index} does not scroll"
+        assert page.get_policy() == (
+            Gtk.PolicyType.NEVER,
+            Gtk.PolicyType.AUTOMATIC,
+        )
+        content = cast("Gtk.Viewport", page.get_child()).get_child()
+        assert isinstance(content, Gtk.Box)
+        assert content.get_valign() == Gtk.Align.START
+        assert not content.compute_expand(Gtk.Orientation.VERTICAL)
+
+    dialog.destroy()
+
+
+@pytest.mark.parametrize("page_index", [0, 1])
+def test_preferences_pages_scroll_in_short_window(
+    page_index: int,
+    wait_until: Callable[[Callable[[], bool]], None],
+) -> None:
+    """A short Preferences window leaves the last row of each page reachable."""
+    settings = DEFAULTS.copy()
+    settings["TMPDIR"] = "/tmp"
+    dialog = PreferencesDialog(settings=settings)
+    notebook = _preferences_notebook(dialog)
+    notebook.set_current_page(page_index)
+    dialog.set_default_size(500, 300)
+    page = _preferences_page(dialog, page_index)
+    adjustment = page.get_vadjustment()
+
+    wait_until(
+        lambda: (
+            dialog.get_mapped()
+            and dialog.get_height() == 300
+            and page.get_height() > 100
+            and adjustment.get_upper() > adjustment.get_page_size()
+        ),
+    )
+
+    content = cast("Gtk.Box", cast("Gtk.Viewport", page.get_child()).get_child())
+    _assert_row_reachable(page, list(content.observe_children())[-1], wait_until)
+    dialog.destroy()
+
+
+def test_preferences_default_height_is_bounded() -> None:
+    """The Preferences dialog opens at a fixed height that fits a small screen."""
+    settings = DEFAULTS.copy()
+    settings["TMPDIR"] = "/tmp"
+    dialog = PreferencesDialog(settings=settings)
+
+    width, height = dialog.get_default_size()
+    assert width > 0, "the width stays natural"
+    assert height == PREFERENCES_DEFAULT_HEIGHT
+    assert height <= 600
+    dialog.destroy()
+
+
+def test_many_user_defined_tools_do_not_grow_dialog(
+    wait_until: Callable[[Callable[[], bool]], None],
+) -> None:
+    """Ten configured tools leave the window height and reachability intact."""
+    for count in (1, 10):
+        settings = DEFAULTS.copy()
+        settings["TMPDIR"] = "/tmp"
+        settings["user_defined_tools"] = [f"tool{index} %i" for index in range(count)]
+        dialog = PreferencesDialog(settings=settings)
+        notebook = _preferences_notebook(dialog)
+        notebook.set_current_page(1)
+        page = _preferences_page(dialog, 1)
+        adjustment = page.get_vadjustment()
+
+        wait_until(
+            lambda d=dialog, a=adjustment: (
+                d.get_mapped() and a.get_upper() > a.get_page_size()
+            ),
+        )
+        assert dialog.get_height() == PREFERENCES_DEFAULT_HEIGHT
+        if count == 10:
+            _assert_row_reachable(
+                page, list(dialog._vboxt.observe_children())[-1], wait_until
+            )
+        dialog.destroy()
+
+
+def test_adding_user_defined_tool_keeps_dialog_height(
+    wait_until: Callable[[Callable[[], bool]], None],
+) -> None:
+    """A new tool row scrolls into view without growing the open dialog."""
+    settings = DEFAULTS.copy()
+    settings["TMPDIR"] = "/tmp"
+    dialog = PreferencesDialog(settings=settings)
+    notebook = _preferences_notebook(dialog)
+    notebook.set_current_page(1)
+    page = _preferences_page(dialog, 1)
+    adjustment = page.get_vadjustment()
+
+    wait_until(
+        lambda: (
+            dialog.get_mapped()
+            and dialog.get_height() == PREFERENCES_DEFAULT_HEIGHT
+            and adjustment.get_upper() > adjustment.get_page_size()
+        ),
+    )
+    height = dialog.get_height()
+    add_button = list(dialog._vboxt.observe_children())[-1]
+    add_button.emit("clicked")
+    new_row = list(dialog._vboxt.observe_children())[-2]
+
+    _assert_row_reachable(page, new_row, wait_until)
+    assert dialog.get_height() == height, "adding a row grew the dialog"
     dialog.destroy()

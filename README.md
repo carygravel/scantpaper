@@ -345,7 +345,9 @@ next time scantpaper starts.
   up and Preferences dialogs, rows keep the height their content needs when
   the window is taller than the page: the surplus appears as empty space below
   the last row instead of stretching a frame, checkbox or label-and-control
-  row. A message dialog keeps its "Don't show this message again" control in
+  row. The Preferences pages scroll within a bounded window, so adding
+  user-defined tools never makes the dialog taller than a small screen. A
+  message dialog keeps its "Don't show this message again" control in
   a fixed row below the scrolling list, gives the spare height to the list,
   and shows each message as selectable text. A message without a page number
   leaves its Page cell empty instead of showing "None". Escape and the window

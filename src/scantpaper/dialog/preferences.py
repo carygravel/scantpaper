@@ -7,7 +7,7 @@ from typing import ClassVar, cast
 
 import gi
 
-from scantpaper.const import DIALOG_ROW_SPACING
+from scantpaper.const import DIALOG_ROW_SPACING, PREFERENCES_DEFAULT_HEIGHT
 from scantpaper.dependencies import jbig2_available
 from scantpaper.dialog import Dialog, pad_action_area
 from scantpaper.dropdown import DropDown
@@ -32,6 +32,14 @@ from gi.repository import (  # noqa: E402
 logger = logging.getLogger(__name__)
 
 UNIT_SLIDER_STEP = 0.001
+
+
+def _scrolled_page(page: Gtk.Box) -> Gtk.ScrolledWindow:
+    """Wrap a notebook page so its rows scroll when the dialog is short."""
+    scwin = Gtk.ScrolledWindow()
+    scwin.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+    scwin.set_child(page)
+    return scwin
 
 
 class PreferencesDialog(Dialog):
@@ -69,7 +77,7 @@ class PreferencesDialog(Dialog):
         )
         set_margins(vbox1, 0)
         self._add_scan_options(vbox1)
-        notebook.append_page(vbox1, Gtk.Label(label=_("Scan options")))
+        notebook.append_page(_scrolled_page(vbox1), Gtk.Label(label=_("Scan options")))
 
         vbox2 = Gtk.Box(
             orientation=Gtk.Orientation.VERTICAL,
@@ -77,11 +85,14 @@ class PreferencesDialog(Dialog):
             valign=Gtk.Align.START,
         )
         set_margins(vbox2, 0)
-        notebook.append_page(vbox2, Gtk.Label(label=_("General options")))
+        notebook.append_page(
+            _scrolled_page(vbox2), Gtk.Label(label=_("General options"))
+        )
         self._add_general_options1(vbox2)
         self._add_general_options2(vbox2)
 
         self.add_actions([(_("_OK"), self._apply_callback), (_("_Cancel"), self.hide)])
+        self.set_default_size(-1, PREFERENCES_DEFAULT_HEIGHT)
         self.present()
 
     def _add_scan_options(self, vbox: Gtk.Box) -> None:
@@ -96,7 +107,6 @@ class PreferencesDialog(Dialog):
         if "auto-open-scan-dialog" in self.settings:
             self._cbo.set_active(self.settings["auto-open-scan-dialog"])
         vbox.append(self._cbo)
-        self._cbo.set_vexpand(True)
 
         # Device blacklist
         hboxb = Gtk.Box(spacing=DIALOG_ROW_SPACING)

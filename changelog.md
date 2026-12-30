@@ -26,6 +26,10 @@
   default, so ordinary 300 dpi scans were skipped. Pages are now rotated when
   the detection wins by at least that margin; weak detections, including
   uncertain upside-down ones, are still left unchanged and reported.
+* The **Edit → Preferences** window now has a bounded height and scrolls its
+  **Scan options** and **General options** pages, so configuring many
+  user-defined tools no longer makes it taller than the screen. Rows keep
+  their natural height and the tool list stays reachable by scrolling.
 
 
 ## 4.3.0 (2026-12-25)
