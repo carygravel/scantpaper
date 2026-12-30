@@ -574,6 +574,18 @@ pages whose file actually changed are replaced, and the whole batch is a
 single undo step, so one undo restores every page. `%o` and `%r` are not
  available in batch mode; a tool that uses them must be run one page at a time.
 
+#### Post-save Hook
+
+Tick **Post-save hook** in the save dialog to run one of the
+**User-defined** tools on the file after it is saved. Tools that use `%o` are
+not offered because the hook does not supply an output filename. The tool
+shown in the selector is the tool that runs: when no command has been stored
+yet, the first eligible tool is selected, and if the stored tool is no longer
+eligible the first eligible tool is used instead. With the box unticked no
+hook runs even if the selector still shows a command. When no eligible tool
+remains, for example after every tool is edited to use `%o`, the stored
+command is cleared and the hook is skipped.
+
 ### OCR Languages and Tesseract Options
 
 Tesseract can recognise several languages at once. In the scan window and the

@@ -17,7 +17,7 @@ import gi
 from typing_extensions import override
 
 from scantpaper import config
-from scantpaper.const import _LOCAL_TZ, ASTERISK, DIALOG_ROW_SPACING, EMPTY, EMPTY_LIST
+from scantpaper.const import _LOCAL_TZ, ASTERISK, DIALOG_ROW_SPACING, EMPTY
 from scantpaper.dialog import Dialog, pad_action_area, pad_content_area
 from scantpaper.dialog.importhocr import ImportHocrDialog
 from scantpaper.dialog.save import Save as SaveDialog
@@ -431,10 +431,7 @@ class FileMenuMixins(WindowContract):
         self.settings["image type"] = self._windowi.image_type
         self.settings["close_dialog_on_save"] = kbutton.get_active()
         self.settings["post_save_hook"] = pshbutton.get_active()
-        if (
-            self.settings["post_save_hook"]
-            and self._windowi.comboboxpsh.get_active() > EMPTY_LIST
-        ):
+        if self.settings["post_save_hook"]:
             self.settings["current_psh"] = self._windowi.comboboxpsh.get_active_text()
 
         if re.search(r"pdf", self.settings["image type"]):
@@ -645,6 +642,15 @@ class FileMenuMixins(WindowContract):
 
         return True
 
+    def _post_save_hook_option(self) -> dict[str, str]:
+        """Return the post-save hook option when a usable command is stored."""
+        if not self.settings["post_save_hook"]:
+            return {}
+        command: object = self.settings["current_psh"]
+        if isinstance(command, str) and command:
+            return {"post_save_hook": command}
+        return {}
+
     def _save_pdf(
         self, filename: str, list_of_page_uuids: list[str], option: str
     ) -> None:
@@ -672,8 +678,7 @@ class FileMenuMixins(WindowContract):
             options["ps"] = filename
             options["pstool"] = self.settings["ps_backend"]
 
-        if self.settings["post_save_hook"]:
-            options["post_save_hook"] = self.settings["current_psh"]
+        options.update(self._post_save_hook_option())
 
         # Create the PDF
         logger.debug("Started saving %s", filename)
@@ -715,8 +720,7 @@ class FileMenuMixins(WindowContract):
                 "convert whitespace to underscores"
             ],
         }
-        if self.settings["post_save_hook"]:
-            options["post_save_hook"] = self.settings["current_psh"]
+        options.update(self._post_save_hook_option())
 
         def save_djvu_finished_callback(response: Response) -> None:
             filename = cast("dict[str, Any]", response.request.args[0])["path"]
@@ -745,8 +749,7 @@ class FileMenuMixins(WindowContract):
             "quality": self.settings["quality"],
             "ps": ps,
         }
-        if self.settings["post_save_hook"]:
-            options["post_save_hook"] = self.settings["current_psh"]
+        options.update(self._post_save_hook_option())
 
         def save_tiff_finished_callback(response: Response) -> None:
             filename = cast("dict[str, Any]", response.request.args[0])["path"]
@@ -772,8 +775,7 @@ class FileMenuMixins(WindowContract):
     def _save_txt(self, filename: str, uuids: list[str]) -> None:
         """Save OCR text."""
         options = {}
-        if self.settings["post_save_hook"]:
-            options["post_save_hook"] = self.settings["current_psh"]
+        options.update(self._post_save_hook_option())
 
         def save_text_finished_callback(response: Response) -> None:
             self.post_process_progress.finish(response)
@@ -797,8 +799,7 @@ class FileMenuMixins(WindowContract):
     def _save_hocr(self, filename: str, uuids: list[str]) -> None:
         """Save HOCR (HTML OCR) data to a file."""
         options = {}
-        if self.settings["post_save_hook"]:
-            options["post_save_hook"] = self.settings["current_psh"]
+        options.update(self._post_save_hook_option())
 
         def save_hocr_finished_callback(response: Response) -> None:
             self.slist.thread.send("set_saved", uuids)
@@ -951,11 +952,14 @@ class FileMenuMixins(WindowContract):
 
             # Gtk.DropDown shows the first tool when none is active, so make the
             # displayed tool the active one.
-            self._windowi.comboboxpsh.set_active(0)
-            if self.settings["current_psh"] is not None:
-                self._windowi.comboboxpsh.set_active_by_text(
-                    self.settings["current_psh"]
-                )
+            if self._windowi.comboboxpsh.get_num_rows() > 0:
+                self._windowi.comboboxpsh.set_active(0)
+                if self.settings["current_psh"] is not None:
+                    self._windowi.comboboxpsh.set_active_by_text(
+                        self.settings["current_psh"]
+                    )
+            else:
+                self.settings["current_psh"] = None
 
     def print_dialog(
         self, _action: Gio.SimpleAction, _param: GLib.Variant | None

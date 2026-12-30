@@ -185,7 +185,7 @@ def test_main_passes_when_both_scopes_are_complete(
     seen: list[Path] = []
     report = {
         Path("/repo/test_a.py"): _entry(partial=40),
-        Path("/repo/app.py"): _entry(partial=170),
+        Path("/repo/app.py"): _entry(partial=165),
     }
     data_file = _stub_main(check, monkeypatch, tmp_path, report, seen)
 
@@ -199,7 +199,7 @@ def test_main_passes_when_both_scopes_are_complete(
     ) in output
     assert (
         "Audited 1 application modules: 0 unexecuted statements, "
-        "170 partial branches (baseline 171)."
+        "165 partial branches (baseline 166)."
     ) in output
 
 
@@ -212,7 +212,7 @@ def test_main_suggests_lowering_a_ratchet_below_its_baseline(
     check = _load_check()
     report = {
         Path("/repo/test_a.py"): _entry(partial=39),
-        Path("/repo/app.py"): _entry(partial=169),
+        Path("/repo/app.py"): _entry(partial=165),
     }
     data_file = _stub_main(check, monkeypatch, tmp_path, report, [])
 
@@ -225,6 +225,6 @@ def test_main_suggests_lowering_a_ratchet_below_its_baseline(
         "lower PARTIAL_BRANCH_BASELINE to 39."
     ) in output
     assert (
-        "[RATCHET] application partial branches 169 are below baseline 171; "
-        "lower PACKAGE_PARTIAL_BRANCH_BASELINE to 169."
+        "[RATCHET] application partial branches 165 are below baseline 166; "
+        "lower PACKAGE_PARTIAL_BRANCH_BASELINE to 165."
     ) in output

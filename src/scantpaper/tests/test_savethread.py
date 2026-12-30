@@ -1403,11 +1403,27 @@ def test_post_save_hook() -> None:
         assert mock_run.call_args.kwargs["check"] is True
 
 
-def test_post_save_hook_without_command() -> None:
-    """A hook that is enabled without a command is skipped."""
-    with patch("scantpaper.savethread.exec_command_run") as mock_run:
-        _post_save_hook("/tmp/file", {"post_save_hook": None})
-        mock_run.assert_not_called()
+@pytest.mark.parametrize(
+    "options",
+    [
+        None,
+        {},
+        {"post_save_hook": None},
+        {"post_save_hook": ""},
+        {"post_save_hook": True},
+    ],
+)
+def test_post_save_hook_without_command(
+    options: dict[str, object] | None, caplog: pytest.LogCaptureFixture
+) -> None:
+    """A hook without a non-empty string command is skipped and logged."""
+    with (
+        patch("scantpaper.savethread.exec_command_run") as mock_run,
+        caplog.at_level(logging.DEBUG),
+    ):
+        _post_save_hook("/tmp/file", options)
+    mock_run.assert_not_called()
+    assert "Skipping post-save hook" in caplog.text
 
 
 def test_encrypt_pdf() -> None:

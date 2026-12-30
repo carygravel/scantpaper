@@ -1441,6 +1441,7 @@ class TestFileMenuMixins:
         self, mock_combobox: MagicMock, app: MockApp
     ) -> None:
         """Test update post save hooks."""
+        mock_combobox.return_value.get_num_rows.return_value = 1
         app._windowi = unittest.mock.Mock(spec=[])  # No comboboxpsh
 
         app._update_post_save_hooks()
@@ -1501,19 +1502,111 @@ class TestFileMenuMixins:
         app._windowi.comboboxpsh.append_text.assert_called_once_with("tool1")
 
     @pytest.mark.parametrize(
-        ("current_psh", "expected"), [(None, "tool1"), ("tool2", "tool2")]
+        ("tools", "current_psh", "expected"),
+        [
+            (["tool1", "tool2"], None, "tool1"),
+            (["tool1", "tool2"], "tool2", "tool2"),
+            (["tool1", "tool2"], "removed", "tool1"),
+            (["tool1", "tool2 %o"], "tool2 %o", "tool1"),
+            (["tool1 %o", "tool2 %o"], None, None),
+            (["tool1 %o"], "tool1", None),
+            ([], None, None),
+        ],
     )
     def test_update_post_save_hooks_selection(
-        self, app: MockApp, current_psh: str | None, expected: str
+        self,
+        app: MockApp,
+        tools: list[str],
+        current_psh: str | None,
+        expected: str | None,
     ) -> None:
         """Test that the displayed tool is also the active one."""
-        app.settings["user_defined_tools"] = ["tool1", "tool2"]
+        app.settings["user_defined_tools"] = tools
         app.settings["current_psh"] = current_psh
         app._windowi = unittest.mock.Mock(spec=[])  # No comboboxpsh
 
         app._update_post_save_hooks()
 
         assert app._windowi.comboboxpsh.get_active_text() == expected
+        if expected is None:
+            assert app.settings["current_psh"] is None
+
+    @pytest.mark.parametrize(
+        ("hook_setting", "stored", "expected"),
+        [
+            (False, "tool", {}),
+            (True, None, {}),
+            (True, "", {}),
+            (True, True, {}),
+            (True, "tool", {"post_save_hook": "tool"}),
+        ],
+    )
+    def test_post_save_hook_option(
+        self,
+        app: MockApp,
+        hook_setting: object,
+        stored: object,
+        expected: dict[str, str],
+    ) -> None:
+        """Build the post-save option only for an enabled usable command."""
+        app.settings["post_save_hook"] = hook_setting
+        app.settings["current_psh"] = stored
+
+        assert app._post_save_hook_option() == expected
+
+    def test_save_button_clicked_callback_clears_inactive_hook_command(
+        self, app: MockApp
+    ) -> None:
+        """An enabled hook with no active tool clears the stored command."""
+        app.settings["current_psh"] = "old"
+        app._windowi = unittest.mock.Mock()
+        app._windowi.page_range = "all"
+        app._windowi.image_type = "tif"
+        app._windowi.tiff_compression = "jpeg"
+        app._windowi.jpeg_quality = 80
+        app._windowi.comboboxpsh.get_active_text.return_value = None
+        app._list_of_page_uuids = unittest.mock.Mock(return_value=["uuid1"])
+        app._save_file_chooser = unittest.mock.Mock()
+        mock_kbutton = unittest.mock.Mock()
+        mock_pshbutton = unittest.mock.Mock()
+        mock_pshbutton.get_active.return_value = True
+
+        app._save_button_clicked_callback(mock_kbutton, mock_pshbutton)
+
+        assert app.settings["post_save_hook"]
+        assert app.settings["current_psh"] is None
+
+    def test_save_button_clicked_callback_disabled_hook_keeps_command(
+        self, app: MockApp
+    ) -> None:
+        """A disabled hook leaves the stored command untouched."""
+        app.settings["current_psh"] = "tool"
+        app._windowi = unittest.mock.Mock()
+        app._windowi.page_range = "all"
+        app._windowi.image_type = "tif"
+        app._windowi.tiff_compression = "jpeg"
+        app._windowi.jpeg_quality = 80
+        app._list_of_page_uuids = unittest.mock.Mock(return_value=["uuid1"])
+        app._save_file_chooser = unittest.mock.Mock()
+        mock_kbutton = unittest.mock.Mock()
+        mock_pshbutton = unittest.mock.Mock()
+        mock_pshbutton.get_active.return_value = False
+
+        app._save_button_clicked_callback(mock_kbutton, mock_pshbutton)
+
+        assert not app.settings["post_save_hook"]
+        assert app.settings["current_psh"] == "tool"
+
+    def test_save_tif_omits_hook_when_no_command(self, app: MockApp) -> None:
+        """An enabled hook with no stored command omits the save option."""
+        app.settings["post_save_hook"] = True
+        app.settings["current_psh"] = None
+        app.slist.save_tiff = unittest.mock.Mock()
+
+        app._save_tif("file.tif", ["uuid1"])
+
+        options = app.slist.save_tiff.call_args.kwargs["options"]
+        assert "post_save_hook" not in options
 
     def test_save_button_clicked_callback_session(self, app: MockApp) -> None:
         """Test _save_button_clicked_callback for session type."""

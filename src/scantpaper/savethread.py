@@ -1529,15 +1529,18 @@ def _post_save_hook(
     *,
     tools: ToolBoundary | None = None,
 ) -> None:
-    if options is not None and options.get("post_save_hook"):
-        args = options["post_save_hook"].split(" ")
-        for i, arg in enumerate(args):
-            args[i] = re.sub(
-                "%i", filename, arg, flags=re.MULTILINE | re.DOTALL | re.VERBOSE
-            )
-        logger.info(args)
-        runner = SaveToolBoundary() if tools is None else tools
-        runner.run_checked(args, cast("TextIO | None", pidfile), check=True)
+    command = options.get("post_save_hook") if options is not None else None
+    if not isinstance(command, str) or not command:
+        logger.debug("Skipping post-save hook: no command")
+        return
+    args = command.split(" ")
+    for i, arg in enumerate(args):
+        args[i] = re.sub(
+            "%i", filename, arg, flags=re.MULTILINE | re.DOTALL | re.VERBOSE
+        )
+    logger.info(args)
+    runner = SaveToolBoundary() if tools is None else tools
+    runner.run_checked(args, cast("TextIO | None", pidfile), check=True)
 
 
 def _encrypt_pdf(
