@@ -20,6 +20,12 @@
   today/now and any open Save or Email dialog is cleared too. Autocomplete
   suggestion lists and metadata in already saved documents are unchanged.
   The preference is off by default. Closes #143
+* **Auto-rotate** no longer leaves correctly detected pages sideways. The
+  confidence it uses is Tesseract's margin between the two best orientations,
+  and the previous 15.0 requirement was stricter than Tesseract's own 7.0
+  default, so ordinary 300 dpi scans were skipped. Pages are now rotated when
+  the detection wins by at least that margin; weak detections, including
+  uncertain upside-down ones, are still left unchanged and reported.
 
 
 ## 4.3.0 (2026-12-25)

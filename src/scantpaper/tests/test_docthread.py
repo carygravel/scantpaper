@@ -2490,9 +2490,9 @@ def test_do_auto_rotate_mixed_batch(mocker: pytest.MockerFixture) -> None:
     mocker.patch(
         "scantpaper.docthread.detect_orientation",
         side_effect=[
-            PageOrientation(90, 20.0),
+            PageOrientation(90, 13.28),
             PageOrientation(0, 20.0),
-            PageOrientation(0, 5.0),
+            PageOrientation(0, 4.0),
             None,
         ],
     )

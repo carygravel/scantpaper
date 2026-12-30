@@ -272,11 +272,13 @@ def test_detect_orientation_uses_in_memory_pixels(
 
 
 def test_orientation_correction_skips_uncertain_results() -> None:
-    """Only a confident detection yields a rotation to apply."""
+    """Only a detection with a clear margin yields a rotation to apply."""
     assert orientation_correction(None) is None
-    assert orientation_correction(PageOrientation(90, 14.9)) is None
-    assert orientation_correction(PageOrientation(90, 15.0)) == 90
-    assert orientation_correction(PageOrientation(0, 15.0)) == 0
+    assert orientation_correction(PageOrientation(90, 6.9)) is None
+    assert orientation_correction(PageOrientation(180, 4.0)) is None
+    assert orientation_correction(PageOrientation(90, 7.0)) == 90
+    assert orientation_correction(PageOrientation(90, 13.28)) == 90
+    assert orientation_correction(PageOrientation(0, 7.0)) == 0
     assert orientation_correction(PageOrientation(180, 20.0)) == 180
     assert orientation_correction(PageOrientation(270, 20.0)) == 270
     assert orientation_correction(PageOrientation(360, 20.0)) == 0

@@ -528,10 +528,11 @@ image view.
   page before applying it.
 - **Auto-rotate:** Upright the selected pages by detecting their quarter-turn
   orientation with Tesseract's orientation and script detection, then rotating
-  the pages whose orientation is confidently detected. Pages that cannot be
-  detected confidently are left unchanged and reported. A page's text layer
-  rotates with it. This requires the Tesseract `osd` language data; when it is
-  missing, the action is disabled and startup reports the missing data.
+  the pages whose orientation wins by at least Tesseract's orientation margin
+  (7.0). Pages without a clear winner are left unchanged and reported. A
+  page's text layer rotates with it. This requires the Tesseract `osd`
+  language data; when it is missing, the action is disabled and startup
+  reports the missing data.
 - **Clean up:** Use unpaper to clean up scans.
 - **Split:** Split pages vertically or horizontally.
 - **OCR:** Use tesseract to create a text layer for the selected pages. The

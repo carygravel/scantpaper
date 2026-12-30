@@ -15,7 +15,7 @@ from typing import TYPE_CHECKING, cast
 import iso639
 import tesserocr
 
-from scantpaper.const import MIN_ORIENTATION_CONFIDENCE
+from scantpaper.const import MIN_ORIENTATION_MARGIN
 from scantpaper.helpers import exec_command
 from scantpaper.i18n import _
 
@@ -411,14 +411,14 @@ def detect_orientation(
 
 
 def orientation_correction(orientation: PageOrientation | None) -> int | None:
-    """Return the PIL rotation that corrects a confident orientation.
+    """Return the PIL rotation that corrects a clear orientation.
 
-    ``None`` means the orientation was not detected or is not confident
-    enough to act on. A zero angle means the page is already upright.
+    ``None`` means the orientation was not detected or its margin is below
+    the minimum. A zero angle means the page is already upright.
     """
     if orientation is None:
         return None
-    if orientation.confidence < MIN_ORIENTATION_CONFIDENCE:
+    if orientation.confidence < MIN_ORIENTATION_MARGIN:
         return None
     return orientation.angle % 360
 
