@@ -199,7 +199,7 @@ def test_main_passes_when_both_scopes_are_complete(
     ) in output
     assert (
         "Audited 1 application modules: 0 unexecuted statements, "
-        "165 partial branches (baseline 166)."
+        "165 partial branches (baseline 167)."
     ) in output
 
 
@@ -225,6 +225,6 @@ def test_main_suggests_lowering_a_ratchet_below_its_baseline(
         "lower PARTIAL_BRANCH_BASELINE to 39."
     ) in output
     assert (
-        "[RATCHET] application partial branches 165 are below baseline 166; "
+        "[RATCHET] application partial branches 165 are below baseline 167; "
         "lower PACKAGE_PARTIAL_BRANCH_BASELINE to 165."
     ) in output
