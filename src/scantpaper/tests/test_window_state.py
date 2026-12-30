@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+from datetime import timedelta
 from typing import TYPE_CHECKING
+from unittest.mock import MagicMock
 
 import pytest
 
@@ -10,6 +12,7 @@ from scantpaper.window_state import (
     ActionState,
     active_layer_for_split,
     active_layer_setting,
+    clear_metadata_if_enabled,
     layer_for_page,
     layer_on_screen,
     layer_page,
@@ -246,3 +249,54 @@ def test_layer_page_and_page_selection() -> None:
     assert layer_for_page(0, "annotation", {}) == "annotation"
     assert layer_for_page(0, None, {"editmode": "annotation"}) == "annotation"
     assert layer_for_page(0, None, {}) == "text"
+
+
+def _metadata_settings(*, enabled: bool) -> dict[str, object]:
+    return {
+        "clear-metadata-on-new-document": enabled,
+        "title": "Old title",
+        "author": "Old author",
+        "subject": "Old subject",
+        "keywords": "old, keywords",
+        "datetime offset": timedelta(days=2),
+        "title-suggestions": ["Old title"],
+        "author-suggestions": ["Old author"],
+        "subject-suggestions": ["Old subject"],
+        "keywords-suggestions": ["old, keywords"],
+    }
+
+
+def test_clear_metadata_if_enabled_resets_defaults_and_dialogs() -> None:
+    """An enabled preference clears defaults and refreshes existing dialogs."""
+    settings = _metadata_settings(enabled=True)
+    save_dialog = MagicMock()
+    email_dialog = MagicMock()
+    email_dialog.get_visible.return_value = False
+
+    clear_metadata_if_enabled(settings, [save_dialog, email_dialog, None])
+
+    assert settings["title"] is None
+    assert settings["author"] is None
+    assert settings["subject"] is None
+    assert settings["keywords"] is None
+    assert settings["datetime offset"] == timedelta(seconds=0)
+    assert settings["title-suggestions"] == ["Old title"]
+    assert settings["author-suggestions"] == ["Old author"]
+    assert settings["subject-suggestions"] == ["Old subject"]
+    assert settings["keywords-suggestions"] == ["old, keywords"]
+    save_dialog.clear_metadata.assert_called_once_with()
+    email_dialog.clear_metadata.assert_called_once_with()
+
+
+@pytest.mark.parametrize("settings", [{}, _metadata_settings(enabled=False)])
+def test_clear_metadata_if_enabled_noop_when_disabled(
+    settings: dict[str, object],
+) -> None:
+    """A disabled or missing preference leaves metadata and dialogs alone."""
+    before = settings.copy()
+    dialog = MagicMock()
+
+    clear_metadata_if_enabled(settings, [dialog])
+
+    assert settings == before
+    dialog.clear_metadata.assert_not_called()

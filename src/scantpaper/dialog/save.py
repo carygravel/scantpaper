@@ -639,6 +639,19 @@ class Save(Dialog):
         setattr(self, f"_meta_{name}", value)
         getattr(self, f"_meta_{name}_widget").set_text(value)
 
+    def clear_metadata(self) -> None:
+        """Clear pre-filled metadata without changing completion history."""
+        for name in SUGGESTION_KEYS:
+            self._set_metadata_without_suggestion(name, "")
+        now = dt.datetime.now(_LOCAL_TZ)
+        self._meta_datetime = now
+        self._meta_datetime_widget.get_buffer().set_text(
+            now.isoformat(sep=" ") if self.include_time else now.date().isoformat(),
+            -1,
+        )
+        self.meta_now_widget.set_active(True)
+        self.select_datetime = False
+
     def _suggest_from_ocr_clicked(self, _button: Gtk.Button) -> None:
         """Request the page text and fill the metadata fields from it."""
         provider = self.page_text_provider

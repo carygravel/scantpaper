@@ -26,6 +26,7 @@ from scantpaper.config import (
     add_defaults,
     read_config,
     remove_invalid_paper,
+    reset_document_metadata,
     update_config_from_imported_metadata,
     write_config,
 )
@@ -1087,3 +1088,48 @@ def test_import_metadata_with_use_time_keeps_the_time_of_day(
     update_config_from_imported_metadata(config, metadata)
 
     assert config["datetime offset"] == timedelta(days=-1, seconds=45015)
+
+
+def test_clear_metadata_preference_defaults_off_and_round_trips(
+    tmp_path: pathlib.Path,
+) -> None:
+    """Old configs gain the off default and an enabled value persists."""
+    assert DEFAULTS["clear-metadata-on-new-document"] is False
+    legacy = ConfigDict({"version": "1.7.3"})
+    add_defaults(legacy)
+    assert legacy["clear-metadata-on-new-document"] is False
+
+    rc = tmp_path / "scantpaperrc"
+    enabled = ConfigDict({"clear-metadata-on-new-document": True})
+    write_config(str(rc), enabled)
+    output = read_config(str(rc))
+    assert output["clear-metadata-on-new-document"] is True
+
+
+def test_reset_document_metadata_keeps_suggestions_and_other_settings() -> None:
+    """Resetting metadata clears defaults and date but keeps history."""
+    settings: dict[str, object] = {
+        "title": "Old title",
+        "author": "Old author",
+        "subject": "Old subject",
+        "keywords": "old, keywords",
+        "datetime offset": timedelta(days=2, hours=3),
+        "title-suggestions": ["Old title", "Another title"],
+        "author-suggestions": ["Old author"],
+        "subject-suggestions": ["Old subject"],
+        "keywords-suggestions": ["old, keywords"],
+        "unrelated": "keep",
+    }
+
+    reset_document_metadata(settings)
+
+    assert settings["title"] is None
+    assert settings["author"] is None
+    assert settings["subject"] is None
+    assert settings["keywords"] is None
+    assert settings["datetime offset"] == timedelta(seconds=0)
+    assert settings["title-suggestions"] == ["Old title", "Another title"]
+    assert settings["author-suggestions"] == ["Old author"]
+    assert settings["subject-suggestions"] == ["Old subject"]
+    assert settings["keywords-suggestions"] == ["old, keywords"]
+    assert settings["unrelated"] == "keep"

@@ -429,6 +429,41 @@ def test_update_config_dict_drops_empty_saved_suggestions() -> None:
 
 
 @pytest.mark.integration
+def test_clear_metadata_empties_fields_and_keeps_suggestions() -> None:
+    """Clearing metadata resets the fields and date but keeps history."""
+    dialog = Save(
+        meta_title="Old title",
+        meta_author="Old author",
+        meta_subject="Old subject",
+        meta_keywords="old, keywords",
+        meta_title_suggestions=["Old title"],
+        meta_author_suggestions=["Old author"],
+        meta_subject_suggestions=["Old subject"],
+        meta_keywords_suggestions=["old, keywords"],
+        meta_datetime=date(2017, 1, 1),
+        select_datetime=True,
+    )
+    assert dialog._meta_specify_widget.get_active() is True
+
+    dialog.clear_metadata()
+
+    assert dialog.meta_title == ""
+    assert dialog.meta_author == ""
+    assert dialog.meta_subject == ""
+    assert dialog.meta_keywords == ""
+    assert dialog.meta_title_suggestions == ["Old title"]
+    assert dialog.meta_author_suggestions == ["Old author"]
+    assert dialog.meta_subject_suggestions == ["Old subject"]
+    assert dialog.meta_keywords_suggestions == ["old, keywords"]
+    assert dialog.meta_now_widget.get_active() is True
+    assert dialog.select_datetime is False
+    assert dialog.meta_datetime.date() == dt.datetime.now(_LOCAL_TZ).date()
+    assert dialog._meta_datetime_widget.get_text() == (
+        dt.datetime.now(_LOCAL_TZ).date().isoformat()
+    )
+
+
+@pytest.mark.integration
 def test_save_dialog_does_not_preview_loaded_metadata() -> None:
     """A value loaded from the configuration is not inline-completed."""
     dialog = Save(meta_author="Jo", meta_author_suggestions=["John Smith"])

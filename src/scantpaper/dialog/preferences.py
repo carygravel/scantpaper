@@ -211,6 +211,21 @@ class PreferencesDialog(Dialog):
         self._cbv.set_active(self.settings["view files toggle"])
         vbox.append(self._cbv)
 
+        # Clear metadata when starting a new document
+        self._cb_clear_metadata = Gtk.CheckButton(
+            label=_("Clear metadata when starting a new document")
+        )
+        self._cb_clear_metadata.set_tooltip_text(
+            _(
+                "Clear the title, author, subject, keywords and date from the "
+                "previous document when starting a new one"
+            )
+        )
+        self._cb_clear_metadata.set_active(
+            self.settings["clear-metadata-on-new-document"]
+        )
+        vbox.append(self._cb_clear_metadata)
+
         # Default filename
         hbox = Gtk.Box(spacing=DIALOG_ROW_SPACING)
         vbox.append(hbox)
@@ -499,6 +514,9 @@ The other variable available is:
 
         # Store viewer preferences
         self.settings["view files toggle"] = self._cbv.get_active()
+        self.settings["clear-metadata-on-new-document"] = (
+            self._cb_clear_metadata.get_active()
+        )
 
         # Expand tildes in the filename
         newdir = get_tmp_dir(

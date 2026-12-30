@@ -286,6 +286,7 @@ class TestFileMenuMixins:
             "image type": "pdf",
             "user_defined_tools": ["tool"],
             "ocr language": None,
+            "clear-metadata-on-new-document": False,
         }
         app._dependencies = {
             "pdfunite": True,
@@ -351,6 +352,81 @@ class TestFileMenuMixins:
 
         app._pages_saved.assert_called_once()
         app.slist.delete_all_pages.assert_not_called()
+
+    def test_new_enabled_clears_metadata_on_completion(self, app: MockApp) -> None:
+        """New clears defaults when deletion empties the document."""
+        app.settings["clear-metadata-on-new-document"] = True
+        app.settings.update(
+            {
+                "title": "Old title",
+                "author": "Old author",
+                "subject": "Old subject",
+                "keywords": "old, keywords",
+                "datetime offset": dt.timedelta(days=2),
+            }
+        )
+        app._windowi = unittest.mock.MagicMock()
+        app._windowe = unittest.mock.MagicMock()
+        app.slist.data = [1, 2, 3]
+        app._pages_saved = unittest.mock.Mock(return_value=True)
+        app.slist.delete_all_pages = unittest.mock.Mock()
+
+        app.new_(None, None)
+        assert app.settings["title"] == "Old title", "clears after completion only"
+        callback = app.slist.delete_all_pages.call_args.kwargs["finished_callback"]
+        app.slist.data = []
+        callback()
+
+        for name in ("title", "author", "subject", "keywords"):
+            assert app.settings[name] is None
+        assert app.settings["datetime offset"] == dt.timedelta(0)
+        assert app.settings["title-suggestions"] == []
+        app._windowi.clear_metadata.assert_called_once_with()
+        app._windowe.clear_metadata.assert_called_once_with()
+
+    def test_new_enabled_does_not_clear_when_pages_remain(self, app: MockApp) -> None:
+        """A failed or partial deletion leaves metadata alone."""
+        app.settings["clear-metadata-on-new-document"] = True
+        app.settings["title"] = "Old title"
+        app.slist.data = [1, 2, 3]
+        app._pages_saved = unittest.mock.Mock(return_value=True)
+        app.slist.delete_all_pages = unittest.mock.Mock()
+
+        app.new_(None, None)
+        app.slist.delete_all_pages.call_args.kwargs["finished_callback"]()
+
+        assert app.settings["title"] == "Old title"
+
+    def test_new_enabled_on_empty_document_clears_metadata(self, app: MockApp) -> None:
+        """Explicit New on an empty document still clears metadata."""
+        app.settings["clear-metadata-on-new-document"] = True
+        app.settings["title"] = "Old title"
+        app.slist.data = []
+        app._pages_saved = unittest.mock.Mock(return_value=True)
+        app.slist.delete_all_pages = unittest.mock.Mock()
+
+        app.new_(None, None)
+
+        assert app.settings["title"] is None
+        app.slist.delete_all_pages.assert_not_called()
+
+    def test_new_cancel_or_disabled_leaves_metadata(self, app: MockApp) -> None:
+        """Cancelling the prompt or leaving the preference off preserves data."""
+        app.settings["clear-metadata-on-new-document"] = True
+        app.settings["title"] = "Old title"
+        app.slist.data = [1, 2, 3]
+        app._pages_saved = unittest.mock.Mock(return_value=False)
+        app.slist.delete_all_pages = unittest.mock.Mock()
+        app.new_(None, None)
+        assert app.settings["title"] == "Old title"
+
+        app.settings["clear-metadata-on-new-document"] = False
+        app._pages_saved = unittest.mock.Mock(return_value=True)
+        app.new_(None, None)
+        callback = app.slist.delete_all_pages.call_args.kwargs["finished_callback"]
+        app.slist.data = []
+        callback()
+        assert app.settings["title"] == "Old title"
 
     def test_quit_app(self, app: MockApp) -> None:
         """Test quit_app() calls application quit method."""

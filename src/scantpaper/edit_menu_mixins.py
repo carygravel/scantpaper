@@ -15,6 +15,7 @@ from scantpaper.dialog.preferences import PreferencesDialog
 from scantpaper.helpers import configure_fractional_spinbutton
 from scantpaper.i18n import _, d_sane
 from scantpaper.window_contract import WindowContract
+from scantpaper.window_state import clear_metadata_if_empty
 
 if TYPE_CHECKING:
     from gi.repository import Gio, GLib
@@ -140,11 +141,25 @@ class EditMenuMixins(WindowContract):
         )
         self._windowp.present()
 
+    def _clear_metadata_if_no_pages(self, *, had_pages: bool) -> None:
+        """Clear metadata after a page-removal action emptied the document."""
+        if had_pages:
+            clear_metadata_if_empty(
+                self.settings,
+                (self._windowi, self._windowe),
+                has_pages=bool(self.slist.data),
+            )
+
     def cut_selection(
         self, _action: Gio.SimpleAction, _param: GLib.Variant | None
     ) -> None:
         """Cut the selection."""
-        self.clipboard.data = self.slist.cut_selection()
+        had_pages = bool(self.slist.data)
+        self.clipboard.data = self.slist.cut_selection(
+            finished_callback=lambda: self._clear_metadata_if_no_pages(
+                had_pages=had_pages
+            )
+        )
         self._update_uimanager()
 
     def copy_selection(
@@ -176,7 +191,12 @@ class EditMenuMixins(WindowContract):
         self, _action: Gio.SimpleAction, _param: GLib.Variant | None
     ) -> None:
         """Delete the selected scans."""
-        self.slist.delete_selection_extra()
+        had_pages = bool(self.slist.data)
+        self.slist.delete_selection_extra(
+            finished_callback=lambda: self._clear_metadata_if_no_pages(
+                had_pages=had_pages
+            )
+        )
         self._update_uimanager()
 
     def select_all(

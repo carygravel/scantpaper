@@ -5,8 +5,10 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Generic, Protocol, TypeVar, cast
 
+from scantpaper.config import reset_document_metadata
+
 if TYPE_CHECKING:
-    from collections.abc import Mapping, MutableMapping
+    from collections.abc import Iterable, Mapping, MutableMapping
 
 IMAGE_PAGE = 0
 TEXT_PAGE = 1
@@ -72,6 +74,13 @@ class MessageWindowLike(Protocol):
 
     def set_visible(self, *, visible: bool) -> None:
         """Show or hide the window."""
+
+
+class MetadataDialogLike(Protocol):
+    """Minimal dialog surface for clearing pre-filled metadata."""
+
+    def clear_metadata(self) -> None:
+        """Clear the metadata fields."""
 
 
 @dataclass
@@ -197,3 +206,28 @@ def layer_for_page(
     if page_num == ANNOTATION_PAGE:
         return "annotation"
     return active_layer or active_layer_setting(settings)
+
+
+def clear_metadata_if_enabled(
+    settings: MutableMapping[str, object],
+    dialogs: Iterable[MetadataDialogLike | None],
+) -> None:
+    """Clear metadata defaults and refresh open dialogs when enabled."""
+    if not settings.get("clear-metadata-on-new-document", False):
+        return
+    reset_document_metadata(settings)
+    for dialog in dialogs:
+        if dialog is not None:
+            dialog.clear_metadata()
+
+
+def clear_metadata_if_empty(
+    settings: MutableMapping[str, object],
+    dialogs: Iterable[MetadataDialogLike | None],
+    *,
+    has_pages: bool,
+) -> None:
+    """Clear metadata when a page-removal action left no pages."""
+    if has_pages:
+        return
+    clear_metadata_if_enabled(settings, dialogs)

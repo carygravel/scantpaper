@@ -11,7 +11,10 @@ import re
 import shutil
 import sys
 from types import SimpleNamespace
-from typing import Any, cast
+from typing import TYPE_CHECKING, Any, cast
+
+if TYPE_CHECKING:
+    from collections.abc import MutableMapping
 
 from scantpaper.const import (
     _LOCAL_TZ,
@@ -53,6 +56,7 @@ DEFAULTS = {
     "subject-suggestions": None,
     "keywords": None,
     "keywords-suggestions": None,
+    "clear-metadata-on-new-document": False,
     "downsample": False,
     "downsample dpi": 150,
     "cache options": True,
@@ -552,6 +556,13 @@ def write_config(rc: str, config: dict[str, object]) -> None:
     with pathlib.Path(rc).open("w", encoding="utf-8") as fh:
         fh.write(json.dumps(output, sort_keys=True, indent=4))
     logger.info("Wrote config to %s", rc)
+
+
+def reset_document_metadata(settings: MutableMapping[str, object]) -> None:
+    """Reset pre-filled metadata defaults without touching suggestion history."""
+    for name in ("title", "author", "subject", "keywords"):
+        settings[name] = None
+    settings["datetime offset"] = dt.timedelta(seconds=0)
 
 
 def update_config_from_imported_metadata(

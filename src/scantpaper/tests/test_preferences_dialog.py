@@ -399,6 +399,58 @@ def test_apply_callback_shows_error_for_empty_tool(
     ], "Settings should remain unchanged when validation fails"
 
 
+def test_clear_metadata_preference_defaults_off() -> None:
+    """The clear-metadata checkbox is off by default."""
+    settings = DEFAULTS.copy()
+    settings["TMPDIR"] = "/tmp"
+    dialog = PreferencesDialog(settings=settings)
+
+    assert dialog._cb_clear_metadata.get_active() is False
+    tooltip = dialog._cb_clear_metadata.get_tooltip_text()
+    assert tooltip is not None
+    for field in ("title", "author", "subject", "keywords", "date"):
+        assert field in tooltip
+    dialog.destroy()
+
+
+@patch("scantpaper.dialog.preferences.shutil.which")
+def test_clear_metadata_preference_emits_enabled(mock_which: MagicMock) -> None:
+    """Enabling the checkbox emits the updated setting."""
+    mock_which.return_value = "/usr/bin/gimp"
+    settings = DEFAULTS.copy()
+    settings["TMPDIR"] = "/tmp"
+    dialog = PreferencesDialog(settings=settings)
+    emitted: list[dict[str, object]] = []
+    dialog.connect("changed-preferences", lambda _w, value: emitted.append(value))
+
+    dialog._cb_clear_metadata.set_active(True)
+    dialog._apply_callback()
+
+    assert emitted[-1]["clear-metadata-on-new-document"] is True
+    dialog.destroy()
+
+
+@patch("scantpaper.dialog.preferences.shutil.which")
+def test_clear_metadata_preference_loads_and_emits_disabled(
+    mock_which: MagicMock,
+) -> None:
+    """A stored enabled value loads and can be switched off."""
+    mock_which.return_value = "/usr/bin/gimp"
+    settings = DEFAULTS.copy()
+    settings["TMPDIR"] = "/tmp"
+    settings["clear-metadata-on-new-document"] = True
+    dialog = PreferencesDialog(settings=settings)
+    emitted: list[dict[str, object]] = []
+    dialog.connect("changed-preferences", lambda _w, value: emitted.append(value))
+
+    assert dialog._cb_clear_metadata.get_active() is True
+    dialog._cb_clear_metadata.set_active(False)
+    dialog._apply_callback()
+
+    assert emitted[-1]["clear-metadata-on-new-document"] is False
+    dialog.destroy()
+
+
 def _preferences_notebook(dialog: PreferencesDialog) -> Gtk.Notebook:
     """Return the Preferences options notebook."""
     return next(

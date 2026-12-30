@@ -13,6 +13,13 @@
   when no tools remain. A scan runs the displayed tool before OCR, skips the
   tool step when no usable command is stored, and reports the scan complete
   once after the remaining postprocessing steps have finished. Closes #144
+* A new **Clear metadata when starting a new document** preference in
+  **Edit → Preferences** clears the title, author, subject, keywords and date
+  pre-filled from the previous save when **File → New** is used or the last
+  page is deleted or cut from the page overview. The date returns to
+  today/now and any open Save or Email dialog is cleared too. Autocomplete
+  suggestion lists and metadata in already saved documents are unchanged.
+  The preference is off by default. Closes #143
 
 
 ## 4.3.0 (2026-12-25)

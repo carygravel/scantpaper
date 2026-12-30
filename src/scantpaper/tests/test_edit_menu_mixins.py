@@ -72,6 +72,7 @@ def mock_edit_window(
         "TMPDIR": "/tmp",
         "Blank threshold": 0.5,
         "Dark threshold": 0.5,
+        "clear-metadata-on-new-document": False,
     }
 
     yield window
@@ -159,6 +160,113 @@ def test_delete_selection(mock_edit_window: object) -> None:
 
     mock_edit_window.slist.delete_selection_extra.assert_called_once()
     mock_edit_window._update_uimanager.assert_called_once()
+
+
+def _seed_metadata(settings: dict[str, object]) -> None:
+    """Give a window metadata defaults from a previous save."""
+    settings.update(
+        {
+            "clear-metadata-on-new-document": True,
+            "title": "Old title",
+            "author": "Old author",
+            "subject": "Old subject",
+            "keywords": "old, keywords",
+            "datetime offset": dt.timedelta(days=2),
+            "title-suggestions": ["Old title"],
+        }
+    )
+
+
+def test_delete_last_page_clears_metadata(mock_edit_window: object) -> None:
+    """Deleting the last page clears defaults but keeps suggestions."""
+    window = mock_edit_window
+    _seed_metadata(window.settings)
+    window._windowi = MagicMock()
+    window._windowe = MagicMock()
+    window.slist.data = [1]
+
+    window.delete_selection(None, None)
+    assert window.settings["title"] == "Old title", "waits for completion"
+    callback = window.slist.delete_selection_extra.call_args.kwargs["finished_callback"]
+    window.slist.data = []
+    callback()
+
+    for name in ("title", "author", "subject", "keywords"):
+        assert window.settings[name] is None
+    assert window.settings["datetime offset"] == dt.timedelta(0)
+    assert window.settings["title-suggestions"] == ["Old title"]
+    window._windowi.clear_metadata.assert_called_once_with()
+    window._windowe.clear_metadata.assert_called_once_with()
+
+    window.undo(None, None)
+    assert window.settings["title"] is None, "undo does not restore metadata"
+    window.slist.begin_undo_batch.assert_not_called()
+
+
+def test_cut_last_page_clears_metadata(mock_edit_window: object) -> None:
+    """Cutting the last page clears metadata on completion."""
+    window = mock_edit_window
+    _seed_metadata(window.settings)
+    window.slist.cut_selection.return_value = "clipboard_data"
+    window.slist.data = [1]
+
+    window.cut_selection(None, None)
+    callback = window.slist.cut_selection.call_args.kwargs["finished_callback"]
+    window.slist.data = []
+    callback()
+
+    for name in ("title", "author", "subject", "keywords"):
+        assert window.settings[name] is None
+
+
+def test_partial_or_disabled_deletion_keeps_metadata(
+    mock_edit_window: object,
+) -> None:
+    """A partial deletion or a disabled preference leaves metadata alone."""
+    window = mock_edit_window
+    _seed_metadata(window.settings)
+    window.slist.data = [1, 2]
+
+    window.delete_selection(None, None)
+    callback = window.slist.delete_selection_extra.call_args.kwargs["finished_callback"]
+    window.slist.data = [2]
+    callback()
+    assert window.settings["title"] == "Old title"
+
+    window.settings["clear-metadata-on-new-document"] = False
+    window.slist.data = [2]
+    window.delete_selection(None, None)
+    callback = window.slist.delete_selection_extra.call_args.kwargs["finished_callback"]
+    window.slist.data = []
+    callback()
+    assert window.settings["title"] == "Old title"
+
+
+def test_delete_on_empty_document_does_not_clear_metadata(
+    mock_edit_window: object,
+) -> None:
+    """Delete with no pages to remove is not a new-document trigger."""
+    window = mock_edit_window
+    _seed_metadata(window.settings)
+    window.slist.data = []
+
+    window.delete_selection(None, None)
+    callback = window.slist.delete_selection_extra.call_args.kwargs["finished_callback"]
+    callback()
+
+    assert window.settings["title"] == "Old title"
+
+
+def test_undo_and_redo_do_not_clear_metadata(mock_edit_window: object) -> None:
+    """Undo or redo leaving the page list empty does not reset metadata."""
+    window = mock_edit_window
+    _seed_metadata(window.settings)
+    window.slist.data = []
+
+    window.undo(None, None)
+    window.unundo(None, None)
+
+    assert window.settings["title"] == "Old title"
 
 
 def test_select_all(mock_edit_window: object) -> None:

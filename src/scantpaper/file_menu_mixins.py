@@ -33,6 +33,10 @@ from scantpaper.helpers import (
 from scantpaper.i18n import _
 from scantpaper.print_operation import PrintOperation
 from scantpaper.window_contract import WindowContract
+from scantpaper.window_state import (
+    clear_metadata_if_empty,
+    clear_metadata_if_enabled,
+)
 
 if TYPE_CHECKING:
     from scantpaper.basethread import Response
@@ -93,6 +97,7 @@ class FileMenuMixins(WindowContract):
         # Starting a new file with an empty document is a no-op: don't send a
         # request or create an undo step
         if not self.slist.data:
+            clear_metadata_if_enabled(self.settings, (self._windowi, self._windowe))
             return
 
         # Reset the view immediately; the page list is cleared via the thread
@@ -102,7 +107,13 @@ class FileMenuMixins(WindowContract):
         self.a_canvas.clear_text()
         self._current_page = None
 
-        self.slist.delete_all_pages()
+        self.slist.delete_all_pages(
+            finished_callback=lambda: clear_metadata_if_empty(
+                self.settings,
+                (self._windowi, self._windowe),
+                has_pages=bool(self.slist.data),
+            )
+        )
 
     def open_dialog(
         self, _action: Gio.SimpleAction, _param: GLib.Variant | None

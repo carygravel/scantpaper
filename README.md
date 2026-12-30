@@ -236,7 +236,13 @@ next time scantpaper starts.
   value. A found date switches the date control to **Specify** so it is
   visible. When no page in range has OCR text, nothing changes and a message
   says so. Suggested values are not added to the autocompletion history until
-  the document is saved. When saving
+  the document is saved. The metadata used for a save also pre-fills the next
+  Save or **Email as PDF** dialog. When scanning unrelated documents in
+  succession, enable **Clear metadata when starting a new document** under
+  **General options** in **Edit → Preferences**. With that option on,
+  **File → New** or deleting the last page clears the pre-filled title, author,
+  subject, and keywords and resets the date to today. Autocomplete suggestions
+  and metadata in documents already saved are not changed. When saving
   as PDF, the progress bar tracks each page as it is written and reports the PDF
   conversion step. Imported images are stored in a compact format (JPEG for
   scanned pages, the original bytes for imported JPEG/PNG files, lossless PNG
@@ -415,7 +421,8 @@ Further reading:
 - **Delete:** Remove selected pages.
 - **Select:** Select all, odd, even, inverted, blank, dark, or modified pages, or pages without (up-to-date) OCR.
 - **Properties:** Edit image metadata.
-- **Preferences:** Configure default behaviors and frontends.
+- **Preferences:** Configure default behaviors and frontends, including whether
+  to clear metadata when starting a new document.
 
 ### View Menu
 
