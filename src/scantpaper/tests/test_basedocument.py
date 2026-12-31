@@ -11,7 +11,7 @@ import tempfile
 import threading
 import uuid
 import weakref
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, cast
 from unittest.mock import MagicMock, Mock, patch
 
 import gi
@@ -109,11 +109,11 @@ def test_create_pidfile_error() -> None:
     assert pidfile is None
     assert len(errors) == 1, "error reported once"
     response = errors[0]
-    assert cast("Any", response).type is ResponseType.ERROR
-    assert cast("Any", response).request.process == "tesseract"
-    assert cast("Any", response).request.args[0]["page"] == 1
-    assert "unable to write to" in cast("Any", response).status
-    assert "/non-existent-directory" in cast("Any", response).status
+    assert response.type is ResponseType.ERROR
+    assert response.request.process == "tesseract"
+    assert response.request.args[0]["page"] == 1
+    assert "unable to write to" in response.status
+    assert "/non-existent-directory" in response.status
 
 
 def test_create_pidfile_error_preserves_os_error() -> None:
@@ -132,7 +132,7 @@ def test_create_pidfile_error_preserves_os_error() -> None:
         assert slist.create_pidfile(options, "tesseract") is None
 
     assert len(errors) == 1
-    response = cast("Any", errors[0])
+    response = errors[0]
     assert response.type is ResponseType.ERROR
     assert "disk full" in response.status
     assert "unable to write to" in response.status
@@ -154,7 +154,7 @@ def test_generated_method_keeps_callback_out_of_options(
     """Generated methods do not store the callback inside its own options."""
     slist = Document(dir=tmp_path)
     recorder = _RecordingThread()
-    slist.thread = cast("Any", recorder)
+    slist.thread = recorder
     slist.rotate(page=1, angle=90)
 
     request_kwargs = recorder.calls[0]
@@ -248,7 +248,7 @@ def test_delete_selection_extra_edge_cases() -> None:
         if "finished_callback" in kwargs:
             cast("Callable[..., object]", kwargs["finished_callback"])()
 
-    cast("Any", slist).delete_selection = mock_delete_selection
+    slist.delete_selection = mock_delete_selection
 
     slist.select(2)  # select page 3
     slist.delete_selection_extra()
@@ -1663,7 +1663,7 @@ def test_delete_selection_extra_reselect() -> None:
         if "finished_callback" in kwargs:
             cast("Callable[..., object]", kwargs["finished_callback"])()
 
-    cast("Any", slist).delete_selection = mock_delete_selection
+    slist.delete_selection = mock_delete_selection
 
     # Delete the middle page (index 1, uuid 102)
     slist.get_selection().unselect_all()

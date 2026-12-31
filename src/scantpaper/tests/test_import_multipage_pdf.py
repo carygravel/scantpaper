@@ -6,7 +6,7 @@ import datetime as dt
 import re
 import subprocess
 import tempfile
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING
 
 import img2pdf
 import pytest
@@ -310,7 +310,7 @@ def test_import_pdf_with_metadata(
 
     asserts = 0
 
-    def metadata_cb(response: dict[str, Any]) -> None:
+    def metadata_cb(response: dict[str, object]) -> None:
         assert response["datetime"] == dt.datetime(
             2018, 12, 31, 12, 0, tzinfo=dt.timezone.utc
         ), "datetime"
@@ -344,10 +344,8 @@ def test_import_pdf_with_placeholder_title(
 
     asserts = 0
 
-    def metadata_cb(response: dict[str, Any]) -> None:
-        assert "title" not in cast("dict[str, object]", response), (
-            "placeholder title not imported"
-        )
+    def metadata_cb(response: dict[str, object]) -> None:
+        assert "title" not in response, "placeholder title not imported"
         nonlocal asserts
         asserts += 1
 

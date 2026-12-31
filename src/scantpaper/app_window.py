@@ -11,7 +11,7 @@ import re
 import shutil
 import sqlite3
 import sys
-from typing import Any, cast
+from typing import cast
 
 import gi
 import ocrmypdf
@@ -1264,7 +1264,7 @@ class ApplicationWindow(
         error_name = "error opening device"
         response = None
         if (
-            error_name in cast("dict[str, Any]", self.settings["message"])
+            error_name in cast("dict[str, object]", self.settings["message"])
             and self.settings["message"][error_name]["response"] == "ignore"
         ):
             response = self.settings["message"][error_name]["response"]

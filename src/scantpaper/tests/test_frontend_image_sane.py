@@ -1410,7 +1410,7 @@ def test_flatbed_scan_delay_waits_between_finite_pages(
     current_loop: list[object] = []
 
     def quit_loop() -> None:
-        cast("Any", current_loop[0]).quit()
+        current_loop[0].quit()
 
     def waiting(delay: int) -> None:
         waits.append(delay)
@@ -1486,7 +1486,7 @@ def test_flatbed_scan_delay_applies_to_unbounded_batch(
     current_loop: list[object] = []
 
     def quit_loop() -> None:
-        cast("Any", current_loop[0]).quit()
+        current_loop[0].quit()
 
     def waiting(delay: int) -> None:
         waits.append(delay)
@@ -1720,7 +1720,7 @@ def test_flatbed_scan_delay_without_waiting_callback_ignores_stale_batch(
 
     def new_page(image: object) -> None:
         pages.append(image)
-        cast("Any", current_loop[0]).quit()
+        current_loop[0].quit()
 
     loop = safe_mainloop(2000)
     current_loop[:] = [loop]
@@ -1758,7 +1758,7 @@ def test_flatbed_scan_delay_cancel_without_finished_callback(
 
     def new_page(image: object) -> None:
         pages.append(image)
-        cast("Any", current_loop[0]).quit()
+        current_loop[0].quit()
 
     loop = safe_mainloop(2000)
     current_loop[:] = [loop]

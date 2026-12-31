@@ -7,7 +7,7 @@ import pathlib
 import re
 import subprocess
 import tempfile
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 from unittest.mock import MagicMock
 
 import pytest
@@ -86,7 +86,7 @@ CreationDate	"2018-12-31 13:00:00+01:00"
         assert response.request.process in ["get_file_info", "import_file"]
         asserts += 1
 
-    def metadata_cb(response: dict[str, Any]) -> None:
+    def metadata_cb(response: dict[str, object]) -> None:
         assert response["datetime"] == dt.datetime(
             2018, 12, 31, 13, 0, tzinfo=dt.timezone(dt.timedelta(hours=1))
         ), "datetime"

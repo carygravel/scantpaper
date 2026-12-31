@@ -6,7 +6,7 @@ import logging
 import pathlib
 import uuid
 from itertools import cycle
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, cast
 from unittest.mock import MagicMock, patch
 
 import gi
@@ -49,7 +49,7 @@ pytestmark = pytest.mark.integration
 class MockImageView(Gtk.DrawingArea):
     """Mock ImageView class."""
 
-    __gsignals__: ClassVar[dict[str, tuple[Any, ...]]] = {
+    __gsignals__: ClassVar[dict[str, tuple[object, ...]]] = {
         "zoom-changed": (GObject.SignalFlags.RUN_LAST, None, (float,)),
         "offset-changed": (GObject.SignalFlags.RUN_LAST, None, (int, int)),
         "selection-changed": (GObject.SignalFlags.RUN_LAST, None, (object,)),
@@ -94,7 +94,7 @@ class MockImageView(Gtk.DrawingArea):
 class MockCanvas(Gtk.DrawingArea):
     """Mock Canvas class."""
 
-    __gsignals__: ClassVar[dict[str, tuple[Any, ...]]] = {
+    __gsignals__: ClassVar[dict[str, tuple[object, ...]]] = {
         "zoom-changed": (GObject.SignalFlags.RUN_LAST, None, (float,)),
         "offset-changed": (GObject.SignalFlags.RUN_LAST, None, (int, int)),
         "selection-drawn": (GObject.SignalFlags.RUN_LAST, None, (Gdk.Rectangle,)),
@@ -1134,9 +1134,7 @@ def test_process_error_reopen(
     """Test _process_error_callback with reopen response (covers 892)."""
     app_window._scan_progress = MagicMock()
     app_window.scan_dialog = MagicMock()
-    cast("Any", app_window.settings)["message"]["error opening device"] = {
-        "response": None
-    }
+    app_window.settings["message"]["error opening device"] = {"response": None}
 
     # Mock dialog to return 'reopen'
     mocker.patch("scantpaper.app_window.Gtk.MessageDialog")
@@ -1177,9 +1175,7 @@ def test_process_error_rescan(
     """Test _process_error_callback with rescan response (covers 900)."""
     app_window._scan_progress = MagicMock()
     app_window.scan_dialog = MagicMock()
-    cast("Any", app_window.settings)["message"]["error opening device"] = {
-        "response": None
-    }
+    app_window.settings["message"]["error opening device"] = {"response": None}
 
     # Mock dialog to return 'rescan'
     mocker.patch("scantpaper.app_window.Gtk.MessageDialog")
@@ -1218,9 +1214,7 @@ def test_process_error_ignore(
     """Test _process_error_callback with ignore response (covers 892)."""
     app_window._scan_progress = MagicMock()
     app_window.scan_dialog = MagicMock()
-    cast("Any", app_window.settings)["message"]["error opening device"] = {
-        "response": None
-    }
+    app_window.settings["message"]["error opening device"] = {"response": None}
 
     # Mock dialog to return something other than OK (e.g., CANCEL)
     mocker.patch("scantpaper.app_window.Gtk.MessageDialog")
@@ -1675,9 +1669,7 @@ def test_process_error_callback(
 
     # open_device error - ignore
     app_window._show_message_dialog.reset_mock()
-    cast("Any", app_window.settings)["message"]["error opening device"] = {
-        "response": "ignore"
-    }
+    app_window.settings["message"]["error opening device"] = {"response": "ignore"}
     app_window._process_error_callback(None, "open_device", "Device busy", None)
     app_window._show_message_dialog.assert_not_called()
 
@@ -2408,14 +2400,13 @@ def test_ask_device_open_error_stores_response(
             ]
         ),
     )
-    cast("Any", app_window.settings)["message"].pop("error opening device", None)
+    app_window.settings["message"].pop("error opening device", None)
 
     response = app_window._ask_device_open_error("error opening device")
 
     assert response == "rescan", "all radios inactive falls through to rescan"
     assert (
-        cast("Any", app_window.settings)["message"]["error opening device"]["response"]
-        == "rescan"
+        app_window.settings["message"]["error opening device"]["response"] == "rescan"
     ), "response stored in the settings"
 
 

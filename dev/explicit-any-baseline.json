@@ -1,7 +1,4 @@
 {
-  "src/scantpaper/app_window.py": {
-    "cast": 1
-  },
   "src/scantpaper/canvas.py": {
     "cast": 1,
     "type-argument": 3
@@ -42,7 +39,7 @@
     "type-argument": 5
   },
   "src/scantpaper/savethread.py": {
-    "cast": 9,
+    "cast": 8,
     "type-argument": 21
   },
   "src/scantpaper/scanner/options.py": {
@@ -50,13 +47,6 @@
   },
   "src/scantpaper/tests/scan_mocks.py": {
     "type-argument": 4
-  },
-  "src/scantpaper/tests/test_app_window.py": {
-    "cast": 6,
-    "type-argument": 2
-  },
-  "src/scantpaper/tests/test_basedocument.py": {
-    "cast": 9
   },
   "src/scantpaper/tests/test_bboxtree.py": {
     "cast": 5,
@@ -82,23 +72,13 @@
     "cast": 4
   },
   "src/scantpaper/tests/test_frontend_image_sane.py": {
-    "cast": 4,
     "type-argument": 1
   },
   "src/scantpaper/tests/test_imageview.py": {
     "cast": 2
   },
-  "src/scantpaper/tests/test_import_djvu.py": {
-    "type-argument": 1
-  },
-  "src/scantpaper/tests/test_import_multipage_pdf.py": {
-    "type-argument": 2
-  },
   "src/scantpaper/tests/test_layer.py": {
     "cast": 10
-  },
-  "src/scantpaper/tests/test_save_orchestration.py": {
-    "cast": 2
   },
   "src/scantpaper/tests/test_user_defined.py": {
     "cast": 1

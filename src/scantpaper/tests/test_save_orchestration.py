@@ -29,7 +29,6 @@ from scantpaper.tests.tool_mocks import FakeSaveToolBoundary, FakeToolBoundary
 
 if TYPE_CHECKING:
     from collections.abc import Generator
-    from typing import Any
 
 
 def _minimal_pdf_bytes() -> bytes:
@@ -304,7 +303,7 @@ def test_save_djvu_merges_and_embeds_layers_with_boundary(
     page = save_thread.pages[1]
     page.text_layer = '[{"type": "page"}]'
     page.annotations = '[{"type": "page"}]'
-    dyn_page = cast("Any", page)
+    dyn_page = page
     dyn_page.export_djvu_txt = lambda: "(page)"
     dyn_page.export_djvu_ann = lambda: "(maparea)"
     options = {
@@ -335,7 +334,7 @@ def test_save_image_text_and_hocr_use_boundary_hook(
 ) -> None:
     """Image, text, and hOCR saves are synchronous and run post-save hooks."""
     page = save_thread.pages[1]
-    dyn_page = cast("Any", page)
+    dyn_page = page
     dyn_page.export_text = lambda: "hello"
     dyn_page.export_hocr = lambda: "<html><body><p>hello</p></body></html>"
 

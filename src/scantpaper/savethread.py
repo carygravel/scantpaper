@@ -1422,7 +1422,7 @@ def _fix_pdf_metadata(path: str, *, remove_title: bool) -> None:
     creator = f"scantpaper v{VERSION}"
     with pikepdf.open(path, allow_overwriting_input=True) as pdf:
         existing_creator = str(
-            cast("dict[str, Any]", pdf.docinfo).get("/Creator", "")
+            cast("dict[str, object]", pdf.docinfo).get("/Creator", "")
         ).strip()
         if existing_creator:
             creator = f"{creator} / {existing_creator}"
