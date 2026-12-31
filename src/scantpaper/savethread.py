@@ -54,6 +54,8 @@ if TYPE_CHECKING:
 
     from pikepdf._core import _ObjectMapping
 
+    from scantpaper.payload import SaveOptions
+
 logger = logging.getLogger(__name__)
 
 img2pdf.default_dpi = 72.0
@@ -692,7 +694,7 @@ class SaveThread(Importhread):
 
     def do_save_djvu(self, request: Request) -> None:
         """Save DjvU in thread."""
-        args = cast("dict[str, Any]", request.args[0])
+        args = cast("SaveOptions", request.args[0])
         filelist = []
         for i, page_id in enumerate(args["list_of_pages"], start=1):
             page = self.get_page(id=page_id)
@@ -708,12 +710,19 @@ class SaveThread(Importhread):
                 dir=args.get("dir"), suffix=".djvu", delete=False
             ) as page_djvu:
                 page.write_image_for_djvu(page_djvu.name, args)
-                self._add_page_layers_to_djvu(page, page_djvu.name, args)
+                self._add_page_layers_to_djvu(
+                    page,
+                    page_djvu.name,
+                    cast("dict[str, object]", cast("object", args)),
+                )
                 filelist.append(page_djvu.name)
 
         request.data(1.0)
         request.data(_("Merging DjVu"))
-        proc = self.tools.run(["djvm", "-c", args["path"], *filelist], args["pidfile"])
+        proc = self.tools.run(
+            ["djvm", "-c", args["path"], *filelist],
+            cast("TextIO | None", args["pidfile"]),
+        )
         for filename in filelist:
             pathlib.Path(filename).unlink()
         self.check_cancelled()
@@ -721,8 +730,8 @@ class SaveThread(Importhread):
             logger.error("Error merging DjVu: %s", proc.stderr)
             request.error(_("Error merging DjVu: %s") % (proc.stderr,))
 
-        self._add_metadata_to_djvu(args)
-        _set_timestamp(args)
+        self._add_metadata_to_djvu(cast("dict[str, object]", cast("object", args)))
+        _set_timestamp(cast("dict[str, object]", cast("object", args)))
         _post_save_hook(
             args["path"],
             args.get("options"),
@@ -825,7 +834,7 @@ class SaveThread(Importhread):
 
     def do_save_tiff(self, request: Request) -> None:
         """Save TIFF in thread."""
-        options = cast("dict[str, Any]", request.args[0])
+        options = cast("SaveOptions", request.args[0])
 
         filelist = []
         for i, page_id in enumerate(options["list_of_pages"]):
@@ -848,22 +857,30 @@ class SaveThread(Importhread):
         # Create the tiff
         request.data(1.0)
         cmd = ["tiffcp", *compression, *filelist, str(options["path"])]
-        self.tools.run_checked(cmd, options.get("pidfile"), check=True)
+        self.tools.run_checked(
+            cmd, cast("TextIO | None", options.get("pidfile")), check=True
+        )
         for filename in filelist:
             pathlib.Path(filename).unlink()
         self.check_cancelled()
 
         if "ps" in options["options"] and options["options"]["ps"] is not None:
             # MacOS requires the input TIFF to be last argument
-            cmd = ["tiff2ps", "-3", "-O", options["options"]["ps"], options["path"]]
-            proc = self.tools.run(cmd, options["pidfile"])
+            cmd = [
+                "tiff2ps",
+                "-3",
+                "-O",
+                cast("str", options["options"]["ps"]),
+                options["path"],
+            ]
+            proc = self.tools.run(cmd, cast("TextIO | None", options["pidfile"]))
             if proc.returncode != 0 or (proc.stderr is not None and proc.stderr != ""):
                 logger.info(proc.stderr)
                 request.error(_("Error converting TIFF to PS: %s") % (proc.stderr))
                 return
 
             _post_save_hook(
-                options["options"]["ps"],
+                cast("str", options["options"]["ps"]),
                 options["options"],
                 pidfile=options.get("pidfile"),
                 tools=self.tools,
@@ -988,9 +1005,11 @@ class SaveThread(Importhread):
 
     def do_user_defined(self, request: Request) -> None:
         """Run user defined command on page in thread."""
-        options = cast("dict[str, Any]", request.args[0])
+        options = cast("SaveOptions", request.args[0])
         if options.get("pages") is not None:
-            self._do_user_defined_batch(request, options)
+            self._do_user_defined_batch(
+                request, cast("dict[str, object]", cast("object", options))
+            )
             return
         try:
             with (
@@ -1038,7 +1057,7 @@ class SaveThread(Importhread):
                 )
                 sbp = self.tools.run_checked(  # noqa: S604 - shell=True is deliberate: the command template is user-authored
                     command,
-                    options.get("pidfile"),
+                    cast("TextIO | None", options.get("pidfile")),
                     capture_output=True,
                     check=True,
                     text=True,

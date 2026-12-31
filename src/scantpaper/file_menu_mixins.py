@@ -42,6 +42,7 @@ if TYPE_CHECKING:
     from typing import TextIO
 
     from scantpaper.basethread import Response
+    from scantpaper.payload import SaveOptions
     from scantpaper.window_state import MetadataDialogLike
 
 gi.require_version("Gtk", "4.0")
@@ -746,7 +747,7 @@ class FileMenuMixins(WindowContract):
         options.update(self._post_save_hook_option())
 
         def save_djvu_finished_callback(response: Response) -> None:
-            filename = cast("dict[str, Any]", response.request.args[0])["path"]
+            filename = cast("SaveOptions", response.request.args[0])["path"]
             self.post_process_progress.finish(response)
             self.slist.thread.send("set_saved", uuids)
             if self.settings.get("view files toggle"):
@@ -775,7 +776,7 @@ class FileMenuMixins(WindowContract):
         options.update(self._post_save_hook_option())
 
         def save_tiff_finished_callback(response: Response) -> None:
-            filename = cast("dict[str, Any]", response.request.args[0])["path"]
+            filename = cast("SaveOptions", response.request.args[0])["path"]
             self.post_process_progress.finish(response)
             self.slist.thread.send("set_saved", uuids)
             file = ps if ps is not None else filename
@@ -942,7 +943,7 @@ class FileMenuMixins(WindowContract):
     def _save_image_finished_callback(
         self, response: Response, uuids: list[str]
     ) -> None:
-        filename = cast("dict[str, Any]", response.request.args[0])["path"]
+        filename = cast("SaveOptions", response.request.args[0])["path"]
         self.post_process_progress.finish(response)
         self.slist.thread.send("set_saved", uuids)
         if self.settings.get("view files toggle"):

@@ -20,6 +20,7 @@ if TYPE_CHECKING:
     from collections.abc import Callable, Iterator, Mapping
 
     from scantpaper.basethread import Response
+    from scantpaper.payload import ResponseInfo
 
 
 class Document(BaseDocument):
@@ -182,7 +183,7 @@ class Document(BaseDocument):
 
         def _import_file_data_callback(response: Response) -> None:
             try:
-                self.add_page(*cast("dict[str, Any]", response.info)["row"])
+                self.add_page(*cast("ResponseInfo", response.info)["row"])
             except (AttributeError, TypeError):
                 if "logger_callback" in kwargs:
                     cast("Callable[..., object]", kwargs["logger_callback"])(response)
@@ -411,7 +412,7 @@ class Document(BaseDocument):
             self.get_model().handler_unblock(self.row_changed_signal)
 
             # Reselect the pages to display the detail view
-            self.select(cast("dict[str, Any]", response.info)["selection"])
+            self.select(cast("ResponseInfo", response.info)["selection"])
 
             if finished_callback is not None:
                 finished_callback()
@@ -442,7 +443,7 @@ class Document(BaseDocument):
             self.get_model().handler_unblock(self.row_changed_signal)
 
             # Reselect the pages to display the detail view
-            self.select(cast("dict[str, Any]", response.info)["selection"])
+            self.select(cast("ResponseInfo", response.info)["selection"])
 
             if finished_callback is not None:
                 finished_callback()

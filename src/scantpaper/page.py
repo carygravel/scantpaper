@@ -16,6 +16,8 @@ from typing import TYPE_CHECKING, Any, cast
 if TYPE_CHECKING:
     from collections.abc import Mapping
 
+    from scantpaper.payload import SubOptions
+
 import gi
 from PIL import Image, ImageChops, ImageFile, ImageStat
 
@@ -1010,7 +1012,7 @@ class Page:
         image = cast("Image.Image", self.image_object)
         opts: Mapping[str, object] = {}
         if options is not None and options.get("options") is not None:
-            opts = cast("dict[str, Any]", options["options"])
+            opts = cast("SubOptions", options["options"])
         compression = cast("str | None", opts.get("compression"))
         quality = cast("int | None", opts.get("quality"))
         if quality is None:
@@ -1018,7 +1020,9 @@ class Page:
         if codec is None:
             codec, palette_size = resolve_pdf_encoding(image, compression, quality)
 
-        stored_jpeg = self._original_jpeg_bytes(compression, opts)
+        stored_jpeg = self._original_jpeg_bytes(
+            compression, cast("dict[str, object]", cast("object", opts))
+        )
 
         # An unmodified imported JPEG is already in the desired encoding, so
         # embed the stored bytes verbatim rather than re-encoding them.
@@ -1033,8 +1037,16 @@ class Page:
             and opts["downsample dpi"] < min(resolution[0], resolution[1])
         )
         if downsample:
-            width = int(self.width * opts["downsample dpi"] // resolution[0])
-            height = int(self.height * opts["downsample dpi"] // resolution[1])
+            width = int(
+                cast("int", self.width)
+                * cast("float", opts["downsample dpi"])
+                // resolution[0]
+            )
+            height = int(
+                cast("int", self.height)
+                * cast("float", opts["downsample dpi"])
+                // resolution[1]
+            )
             image = _resize_image(image, (width, height))
 
         if (

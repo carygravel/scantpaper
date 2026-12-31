@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import re
 import subprocess
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
@@ -17,6 +17,7 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
     from scantpaper.basethread import Response
+    from scantpaper.payload import ResponseInfo
 
 
 pytestmark = pytest.mark.integration
@@ -216,7 +217,7 @@ def test_udt_error(
 
     def logger_cb(response: Response) -> None:
         nonlocal asserts
-        assert re.search(r"error", cast("dict[str, Any]", response.info)["info"]), (
+        assert re.search(r"error", cast("ResponseInfo", response.info)["info"]), (
             "error_cb"
         )
         asserts += 1
