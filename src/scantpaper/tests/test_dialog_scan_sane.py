@@ -9,7 +9,7 @@ import pathlib
 import tempfile
 import threading
 from types import SimpleNamespace
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, cast
 from unittest.mock import ANY, MagicMock
 
 import pytest
@@ -1375,7 +1375,7 @@ def test_switch_and_button_widgets(
     options = Options([group_opt, bool_opt, button_opt])
 
     # Mock device_handle
-    cast("Any", dialog.thread).device_handle = MagicMock()
+    cast("object", dialog.thread).device_handle = MagicMock()
     dialog.thread.device_handle.test_bool = False
 
     dialog._initialise_options(options)
@@ -1426,7 +1426,7 @@ def test_entry_widget_activate(
     options = Options([group_opt, entry_opt])
 
     # Mock device_handle
-    cast("Any", dialog.thread).device_handle = MagicMock()
+    cast("object", dialog.thread).device_handle = MagicMock()
     dialog.thread.device_handle.test_entry = "initial value"
 
     dialog._initialise_options(options)
@@ -1521,7 +1521,7 @@ def _spin_dialog(
     """Create the spin-option widgets with the given device value."""
     mocker.patch("scantpaper.dialog.sane.d_sane", side_effect=lambda x: x)
     group_opt, spin_opt = _spin_option()
-    cast("Any", dialog.thread).device_handle = MagicMock()
+    cast("object", dialog.thread).device_handle = MagicMock()
     dialog.thread.device_handle.test_spin = value
     dialog._initialise_options(Options([group_opt, spin_opt]))
     widget = dialog.option_widgets["test-spin"]
@@ -1547,7 +1547,7 @@ def test_combobox_items_comma_locale(
     dialog = sane_scan_dialog
     mocker.patch("scantpaper.dialog.sane.d_sane", side_effect=lambda x: x)
     group_opt, combo_opt = _combo_option()
-    cast("Any", dialog.thread).device_handle = MagicMock()
+    cast("object", dialog.thread).device_handle = MagicMock()
     dialog.thread.device_handle.test_combo = 150
     dialog._initialise_options(Options([group_opt, combo_opt]))
     assert _combo_items(dialog) == ["150", "300", "215,9"]
@@ -1563,7 +1563,7 @@ def test_combobox_items_dot_locale(
     dialog = sane_scan_dialog
     mocker.patch("scantpaper.dialog.sane.d_sane", side_effect=lambda x: x)
     group_opt, combo_opt = _combo_option()
-    cast("Any", dialog.thread).device_handle = MagicMock()
+    cast("object", dialog.thread).device_handle = MagicMock()
     dialog.thread.device_handle.test_combo = 150
     dialog._initialise_options(Options([group_opt, combo_opt]))
     assert _combo_items(dialog) == ["150", "300", "215.9"]
@@ -1579,7 +1579,7 @@ def test_entry_display_comma_locale(
     dialog = sane_scan_dialog
     mocker.patch("scantpaper.dialog.sane.d_sane", side_effect=lambda x: x)
     group_opt, entry_opt = _entry_option()
-    cast("Any", dialog.thread).device_handle = MagicMock()
+    cast("object", dialog.thread).device_handle = MagicMock()
     dialog.thread.device_handle.test_entry = 115.2
     dialog._initialise_options(Options([group_opt, entry_opt]))
     widget = dialog.option_widgets["test-entry"]
@@ -1597,7 +1597,7 @@ def test_entry_activate_comma_locale(
     dialog = sane_scan_dialog
     mocker.patch("scantpaper.dialog.sane.d_sane", side_effect=lambda x: x)
     group_opt, entry_opt = _entry_option()
-    cast("Any", dialog.thread).device_handle = MagicMock()
+    cast("object", dialog.thread).device_handle = MagicMock()
     dialog.thread.device_handle.test_entry = 115.2
     dialog._initialise_options(Options([group_opt, entry_opt]))
     widget = dialog.option_widgets["test-entry"]
@@ -1629,7 +1629,7 @@ def test_entry_activate_int_type(sane_scan_dialog: SaneScanDialog) -> None:
         enums.CAP_SOFT_DETECT | enums.CAP_SOFT_SELECT,
         None,
     )
-    cast("Any", dialog.thread).device_handle = MagicMock()
+    cast("object", dialog.thread).device_handle = MagicMock()
     dialog.thread.device_handle.test_int_entry = 150
     dialog._initialise_options(Options([group_opt, int_opt]))
     widget = dialog.option_widgets["test-int-entry"]
@@ -1812,7 +1812,7 @@ def test_set_option_clamping(sane_scan_dialog: SaneScanDialog) -> None:
     )
 
     # Mock thread.set_option to avoid actual thread interaction
-    cast("Any", dialog.thread).set_option = MagicMock()
+    cast("object", dialog.thread).set_option = MagicMock()
 
     # Test clamping to minimum
     dialog.set_option(opt, 5)
@@ -3198,12 +3198,12 @@ def setup_coupled_scan_options(
         key, value = _request.args
         info = 0
         if key == "scan-area":
-            cast("Any", self.device_handle).scan_area = value
-            cast("Any", self.device_handle).quick_format = value
+            cast("object", self.device_handle).scan_area = value
+            cast("object", self.device_handle).quick_format = value
             info = enums.INFO_RELOAD_OPTIONS
         elif key == "quick-format":
-            cast("Any", self.device_handle).quick_format = value
-            cast("Any", self.device_handle).scan_area = value
+            cast("object", self.device_handle).quick_format = value
+            cast("object", self.device_handle).scan_area = value
             info = enums.INFO_RELOAD_OPTIONS
         else:
             setattr(self.device_handle, key.replace("-", "_"), value)

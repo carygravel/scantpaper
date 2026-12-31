@@ -3959,7 +3959,7 @@ def test_changed_text_is_redrawn_on_next_frame(
             laid_out.append(box.text)
         return original(ctx_arg, box)
 
-    cast("Any", canvas)._create_pango_layout = recording_create_pango_layout
+    cast("object", canvas)._create_pango_layout = recording_create_pango_layout
 
     canvas._draw_scene(ctx)
     assert laid_out == ["ALPHA"]
@@ -4121,7 +4121,7 @@ def test_unchanged_text_reuses_its_layout_across_frames() -> None:
         created.append(box.text)
         return original(ctx_arg, box)
 
-    cast("Any", canvas)._create_pango_layout = counting_create
+    cast("object", canvas)._create_pango_layout = counting_create
 
     canvas._draw_scene(ctx)
     canvas._draw_scene(ctx)

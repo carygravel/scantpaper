@@ -3,7 +3,7 @@
     "type-argument": 1
   },
   "src/scantpaper/conftest.py": {
-    "cast": 4
+    "cast": 2
   },
   "src/scantpaper/doc_policy.py": {
     "type-argument": 1
@@ -25,7 +25,7 @@
     "cast": 5
   },
   "src/scantpaper/page.py": {
-    "cast": 2,
+    "cast": 1,
     "type-argument": 2
   },
   "src/scantpaper/savethread.py": {
@@ -36,16 +36,10 @@
     "cast": 5
   },
   "src/scantpaper/tests/test_canvas.py": {
-    "cast": 3
+    "cast": 1
   },
   "src/scantpaper/tests/test_conftest_helpers.py": {
     "cast": 4
-  },
-  "src/scantpaper/tests/test_dialog_scan.py": {
-    "cast": 7
-  },
-  "src/scantpaper/tests/test_dialog_scan_sane.py": {
-    "cast": 13
   },
   "src/scantpaper/tests/test_docthread.py": {
     "cast": 4
@@ -56,11 +50,8 @@
   "src/scantpaper/tests/test_frontend_image_sane.py": {
     "type-argument": 1
   },
-  "src/scantpaper/tests/test_imageview.py": {
-    "cast": 2
-  },
   "src/scantpaper/tests/test_layer.py": {
-    "cast": 3
+    "cast": 2
   },
   "src/scantpaper/tests/test_user_defined.py": {
     "cast": 1

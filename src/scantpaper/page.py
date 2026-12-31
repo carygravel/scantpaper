@@ -42,7 +42,7 @@ from scantpaper.const import (
 )
 from scantpaper.helpers import exec_command
 
-cast("Any", ImageFile).LOAD_TRUNCATED_IMAGES = True
+cast("object", ImageFile).LOAD_TRUNCATED_IMAGES = True
 
 gi.require_version("GdkPixbuf", "2.0")
 from gi.repository import (  # noqa: E402

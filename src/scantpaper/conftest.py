@@ -369,11 +369,11 @@ def sane_scan_mocks(request: pytest.FixtureRequest) -> SimpleNamespace:
             raw_options[10] = raw_options[10]._replace(
                 constraint=(0, 215.899993896484, 0)
             )
-            cast("Any", self.device_handle).br_x = 215.899993896484
+            cast("object", self.device_handle).br_x = 215.899993896484
             raw_options[11] = raw_options[11]._replace(
                 constraint=(0, 355.599990844727, 0)
             )
-            cast("Any", self.device_handle).br_y = 355.599990844727
+            cast("object", self.device_handle).br_y = 355.599990844727
             info = enums.INFO_RELOAD_OPTIONS
         setattr(self.device_handle, key.replace("-", "_"), value)
         return cast("int", (info))

@@ -1308,7 +1308,7 @@ def make_real_editor(
             )
         )
 
-    cast("Any", thread).parse_bboxtree = parse_bboxtree
+    cast("object", thread).parse_bboxtree = parse_bboxtree
     view = cast("ImageView", mocker.Mock())
     selection = Gdk.Rectangle()
     selection.x = 0
