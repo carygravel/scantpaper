@@ -22,47 +22,47 @@ class WindowContract:
     """State and shared helpers available to every window mixin."""
 
     settings: dict[str, Any]
-    slist: Any = None
-    view: Any = None
-    t_canvas: Any = None
-    a_canvas: Any = None
-    builder: Any = None
-    session: Any = None
-    post_process_progress: Any = None
-    print_settings: Any = None
-    clipboard: Any = None
+    slist: object = None
+    view: object = None
+    t_canvas: object = None
+    a_canvas: object = None
+    builder: object = None
+    session: object = None
+    post_process_progress: object = None
+    print_settings: object = None
+    clipboard: object = None
 
-    _configfile: Any = None
-    _lockfd: Any = None
-    _current_page: Any = None
-    _text_editor: Any = None
-    _ann_editor: Any = None
-    _rotate_controls: Any = None
-    _args: Any = None
+    _configfile: object = None
+    _lockfd: object = None
+    _current_page: object = None
+    _text_editor: object = None
+    _ann_editor: object = None
+    _rotate_controls: object = None
+    _args: object = None
     _actions: dict[str, Any]
     _dependencies: dict[str, Any]
     _ocr_engine: list[list[str] | str]
-    _hpaned: Any = None
-    _hpanei: Any = None
-    _vpanei: Any = None
-    _windowc: Any = None
-    _windowo: Any = None
-    _windowu: Any = None
-    _windowi: Any = None
-    _windowe: Any = None
-    _windowr: Any = None
-    _windowp: Any = None
-    _windows: Any = None
-    _scan_progress: Any = None
-    _unpaper: Any = None
-    _pref_udt_cmbx: Any = None
-    _scan_udt_cmbx: Any = None
-    _scan_udt_hbox: Any = None
-    _scan_udt_button: Any = None
-    _pdf_email: Any = None
+    _hpaned: object = None
+    _hpanei: object = None
+    _vpanei: object = None
+    _windowc: object = None
+    _windowo: object = None
+    _windowu: object = None
+    _windowi: object = None
+    _windowe: object = None
+    _windowr: object = None
+    _windowp: object = None
+    _windows: object = None
+    _scan_progress: object = None
+    _unpaper: object = None
+    _pref_udt_cmbx: object = None
+    _scan_udt_cmbx: object = None
+    _scan_udt_hbox: object = None
+    _scan_udt_button: object = None
+    _pdf_email: object = None
     _crashed_session_locks: list[object]
     _alternate_flatbed_count: int = 0
-    _alternate_rotation_button: Any = None
+    _alternate_rotation_button: object = None
     _suppress_full_display: bool = False
     _skip_ocr_batch: bool = False
     _scan_progress_cancel_signal: int | None = None

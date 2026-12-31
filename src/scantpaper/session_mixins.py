@@ -43,7 +43,9 @@ if TYPE_CHECKING:
     from gi.repository import Gio
 
     from scantpaper.basethread import Response
+    from scantpaper.dialog.crop import Crop
     from scantpaper.dialog.sane import SaneScanDialog
+    from scantpaper.imageview import ImageView
     from scantpaper.page import Page
 
 gi.require_version("Gtk", "4.0")
@@ -427,8 +429,8 @@ class SessionMixins(WindowContract):
 
         # Update the ranges on the crop dialog
         if self._windowc is not None and self._current_page is not None:
-            self._windowc.page_width = width
-            self._windowc.page_height = height
+            cast("Crop", cast("object", self._windowc)).page_width = width
+            cast("Crop", cast("object", self._windowc)).page_height = height
             self.settings["selection"] = self._windowc.selection
             self.view.set_selection(self.settings["selection"])
 
@@ -559,7 +561,7 @@ class SessionMixins(WindowContract):
 
     def _add_text_view_layers(self) -> None:
         """Create the text and annotation editors and their control bars."""
-        view = self.view
+        view = cast("ImageView", self.view)
 
         def get_page() -> Page | None:
             return cast("Page | None", getattr(self, "_current_page", None))

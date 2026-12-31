@@ -39,7 +39,10 @@ from scantpaper.window_state import (
 )
 
 if TYPE_CHECKING:
+    from typing import TextIO
+
     from scantpaper.basethread import Response
+    from scantpaper.window_state import MetadataDialogLike
 
 gi.require_version("Gtk", "4.0")
 
@@ -97,7 +100,13 @@ class FileMenuMixins(WindowContract):
         # Starting a new file with an empty document is a no-op: don't send a
         # request or create an undo step
         if not self.slist.data:
-            clear_metadata_if_enabled(self.settings, (self._windowi, self._windowe))
+            clear_metadata_if_enabled(
+                self.settings,
+                cast(
+                    "tuple[MetadataDialogLike | None, ...]",
+                    (self._windowi, self._windowe),
+                ),
+            )
             return
 
         # Reset the view immediately; the page list is cleared via the thread
@@ -110,7 +119,10 @@ class FileMenuMixins(WindowContract):
         self.slist.delete_all_pages(
             finished_callback=lambda: clear_metadata_if_empty(
                 self.settings,
-                (self._windowi, self._windowe),
+                cast(
+                    "tuple[MetadataDialogLike | None, ...]",
+                    (self._windowi, self._windowe),
+                ),
                 has_pages=bool(self.slist.data),
             )
         )
@@ -576,7 +588,7 @@ class FileMenuMixins(WindowContract):
             if self.settings["ps_backend"] == "libtiff":
                 # SIM115: cross-scope file handle used intentionally
                 tif = tempfile.TemporaryFile(  # noqa: SIM115
-                    dir=self.session, suffix=".tif"
+                    dir=cast("str | None", self.session), suffix=".tif"
                 )
                 self._save_tif(tif.filename(), uuids, filename)
             else:
@@ -954,7 +966,9 @@ class FileMenuMixins(WindowContract):
 
             else:
                 # create it
-                self._windowi.comboboxpsh = DropDown()
+                cast(
+                    "SaveDialog", cast("object", self._windowi)
+                ).comboboxpsh = DropDown()
 
             # fill it again
             for tool in self.settings["user_defined_tools"]:
@@ -1029,13 +1043,13 @@ class FileMenuMixins(WindowContract):
             getattr(self, "_config_load_warnings", None)
             and not getattr(self, "_config_warnings_acknowledged", True)
         ):
-            config.write_config(self._configfile, self.settings)
+            config.write_config(cast("str", self._configfile), self.settings)
         logger.info("Killing document thread(s)")
         self.slist.thread.quit()
         logger.debug("Quitting")
 
         # remove lock
-        fcntl.lockf(self._lockfd, fcntl.LOCK_UN)
+        fcntl.lockf(cast("TextIO", self._lockfd), fcntl.LOCK_UN)
 
         return True
 

@@ -21,7 +21,9 @@ if TYPE_CHECKING:
     from gi.repository import Gio, GLib
 
     from scantpaper.basethread import Response
+    from scantpaper.dialog.sane import SaneScanDialog
     from scantpaper.dropdown import DropDown
+    from scantpaper.window_state import MetadataDialogLike
 
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk  # noqa: E402
@@ -146,7 +148,10 @@ class EditMenuMixins(WindowContract):
         if had_pages:
             clear_metadata_if_empty(
                 self.settings,
-                (self._windowi, self._windowe),
+                cast(
+                    "tuple[MetadataDialogLike | None, ...]",
+                    (self._windowi, self._windowe),
+                ),
                 has_pages=bool(self.slist.data),
             )
 
@@ -425,20 +430,33 @@ class EditMenuMixins(WindowContract):
         self.settings = settings
 
         if self._windows:
-            self._windows.cycle_sane_handle = self.settings["cycle sane handle"]
-            self._windows.cancel_between_pages = self.settings["cancel-between-pages"]
-            self._windows.allow_batch_flatbed = self.settings["allow-batch-flatbed"]
-            self._windows.flatbed_scan_delay = self.settings[
+            cast("SaneScanDialog", self._windows).cycle_sane_handle = self.settings[
+                "cycle sane handle"
+            ]
+            cast("SaneScanDialog", self._windows).cancel_between_pages = self.settings[
+                "cancel-between-pages"
+            ]
+            cast("SaneScanDialog", self._windows).allow_batch_flatbed = self.settings[
+                "allow-batch-flatbed"
+            ]
+            cast("SaneScanDialog", self._windows).flatbed_scan_delay = self.settings[
                 "delay-between-flatbed-scans"
             ]
-            self._windows.ignore_duplex_capabilities = self.settings[
-                "ignore-duplex-capabilities"
-            ]
+            cast(
+                "SaneScanDialog", self._windows
+            ).ignore_duplex_capabilities = self.settings["ignore-duplex-capabilities"]
 
         if self._windowi:
-            self._windowi.include_time = self.settings["use_time"]
+            cast("SaneScanDialog", self._windowi).include_time = self.settings[
+                "use_time"
+            ]
 
-        self._update_list_user_defined_tools([self._pref_udt_cmbx, self._scan_udt_cmbx])
+        self._update_list_user_defined_tools(
+            cast(
+                "list[DropDown | None]",
+                cast("object", [self._pref_udt_cmbx, self._scan_udt_cmbx]),
+            )
+        )
 
         if settings["TMPDIR"] != old_tmpdir:
             response = self._ask_question(

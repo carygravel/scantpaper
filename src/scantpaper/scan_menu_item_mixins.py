@@ -163,7 +163,9 @@ class ScanMenuItemMixins(WindowContract):
         """Scan."""
         if self._windows is not None:
             self._windows.present()
-            self._update_postprocessing_options_callback(self._windows)
+            self._update_postprocessing_options_callback(
+                cast("SaneScanDialog", cast("object", self._windows))
+            )
             return
 
         # If device not set by config and there is a default device, then set it
@@ -620,7 +622,9 @@ class ScanMenuItemMixins(WindowContract):
         """Return whether parity-based rotation applies to the next scan."""
         return bool(
             self.settings.get("alternate rotation", False)
-            and self._flatbed_source_active(self._windows)
+            and self._flatbed_source_active(
+                cast("SaneScanDialog | None", self._windows)
+            )
         )
 
     def _update_postprocessing_options_callback(
