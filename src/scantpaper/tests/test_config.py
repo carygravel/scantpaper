@@ -1090,6 +1090,21 @@ def test_import_metadata_with_use_time_keeps_the_time_of_day(
     assert config["datetime offset"] == timedelta(days=-1, seconds=45015)
 
 
+def test_flatbed_delay_defaults_off_and_round_trips(
+    tmp_path: pathlib.Path,
+) -> None:
+    """Old configs gain the off default and an integer delay round-trips."""
+    assert DEFAULTS["delay-between-flatbed-scans"] == 0
+    legacy = ConfigDict({"version": "1.7.3"})
+    add_defaults(legacy)
+    assert legacy["delay-between-flatbed-scans"] == 0
+
+    rc = tmp_path / "scantpaperrc"
+    write_config(str(rc), ConfigDict({"delay-between-flatbed-scans": 5}))
+    output = read_config(str(rc))
+    assert output["delay-between-flatbed-scans"] == 5
+
+
 def test_clear_metadata_preference_defaults_off_and_round_trips(
     tmp_path: pathlib.Path,
 ) -> None:

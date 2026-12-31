@@ -17,8 +17,13 @@ from gi.repository import Gtk
 from PIL import Image
 
 from scantpaper.config import read_config, write_config
-from scantpaper.const import A4_HEIGHT_MM, A4_WIDTH_MM
+from scantpaper.const import (
+    A4_HEIGHT_MM,
+    A4_WIDTH_MM,
+    MAX_FLATBED_SCAN_DELAY_SECONDS,
+)
 from scantpaper.dialog.sane import SaneScanDialog
+from scantpaper.dialog.scan import make_progress_string
 from scantpaper.dropdown import DropDown
 from scantpaper.frontend import enums
 from scantpaper.frontend.enums import TYPE_INT
@@ -28,7 +33,7 @@ from scantpaper.i18n import _, d_sane
 from scantpaper.scanner.options import Option, Options
 from scantpaper.scanner.profile import Profile
 from scantpaper.tests.environment import DE_LOCALE
-from scantpaper.tests.scan_mocks import build_scan_options
+from scantpaper.tests.scan_mocks import FakeTimerGLib, build_scan_options
 from scantpaper.tests.widget_helpers import emit_spinbutton_enter
 
 if TYPE_CHECKING:
@@ -1887,6 +1892,240 @@ def test_scan_errors_and_clamping(
     assert callbacks == 2
     # Verify cursor was reset to default
     assert dialog.cursor == "default"
+
+
+def _scan_kwargs(
+    mocker: pytest.MockerFixture, dialog: SaneScanDialog
+) -> dict[str, object]:
+    """Run scan() with a captured thread call and reset the dialog afterwards."""
+    captured: list[dict[str, object]] = []
+
+    def mocked_scan_pages(**kwargs: object) -> None:
+        captured.append(kwargs)
+        cast("Callable[..., object]", kwargs["finished_callback"])(SimpleNamespace())
+
+    mocker.patch.object(dialog.thread, "scan_pages", side_effect=mocked_scan_pages)
+    dialog.scan()
+    assert len(captured) == 1
+    return captured[0]
+
+
+@pytest.mark.parametrize("num_pages", [0, 3])
+def test_scan_passes_flatbed_delay_for_multipage_batches(
+    mocker: pytest.MockerFixture, sane_scan_dialog: SaneScanDialog, num_pages: int
+) -> None:
+    """Unbounded All and finite flatbed batches both receive the delay."""
+    dialog = sane_scan_dialog
+    dialog.allow_batch_flatbed = True
+    dialog._flatbed_page_count_explicit = True
+    dialog.flatbed_scan_delay = 5
+    dialog.num_pages = num_pages
+
+    kwargs = _scan_kwargs(mocker, dialog)
+
+    assert kwargs["num_pages"] == num_pages
+    assert kwargs["flatbed_scan_delay"] == 5
+    assert callable(kwargs["waiting_callback"])
+
+
+def test_scan_does_not_delay_document_feeder(
+    mocker: pytest.MockerFixture,
+    sane_scan_dialog: SaneScanDialog,
+    sane_scan_mocks: SimpleNamespace,
+    set_device_wait_reload: Callable[[SaneScanDialog, str], None],
+    set_option_in_mainloop: Callable[[SaneScanDialog, str, object], bool],
+) -> None:
+    """A document-feeder batch never receives the flatbed delay."""
+    sane_scan_mocks.patch_all(mocker)
+    dialog = sane_scan_dialog
+    set_device_wait_reload(dialog, "mock_name")
+    assert set_option_in_mainloop(dialog, "source", "Automatic Document Feeder")
+    dialog.flatbed_scan_delay = 5
+    dialog.num_pages = 3
+
+    kwargs = _scan_kwargs(mocker, dialog)
+
+    assert kwargs["flatbed_scan_delay"] == 0
+
+
+@pytest.mark.parametrize(
+    ("setting", "expected"),
+    [
+        (0, 0),
+        (-5, 0),
+        (MAX_FLATBED_SCAN_DELAY_SECONDS + 20, MAX_FLATBED_SCAN_DELAY_SECONDS),
+    ],
+)
+def test_scan_clamps_flatbed_delay(
+    mocker: pytest.MockerFixture,
+    sane_scan_dialog: SaneScanDialog,
+    setting: int,
+    expected: int,
+) -> None:
+    """A manually edited out-of-range delay is clamped at the batch boundary."""
+    dialog = sane_scan_dialog
+    dialog.flatbed_scan_delay = setting
+
+    kwargs = _scan_kwargs(mocker, dialog)
+
+    assert kwargs["flatbed_scan_delay"] == expected
+
+
+def test_scan_waiting_progress_restores_scanning_progress(
+    mocker: pytest.MockerFixture, sane_scan_dialog: SaneScanDialog
+) -> None:
+    """Waiting progress is plural-aware and the next page restores scanning text."""
+    dialog = sane_scan_dialog
+    dialog.flatbed_scan_delay = 5
+    messages: list[str] = []
+    started: list[str] = []
+    dialog.connect(
+        "changed-progress",
+        lambda _widget, _progress, message: messages.append(cast("str", message)),
+    )
+    dialog.connect("started-process", lambda _widget, message: started.append(message))
+
+    kwargs = _scan_kwargs(mocker, dialog)
+    waiting_callback = cast("Callable[..., object]", kwargs["waiting_callback"])
+    waiting_callback(1)
+    waiting_callback(5)
+
+    assert messages == [
+        "Waiting 1 second before the next scan",
+        "Waiting 5 seconds before the next scan",
+    ]
+
+    cast("Callable[..., object]", kwargs["started_callback"])(None)
+    assert started[-1] == make_progress_string(1, cast("int", kwargs["num_pages"]))
+
+
+def test_flatbed_delay_is_captured_at_batch_start(
+    mocker: pytest.MockerFixture,
+    sane_scan_dialog: SaneScanDialog,
+    sane_scan_mocks: SimpleNamespace,
+    set_device_wait_reload: Callable[[SaneScanDialog, str], None],
+    mainloop_with_timeout: Callable[[], _MainLoopWrapper],
+) -> None:
+    """A preference change mid-batch applies only to the next batch."""
+    sane_scan_mocks.patch_all(mocker)
+    fake_glib = FakeTimerGLib()
+    mocker.patch("scantpaper.frontend.image_sane.GLib", fake_glib)
+    dialog = sane_scan_dialog
+    set_device_wait_reload(dialog, "mock_name")
+    cast("Any", dialog.thread.device_handle).cancel = MagicMock()
+    dialog.allow_batch_flatbed = True
+    dialog._flatbed_page_count_explicit = True
+    dialog.flatbed_scan_delay = 3
+    dialog.num_pages = 0
+    pages: list[object] = []
+    dialog.connect("new-scan", lambda _widget, image, *_args: pages.append(image))
+
+    def run_until_waiting(start: Callable[[], object]) -> list[object]:
+        loop = mainloop_with_timeout()
+        messages: list[object] = []
+
+        def changed_progress_cb(
+            _widget: object, _progress: object, message: object
+        ) -> None:
+            messages.append(message)
+            if message is not None and "Waiting" in str(message):
+                loop.quit()
+
+        signal = dialog.connect("changed-progress", changed_progress_cb)
+        start()
+        loop.run()
+        dialog.disconnect(signal)
+        return messages
+
+    assert any("Waiting 3 seconds" in str(m) for m in run_until_waiting(dialog.scan))
+    assert [interval for interval, _cb in fake_glib.pending.values()] == [3000]
+
+    dialog.flatbed_scan_delay = 2
+    assert any(
+        "Waiting 3 seconds" in str(m) for m in run_until_waiting(fake_glib.fire_next)
+    )
+    assert len(pages) == 2
+    assert [interval for interval, _cb in fake_glib.pending.values()] == [3000], (
+        "the running batch keeps its original delay"
+    )
+
+    dialog.cancel_scan(MagicMock())
+    assert not fake_glib.pending
+    assert any("Waiting 2 seconds" in str(m) for m in run_until_waiting(dialog.scan))
+    assert [interval for interval, _cb in fake_glib.pending.values()] == [2000], (
+        "the next batch uses the new delay"
+    )
+    dialog.cancel_scan(MagicMock())
+
+
+def test_cancel_during_flatbed_delay_ends_batch_cleanly(
+    mocker: pytest.MockerFixture,
+    sane_scan_dialog: SaneScanDialog,
+    sane_scan_mocks: SimpleNamespace,
+    set_device_wait_reload: Callable[[SaneScanDialog, str], None],
+    mainloop_with_timeout: Callable[[], _MainLoopWrapper],
+) -> None:
+    """Cancelling during the wait ends the batch promptly and leaves it usable."""
+    sane_scan_mocks.patch_all(mocker)
+    fake_glib = FakeTimerGLib()
+    mocker.patch("scantpaper.frontend.image_sane.GLib", fake_glib)
+    dialog = sane_scan_dialog
+    set_device_wait_reload(dialog, "mock_name")
+    cast("Any", dialog.thread.device_handle).cancel = MagicMock()
+    dialog.allow_batch_flatbed = True
+    dialog._flatbed_page_count_explicit = True
+    dialog.flatbed_scan_delay = 3
+    dialog.num_pages = 0
+    pages: list[object] = []
+    errors: list[tuple[str, str]] = []
+    finished: list[str] = []
+    progress: list[object] = []
+    dialog.connect("new-scan", lambda _widget, image, *_args: pages.append(image))
+    dialog.connect(
+        "process-error",
+        lambda _widget, process, message: errors.append((process, message)),
+    )
+    dialog.connect(
+        "finished-process", lambda _widget, process: finished.append(process)
+    )
+    loop = mainloop_with_timeout()
+
+    def changed_progress(_widget: object, _progress: object, message: object) -> None:
+        progress.append(message)
+        if message is not None and "Waiting" in str(message):
+            loop.quit()
+
+    dialog.connect("changed-progress", changed_progress)
+    dialog.scan()
+    loop.run()
+
+    assert len(pages) == 1, "the first page was acquired"
+    assert any("Waiting 3 seconds" in str(message) for message in progress)
+    assert [interval for interval, _cb in fake_glib.pending.values()] == [3000]
+    assert dialog._scan_running is True
+
+    dialog.cancel_scan(MagicMock())
+
+    assert "scan_pages" in finished
+    assert dialog._scan_running is False
+    assert dialog._cancel_watchdog_id is None
+    assert dialog.scan_button.get_sensitive()
+    assert not fake_glib.pending
+    assert not errors, "cancellation is not reported as an error"
+    assert len(pages) == 1, "no second page was acquired"
+
+    second_loop = mainloop_with_timeout()
+
+    def second_finished(_widget: object, _process: str) -> None:
+        second_loop.quit()
+
+    dialog.connect("finished-process", second_finished)
+    dialog.num_pages = 1
+    dialog.scan()
+    second_loop.run()
+
+    assert len(pages) == 2, "a later batch scans normally"
+    assert not errors
 
 
 def test_get_options_error(

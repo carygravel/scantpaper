@@ -12,7 +12,37 @@ from scantpaper.frontend.image_sane import SaneThread
 from scantpaper.scanner.options import Option
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
     from scantpaper.basethread import Request
+
+
+class FakeTimerGLib:
+    """Capture GLib timeout sources so tests fire them deterministically."""
+
+    def __init__(self) -> None:
+        """Initialise an empty set of pending timeout sources."""
+        self.pending: dict[int, tuple[int, Callable[[], bool]]] = {}
+        self.removed: list[int] = []
+        self._next_id = 1
+
+    def timeout_add(self, interval: int, callback: Callable[[], bool]) -> int:
+        """Record a timeout source and return its identifier."""
+        source_id = self._next_id
+        self._next_id += 1
+        self.pending[source_id] = (interval, callback)
+        return source_id
+
+    def source_remove(self, source_id: int) -> None:
+        """Record and remove a timeout source."""
+        self.removed.append(source_id)
+        self.pending.pop(source_id, None)
+
+    def fire_next(self) -> bool:
+        """Run the oldest pending timeout callback."""
+        source_id = next(iter(self.pending))
+        _interval, callback = self.pending.pop(source_id)
+        return callback()
 
 
 class FastSaneThread(SaneThread):

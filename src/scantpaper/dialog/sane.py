@@ -8,7 +8,11 @@ from typing import TYPE_CHECKING, Any, cast
 from gi.repository import GLib, GObject, Gtk
 from typing_extensions import override
 
-from scantpaper.const import DIALOG_ROW_SPACING, EMPTY
+from scantpaper.const import (
+    DIALOG_ROW_SPACING,
+    EMPTY,
+    MAX_FLATBED_SCAN_DELAY_SECONDS,
+)
 from scantpaper.dialog.scan import (
     Scan,
     _geometry_option,
@@ -25,7 +29,7 @@ from scantpaper.helpers import (
     parse_number,
     spin_step,
 )
-from scantpaper.i18n import _, d_sane
+from scantpaper.i18n import _, d_sane, ngettext
 from scantpaper.scanner.options import Options
 from scantpaper.scanner.policy import (
     SourceLimits,
@@ -62,6 +66,12 @@ class SaneScanDialog(Scan):
         nick="Cancel previous page when starting new one",
         blurb="Otherwise, some Brother scanners report out of documents, "
         "despite scanning from flatbed.",
+    )
+    flatbed_scan_delay = GObject.Property(
+        type=int,
+        default=0,
+        nick="Delay between flatbed scans",
+        blurb="Seconds to wait between pages of an automatic flatbed batch",
     )
 
     def __init__(self, *args: object, **kwargs: object) -> None:
@@ -664,15 +674,33 @@ class SaneScanDialog(Scan):
                     ),
                 )
 
+        flatbed_selected = self.available_scan_options.flatbed_selected(
+            self.thread.get_option_value
+        )
+        flatbed_scan_delay = (
+            max(0, min(MAX_FLATBED_SCAN_DELAY_SECONDS, self.flatbed_scan_delay))
+            if flatbed_selected
+            else 0
+        )
+
+        def waiting_callback(delay: int) -> None:
+            self.emit(
+                "changed-progress",
+                None,
+                ngettext(
+                    "Waiting %(delay)d second before the next scan",
+                    "Waiting %(delay)d seconds before the next scan",
+                    delay,
+                )
+                % {"delay": delay},
+            )
+
         self.thread.scan_pages(
             dir=self.dir,
             num_pages=num_pages,
-            cancel_between_pages=(
-                self.cancel_between_pages
-                and self.available_scan_options.flatbed_selected(
-                    self.thread.get_option_value
-                )
-            ),
+            cancel_between_pages=(self.cancel_between_pages and flatbed_selected),
+            flatbed_scan_delay=flatbed_scan_delay,
+            waiting_callback=waiting_callback,
             started_callback=started_callback,
             running_callback=self._running_callback,
             finished_callback=self._scan_finished_callback,

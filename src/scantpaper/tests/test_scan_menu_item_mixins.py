@@ -79,6 +79,7 @@ def mock_scan_window(mocker: pytest.MockerFixture) -> object:
         "ignore-duplex-capabilities": False,
         "cycle sane handle": False,
         "cancel-between-pages": False,
+        "delay-between-flatbed-scans": 0,
         "profile": {},
         "scan_window_width": 100,
         "scan_window_height": 100,
@@ -177,6 +178,24 @@ def test_scan_dialog_restores_saved_size(
     kwargs = mock_sane_dialog_cls.call_args.kwargs
     assert kwargs["default_width"] == 100
     assert kwargs["default_height"] == 100
+
+
+def test_scan_dialog_passes_flatbed_scan_delay(
+    mocker: pytest.MockerFixture, mock_scan_window: object
+) -> None:
+    """A newly opened scan dialog receives the saved flatbed delay."""
+    mock_sane_dialog_cls = mocker.patch(
+        "scantpaper.scan_menu_item_mixins.SaneScanDialog"
+    )
+    mock_sane_dialog_instance = mock_sane_dialog_cls.return_value
+    mock_sane_dialog_instance.notebook = mocker.Mock()
+    mocker.patch("scantpaper.scan_menu_item_mixins.OCRControls")
+    mocker.patch("scantpaper.scan_menu_item_mixins.RotateControls")
+    mock_scan_window.settings["delay-between-flatbed-scans"] = 5
+
+    mock_scan_window.scan_dialog(None, None, hidden=True)
+
+    assert mock_sane_dialog_cls.call_args.kwargs["flatbed_scan_delay"] == 5
 
 
 def test_scan_dialog_omits_size_kwargs_when_unset(

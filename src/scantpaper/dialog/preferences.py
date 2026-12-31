@@ -7,7 +7,11 @@ from typing import ClassVar, cast
 
 import gi
 
-from scantpaper.const import DIALOG_ROW_SPACING, PREFERENCES_DEFAULT_HEIGHT
+from scantpaper.const import (
+    DIALOG_ROW_SPACING,
+    MAX_FLATBED_SCAN_DELAY_SECONDS,
+    PREFERENCES_DEFAULT_HEIGHT,
+)
 from scantpaper.dependencies import jbig2_available
 from scantpaper.dialog import Dialog, pad_action_area
 from scantpaper.dropdown import DropDown
@@ -95,6 +99,32 @@ class PreferencesDialog(Dialog):
         self.set_default_size(-1, PREFERENCES_DEFAULT_HEIGHT)
         self.present()
 
+    def _add_flatbed_scan_delay(self, vbox: Gtk.Box) -> None:
+        """Add the delay control and tie its sensitivity to flatbed batching."""
+        hbox_delay = Gtk.Box(spacing=DIALOG_ROW_SPACING)
+        vbox.append(hbox_delay)
+        hbox_delay.append(Gtk.Label(label=_("Delay between flatbed scans (s)")))
+        self._spinbutton_delay = Gtk.SpinButton.new_with_range(
+            0, MAX_FLATBED_SCAN_DELAY_SECONDS, 1
+        )
+        self._spinbutton_delay.set_value(self.settings["delay-between-flatbed-scans"])
+        self._spinbutton_delay.set_tooltip_text(
+            _(
+                "Wait this many seconds between pages of an automatic "
+                "flatbed batch. 0 disables the delay; document feeder scans "
+                "are not delayed."
+            )
+        )
+        hbox_delay.append(self._spinbutton_delay)
+        self._spinbutton_delay.set_sensitive(self.settings["allow-batch-flatbed"])
+
+        def sync_flatbed_batch_controls(button: Gtk.CheckButton) -> None:
+            active = button.get_active()
+            self._cb_cancel_btw_pages.set_sensitive(active)
+            self._spinbutton_delay.set_sensitive(active)
+
+        self._cb_batch_flatbed.connect("toggled", sync_flatbed_batch_controls)
+
     def _add_scan_options(self, vbox: Gtk.Box) -> None:
         self._cbo = Gtk.CheckButton(label=_("Open scanner at program start"))
         self._cbo.set_tooltip_text(
@@ -149,6 +179,7 @@ class PreferencesDialog(Dialog):
         )
         self._cb_batch_flatbed.set_active(self.settings["allow-batch-flatbed"])
         vbox.append(self._cb_batch_flatbed)
+        self._add_flatbed_scan_delay(vbox)
 
         # Ignore duplex capabilities
         self._cb_ignore_duplex = Gtk.CheckButton(
@@ -176,12 +207,6 @@ class PreferencesDialog(Dialog):
         self._cb_cancel_btw_pages.set_active(self.settings["cancel-between-pages"])
         vbox.append(self._cb_cancel_btw_pages)
         self._cb_cancel_btw_pages.set_sensitive(self.settings["allow-batch-flatbed"])
-        self._cb_batch_flatbed.connect(
-            "toggled",
-            lambda _: self._cb_cancel_btw_pages.set_sensitive(
-                self._cb_batch_flatbed.get_active()
-            ),
-        )
 
         # Select num-pages = all on selecting ADF
         self._cb_adf_all_pages = Gtk.CheckButton(
@@ -500,6 +525,9 @@ The other variable available is:
         self.settings["device blacklist"] = self._blacklist.get_text()
         self.settings["cycle sane handle"] = self._cbcsh.get_active()
         self.settings["allow-batch-flatbed"] = self._cb_batch_flatbed.get_active()
+        self.settings["delay-between-flatbed-scans"] = (
+            self._spinbutton_delay.get_value_as_int()
+        )
         self.settings["cancel-between-pages"] = self._cb_cancel_btw_pages.get_active()
         self.settings["adf-defaults-scan-all-pages"] = (
             self._cb_adf_all_pages.get_active()

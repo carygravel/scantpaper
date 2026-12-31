@@ -1,5 +1,12 @@
-## 4.3.1 (unreleased)
+## 4.4.0 (unreleased)
 
+* A new **Delay between flatbed scans (s)** preference in **Edit →
+  Preferences** waits a configurable number of seconds (0 to 60, off by
+  default) between pages of an automatic flatbed batch, including **All**.
+  The progress bar reports the wait and **Cancel** ends it immediately while
+  keeping the pages already scanned. Document-feeder, single-page scans and
+  the existing **Force new scan job between pages** behaviour are unchanged.
+  Closes #149
 * Cancelling a scan while a scanner backend is still returning a page no
   longer crashes scantpaper with a segmentation fault. The SANE worker now
   owns its device handle exclusively: a timed-out cancel reports that the

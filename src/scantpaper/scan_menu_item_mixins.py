@@ -178,6 +178,7 @@ class ScanMenuItemMixins(WindowContract):
             "hide_on_delete": True,
             "paper_sizes": self.settings["Paper"],
             "allow_batch_flatbed": self.settings["allow-batch-flatbed"],
+            "flatbed_scan_delay": self.settings["delay-between-flatbed-scans"],
             "adf_defaults_scan_all_pages": self.settings["adf-defaults-scan-all-pages"],
             "document": self.slist,
             "ignore_duplex_capabilities": self.settings["ignore-duplex-capabilities"],

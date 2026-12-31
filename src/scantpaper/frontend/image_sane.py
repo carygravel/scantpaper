@@ -10,9 +10,16 @@ from types import SimpleNamespace
 from typing import TYPE_CHECKING, Any, cast
 
 import sane
+from gi.repository import GLib
 from typing_extensions import override
 
-from scantpaper.basethread import BaseThread, CancelledError, Request, Response
+from scantpaper.basethread import (
+    BaseThread,
+    CancelledError,
+    Request,
+    Response,
+    ResponseType,
+)
 from scantpaper.frontend import enums
 
 if TYPE_CHECKING:
@@ -57,6 +64,11 @@ class SaneThread(BaseThread):
     _active_batch_id: int | None = None
     _batch_cancelled = False
     _retire_requested = False
+    _batch_scan_delay = 0
+    _delay_timeout_id: int | None = None
+    _delay_batch_id: int | None = None
+    _delay_finished_callback: Callable[[Response], object] | None = None
+    _delay_last_response: Response | None = None
 
     @override
     def handler_wrapper(
@@ -130,10 +142,12 @@ class SaneThread(BaseThread):
     @override
     def do_quit(self, _request: Request) -> None:
         """Exit."""
+        self._clear_pending_delay()
         self._close_sane_session()
 
     def do_retire(self, _request: Request) -> None:
         """Release the device after an abandoned batch and stop the worker."""
+        self._clear_pending_delay()
         self._close_sane_session()
 
     @classmethod
@@ -330,12 +344,127 @@ class SaneThread(BaseThread):
             **kwargs,
         )
 
+    def _clear_pending_delay(self) -> bool:
+        """Remove any pending inter-page delay timer and clear its state."""
+        timeout_id = self._delay_timeout_id
+        self._delay_timeout_id = None
+        self._delay_batch_id = None
+        self._delay_finished_callback = None
+        self._delay_last_response = None
+        if timeout_id is not None:
+            GLib.source_remove(timeout_id)
+            return True
+        return False
+
+    def _schedule_delayed_page(
+        self,
+        *,
+        batch_id: int,
+        delay: int,
+        continuation: Callable[[], object],
+        finished_callback: Callable[[Response], object] | None,
+        last_response: Response,
+    ) -> None:
+        """Schedule the next automatic page after the configured delay."""
+        self._clear_pending_delay()
+        self._delay_batch_id = batch_id
+        self._delay_finished_callback = finished_callback
+        self._delay_last_response = last_response
+
+        def timeout_callback() -> bool:
+            if self._delay_batch_id != batch_id:
+                return False
+            self._delay_timeout_id = None
+            self._delay_batch_id = None
+            self._delay_finished_callback = None
+            self._delay_last_response = None
+            if batch_id != self._active_batch_id or self._batch_cancelled:
+                return False
+            continuation()
+            return False
+
+        self._delay_timeout_id = GLib.timeout_add(delay * 1000, timeout_callback)
+
+    def _queue_next_page(
+        self,
+        *,
+        batch_id: int,
+        cancel_between_pages: bool,
+        waiting_callback: Callable[[int], object] | None,
+        callbacks: dict[str, object],
+    ) -> None:
+        """Queue the next automatic page of the active batch."""
+        self.scan_page(
+            cancel_between_pages=cancel_between_pages,
+            batch_id=batch_id,
+            started_callback=callbacks["started_callback"],
+            running_callback=callbacks["running_callback"],
+            error_callback=callbacks["error_callback"],
+            finished_callback=lambda response: self._scan_pages_finished_callback(
+                response,
+                batch_id=batch_id,
+                cancel_between_pages=cancel_between_pages,
+                waiting_callback=waiting_callback,
+                running_callback=callbacks["running_callback"],
+                finished_callback=callbacks["finished_callback"],
+                error_callback=callbacks["error_callback"],
+                new_page_callback=callbacks["new_page_callback"],
+            ),
+            cancelled_callback=lambda response: self._scan_pages_cancelled_callback(
+                response,
+                batch_id=batch_id,
+                finished_callback=callbacks["finished_callback"],
+            ),
+        )
+
+    def _continue_scan_batch(
+        self,
+        response: Response,
+        *,
+        batch_id: int,
+        cancel_between_pages: bool,
+        callbacks: dict[str, object],
+    ) -> None:
+        """Queue the next automatic page, waiting first when a delay is set."""
+        waiting_callback = cast(
+            "Callable[[int], object] | None", callbacks.get("waiting_callback")
+        )
+        if self._batch_scan_delay <= 0:
+            self._queue_next_page(
+                batch_id=batch_id,
+                cancel_between_pages=cancel_between_pages,
+                waiting_callback=waiting_callback,
+                callbacks=callbacks,
+            )
+            return
+
+        def continuation() -> None:
+            self._queue_next_page(
+                batch_id=batch_id,
+                cancel_between_pages=cancel_between_pages,
+                waiting_callback=waiting_callback,
+                callbacks=callbacks,
+            )
+
+        if waiting_callback is not None:
+            waiting_callback(self._batch_scan_delay)
+        self._schedule_delayed_page(
+            batch_id=batch_id,
+            delay=self._batch_scan_delay,
+            continuation=continuation,
+            finished_callback=cast(
+                "Callable[[Response], object] | None",
+                callbacks["finished_callback"],
+            ),
+            last_response=response,
+        )
+
     def _scan_pages_finished_callback(
         self, response: Response, **kwargs: object
     ) -> None:
         _set_default_callbacks(kwargs)
         batch_id = cast("int | None", kwargs.get("batch_id"))
-        if batch_id != self._active_batch_id:
+        if batch_id is None or batch_id != self._active_batch_id:
             return
         cancel_between_pages = cast("bool", kwargs.get("cancel_between_pages", False))
         if response.info is not None:
@@ -358,26 +487,11 @@ class SaneThread(BaseThread):
             if kwargs["finished_callback"] is not None:
                 cast("Callable[..., object]", kwargs["finished_callback"])(response)
             return
-        self.scan_page(
-            cancel_between_pages=cancel_between_pages,
+        self._continue_scan_batch(
+            response,
             batch_id=batch_id,
-            started_callback=kwargs["started_callback"],
-            running_callback=kwargs["running_callback"],
-            error_callback=kwargs["error_callback"],
-            finished_callback=lambda response: self._scan_pages_finished_callback(
-                response,
-                batch_id=batch_id,
-                cancel_between_pages=cancel_between_pages,
-                running_callback=kwargs["running_callback"],
-                finished_callback=kwargs["finished_callback"],
-                error_callback=kwargs["error_callback"],
-                new_page_callback=kwargs["new_page_callback"],
-            ),
-            cancelled_callback=lambda response: self._scan_pages_cancelled_callback(
-                response,
-                batch_id=batch_id,
-                finished_callback=kwargs["finished_callback"],
-            ),
+            cancel_between_pages=cancel_between_pages,
+            callbacks=kwargs,
         )
 
     def _scan_pages_cancelled_callback(
@@ -395,9 +509,15 @@ class SaneThread(BaseThread):
             cast("Callable[..., object]", kwargs["finished_callback"])(response)
 
     def scan_pages(
-        self, *, cancel_between_pages: bool = False, **kwargs: object
+        self,
+        *,
+        cancel_between_pages: bool = False,
+        flatbed_scan_delay: int = 0,
+        waiting_callback: Callable[[int], object] | None = None,
+        **kwargs: object,
     ) -> uuid.UUID:
         """Scan pages."""
+        self._clear_pending_delay()
         self.num_pages_scanned = 0
         self.num_pages = cast("int", kwargs["num_pages"])
         self._batch_id += 1
@@ -405,6 +525,7 @@ class SaneThread(BaseThread):
         self._active_batch_id = batch_id
         self._batch_cancelled = False
         self._cancel_requested = False
+        self._batch_scan_delay = flatbed_scan_delay
         _set_default_callbacks(kwargs)
         return self.scan_page(
             cancel_between_pages=cancel_between_pages,
@@ -416,6 +537,7 @@ class SaneThread(BaseThread):
                 response,
                 batch_id=batch_id,
                 cancel_between_pages=cancel_between_pages,
+                waiting_callback=waiting_callback,
                 running_callback=kwargs["running_callback"],
                 finished_callback=kwargs["finished_callback"],
                 error_callback=kwargs["error_callback"],
@@ -476,10 +598,24 @@ class SaneThread(BaseThread):
     def cancel(self, **kwargs: object) -> uuid.UUID | None:
         """Cancel the current batch and terminate the device session."""
         self._batch_cancelled = True
+        if self._delay_timeout_id is not None:
+            finished_callback = self._delay_finished_callback
+            last_response = self._delay_last_response
+            self._clear_pending_delay()
+            self._active_batch_id = None
+            request = self._request_device_cancel(**kwargs)
+            if finished_callback is not None and last_response is not None:
+                finished_callback(
+                    last_response._replace(
+                        type=ResponseType.CANCELLED, info=None, status=None
+                    )
+                )
+            return request
         return self._request_device_cancel(**kwargs)
 
     def _end_batch(self, **kwargs: object) -> uuid.UUID | None:
         """Terminate the device session at the natural end of a batch."""
+        self._clear_pending_delay()
         return self._request_device_cancel(**kwargs)
 
     def has_active_batch(self) -> bool:
@@ -493,6 +629,7 @@ class SaneThread(BaseThread):
         self._batch_cancelled = True
         self._active_batch_id = None
         self._cancel_requested = True
+        self._clear_pending_delay()
         if self._retire_requested:
             return
         self._retire_requested = True

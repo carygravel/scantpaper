@@ -9,7 +9,10 @@ import gi
 import pytest
 
 from scantpaper.config import DEFAULTS
-from scantpaper.const import PREFERENCES_DEFAULT_HEIGHT
+from scantpaper.const import (
+    MAX_FLATBED_SCAN_DELAY_SECONDS,
+    PREFERENCES_DEFAULT_HEIGHT,
+)
 from scantpaper.dialog.preferences import PreferencesDialog
 from scantpaper.tests.widget_helpers import emit_spinbutton_enter
 
@@ -367,6 +370,61 @@ def test_cancel_between_pages_sensitivity_toggles() -> None:
     assert not cancel_cb.get_sensitive(), (
         "disabling allow-batch-flatbed should disable the cancel checkbox"
     )
+
+
+def test_flatbed_scan_delay_defaults_off_and_bounded() -> None:
+    """The delay spin button defaults to 0 and clamps out-of-range values."""
+    settings = DEFAULTS.copy()
+    settings["TMPDIR"] = "/tmp"
+    dialog = PreferencesDialog(settings=settings)
+    delay = dialog._spinbutton_delay
+
+    assert delay.get_value_as_int() == 0
+    delay.set_value(-5)
+    assert delay.get_value_as_int() == 0
+    delay.set_value(MAX_FLATBED_SCAN_DELAY_SECONDS + 10)
+    assert delay.get_value_as_int() == MAX_FLATBED_SCAN_DELAY_SECONDS
+    dialog.destroy()
+
+
+def test_flatbed_scan_delay_sensitivity_and_retained_value() -> None:
+    """The delay control follows flatbed batching and keeps its value."""
+    settings = DEFAULTS.copy()
+    settings["TMPDIR"] = "/tmp"
+    settings["allow-batch-flatbed"] = False
+    settings["delay-between-flatbed-scans"] = 7
+    dialog = PreferencesDialog(settings=settings)
+    delay = dialog._spinbutton_delay
+    batch_cb = dialog._cb_batch_flatbed
+
+    assert delay.get_value_as_int() == 7
+    assert not delay.get_sensitive()
+
+    batch_cb.set_active(True)
+    assert delay.get_sensitive()
+    batch_cb.set_active(False)
+    assert not delay.get_sensitive()
+    assert delay.get_value_as_int() == 7
+    dialog.destroy()
+
+
+@patch("scantpaper.dialog.preferences.shutil.which")
+def test_flatbed_scan_delay_applies_as_integer(mock_which: MagicMock) -> None:
+    """Applying Preferences saves the selected delay as an integer."""
+    mock_which.return_value = "/usr/bin/gimp"
+    settings = DEFAULTS.copy()
+    settings["TMPDIR"] = "/tmp"
+    dialog = PreferencesDialog(settings=settings)
+    emitted: list[dict[str, object]] = []
+    dialog.connect("changed-preferences", lambda _w, value: emitted.append(value))
+
+    dialog._spinbutton_delay.set_value(5)
+    dialog._apply_callback()
+
+    value = emitted[-1]["delay-between-flatbed-scans"]
+    assert value == 5
+    assert type(value) is int
+    dialog.destroy()
 
 
 @patch("scantpaper.dialog.preferences.Gtk.MessageDialog")

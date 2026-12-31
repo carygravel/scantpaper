@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 import threading
 from types import SimpleNamespace
-from typing import TYPE_CHECKING, cast
+from typing import TYPE_CHECKING, Any, cast
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -17,6 +17,7 @@ from scantpaper.basethread import ResponseType
 from scantpaper.frontend import enums
 from scantpaper.frontend.image_sane import SaneThread
 from scantpaper.loop_helpers import safe_mainloop
+from scantpaper.tests.scan_mocks import FakeTimerGLib
 
 if TYPE_CHECKING:
     from scantpaper.basethread import Response
@@ -184,6 +185,21 @@ class StuckDevice(FakeBrscan5Device):
         """Record the thread that closed the device."""
         self.close_calls += 1
         self.close_threads.append(threading.get_ident())
+
+
+def _open_fake_device(thread: SaneThread, fake: FakeBrscan5Device) -> None:
+    """Open a fake SANE device and run the main loop until it is open."""
+    mlp = safe_mainloop(2000)
+    with patch("sane.open", return_value=fake):
+        thread.open_device(device_name="fake", finished_callback=lambda _r: mlp.quit())
+        mlp.run()
+
+
+def _quit_thread(thread: SaneThread) -> None:
+    """Quit a test worker and drain its terminal response."""
+    mlp = safe_mainloop(2000)
+    thread.send("quit", finished_callback=lambda _r: mlp.quit())
+    mlp.run()
 
 
 class MockDevice:
@@ -751,7 +767,7 @@ def test_get_option_value_timeout() -> None:
 
 
 def _run_with_fake(
-    fake: FakeBrscan5Device, scan_kwargs: dict[str, object]
+    fake: FakeBrscan5Device, scan_kwargs: dict[str, Any]
 ) -> tuple[SaneThread, list[int], list[str]]:
     """Open a fake device, run scan_pages with the given kwargs, then quit."""
     thread = SaneThread()
@@ -1375,3 +1391,390 @@ def test_stuck_backend_retires_without_concurrent_teardown() -> None:
     later_loop = safe_mainloop(2000)
     later_thread.send("quit", finished_callback=lambda _response: later_loop.quit())
     later_loop.run()
+
+
+def test_flatbed_scan_delay_waits_between_finite_pages(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """A finite delayed batch waits between pages but not after the last."""
+    fake_glib = FakeTimerGLib()
+    mocker.patch("scantpaper.frontend.image_sane.GLib", fake_glib)
+    thread = SaneThread()
+    thread.start()
+    fake = FakeBrscan5Device(refill=True)
+    _open_fake_device(thread, fake)
+    pages: list[object] = []
+    waits: list[int] = []
+    finished: list[Response] = []
+    errors: list[Response] = []
+    current_loop: list[object] = []
+
+    def quit_loop() -> None:
+        cast("Any", current_loop[0]).quit()
+
+    def waiting(delay: int) -> None:
+        waits.append(delay)
+        quit_loop()
+
+    def finished_cb(response: Response) -> None:
+        finished.append(response)
+        quit_loop()
+
+    for step in range(3):
+        mlp = safe_mainloop(2000)
+        current_loop[:] = [mlp]
+        if step == 0:
+            thread.scan_pages(
+                num_pages=3,
+                flatbed_scan_delay=5,
+                waiting_callback=waiting,
+                new_page_callback=pages.append,
+                finished_callback=finished_cb,
+                error_callback=errors.append,
+            )
+        else:
+            assert [interval for interval, _cb in fake_glib.pending.values()] == [5000]
+            fake_glib.fire_next()
+        mlp.run()
+
+    assert pages == [1, 2, 3], "all three pages were acquired"
+    assert waits == [5, 5], "a wait was shown before each non-final page"
+    assert not fake_glib.pending, "no wait is scheduled after the final page"
+    assert len(finished) == 1
+    assert not errors
+    _quit_thread(thread)
+
+
+def test_flatbed_scan_delay_zero_keeps_immediate_scanning(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """A zero delay schedules no timer and shows no waiting message."""
+    fake_glib = FakeTimerGLib()
+    mocker.patch("scantpaper.frontend.image_sane.GLib", fake_glib)
+    fake = FakeBrscan5Device(refill=True)
+    waits: list[int] = []
+
+    _thread, pages, errors = _run_with_fake(
+        fake,
+        {
+            "num_pages": 2,
+            "flatbed_scan_delay": 0,
+            "waiting_callback": waits.append,
+        },
+    )
+
+    assert pages == [1, 2]
+    assert not waits
+    assert not fake_glib.pending
+    assert not errors
+
+
+def test_flatbed_scan_delay_applies_to_unbounded_batch(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """An unbounded flatbed batch also waits between pages."""
+    fake_glib = FakeTimerGLib()
+    mocker.patch("scantpaper.frontend.image_sane.GLib", fake_glib)
+    thread = SaneThread()
+    thread.start()
+    fake = FakeBrscan5Device(frames=[1, 2])
+    _open_fake_device(thread, fake)
+    pages: list[object] = []
+    waits: list[int] = []
+    finished: list[Response] = []
+    errors: list[Response] = []
+    current_loop: list[object] = []
+
+    def quit_loop() -> None:
+        cast("Any", current_loop[0]).quit()
+
+    def waiting(delay: int) -> None:
+        waits.append(delay)
+        quit_loop()
+
+    def finished_cb(response: Response) -> None:
+        finished.append(response)
+        quit_loop()
+
+    for step in range(3):
+        mlp = safe_mainloop(2000)
+        current_loop[:] = [mlp]
+        if step == 0:
+            thread.scan_pages(
+                num_pages=0,
+                flatbed_scan_delay=5,
+                waiting_callback=waiting,
+                new_page_callback=pages.append,
+                finished_callback=finished_cb,
+                error_callback=errors.append,
+            )
+        else:
+            assert [interval for interval, _cb in fake_glib.pending.values()] == [5000]
+            fake_glib.fire_next()
+        mlp.run()
+
+    assert pages == [1, 2]
+    assert waits == [5, 5], "waits occurred before both later attempts"
+    assert len(finished) == 1
+    assert not errors
+    _quit_thread(thread)
+
+
+def test_flatbed_scan_delay_uses_per_batch_snapshot(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """A later batch's delay setting does not change an earlier batch."""
+    fake_glib = FakeTimerGLib()
+    mocker.patch("scantpaper.frontend.image_sane.GLib", fake_glib)
+    thread = SaneThread()
+    thread.start()
+    fake = FakeBrscan5Device(refill=True)
+    _open_fake_device(thread, fake)
+    pages: list[object] = []
+    waits: list[int] = []
+
+    first_loop = safe_mainloop(2000)
+    thread.scan_pages(
+        num_pages=2,
+        flatbed_scan_delay=5,
+        waiting_callback=lambda delay: (waits.append(delay), first_loop.quit()),
+        new_page_callback=pages.append,
+        finished_callback=lambda _response: first_loop.quit(),
+        error_callback=lambda _response: None,
+    )
+    first_loop.run()
+    assert waits == [5]
+    assert [interval for interval, _cb in fake_glib.pending.values()] == [5000]
+    fake_glib.fire_next()
+    first_loop = safe_mainloop(2000)
+    first_loop.run()
+    assert pages == [1, 2]
+
+    second_loop = safe_mainloop(2000)
+    thread.scan_pages(
+        num_pages=2,
+        flatbed_scan_delay=2,
+        waiting_callback=lambda delay: (waits.append(delay), second_loop.quit()),
+        new_page_callback=pages.append,
+        finished_callback=lambda _response: second_loop.quit(),
+        error_callback=lambda _response: None,
+    )
+    second_loop.run()
+    assert waits == [5, 2]
+    assert [interval for interval, _cb in fake_glib.pending.values()] == [2000]
+    fake_glib.fire_next()
+    second_loop = safe_mainloop(2000)
+    second_loop.run()
+    assert pages == [1, 2, 3, 4]
+    _quit_thread(thread)
+
+
+def test_flatbed_scan_delay_cancel_interrupts_wait_and_next_batch_works(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """Cancelling during the delay ends the batch at once and keeps it usable."""
+    fake_glib = FakeTimerGLib()
+    mocker.patch("scantpaper.frontend.image_sane.GLib", fake_glib)
+    thread = SaneThread()
+    thread.start()
+    fake = FakeBrscan5Device(refill=True)
+    _open_fake_device(thread, fake)
+    pages: list[object] = []
+    waits: list[int] = []
+    finished: list[Response] = []
+    errors: list[Response] = []
+    loop = safe_mainloop(2000)
+
+    thread.scan_pages(
+        num_pages=0,
+        flatbed_scan_delay=30,
+        waiting_callback=lambda delay: (waits.append(delay), loop.quit()),
+        new_page_callback=pages.append,
+        finished_callback=finished.append,
+        error_callback=errors.append,
+    )
+    loop.run()
+    assert pages == [1]
+    assert waits == [30]
+    source_id = next(iter(fake_glib.pending))
+    assert fake_glib.pending[source_id][0] == 30_000
+
+    thread.cancel()
+
+    assert len(finished) == 1
+    assert finished[0].type == ResponseType.CANCELLED
+    assert pages == [1], "the acquired page is kept"
+    assert not thread.has_active_batch()
+    assert not fake_glib.pending
+    assert source_id in fake_glib.removed
+    assert not errors, "cancelling during the wait is not an error"
+
+    second_loop = safe_mainloop(2000)
+    second_pages: list[object] = []
+
+    def second_finished(_response: Response) -> None:
+        second_loop.quit()
+
+    thread.scan_pages(
+        num_pages=1,
+        flatbed_scan_delay=30,
+        new_page_callback=second_pages.append,
+        finished_callback=second_finished,
+        error_callback=errors.append,
+    )
+    second_loop.run()
+
+    assert second_pages == [2], "a later batch acquires pages normally"
+    assert fake.cancel_calls >= 1, "the device session was terminated"
+    assert not errors
+    _quit_thread(thread)
+
+
+def test_flatbed_scan_delay_new_batch_removes_stale_timer(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """Starting a new batch removes the previous timer and ignores its callback."""
+    fake_glib = FakeTimerGLib()
+    mocker.patch("scantpaper.frontend.image_sane.GLib", fake_glib)
+    thread = SaneThread()
+    thread.start()
+    fake = FakeBrscan5Device(refill=True)
+    _open_fake_device(thread, fake)
+    pages: list[object] = []
+    waits: list[int] = []
+    loop = safe_mainloop(2000)
+
+    thread.scan_pages(
+        num_pages=0,
+        flatbed_scan_delay=5,
+        waiting_callback=lambda delay: (waits.append(delay), loop.quit()),
+        new_page_callback=pages.append,
+        finished_callback=lambda _response: None,
+        error_callback=lambda _response: None,
+    )
+    loop.run()
+    old_id = next(iter(fake_glib.pending))
+    _interval, old_callback = fake_glib.pending[old_id]
+
+    second_loop = safe_mainloop(2000)
+    thread.scan_pages(
+        num_pages=1,
+        flatbed_scan_delay=0,
+        new_page_callback=pages.append,
+        finished_callback=lambda _response: second_loop.quit(),
+        error_callback=lambda _response: None,
+    )
+    second_loop.run()
+
+    assert old_id in fake_glib.removed
+    assert not fake_glib.pending
+    assert pages == [1, 2]
+    assert old_callback() is False
+    assert pages == [1, 2], "the stale timer did not start another scan"
+    _quit_thread(thread)
+
+
+def test_flatbed_scan_delay_quit_removes_pending_timer(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """Quitting the worker cancels any pending inter-page delay timer."""
+    fake_glib = FakeTimerGLib()
+    mocker.patch("scantpaper.frontend.image_sane.GLib", fake_glib)
+    thread = SaneThread()
+    thread.start()
+    fake = FakeBrscan5Device(refill=True)
+    _open_fake_device(thread, fake)
+    pages: list[object] = []
+    loop = safe_mainloop(2000)
+
+    thread.scan_pages(
+        num_pages=0,
+        flatbed_scan_delay=5,
+        waiting_callback=lambda _delay: loop.quit(),
+        new_page_callback=pages.append,
+        finished_callback=lambda _response: None,
+        error_callback=lambda _response: None,
+    )
+    loop.run()
+    source_id = next(iter(fake_glib.pending))
+
+    _quit_thread(thread)
+
+    assert source_id in fake_glib.removed
+    assert not fake_glib.pending
+    assert pages == [1]
+
+
+def test_flatbed_scan_delay_without_waiting_callback_ignores_stale_batch(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """A delay still works without optional callbacks and guards its batch."""
+    fake_glib = FakeTimerGLib()
+    mocker.patch("scantpaper.frontend.image_sane.GLib", fake_glib)
+    thread = SaneThread()
+    thread.start()
+    fake = FakeBrscan5Device(refill=True)
+    _open_fake_device(thread, fake)
+    pages: list[object] = []
+    current_loop: list[object] = []
+
+    def new_page(image: object) -> None:
+        pages.append(image)
+        cast("Any", current_loop[0]).quit()
+
+    loop = safe_mainloop(2000)
+    current_loop[:] = [loop]
+    thread.scan_pages(
+        num_pages=2,
+        flatbed_scan_delay=5,
+        new_page_callback=new_page,
+    )
+    loop.run()
+
+    assert pages == [1]
+    assert [interval for interval, _cb in fake_glib.pending.values()] == [5000]
+    assert thread._delay_finished_callback is None
+    assert thread._delay_last_response is not None
+
+    thread._active_batch_id = None
+    assert fake_glib.fire_next() is False
+    assert pages == [1], "a callback from an ended batch starts no scan"
+    assert thread._delay_timeout_id is None
+    _quit_thread(thread)
+
+
+def test_flatbed_scan_delay_cancel_without_finished_callback(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """Cancelling a delayed batch without a completion callback still ends it."""
+    fake_glib = FakeTimerGLib()
+    mocker.patch("scantpaper.frontend.image_sane.GLib", fake_glib)
+    thread = SaneThread()
+    thread.start()
+    fake = FakeBrscan5Device(refill=True)
+    _open_fake_device(thread, fake)
+    pages: list[object] = []
+    current_loop: list[object] = []
+
+    def new_page(image: object) -> None:
+        pages.append(image)
+        cast("Any", current_loop[0]).quit()
+
+    loop = safe_mainloop(2000)
+    current_loop[:] = [loop]
+    thread.scan_pages(
+        num_pages=0,
+        flatbed_scan_delay=5,
+        new_page_callback=new_page,
+    )
+    loop.run()
+
+    assert pages == [1]
+    source_id = next(iter(fake_glib.pending))
+    thread.cancel()
+
+    assert source_id in fake_glib.removed
+    assert not fake_glib.pending
+    assert not thread.has_active_batch()
+    assert pages == [1]
+    _quit_thread(thread)

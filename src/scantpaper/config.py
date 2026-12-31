@@ -83,6 +83,7 @@ DEFAULTS = {
     "unsharp percentage": 50,
     "unsharp threshold": 0.05,
     "allow-batch-flatbed": False,
+    "delay-between-flatbed-scans": 0,
     "cancel-between-pages": False,
     "adf-defaults-scan-all-pages": True,
     "cycle sane handle": False,

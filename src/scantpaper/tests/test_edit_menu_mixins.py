@@ -65,6 +65,7 @@ def mock_edit_window(
         "cycle sane handle": False,
         "cancel-between-pages": False,
         "allow-batch-flatbed": False,
+        "delay-between-flatbed-scans": 0,
         "ignore-duplex-capabilities": False,
         "use_time": False,
         "user_defined_tools": [],
@@ -652,8 +653,22 @@ def test_changed_preferences_updates_windows(
     mock_edit_window._changed_preferences(None, new_settings)
 
     assert mock_edit_window._windows.cycle_sane_handle is True
+    assert mock_edit_window._windows.flatbed_scan_delay == 0
     assert mock_edit_window._windowi.include_time is True
     assert mock_edit_window.settings["cycle sane handle"] is True
+
+
+def test_changed_preferences_updates_open_scan_dialog_delay(
+    mock_edit_window: object, mocker: pytest.MockerFixture
+) -> None:
+    """Applying a new delay updates an already-open scan dialog."""
+    mock_edit_window._windows = mocker.Mock()
+    new_settings = mock_edit_window.settings.copy()
+    new_settings["delay-between-flatbed-scans"] = 7
+
+    mock_edit_window._changed_preferences(None, new_settings)
+
+    assert mock_edit_window._windows.flatbed_scan_delay == 7
 
 
 def test_select_blank_pages(mock_edit_window: object) -> None:

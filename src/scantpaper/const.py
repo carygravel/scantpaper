@@ -181,6 +181,9 @@ DIALOG_BUTTON_SPACING = 6
 # a long user-defined tool list cannot grow the window past a small screen.
 PREFERENCES_DEFAULT_HEIGHT = 600
 
+# Maximum pause, in whole seconds, between automatic flatbed batch pages.
+MAX_FLATBED_SCAN_DELAY_SECONDS = 60
+
 APPLICATION_ID = 223562788
 USER_VERSION = 3
 

@@ -428,6 +428,9 @@ class EditMenuMixins(WindowContract):
             self._windows.cycle_sane_handle = self.settings["cycle sane handle"]
             self._windows.cancel_between_pages = self.settings["cancel-between-pages"]
             self._windows.allow_batch_flatbed = self.settings["allow-batch-flatbed"]
+            self._windows.flatbed_scan_delay = self.settings[
+                "delay-between-flatbed-scans"
+            ]
             self._windows.ignore_duplex_capabilities = self.settings[
                 "ignore-duplex-capabilities"
             ]

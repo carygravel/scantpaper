@@ -140,6 +140,22 @@ scanner call returns, and a later scan works again once that release is
 complete. Until then scanning stays unavailable instead of opening a second
 session against the device, while the rest of the document remains usable.
 
+The **Delay between flatbed scans (s)** preference in **Edit → Preferences**
+gives you time to replace the page between automatic flatbed scans. It accepts
+whole seconds from 0 to 60 and defaults to 0 (no delay); the control is only
+available when **Allow batch scanning from flatbed** is enabled. For an
+automatic flatbed batch of more than one page, either a finite count or
+**All**, scantpaper waits that many seconds after the previous page completes
+before starting the next scan, and the progress bar reports that it is waiting.
+The first page starts immediately. Single-page scans, document-feeder scans and
+the end of a batch are never delayed, and **Force new scan job between pages**
+still controls whether the device session is cancelled between flatbed pages.
+The value is captured when the batch starts, so changing the preference while
+a batch is waiting affects only later batches. Pressing **Cancel** during a
+wait ends the batch immediately without scanning another page and keeps the
+pages already in the document; a later batch can be started normally. The
+preference is saved in the user configuration.
+
 When scanning a book destructively (cutting off the binding and aligning every
 untorn outer edge to the same rim), enable **Alternate rotation every 2nd
 page** in the **Postprocessing** tab. Odd pages then use the configured
@@ -1483,7 +1499,14 @@ write those tables.
 
 ### How do I scan a multipage document with a flatbed scanner?
 
-Enable "Allow batch scanning from flatbed" in Preferences. Some scanners require additional settings. Switching to the flatbed starts **# Pages** at one page; choose a finite count, or choose **All** to scan until you cancel.
+Enable "Allow batch scanning from flatbed" in Preferences. Some scanners require
+additional settings. Switching to the flatbed starts **# Pages** at one page;
+choose a finite count, or choose **All** to scan until you cancel. To leave
+time to change the page between scans, set **Delay between flatbed scans (s)**
+in the same Preferences page (0 to 60 seconds, 0 by default). It applies to
+multi-page flatbed batches, not to document-feeder scans, and **Cancel** ends
+the wait immediately while keeping the pages already scanned. Applying a new
+delay while a batch is running affects the next batch, not the current one.
 
 ### How do I scan a book?
 
