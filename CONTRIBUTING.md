@@ -171,6 +171,15 @@ that is accurate. Where a value genuinely has several possible types, use a
 a truly polymorphic payload use `object` rather than `Any`, so consumers are
 forced to narrow it explicitly.
 
+`python3 dev/check_explicit_any.py` enforces this: it counts explicit `Any` in
+annotations and `cast` targets with `ast` and fails when any file exceeds
+`dev/explicit-any-baseline.json`. That baseline is the only sanctioned
+exception; it records the GTK interop, `cast` targets and polymorphic
+dictionaries that predate the gate, and should only be lowered. Use `--update`
+when retiring occurrences, never to admit new ones. `ANN401` is also
+enforced, but only rejects a bare `Any` in a function signature, so it cannot
+see the shapes the baseline covers.
+
 The classifier rules `ANN001`-`ANN003` and `ANN201`/`ANN202` are enforced, so
 every module is fully annotated. The codebase adopts the following conventions:
 

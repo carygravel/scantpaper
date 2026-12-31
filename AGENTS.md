@@ -232,6 +232,11 @@ This document provides essential context for anyone working on this project. Adh
     - no `ty` type-check diagnostics (`ty check .` reports none). As with
       ruff, do not add rules to the `[tool.ty.rules]` blacklist without
       explicit agreement from the maintainer.
+    - no new explicit `typing.Any` occurrences: run
+      `python3 dev/check_explicit_any.py` and keep
+      `dev/explicit-any-baseline.json` unchanged or lower it. That baseline is
+      the only sanctioned exception, recording the occurrences that predate
+      the gate.
 -   **Security:** Be mindful of security. Do not hardcode secrets or keys.
 -   **Dependencies:** To add a new Python dependency, add it to `pyproject.toml`. Ensure it is available on common distributions or via `pip`.
 -   **OpenSpec:** The `openspec` CLI manages change workflows. The version CI

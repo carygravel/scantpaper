@@ -23,7 +23,9 @@ context: |
   Quality gates: code is formatted with `ruff format`, passes `ruff check`
   (see pyproject.toml; no blanket suppressions without approval), is
   type-annotated without `typing.Any`, and covered by pytest with coverage
-  thresholds enforced in pyproject.toml. Full instructions for AI
+  thresholds enforced in pyproject.toml. `python3 dev/check_explicit_any.py`
+  fails on new `Any` beyond the sanctioned `dev/explicit-any-baseline.json`.
+  Full instructions for AI
   collaborators live in AGENTS.md.
 
 rules:

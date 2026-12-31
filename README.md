@@ -1042,6 +1042,12 @@ gate:
 PYTHONPATH=src pytest -m "not integration"
 ```
 
+`python3 dev/check_explicit_any.py` fails when a change adds an explicit
+`typing.Any` annotation or `cast` target. It compares `src/` and `dev/` with
+`dev/explicit-any-baseline.json`, which records the occurrences that predate
+the gate as the only sanctioned exception; use `--update` only to ratchet that
+baseline down. CI runs the same check beside the ruff and ty gates.
+
 The save-PDF codec path has its own fast layer covering the codec and
 compression decision logic and the conversion bodies. Deselect the
 real-toolchain canary with:

@@ -88,6 +88,8 @@ jobs:
         # (~/.local), which ty does not scan by default. Add it to the module
         # search path so ty can resolve the pip-installed runtime/test deps.
         run: ty check --extra-search-path "$(python3 -m site --user-site)" .
+      - name: Fail on new explicit Any usage
+        run: python3 dev/check_explicit_any.py
       - name: Test
         env:
           SCANTPAPER_FAIL_ON_SKIP: "1"
@@ -174,6 +176,8 @@ jobs:
         run: ruff format --check .
       - name: ty check
         run: ty check .
+      - name: Fail on new explicit Any usage
+        run: python3 dev/check_explicit_any.py
       - name: Test
         env:
           SCANTPAPER_FAIL_ON_SKIP: "1"
@@ -254,6 +258,8 @@ jobs:
         # (~/.local), which ty does not scan by default. Add it to the module
         # search path so ty can resolve the pip-installed test dependencies.
         run: ty check --extra-search-path "$(python3 -m site --user-site)" .
+      - name: Fail on new explicit Any usage
+        run: python3 dev/check_explicit_any.py
       - name: Test
         env:
           SCANTPAPER_FAIL_ON_SKIP: "1"

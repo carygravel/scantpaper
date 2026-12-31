@@ -1,0 +1,117 @@
+{
+  "src/scantpaper/app_window.py": {
+    "cast": 1
+  },
+  "src/scantpaper/canvas.py": {
+    "cast": 1,
+    "type-argument": 3
+  },
+  "src/scantpaper/conftest.py": {
+    "cast": 5
+  },
+  "src/scantpaper/dialog/sane.py": {
+    "cast": 2
+  },
+  "src/scantpaper/dialog/scan.py": {
+    "cast": 2
+  },
+  "src/scantpaper/doc_policy.py": {
+    "type-argument": 3
+  },
+  "src/scantpaper/docthread.py": {
+    "cast": 19
+  },
+  "src/scantpaper/document.py": {
+    "cast": 6,
+    "type-argument": 15
+  },
+  "src/scantpaper/file_menu_mixins.py": {
+    "cast": 4
+  },
+  "src/scantpaper/frontend/image_sane.py": {
+    "type-argument": 1
+  },
+  "src/scantpaper/helpers.py": {
+    "cast": 1
+  },
+  "src/scantpaper/importthread.py": {
+    "cast": 6
+  },
+  "src/scantpaper/page.py": {
+    "cast": 3,
+    "type-argument": 5
+  },
+  "src/scantpaper/savethread.py": {
+    "cast": 9,
+    "type-argument": 21
+  },
+  "src/scantpaper/scanner/options.py": {
+    "type-argument": 2
+  },
+  "src/scantpaper/tests/scan_mocks.py": {
+    "type-argument": 4
+  },
+  "src/scantpaper/tests/test_app_window.py": {
+    "cast": 6,
+    "type-argument": 2
+  },
+  "src/scantpaper/tests/test_basedocument.py": {
+    "cast": 9
+  },
+  "src/scantpaper/tests/test_bboxtree.py": {
+    "cast": 5,
+    "type-argument": 4
+  },
+  "src/scantpaper/tests/test_canvas.py": {
+    "cast": 9
+  },
+  "src/scantpaper/tests/test_conftest_helpers.py": {
+    "cast": 4
+  },
+  "src/scantpaper/tests/test_dialog_scan.py": {
+    "cast": 9
+  },
+  "src/scantpaper/tests/test_dialog_scan_sane.py": {
+    "cast": 17,
+    "type-argument": 2
+  },
+  "src/scantpaper/tests/test_docthread.py": {
+    "cast": 5
+  },
+  "src/scantpaper/tests/test_document.py": {
+    "cast": 4
+  },
+  "src/scantpaper/tests/test_frontend_image_sane.py": {
+    "cast": 4,
+    "type-argument": 1
+  },
+  "src/scantpaper/tests/test_imageview.py": {
+    "cast": 2
+  },
+  "src/scantpaper/tests/test_import_djvu.py": {
+    "type-argument": 1
+  },
+  "src/scantpaper/tests/test_import_multipage_pdf.py": {
+    "type-argument": 2
+  },
+  "src/scantpaper/tests/test_layer.py": {
+    "cast": 10
+  },
+  "src/scantpaper/tests/test_save_orchestration.py": {
+    "cast": 2
+  },
+  "src/scantpaper/tests/test_user_defined.py": {
+    "cast": 1
+  },
+  "src/scantpaper/tests/tool_mocks.py": {
+    "type-argument": 1
+  },
+  "src/scantpaper/unpaper.py": {
+    "cast": 5,
+    "type-argument": 17
+  },
+  "src/scantpaper/window_contract.py": {
+    "bare": 35,
+    "type-argument": 5
+  }
+}
