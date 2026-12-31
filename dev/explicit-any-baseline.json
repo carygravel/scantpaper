@@ -16,7 +16,8 @@
     "type-argument": 3
   },
   "src/scantpaper/docthread.py": {
-    "cast": 19
+    "cast": 1,
+    "type-argument": 1
   },
   "src/scantpaper/document.py": {
     "cast": 6,

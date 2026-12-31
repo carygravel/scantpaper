@@ -85,6 +85,11 @@ _UNSET = object()
 _SCHEMA_VERSION_PAGE_ORDER = 2
 
 
+def _request_options(request: Request) -> dict[str, Any]:
+    """Return the options mapping from a Request's first argument."""
+    return cast("dict[str, Any]", request.args[0])
+
+
 class DocThread(SaveThread):
     """subclass basethread for document."""
 
@@ -663,7 +668,7 @@ class DocThread(SaveThread):
         """Delete a page from the database."""
         self._check_write_tid()
         self._take_snapshot()
-        kwargs = cast("dict[str, Any]", request.args[0])
+        kwargs = _request_options(request)
 
         page_ids = cast("list[int]", kwargs.get("page_ids", []))
 
@@ -773,14 +778,14 @@ class DocThread(SaveThread):
 
     def do_get_page(self, request: Request) -> Page:
         """Get a page from the database on the worker thread."""
-        kwargs = cast("dict[str, Any]", request.args[0])
+        kwargs = _request_options(request)
         return self.get_page(**kwargs)
 
     def do_clone_pages(self, request: Request) -> list[int]:
         """Clone pages in the database."""
         self._check_write_tid()
         self._take_snapshot()
-        kwargs = cast("dict[str, Any]", request.args[0])
+        kwargs = _request_options(request)
         page_ids = cast("list[int]", kwargs["page_ids"])
         dest = kwargs["dest"]
         self._execute(
@@ -885,7 +890,7 @@ class DocThread(SaveThread):
     def do_reorder_pages(self, request: Request) -> list[int]:
         """Reorder pages in the database."""
         self._check_write_tid()
-        kwargs = cast("dict[str, Any]", request.args[0])
+        kwargs = _request_options(request)
         page_ids = kwargs["page_ids"]
         dest = kwargs["dest"]
         self._execute(
@@ -1193,7 +1198,7 @@ class DocThread(SaveThread):
 
     def do_get_text_layers(self, request: Request) -> list[str | None]:
         """Return the requested pages' text layers in the order requested."""
-        kwargs = cast("dict[str, Any]", request.args[0])
+        kwargs = _request_options(request)
         page_ids = cast("list[int]", kwargs["page_ids"])
         if not page_ids:
             return []
@@ -1447,7 +1452,7 @@ class DocThread(SaveThread):
 
     def do_rotate(self, request: Request) -> None:
         """Rotate page in thread."""
-        options = cast("dict[str, Any]", request.args[0])
+        options = _request_options(request)
         page = self.get_page(id=options["page"])
         self._rotate_page(page, options["angle"])
         self.check_cancelled()
@@ -1466,7 +1471,7 @@ class DocThread(SaveThread):
 
     def do_analyse(self, request: Request) -> None:
         """Analyse page in thread."""
-        options = cast("dict[str, Any]", request.args[0])
+        options = _request_options(request)
         list_of_pages = options["list_of_pages"]
 
         i = 1
@@ -1508,7 +1513,7 @@ class DocThread(SaveThread):
 
     def do_threshold(self, request: Request) -> None:
         """Threshold page in thread."""
-        options = cast("dict[str, Any]", request.args[0])
+        options = _request_options(request)
         page = self.get_page(id=options["page"])
         self.check_cancelled()
 
@@ -1542,7 +1547,7 @@ class DocThread(SaveThread):
 
     def do_reduce_colours(self, request: Request) -> None:
         """Reduce a page to at most a chosen number of colours."""
-        options = cast("dict[str, Any]", request.args[0])
+        options = _request_options(request)
         page = self.get_page(id=options["page"])
         self.check_cancelled()
 
@@ -1575,7 +1580,7 @@ class DocThread(SaveThread):
 
     def do_brightness_contrast(self, request: Request) -> None:
         """Adjust brightness and contrast in thread."""
-        options = cast("dict[str, Any]", request.args[0])
+        options = _request_options(request)
         brightness, contrast = options["brightness"], options["contrast"]
         page = self.get_page(id=options["page"])
         logger.info(
@@ -1611,7 +1616,7 @@ class DocThread(SaveThread):
 
     def do_negate(self, request: Request) -> None:
         """Negate page in thread."""
-        options = cast("dict[str, Any]", request.args[0])
+        options = _request_options(request)
         page = self.get_page(id=options["page"])
 
         logger.info("Invert %s", page.id)
@@ -1637,7 +1642,7 @@ class DocThread(SaveThread):
 
     def do_unsharp(self, request: Request) -> None:
         """Run unsharp mask in thread."""
-        options = cast("dict[str, Any]", request.args[0])
+        options = _request_options(request)
         page = self.get_page(id=options["page"])
         radius = options["radius"]
         percent = options["percent"]
@@ -1674,7 +1679,7 @@ class DocThread(SaveThread):
 
     def do_crop(self, request: Request) -> None:
         """Crop page in thread."""
-        options = cast("dict[str, Any]", request.args[0])
+        options = _request_options(request)
         page = self.get_page(id=options["page"])
         left = options["x"]
         top = options["y"]
@@ -1716,7 +1721,7 @@ class DocThread(SaveThread):
 
     def do_split_page(self, request: Request) -> None:
         """Split page in thread."""
-        options = cast("dict[str, Any]", request.args[0])
+        options = _request_options(request)
         page = self.get_page(id=options["page"])
         image = page.image_object
         image2 = image.copy()
@@ -1777,7 +1782,7 @@ class DocThread(SaveThread):
 
     def do_tesseract(self, request: Request) -> None:
         """Run tesseract in thread."""
-        options = cast("dict[str, Any]", request.args[0])
+        options = _request_options(request)
         page = self.get_page(id=options["page"])
         if options["language"] is None:
             raise ValueError(_("No tesseract language specified"))
@@ -1878,7 +1883,7 @@ class DocThread(SaveThread):
 
     def do_auto_rotate(self, request: Request) -> None:
         """Detect and correct page orientation in thread."""
-        options = cast("dict[str, Any]", request.args[0])
+        options = _request_options(request)
         page_ids = cast("list[int]", options["pages"])
         tessdata_dir = options.get("tessdata_dir", "")
         if not page_ids:
@@ -1944,7 +1949,7 @@ class DocThread(SaveThread):
         return self.send("unpaper", kwargs, **callbacks)
 
     def _run_unpaper_cmd(self, request: Request) -> tuple[object, object | None]:
-        options = cast("dict[str, Any]", request.args[0])
+        options = _request_options(request)
         # SIM115: cross-scope file handle used intentionally
         out = tempfile.NamedTemporaryFile(  # noqa: SIM115
             dir=options.get("dir"), suffix=".pnm"
@@ -2003,7 +2008,7 @@ class DocThread(SaveThread):
 
     def do_unpaper(self, request: Request) -> None:
         """Run unpaper in thread."""
-        options = cast("dict[str, Any]", request.args[0])
+        options = _request_options(request)
         page = self.get_page(id=options["page"])
         try:
             image = page.image_object
@@ -2073,7 +2078,7 @@ class DocThread(SaveThread):
 
     def do_import_page(self, request: Request) -> None:
         """Import page from file or object."""
-        kwargs = cast("dict[str, Any]", request.args[0])
+        kwargs = _request_options(request)
         insert_after = kwargs.pop("insert_after", None)
         page = Page(**kwargs)
         xresolution, yresolution, units = page.get_resolution()
