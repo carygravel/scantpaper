@@ -60,7 +60,7 @@ class Document(BaseDocument):
                     self._get_file_info_finished_callback1(i, infolist, options)
                 return
 
-            infolist.append(cast("dict[str, Any]", response.info))
+            infolist.append(cast("dict[str, object]", response.info))
             if i == len(options["paths"]) - 1:
                 self._get_file_info_finished_callback2(infolist, options)
 
@@ -399,7 +399,7 @@ class Document(BaseDocument):
             self.get_model().handler_block(self.row_changed_signal)
             self.get_selection().handler_block(self.selection_changed_signal)
             self._block_signals = True
-            self.data = cast("dict[str, Any]", response.info)["snapshot"]
+            self.data = cast("dict[str, object]", response.info)["snapshot"]
             self._block_signals = False
 
             # Unblock slist signals now finished
@@ -430,7 +430,7 @@ class Document(BaseDocument):
             self.get_model().handler_block(self.row_changed_signal)
             self.get_selection().handler_block(self.selection_changed_signal)
             self._block_signals = True
-            self.data = cast("dict[str, Any]", response.info)["snapshot"]
+            self.data = cast("dict[str, object]", response.info)["snapshot"]
             self._block_signals = False
 
             # Unblock slist signals now finished

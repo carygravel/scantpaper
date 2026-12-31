@@ -1184,7 +1184,7 @@ def _file_digest(path: str) -> bytes:
 def _options_from_request(request: Request) -> defaultdict[str, Any]:
     """Return the options mapping from a save Request's first positional argument."""
     options = defaultdict(None)
-    options.update(cast("dict[str, Any]", request.args[0]))
+    options.update(cast("dict[str, object]", request.args[0]))
     return options
 
 
@@ -1462,7 +1462,7 @@ def _append_pdf(
 ) -> int | None:
     if "options" not in options or options["options"] is None:
         return None
-    if "prepend" in cast("dict[str, Any]", options["options"]):
+    if "prepend" in cast("dict[str, object]", options["options"]):
         file1 = filename
         file2 = options["options"]["prepend"] + ".bak"
         bak = file2
@@ -1470,7 +1470,7 @@ def _append_pdf(
         message = _("Error prepending PDF: %s")
         logger.info("Prepending PDF")
 
-    elif "append" in cast("dict[str, Any]", options["options"]):
+    elif "append" in cast("dict[str, object]", options["options"]):
         file2 = filename
         file1 = options["options"]["append"] + ".bak"
         bak = file1
@@ -1547,7 +1547,7 @@ def _encrypt_pdf(
     tools: ToolBoundary | None = None,
 ) -> int:
     cmd = ["qpdf"]
-    if "user-password" in cast("dict[str, Any]", options["options"]):
+    if "user-password" in cast("dict[str, object]", options["options"]):
         # qpdf < 11 only accepts the positional --encrypt form
         # (user-password owner-password key-length); the
         # --owner-password/--user-password/--bits option style was added

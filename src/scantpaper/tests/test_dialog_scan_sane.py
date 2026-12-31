@@ -2012,7 +2012,7 @@ def test_flatbed_delay_is_captured_at_batch_start(
     mocker.patch("scantpaper.frontend.image_sane.GLib", fake_glib)
     dialog = sane_scan_dialog
     set_device_wait_reload(dialog, "mock_name")
-    cast("Any", dialog.thread.device_handle).cancel = MagicMock()
+    dialog.thread.device_handle.cancel = MagicMock()
     dialog.allow_batch_flatbed = True
     dialog._flatbed_page_count_explicit = True
     dialog.flatbed_scan_delay = 3
@@ -2071,7 +2071,7 @@ def test_cancel_during_flatbed_delay_ends_batch_cleanly(
     mocker.patch("scantpaper.frontend.image_sane.GLib", fake_glib)
     dialog = sane_scan_dialog
     set_device_wait_reload(dialog, "mock_name")
-    cast("Any", dialog.thread.device_handle).cancel = MagicMock()
+    dialog.thread.device_handle.cancel = MagicMock()
     dialog.allow_batch_flatbed = True
     dialog._flatbed_page_count_explicit = True
     dialog.flatbed_scan_delay = 3
@@ -5371,7 +5371,7 @@ def test_stuck_cancel_retires_worker_then_scans_again(
     set_device_wait_reload(dialog, "mock_name")
     old_thread = dialog.thread
     assert old_thread is not None
-    old_handle = cast("Any", old_thread.device_handle)
+    old_handle = old_thread.device_handle
     assert old_handle is not None
     old_handle.cancel = MagicMock()
     old_handle.close = MagicMock()
@@ -5421,7 +5421,7 @@ def test_stuck_cancel_retires_worker_then_scans_again(
     assert pages == [], "the late abandoned page is not imported"
     assert dialog.scan_button.get_sensitive()
 
-    new_handle = cast("Any", new_thread.device_handle)
+    new_handle = new_thread.device_handle
     assert new_handle is not None
     new_handle.cancel = MagicMock()
     new_handle.close = MagicMock()

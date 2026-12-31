@@ -3134,7 +3134,7 @@ def test_import_hocr_rejection_uses_error_status(
 
     errors = []
     while not responses.empty():
-        response = cast("Any", responses.get())
+        response = responses.get()
         if response.type.name == "ERROR":
             errors.append(response)
     assert len(errors) == 1

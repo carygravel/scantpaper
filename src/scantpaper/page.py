@@ -1143,7 +1143,7 @@ class Page:
 
             # Convert to tiff
             depth = []
-            if "compression" in cast("dict[str, Any]", options["options"]):
+            if "compression" in cast("dict[str, object]", options["options"]):
                 if options["options"]["compression"] == "jpeg":
                     depth = ["-depth", "8"]
 

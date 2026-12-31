@@ -580,7 +580,7 @@ class Importhread(BaseThread):
                 try:
                     page = Page(
                         filename=fname,
-                        dir=cast("dict[str, Any]", request.args[0])["dir"],
+                        dir=cast("dict[str, object]", request.args[0])["dir"],
                         format=image_format[ext],
                         resolution=(xresolution, yresolution, "PixelsPerInch"),
                     )

@@ -12,7 +12,7 @@
     "type-argument": 1
   },
   "src/scantpaper/document.py": {
-    "cast": 6,
+    "cast": 3,
     "type-argument": 11
   },
   "src/scantpaper/file_menu_mixins.py": {
@@ -22,14 +22,14 @@
     "cast": 1
   },
   "src/scantpaper/importthread.py": {
-    "cast": 6
+    "cast": 5
   },
   "src/scantpaper/page.py": {
-    "cast": 3,
+    "cast": 2,
     "type-argument": 4
   },
   "src/scantpaper/savethread.py": {
-    "cast": 8,
+    "cast": 4,
     "type-argument": 19
   },
   "src/scantpaper/tests/test_bboxtree.py": {
@@ -45,10 +45,10 @@
     "cast": 7
   },
   "src/scantpaper/tests/test_dialog_scan_sane.py": {
-    "cast": 17
+    "cast": 13
   },
   "src/scantpaper/tests/test_docthread.py": {
-    "cast": 5
+    "cast": 4
   },
   "src/scantpaper/tests/test_document.py": {
     "cast": 1
