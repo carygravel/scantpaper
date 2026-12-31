@@ -1188,16 +1188,12 @@ def _options_from_request(request: Request) -> defaultdict[str, Any]:
     return options
 
 
-def _need_temp_pdf(options: dict[str, Any] | None) -> bool:
-    return cast(
-        "bool",
-        options is not None
-        and (
-            "prepend" in options
-            or "append" in options
-            or "ps" in options
-            or ("user-password" in options and options["user-password"] != "")
-        ),
+def _need_temp_pdf(options: dict[str, object] | None) -> bool:
+    return options is not None and (
+        "prepend" in options
+        or "append" in options
+        or "ps" in options
+        or ("user-password" in options and options["user-password"] != "")
     )
 
 
@@ -1524,7 +1520,7 @@ def _set_timestamp(options: dict[str, Any]) -> None:
 
 def _post_save_hook(
     filename: str,
-    options: dict[str, Any] | None,
+    options: dict[str, object] | None,
     pidfile: str | None = None,
     *,
     tools: ToolBoundary | None = None,

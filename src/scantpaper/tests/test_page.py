@@ -1641,14 +1641,18 @@ def test_write_image_for_pdf_reenocodes_with_options() -> None:
     page.resolution = (POINTS_PER_INCH, POINTS_PER_INCH, "PixelsPerInch")
     with tempfile.NamedTemporaryFile(suffix=".png") as filename:
         options = {"options": {"downsample": True, "downsample dpi": 36}}
-        page.write_image_for_pdf(filename.name, options)
+        page.write_image_for_pdf(
+            filename.name, cast("dict[str, object] | None", cast("object", options))
+        )
         with pathlib.Path(filename.name).open("rb") as fhd:
             output = fhd.read()
         assert output != stored, "downsampled image re-encoded"
         assert Image.open(io.BytesIO(output)).size == (105, 148), "downsampled size"
     with tempfile.NamedTemporaryFile(suffix=".png") as filename:
         options = {"options": {"compression": "g4"}}
-        page.write_image_for_pdf(filename.name, options)
+        page.write_image_for_pdf(
+            filename.name, cast("dict[str, object] | None", cast("object", options))
+        )
         with pathlib.Path(filename.name).open("rb") as fhd:
             output = fhd.read()
         assert output != stored, "compressed image re-encoded"

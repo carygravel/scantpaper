@@ -129,7 +129,9 @@ def test_import_files_multiple_success() -> None:
         "paths": ["i1.png", "i2.png"],
         "error_callback": None,
     }
-    doc._get_file_info_finished_callback2_multiple_files(info, options)
+    doc._get_file_info_finished_callback2_multiple_files(
+        cast("list[dict[str, object]]", cast("object", info)), options
+    )
     assert metadata_callback.call_count == 2
     assert doc.thread.import_file.call_count == 2
 
@@ -148,7 +150,9 @@ def test_multiple_files_renumber_once_on_finish() -> None:
         "error_callback": None,
     }
     with unittest.mock.patch.object(doc, "renumber") as mock_renumber:
-        doc._get_file_info_finished_callback2_multiple_files(info, options)
+        doc._get_file_info_finished_callback2_multiple_files(
+            cast("list[dict[str, object]]", cast("object", info)), options
+        )
 
         # Only the last import_file carries the batch finished_callback
         last_kwargs = doc.thread.import_file.call_args_list[-1][1]
@@ -165,7 +169,8 @@ def test_get_file_info_finished_callback2_pagerange() -> None:
     pagerange_callback = unittest.mock.Mock(return_value=(2, 3))
     info = [{"format": "PDF", "path": "f.pdf", "pages": 5}]
     doc._get_file_info_finished_callback2(
-        info, {"pagerange_callback": pagerange_callback}
+        cast("list[dict[str, object]]", cast("object", info)),
+        {"pagerange_callback": pagerange_callback},
     )
     assert doc.thread.import_file.call_args[1]["first"] == 2
 
@@ -177,7 +182,8 @@ def test_get_file_info_finished_callback2_no_pagerange() -> None:
     info = [{"format": "PDF", "path": "f.pdf", "pages": 5}]
     assert (
         doc._get_file_info_finished_callback2(
-            info, {"pagerange_callback": pagerange_callback}
+            cast("list[dict[str, object]]", cast("object", info)),
+            {"pagerange_callback": pagerange_callback},
         )
         is None
     )
@@ -189,7 +195,9 @@ def test_get_file_info_finished_callback2_session_file() -> None:
     info = [{"format": "session file", "path": "f.session"}]
     options = {"finished_callback": unittest.mock.Mock()}
     with unittest.mock.patch.object(doc, "open_session") as open_session:
-        doc._get_file_info_finished_callback2(info, options)
+        doc._get_file_info_finished_callback2(
+            cast("list[dict[str, object]]", cast("object", info)), options
+        )
         open_session.assert_called_with(db="f.session", **options)
 
 

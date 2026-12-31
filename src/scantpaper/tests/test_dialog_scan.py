@@ -53,7 +53,7 @@ from scantpaper.tests.scan_mocks import build_scan_options
 from scantpaper.tests.widget_helpers import ProfileDialogResponder
 
 if TYPE_CHECKING:
-    from collections.abc import Callable
+    from collections.abc import Callable, Iterator
 
     from scantpaper.basethread import Request
     from scantpaper.frontend.image_sane import SaneThread
@@ -1856,7 +1856,9 @@ def test_infinite_loop_reproduction(
     def tracked_set_option_profile(*args: object, **kwargs: object) -> None:
         nonlocal call_count
         call_count += 1
-        original_set_option_profile(*cast("tuple[Profile, Any]", args), **kwargs)
+        original_set_option_profile(
+            *cast("tuple[Profile, Iterator[int]]", args), **kwargs
+        )
 
     dialog._set_option_profile = cast("Any", tracked_set_option_profile)
 

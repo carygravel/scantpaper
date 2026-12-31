@@ -30,7 +30,7 @@ class Unpaper:
 
     _version = None
 
-    def __init__(self, default: dict[str, Any] | None = None) -> None:
+    def __init__(self, default: dict[str, object] | None = None) -> None:
         """Initialise unpaper options from the defaults dict."""
         self.default = default if default is not None else {}
 

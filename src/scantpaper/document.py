@@ -27,13 +27,13 @@ class Document(BaseDocument):
 
     def import_files(self, **options: object) -> None:
         """Avoid race conditions by running get_file_info on all files before importing."""
-        info: list[dict[str, Any]] = []
+        info: list[dict[str, object]] = []
         options["passwords"] = []
         for i in range(len(cast("list[object]", options["paths"]))):
             self._get_file_info_finished_callback1(i, info, options)
 
     def _get_file_info_finished_callback1(
-        self, i: int, infolist: list[dict[str, Any]], options: dict[str, Any]
+        self, i: int, infolist: list[dict[str, object]], options: dict[str, Any]
     ) -> None:
         options = defaultdict(None, options)
         path = options["paths"][i]
@@ -76,7 +76,7 @@ class Document(BaseDocument):
         )
 
     def _get_file_info_finished_callback2_multiple_files(
-        self, info: list[dict[str, Any]], options: dict[str, Any]
+        self, info: list[dict[str, object]], options: dict[str, Any]
     ) -> None:
         for i in info:
             if i["format"] == "session file":
@@ -133,7 +133,7 @@ class Document(BaseDocument):
             self.import_file(info=item, first_page=1, last_page=1, **options)
 
     def _get_file_info_finished_callback2(
-        self, info: list[dict[str, Any]], options: dict[str, Any]
+        self, info: list[dict[str, object]], options: dict[str, Any]
     ) -> None:
         if len(info) > 1:
             self._get_file_info_finished_callback2_multiple_files(info, options)

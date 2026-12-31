@@ -987,7 +987,7 @@ class Page:
     def write_image_for_pdf(
         self,
         filename: str,
-        options: dict[str, Any] | None,
+        options: dict[str, object] | None,
         *,
         codec: str | None = None,
         palette_size: int | None = None,

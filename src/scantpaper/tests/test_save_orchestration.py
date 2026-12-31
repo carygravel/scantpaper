@@ -382,7 +382,11 @@ def test_standalone_save_helpers_use_boundary() -> None:
         "options": {"post_save_hook": "echo %i"},
     }
 
-    _post_save_hook("/tmp/file.pdf", options["options"], tools=tools)
+    _post_save_hook(
+        "/tmp/file.pdf",
+        cast("dict[str, object] | None", cast("object", options["options"])),
+        tools=tools,
+    )
     assert tools.checked_calls[0][0] == ["echo", "/tmp/file.pdf"]
 
     with patch("scantpaper.savethread.pathlib.Path.rename"):
