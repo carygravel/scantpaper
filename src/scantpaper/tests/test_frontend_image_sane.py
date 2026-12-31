@@ -9,9 +9,11 @@ from typing import TYPE_CHECKING, cast
 from unittest.mock import MagicMock, patch
 
 import pytest
+from gi.repository import GLib
 from PIL import Image
 from typing_extensions import override
 
+from scantpaper.basethread import ResponseType
 from scantpaper.frontend import enums
 from scantpaper.frontend.image_sane import SaneThread
 from scantpaper.loop_helpers import safe_mainloop
@@ -107,6 +109,81 @@ class CancelRaisesDevice(FakeBrscan5Device):
         super().cancel()
         msg = "Invalid argument"
         raise DeviceError(msg)
+
+
+class SetupCancelDevice:
+    """Device whose setup call can block until a cancel arrives."""
+
+    def __init__(self, thread: SaneThread, block_stage: str | None = None) -> None:
+        """Initialise with the owning thread and optional blocking stage."""
+        self.thread = thread
+        self.block_stage = block_stage
+        self.entered = threading.Event()
+        self.release = threading.Event()
+        self.phases: list[str | None] = []
+        self.snap_calls = 0
+        self.cancel_calls = 0
+        self.cancel_threads: list[int] = []
+
+    def _block(self, stage: str) -> None:
+        self.phases.append(self.thread._scan_phase)
+        if self.block_stage == stage:
+            self.entered.set()
+            assert self.release.wait(2), f"{stage} was not released"
+
+    def start(self) -> None:
+        """Record the setup phase and optionally block there."""
+        self._block("start")
+
+    def get_parameters(self) -> tuple[str, int, tuple[int, int], int, int]:
+        """Record the setup phase and return valid scan parameters."""
+        self._block("get_parameters")
+        return ("color", 1, (100, 10), 8, 30)
+
+    def snap(self, *, no_cancel: bool = False, progress: object = None) -> object:
+        """Record the transfer phase and return a dummy page."""
+        del no_cancel, progress
+        self.snap_calls += 1
+        self.phases.append(self.thread._scan_phase)
+        return object()
+
+    def cancel(self) -> None:
+        """Record the calling thread."""
+        self.cancel_calls += 1
+        self.cancel_threads.append(threading.get_ident())
+
+
+class StuckDevice(FakeBrscan5Device):
+    """Fake backend that ignores cancel until the transfer is released."""
+
+    def __init__(self, frames: list[int] | None = None) -> None:
+        """Initialise the blocking device."""
+        super().__init__(frames=frames)
+        self.snap_entered = threading.Event()
+        self.release_snap = threading.Event()
+        self.close_calls = 0
+        self.close_threads: list[int] = []
+        self.cancel_threads: list[int] = []
+
+    @override
+    def snap(self, *, no_cancel: bool = False, progress: object = None) -> int:
+        """Block in the transfer until the test releases it."""
+        del progress
+        self.snap_no_cancel.append(no_cancel)
+        self.snap_entered.set()
+        assert self.release_snap.wait(2), "transfer was not released"
+        return self.buffered.pop(0)
+
+    @override
+    def cancel(self) -> None:
+        """Ignore cancel and record the calling thread."""
+        self.cancel_calls += 1
+        self.cancel_threads.append(threading.get_ident())
+
+    def close(self) -> None:
+        """Record the thread that closed the device."""
+        self.close_calls += 1
+        self.close_threads.append(threading.get_ident())
 
 
 class MockDevice:
@@ -799,8 +876,8 @@ def test_stale_batch_response_is_ignored() -> None:
     finished.assert_not_called()
 
 
-def test_abandon_batch_releases_device_and_drops_request() -> None:
-    """Abandoning a wedged batch drops its request and closes the handle."""
+def test_abandon_batch_defers_close_and_ignores_further_cancels() -> None:
+    """Abandoning a wedged batch defers closing to the worker thread."""
     thread = SaneThread()
     thread._active_batch_id = 1
     handle = MagicMock()
@@ -810,13 +887,18 @@ def test_abandon_batch_releases_device_and_drops_request() -> None:
     }
 
     thread.abandon_batch()
+    thread.abandon_batch()
+    assert thread.cancel() is None
 
-    handle.close.assert_called_once()
+    handle.close.assert_not_called()
+    assert thread.device_handle is handle
     assert thread._active_batch_id is None
     assert thread._batch_cancelled is True
-    assert thread._device_recovery_needed is True
-    assert thread.device_handle is None
-    assert not thread.callbacks
+    assert thread._retire_requested is True
+    assert "uid" not in thread.callbacks
+    request = thread.requests.get_nowait()
+    assert request.process == "retire"
+    assert thread.requests.empty()
 
 
 def test_stale_cancelled_batch_response_is_ignored() -> None:
@@ -831,36 +913,6 @@ def test_stale_cancelled_batch_response_is_ignored() -> None:
     )
 
     finished.assert_not_called()
-
-
-def test_close_device_best_effort_no_handle() -> None:
-    """A missing device handle is a no-op."""
-    thread = SaneThread()
-    thread.device_handle = None
-    thread._close_device_best_effort()
-    assert thread.device_handle is None
-
-
-def test_close_device_best_effort_close_raises() -> None:
-    """A failing close keeps the handle and does not crash."""
-    thread = SaneThread()
-    handle = MagicMock()
-    handle.close.side_effect = RuntimeError("boom")
-    thread.device_handle = handle
-
-    thread._close_device_best_effort()
-
-    assert thread.device_handle is handle
-
-
-def test_close_device_best_effort_timeout() -> None:
-    """A close that does not finish keeps the handle for the caller to report."""
-    thread = SaneThread()
-    handle = MagicMock()
-    thread.device_handle = handle
-    with patch.object(threading.Event, "wait", return_value=False):
-        thread._close_device_best_effort()
-    assert thread.device_handle is handle
 
 
 def test_cancel_from_new_page_stops_flatbed_batch() -> None:
@@ -1104,3 +1156,222 @@ def test_cancel_raises_on_device_terminates_cleanly(
     mlp.run()
 
     assert fake.cancel_calls == 2, "direct and queued device cancels both attempted"
+
+
+def test_scan_phase_tracks_setup_and_transfer() -> None:
+    """The phase is setup until snap() is entered, then transfer."""
+    thread = SaneThread()
+    device = SetupCancelDevice(thread)
+    thread.device_handle = device
+    thread.device_name = "fake"
+    pages: list[object] = []
+    mlp = safe_mainloop(2000)
+
+    def finished_cb(_response: Response) -> None:
+        mlp.quit()
+
+    thread.start()
+    thread.scan_pages(
+        num_pages=1,
+        new_page_callback=pages.append,
+        finished_callback=finished_cb,
+        error_callback=finished_cb,
+    )
+    mlp.run()
+
+    assert device.phases == ["setup", "setup", "transfer"]
+    assert thread._scan_phase is None
+    assert pages
+    mlp = safe_mainloop(2000)
+    thread.send("quit", finished_callback=lambda _response: mlp.quit())
+    mlp.run()
+
+
+@pytest.mark.parametrize("block_stage", ["start", "get_parameters"])
+def test_cancel_during_setup_skips_transfer(block_stage: str) -> None:
+    """A cancel during page setup stops before snap() is called."""
+    thread = SaneThread()
+    device = SetupCancelDevice(thread, block_stage=block_stage)
+    thread.device_handle = device
+    thread.device_name = "fake"
+    pages: list[object] = []
+    finished: list[Response] = []
+    main_thread = threading.get_ident()
+    mlp = safe_mainloop(2000)
+
+    def finished_cb(response: Response) -> None:
+        finished.append(response)
+        mlp.quit()
+
+    thread.start()
+    thread.scan_pages(
+        num_pages=2,
+        new_page_callback=pages.append,
+        finished_callback=finished_cb,
+        error_callback=finished_cb,
+    )
+    assert device.entered.wait(2), "worker did not reach the setup call"
+    thread.cancel()
+    device.release.set()
+    mlp.run()
+
+    mlp = safe_mainloop(2000)
+    thread.send("quit", finished_callback=lambda _response: mlp.quit())
+    mlp.run()
+
+    assert pages == []
+    assert device.snap_calls == 0
+    assert len(finished) == 1
+    assert finished[0].type == ResponseType.CANCELLED
+    assert all(phase == "setup" for phase in device.phases)
+    assert device.cancel_calls >= 1
+    assert main_thread not in device.cancel_threads
+    assert all(thread_id == thread.ident for thread_id in device.cancel_threads), (
+        "only the worker cancels the session during setup"
+    )
+
+
+def test_cancelled_scan_page_does_not_start_device() -> None:
+    """A scan request cancelled before starting never calls start()."""
+    thread = SaneThread()
+    device = SetupCancelDevice(thread)
+    thread.device_handle = device
+    thread.device_name = "fake"
+    thread._cancel_requested = True
+    cancelled: list[Response] = []
+    mlp = safe_mainloop(2000)
+
+    def cancelled_cb(response: Response) -> None:
+        cancelled.append(response)
+        mlp.quit()
+
+    thread.start()
+    thread.scan_page(cancelled_callback=cancelled_cb)
+    mlp.run()
+
+    assert len(cancelled) == 1
+    assert cancelled[0].type == ResponseType.CANCELLED
+    assert device.phases == []
+    mlp = safe_mainloop(2000)
+    thread.send("quit", finished_callback=lambda _response: mlp.quit())
+    mlp.run()
+
+
+def _tick_once() -> list[bool]:
+    """Run a short GLib loop and report whether its timer fired."""
+    ticked: list[bool] = []
+    responsive_loop = safe_mainloop(2000)
+
+    def tick() -> bool:
+        ticked.append(True)
+        responsive_loop.quit()
+        return False
+
+    GLib.timeout_add(20, tick)
+    responsive_loop.run()
+    return ticked
+
+
+def _run_stuck_retirement() -> tuple[
+    SaneThread,
+    StuckDevice,
+    list[object],
+    MagicMock,
+    MagicMock,
+    list[Response],
+    int,
+]:
+    """Start a stuck batch, abandon it, and return the observed retirement."""
+    thread = SaneThread()
+    device = StuckDevice(frames=[1, 2])
+    thread.device_handle = device
+    thread.device_name = "fake"
+    pages: list[object] = []
+    finished_callback = MagicMock()
+    error_callback = MagicMock()
+    retired: list[Response] = []
+    main_thread = threading.get_ident()
+
+    thread.start()
+    thread.scan_pages(
+        num_pages=2,
+        new_page_callback=pages.append,
+        finished_callback=finished_callback,
+        error_callback=error_callback,
+    )
+    assert device.snap_entered.wait(2), "worker did not reach the transfer"
+
+    thread.cancel()
+    retired_loop = safe_mainloop(2000)
+
+    def retired_cb(response: Response) -> None:
+        retired.append(response)
+        retired_loop.quit()
+
+    thread.abandon_batch(retired_callback=retired_cb)
+    assert device.close_calls == 0
+    assert thread.device_handle is device
+
+    assert _tick_once() == [True], "the application stays responsive while stuck"
+    assert retired == []
+    assert device.close_calls == 0
+
+    device.release_snap.set()
+    retired_loop.run()
+    thread.join(timeout=1)
+    return (
+        thread,
+        device,
+        pages,
+        finished_callback,
+        error_callback,
+        retired,
+        main_thread,
+    )
+
+
+def test_stuck_backend_retires_without_concurrent_teardown() -> None:
+    """A backend stuck past the timeout retires safely and a later scan works."""
+    (
+        thread,
+        device,
+        pages,
+        finished_callback,
+        error_callback,
+        retired,
+        main_thread,
+    ) = _run_stuck_retirement()
+    assert not thread.is_alive()
+    assert len(retired) == 1
+    assert retired[0].request.process == "retire"
+    assert device.close_calls == 1
+    assert device.close_threads == [thread.ident]
+    assert main_thread not in device.close_threads
+    assert pages == [], "the late abandoned page is not imported"
+    finished_callback.assert_not_called()
+    error_callback.assert_not_called()
+
+    later_thread = SaneThread()
+    later_device = StuckDevice(frames=[3])
+    later_device.release_snap.set()
+    later_thread.device_handle = later_device
+    later_thread.device_name = "fake"
+    later_pages: list[object] = []
+    later_loop = safe_mainloop(2000)
+
+    def later_finished(_response: Response) -> None:
+        later_loop.quit()
+
+    later_thread.start()
+    later_thread.scan_pages(
+        num_pages=1,
+        new_page_callback=later_pages.append,
+        finished_callback=later_finished,
+        error_callback=later_finished,
+    )
+    later_loop.run()
+    assert later_pages == [3]
+
+    later_loop = safe_mainloop(2000)
+    later_thread.send("quit", finished_callback=lambda _response: later_loop.quit())
+    later_loop.run()

@@ -1,5 +1,14 @@
 ## 4.3.1 (unreleased)
 
+* Cancelling a scan while a scanner backend is still returning a page no
+  longer crashes scantpaper with a segmentation fault. The SANE worker now
+  owns its device handle exclusively: a timed-out cancel reports that the
+  scanner did not respond, keeps the pages already scanned and the document
+  usable, and leaves the stalled session alone until the in-flight call
+  returns. The worker then closes and releases the device on its own thread
+  and a subsequent scan can reopen it. A cancel that arrives while a page is
+  being set up now stops before the page is read instead of running the whole
+  next page. Closes #150
 * Saving no longer fails with an `AttributeError` when **Post-save hook** is
   enabled but no usable command has been stored. The command shown in the save
   dialog is the one that is used, the hook is skipped when there is no usable

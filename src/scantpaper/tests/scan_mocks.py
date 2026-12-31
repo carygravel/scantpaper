@@ -24,6 +24,12 @@ class FastSaneThread(SaneThread):
         with patch("scantpaper.frontend.image_sane.gc.collect"):
             super().do_quit(_request)
 
+    @override
+    def do_retire(self, _request: Request) -> None:
+        """Run abandoned-worker teardown without the expensive gc sweep."""
+        with patch("scantpaper.frontend.image_sane.gc.collect"):
+            super().do_retire(_request)
+
 
 def _number_of_options() -> Option:
     """Provide the read-only option that heads every raw_options list."""

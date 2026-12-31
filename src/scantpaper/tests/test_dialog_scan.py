@@ -1204,26 +1204,37 @@ def test_scan_guard_forces_one_page_for_unbounded_flatbed() -> None:
 
 
 @pytest.mark.integration
-def test_cancel_watchdog_recovers() -> None:
-    """The watchdog abandons a stuck batch and reports the failure."""
-    with patch("scantpaper.dialog.sane.SaneThread"):
+def test_cancel_watchdog_retires_worker() -> None:
+    """The watchdog reports failure and requests retirement without reopening."""
+    with patch("scantpaper.dialog.sane.SaneThread") as thread_cls:
         dialog = SaneScanDialog(title="title")
         dialog.thread = MagicMock()
         dialog.thread.has_active_batch.return_value = True
         dialog._recover_after_cancel = MagicMock()
+        dialog.scan_options = MagicMock()
         dialog.device = "test:0"  # a real dialog has a selected device
         errors = []
         dialog.connect(
             "process-error",
             lambda _widget, process, message: errors.append((process, message)),
         )
+        thread_cls.reset_mock()
 
         result = dialog._cancel_watchdog()
 
-        dialog._recover_after_cancel.assert_called_once()
+        dialog._recover_after_cancel.assert_not_called()
+        dialog.scan_options.assert_not_called()
+        thread_cls.assert_not_called()
+        dialog.thread.abandon_batch.assert_called_once()
+        retired_callback = dialog.thread.abandon_batch.call_args.kwargs[
+            "retired_callback"
+        ]
+        assert callable(retired_callback)
         assert errors
         assert errors[0][0] == "scan_pages"
-        assert dialog.scan_button.get_sensitive()
+        assert not dialog.scan_button.get_sensitive()
+        assert dialog._scan_available is False
+        assert dialog._scan_running is False
         assert result == GLib.SOURCE_REMOVE
         dialog.destroy()
 
@@ -1254,6 +1265,7 @@ def test_cancel_watchdog_no_active_batch() -> None:
 
         assert dialog._cancel_watchdog() is False
         dialog._recover_after_cancel.assert_not_called()
+        dialog.thread.abandon_batch.assert_not_called()
         dialog.destroy()
 
 
@@ -1270,6 +1282,8 @@ def test_recover_after_cancel_without_device() -> None:
         dialog._recover_after_cancel()
 
         thread_cls.assert_called_once()
+        assert dialog.thread is thread_cls.return_value
+        thread_cls.return_value.start.assert_called_once()
         dialog.scan_options.assert_not_called()
         dialog.destroy()
 
@@ -1292,7 +1306,7 @@ def test_cancel_scan_starts_watchdog() -> None:
 
 @pytest.mark.integration
 def test_recover_after_cancel_replaces_thread() -> None:
-    """Recovery abandons the old worker and opens a fresh session."""
+    """Recovery after retirement opens a fresh session."""
     with patch("scantpaper.dialog.sane.SaneThread") as thread_cls:
         dialog = SaneScanDialog(title="title")
         old = MagicMock()
@@ -1303,12 +1317,29 @@ def test_recover_after_cancel_replaces_thread() -> None:
 
         dialog._recover_after_cancel()
 
-        old.abandon_batch.assert_called_once()
+        old.abandon_batch.assert_not_called()
         thread_cls.assert_called_once()
         assert dialog.thread is thread_cls.return_value
         thread_cls.return_value.start.assert_called_once()
         dialog.scan_options.assert_called_once_with("test:0")
         dialog.destroy()
+
+
+@pytest.mark.integration
+def test_recover_after_cancel_ignores_destroyed_dialog() -> None:
+    """A late retirement callback cannot act on a destroyed dialog."""
+    with patch("scantpaper.dialog.sane.SaneThread") as thread_cls:
+        dialog = SaneScanDialog(title="title")
+        dialog.thread = None
+        dialog._device = "test:0"
+        dialog.scan_options = MagicMock()
+        thread_cls.reset_mock()
+
+        dialog.destroy()
+        dialog._recover_after_cancel()
+
+        thread_cls.assert_not_called()
+        dialog.scan_options.assert_not_called()
 
 
 @pytest.mark.integration

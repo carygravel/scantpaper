@@ -12,7 +12,7 @@ from typing import TYPE_CHECKING, Any, cast
 import sane
 from typing_extensions import override
 
-from scantpaper.basethread import BaseThread, Request, Response
+from scantpaper.basethread import BaseThread, CancelledError, Request, Response
 from scantpaper.frontend import enums
 
 if TYPE_CHECKING:
@@ -20,6 +20,8 @@ if TYPE_CHECKING:
     from collections.abc import Callable
 
 logger = logging.getLogger(__name__)
+
+_CANCELLED_MSG = "Scan cancelled"
 
 # Global flag to track if sane.init() has been called
 # Using a list so we can modify it from within functions
@@ -49,11 +51,12 @@ class SaneThread(BaseThread):
     scan_page_total_lines = None
     _scan_progress_cb = None
     _scan_active = False
+    _scan_phase: str | None = None
     _cancel_requested = False
     _batch_id = 0
     _active_batch_id: int | None = None
     _batch_cancelled = False
-    _device_recovery_needed = False
+    _retire_requested = False
 
     @override
     def handler_wrapper(
@@ -62,8 +65,11 @@ class SaneThread(BaseThread):
         """Override the handler wrapper logic to deal with SANE_STATUS_NO_DOCS."""
         try:
             request.finished(handler(request))
-            if request.process == "quit":
+            if request.process in ("quit", "retire"):
                 return False
+        except CancelledError:
+            logger.info("Interrupted running process '%s'", request.process)
+            request.cancelled()
         except Exception as err:
             # BLE001 — the handler is a do_<process> SANE method that may
             # raise arbitrary Python/SANE C-level errors, so no narrower
@@ -93,9 +99,8 @@ class SaneThread(BaseThread):
                             self._end_batch()
         return True
 
-    @override
-    def do_quit(self, _request: Request) -> None:
-        """Exit."""
+    def _close_sane_session(self) -> None:
+        """Close the device and release SANE on the worker thread."""
         # Close the device handle properly before setting to None
         if self.device_handle is not None:
             try:
@@ -121,6 +126,15 @@ class SaneThread(BaseThread):
                 # best-effort cleanup, so we catch broadly and log.
                 logger.debug("Ignoring error during sane.exit(): %s", e)
             _sane_initialized[0] = False
+
+    @override
+    def do_quit(self, _request: Request) -> None:
+        """Exit."""
+        self._close_sane_session()
+
+    def do_retire(self, _request: Request) -> None:
+        """Release the device after an abandoned batch and stop the worker."""
+        self._close_sane_session()
 
     @classmethod
     def do_get_devices(cls, _request: Request) -> list[SimpleNamespace]:
@@ -218,29 +232,40 @@ class SaneThread(BaseThread):
         if self.device_handle is None:
             msg = "must open device before starting scan"
             raise ValueError(msg)
+        if self._cancel_requested:
+            raise CancelledError(_CANCELLED_MSG)
         cancel_between_pages = request.args[0] if request.args else False
         self.scan_page_progress = 0.0
-        logger.debug("calling sane_start() on device %s", self.device_name)
-        self.device_handle.start()
-        logger.debug("sane_start() returned successfully")
-        params = self.device_handle.get_parameters()
-        logger.debug("sane_get_parameters(): %s", params)
-        _, _, (_, lines), _, _ = params
-        self.scan_page_total_lines = lines if lines > 0 else None
-
-        def _progress_cb(current_line: int, total_lines: int) -> None:
-            if total_lines > 0:
-                self.scan_page_progress = min(1.0, current_line / total_lines)
-
-        self._scan_progress_cb = _progress_cb
-        self._cancel_requested = False
-        self._scan_active = True
+        self._scan_phase = "setup"
         try:
-            return self.device_handle.snap(
-                no_cancel=not cancel_between_pages, progress=self._scan_progress_cb
-            )
+            logger.debug("calling sane_start() on device %s", self.device_name)
+            self.device_handle.start()
+            logger.debug("sane_start() returned successfully")
+            if self._cancel_requested:
+                raise CancelledError(_CANCELLED_MSG)
+            params = self.device_handle.get_parameters()
+            logger.debug("sane_get_parameters(): %s", params)
+            if self._cancel_requested:
+                raise CancelledError(_CANCELLED_MSG)
+            _, _, (_, lines), _, _ = params
+            self.scan_page_total_lines = lines if lines > 0 else None
+
+            def _progress_cb(current_line: int, total_lines: int) -> None:
+                if total_lines > 0:
+                    self.scan_page_progress = min(1.0, current_line / total_lines)
+
+            self._scan_progress_cb = _progress_cb
+            self._scan_phase = "transfer"
+            self._scan_active = True
+            try:
+                return self.device_handle.snap(
+                    no_cancel=not cancel_between_pages,
+                    progress=self._scan_progress_cb,
+                )
+            finally:
+                self._scan_active = False
         finally:
-            self._scan_active = False
+            self._scan_phase = None
 
     def do_cancel(self, _request: Request) -> None:
         """Cancel."""
@@ -379,6 +404,7 @@ class SaneThread(BaseThread):
         batch_id = self._batch_id
         self._active_batch_id = batch_id
         self._batch_cancelled = False
+        self._cancel_requested = False
         _set_default_callbacks(kwargs)
         return self.scan_page(
             cancel_between_pages=cancel_between_pages,
@@ -411,8 +437,13 @@ class SaneThread(BaseThread):
         """Quit."""
         return self.send("quit", **kwargs)
 
-    def _request_device_cancel(self, **kwargs: object) -> uuid.UUID:
+    def _request_device_cancel(self, **kwargs: object) -> uuid.UUID | None:
         """Drop queued work and terminate the device session."""
+        if self._retire_requested:
+            # The worker is already scheduled to retire once its in-flight
+            # call returns; do not drain that request or queue more work.
+            return None
+
         # drop queued requests, notifying their requesters
         self.drain_cancelled_requests()
 
@@ -435,19 +466,19 @@ class SaneThread(BaseThread):
         # Some backends raise on a cross-thread cancel racing a read, so this
         # call is best-effort; the queued cancel request already guarantees
         # the session is torn down by the worker.
-        if self._scan_active and self.device_handle is not None:
+        if self._scan_phase == "transfer" and self.device_handle is not None:
             try:
                 self.device_handle.cancel()
             except Exception:
                 logger.exception("Error cancelling device")
         return request
 
-    def cancel(self, **kwargs: object) -> uuid.UUID:
+    def cancel(self, **kwargs: object) -> uuid.UUID | None:
         """Cancel the current batch and terminate the device session."""
         self._batch_cancelled = True
         return self._request_device_cancel(**kwargs)
 
-    def _end_batch(self, **kwargs: object) -> uuid.UUID:
+    def _end_batch(self, **kwargs: object) -> uuid.UUID | None:
         """Terminate the device session at the natural end of a batch."""
         return self._request_device_cancel(**kwargs)
 
@@ -455,12 +486,16 @@ class SaneThread(BaseThread):
         """Return whether a scan batch is still awaiting a terminal response."""
         return self._active_batch_id is not None
 
-    def abandon_batch(self) -> None:
-        """Abandon a batch whose worker did not stop after a cancel."""
+    def abandon_batch(
+        self, retired_callback: Callable[[Response], object] | None = None
+    ) -> None:
+        """Retire a worker whose batch did not stop after a cancel."""
         self._batch_cancelled = True
         self._active_batch_id = None
         self._cancel_requested = True
-        self._device_recovery_needed = True
+        if self._retire_requested:
+            return
+        self._retire_requested = True
 
         # The worker is blocked in the backend; drop the callbacks for the
         # abandoned page so a late response cannot import or re-queue it.
@@ -469,35 +504,10 @@ class SaneThread(BaseThread):
             if request is not None and request.process == "scan_page":
                 del self.callbacks[uid]
 
-        self._close_device_best_effort()
-
-    def _close_device_best_effort(self) -> None:
-        """Try to close the device from a helper thread without blocking forever."""
-        handle = self.device_handle
-        if handle is None:
-            return
-        done = threading.Event()
-        closed = False
-
-        def close() -> None:
-            nonlocal closed
-            try:
-                handle.close()
-                closed = True
-            except Exception:
-                # Closing a SANE handle can raise arbitrary backend errors;
-                # the recovery path must not crash.
-                logger.exception("Error closing device after cancel")
-            finally:
-                done.set()
-
-        helper = threading.Thread(target=close, daemon=True)
-        helper.start()
-        if not done.wait(timeout=2.0):
-            logger.error("Device did not close after cancel")
-            return
-        if closed and self.device_handle is handle:
-            self.device_handle = None
+        # The retire request runs on the worker thread once the in-flight
+        # SANE call returns, so the session is closed by its owner instead of
+        # concurrently from another thread.
+        self.send("retire", finished_callback=retired_callback)
 
 
 def decode_info(info: int) -> str:

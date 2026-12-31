@@ -7,6 +7,7 @@ import locale
 import logging
 import pathlib
 import tempfile
+import threading
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, Any, cast
 from unittest.mock import ANY, MagicMock
@@ -5055,3 +5056,140 @@ def test_scan_page_no_device(sane_scan_mocks: SimpleNamespace) -> None:
     """Test scanning without device raises ValueError."""
     with pytest.raises(ValueError, match="must open device before starting scan"):
         sane_scan_mocks.mocked_do_scan_page(SimpleNamespace(device_handle=None), None)
+
+
+def _install_stuck_scan_page(
+    mocker: pytest.MockerFixture,
+    old_thread: SaneThread,
+    sane_scan_mocks: SimpleNamespace,
+    snap_entered: threading.Event,
+    release_snap: threading.Event,
+) -> None:
+    """Block the old worker's first page transfer until the test releases it."""
+    blocked = [True]
+
+    def stuck_scan_page(self: SaneThread, request: Request) -> Image.Image:
+        if self is old_thread and blocked[0]:
+            blocked[0] = False
+            self._scan_phase = "transfer"
+            snap_entered.set()
+            assert release_snap.wait(2)
+            self._scan_phase = None
+            return Image.new("1", (100, 100))
+        result = sane_scan_mocks.mocked_do_scan_page(self, request)
+        return cast("Image.Image", result)
+
+    mocker.patch.object(type(old_thread), "do_scan_page", stuck_scan_page)
+
+
+def _connect_until_reload(
+    dialog: SaneScanDialog, mainloop_with_timeout: Callable[[], _MainLoopWrapper]
+) -> _MainLoopWrapper:
+    """Return a loop that quits when scan options reload after recovery."""
+    loop = mainloop_with_timeout()
+    signal = None
+
+    def reloaded_cb(_arg: object) -> None:
+        dialog.disconnect(signal)
+        loop.quit()
+
+    signal = dialog.connect("reloaded-scan-options", reloaded_cb)
+    return loop
+
+
+def _connect_until_scan_finished(
+    dialog: SaneScanDialog, mainloop_with_timeout: Callable[[], _MainLoopWrapper]
+) -> _MainLoopWrapper:
+    """Return a loop that quits when the next scan batch finishes."""
+    loop = mainloop_with_timeout()
+
+    def finished_process_cb(_widget: Gtk.Widget, _process: str) -> None:
+        loop.quit()
+
+    dialog.connect("finished-process", finished_process_cb)
+    return loop
+
+
+def _quit_sane_thread(
+    thread: SaneThread, mainloop_with_timeout: Callable[[], _MainLoopWrapper]
+) -> None:
+    """Ask a SANE worker to quit and wait for its response."""
+    loop = mainloop_with_timeout()
+    thread.send("quit", finished_callback=lambda _response: loop.quit())
+    loop.run()
+
+
+def test_stuck_cancel_retires_worker_then_scans_again(
+    mocker: pytest.MockerFixture,
+    sane_scan_dialog: SaneScanDialog,
+    set_device_wait_reload: Callable[[SaneScanDialog, str], None],
+    mainloop_with_timeout: Callable[[], _MainLoopWrapper],
+    sane_scan_mocks: SimpleNamespace,
+) -> None:
+    """A timed-out cancel retires the old worker before reopening and scanning."""
+    sane_scan_mocks.patch_all(mocker)
+    dialog = sane_scan_dialog
+    set_device_wait_reload(dialog, "mock_name")
+    old_thread = dialog.thread
+    assert old_thread is not None
+    old_handle = cast("Any", old_thread.device_handle)
+    assert old_handle is not None
+    old_handle.cancel = MagicMock()
+    old_handle.close = MagicMock()
+
+    snap_entered = threading.Event()
+    release_snap = threading.Event()
+    _install_stuck_scan_page(
+        mocker, old_thread, sane_scan_mocks, snap_entered, release_snap
+    )
+
+    errors: list[tuple[str, str]] = []
+    pages: list[object] = []
+    dialog.connect(
+        "process-error",
+        lambda _widget, process, message: errors.append((process, message)),
+    )
+    dialog.connect(
+        "new-scan",
+        lambda _widget, image, *_args: pages.append(image),
+    )
+
+    dialog.num_pages = 1
+    dialog.scan()
+    assert snap_entered.wait(2), "worker did not enter the stuck transfer"
+
+    dialog.cancel_scan(MagicMock())
+    dialog._stop_cancel_watchdog()
+    assert dialog._cancel_watchdog() is False
+
+    assert dialog.thread is old_thread
+    assert not dialog._scan_available
+    assert not dialog.scan_button.get_sensitive()
+    assert old_handle.close.call_count == 0
+    assert pages == []
+    assert errors
+    assert errors[0][0] == "scan_pages"
+
+    loop = _connect_until_reload(dialog, mainloop_with_timeout)
+    release_snap.set()
+    loop.run()
+
+    new_thread = dialog.thread
+    assert new_thread is not old_thread
+    old_thread.join(timeout=1)
+    assert not old_thread.is_alive()
+    assert old_handle.close.call_count == 1
+    assert pages == [], "the late abandoned page is not imported"
+    assert dialog.scan_button.get_sensitive()
+
+    new_handle = cast("Any", new_thread.device_handle)
+    assert new_handle is not None
+    new_handle.cancel = MagicMock()
+    new_handle.close = MagicMock()
+
+    loop = _connect_until_scan_finished(dialog, mainloop_with_timeout)
+    dialog.scan()
+    loop.run()
+
+    assert len(pages) == 1, "a later scan acquires a page"
+    _quit_sane_thread(new_thread, mainloop_with_timeout)

@@ -131,11 +131,14 @@ flatbed** is enabled) controls whether the session is cancelled between flatbed
 pages; the session is always cancelled at the end of the batch. Switching to a
 flatbed source starts **# Pages** at one page. To scan an unbounded flatbed
 batch, choose **All** explicitly; the dialog then warns that scanning continues
-until you cancel. Cancelling stops the batch after the page already in
-progress. If the scanner does not respond to cancel, scantpaper reports the
-failure and rebuilds the device session for the next scan; a device still held
-by the operating system is reported as busy rather than leaving the
-application unable to scan.
+until you cancel. Cancelling stops the batch before the next page transfer
+begins. If a page transfer is already in progress, it is interrupted when the
+scanner supports it; if the scanner does not respond to cancel, scantpaper
+reports the failure and keeps the pages already scanned in the document. The
+stalled device session is closed and reopened only after the in-flight
+scanner call returns, and a later scan works again once that release is
+complete. Until then scanning stays unavailable instead of opening a second
+session against the device, while the rest of the document remains usable.
 
 When scanning a book destructively (cutting off the binding and aligning every
 untorn outer edge to the same rim), enable **Alternate rotation every 2nd

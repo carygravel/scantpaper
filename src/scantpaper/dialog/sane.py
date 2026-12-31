@@ -19,6 +19,7 @@ from scantpaper.dropdown import DropDown
 from scantpaper.frontend import enums
 from scantpaper.frontend.image_sane import SaneThread
 from scantpaper.helpers import (
+    _weak_callback,
     configure_fractional_spinbutton,
     format_number_precise,
     parse_number,
@@ -71,6 +72,14 @@ class SaneScanDialog(Scan):
         self.geometry_boxes = None
         self._option_info = {}
         self._cancel_watchdog_id: int | None = None
+        self._destroyed = False
+
+    @override
+    def destroy(self) -> None:
+        """Mark the dialog destroyed and stop pending recovery timers."""
+        self._destroyed = True
+        self._stop_cancel_watchdog()
+        super().destroy()
 
     @override
     def get_devices(self) -> None:
@@ -743,15 +752,19 @@ class SaneScanDialog(Scan):
             self._cancel_watchdog_id = None
 
     def _cancel_watchdog(self) -> bool:
-        """Recover from a backend that did not stop after a cancel."""
+        """Retire a worker whose backend did not stop after a cancel."""
         self._cancel_watchdog_id = None
-        if self.thread is None or not self.thread.has_active_batch():
+        thread = self.thread
+        if thread is None or not thread.has_active_batch():
             return False
-        logger.error("Scan cancel did not complete; abandoning the batch")
-        self._recover_after_cancel()
+        logger.error("Scan cancel did not complete; retiring the worker")
         self.cursor = "default"
         self._scan_running = False
+        self._scan_available = False
         self._update_scan_button_sensitivity()
+        thread.abandon_batch(
+            retired_callback=_weak_callback(self, "_recover_after_cancel")
+        )
         self.emit(
             "process-error",
             "scan_pages",
@@ -762,11 +775,10 @@ class SaneScanDialog(Scan):
         )
         return False
 
-    def _recover_after_cancel(self) -> None:
-        """Replace the wedged worker and reopen the device session."""
-        old = self.thread
-        if old is not None:
-            old.abandon_batch()
+    def _recover_after_cancel(self, _response: Response | None = None) -> None:
+        """Replace the retired worker and reopen the device session."""
+        if self._destroyed:
+            return
         self.thread = SaneThread()
         self.thread.start()
         if self.device not in [None, ""]:
