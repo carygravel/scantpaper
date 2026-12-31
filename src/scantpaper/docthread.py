@@ -87,7 +87,7 @@ _SCHEMA_VERSION_PAGE_ORDER = 2
 
 def _request_options(request: Request) -> dict[str, Any]:
     """Return the options mapping from a Request's first argument."""
-    return cast("dict[str, Any]", request.args[0])
+    return cast("dict[str, object]", request.args[0])
 
 
 class DocThread(SaveThread):

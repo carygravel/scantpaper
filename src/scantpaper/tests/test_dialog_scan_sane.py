@@ -1185,7 +1185,7 @@ def test_sane_scan_dialog_errors(
 def test_vector_option_row(
     mocker: pytest.MockerFixture,
     sane_scan_dialog: SaneScanDialog,
-    constraint: list[Any] | tuple[Any, ...] | None,
+    constraint: list[object] | tuple[object, ...] | None,
 ) -> None:
     """A vector option is shown as a disabled count row, not a control."""
     dialog = sane_scan_dialog

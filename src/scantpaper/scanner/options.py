@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import contextlib
 import re
-from typing import TYPE_CHECKING, Any, NamedTuple, cast
+from typing import TYPE_CHECKING, NamedTuple, cast
 
 from gi.repository import GObject
 from typing_extensions import override
@@ -32,7 +32,7 @@ class Option(NamedTuple):
     unit: str
     size: int
     cap: int
-    constraint: list[Any] | tuple[Any, ...] | None
+    constraint: list[object] | tuple[object, ...] | None
 
     @property
     def num_values(self) -> int:

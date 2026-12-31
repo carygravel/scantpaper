@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, cast
 from unittest.mock import patch
 
 from typing_extensions import override
@@ -77,7 +77,10 @@ def _number_of_options() -> Option:
 
 
 def _geo(
-    name: str, constraint: list[Any] | tuple[Any, ...] | None, title: str, desc: str
+    name: str,
+    constraint: list[object] | tuple[object, ...] | None,
+    title: str,
+    desc: str,
 ) -> Option:
     """Build a 2D-geometry option (tl-x/tl-y/br-x/br-y)."""
     return Option(
@@ -94,7 +97,7 @@ def _geo(
 
 
 def _res(
-    constraint: list[Any] | tuple[Any, ...] | None,
+    constraint: list[object] | tuple[object, ...] | None,
     title: str = "Scan resolution",
     desc: str = "Sets the resolution of the scanned image.",
     size: int = 1,
@@ -128,7 +131,9 @@ def _src(
         unit=cast("str", cast("object", 0)),
         size=1,
         cap=5,
-        constraint=constraint,
+        constraint=cast(
+            "list[object] | tuple[object, ...] | None", cast("object", constraint)
+        ),
     )
 
 
@@ -147,7 +152,9 @@ def _depth(
         unit=cast("str", cast("object", 4)),
         size=1,
         cap=5,
-        constraint=constraint,
+        constraint=cast(
+            "list[object] | tuple[object, ...] | None", cast("object", constraint)
+        ),
     )
 
 

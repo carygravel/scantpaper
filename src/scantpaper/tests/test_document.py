@@ -1600,7 +1600,9 @@ def test_document(rose_tif: str) -> None:
                 assert slist.get_selected_indices() == [1], "pasted page selected"
                 dialog.page_number_start = 3
                 clipboard = slist.cut_selection(finished_callback=step3)
-                assert len(cast("list[Any]", clipboard)) == 1, "cut 1 page to clipboard"
+                assert len(cast("list[list[object]]", clipboard)) == 1, (
+                    "cut 1 page to clipboard"
+                )
 
             def step3() -> None:
                 assert len(slist.data) == 1, "1 page left in list"
@@ -1608,7 +1610,7 @@ def test_document(rose_tif: str) -> None:
                     "selection changed to previous page"
                 )
                 slist.paste_selection(
-                    data=[cast("list[Any]", clipboard)[0]],
+                    data=[cast("list[list[object]]", clipboard)[0]],
                     dest=0,
                     how="before",
                     finished_callback=step4,
@@ -1644,7 +1646,7 @@ def test_document(rose_tif: str) -> None:
                 slist.undo(finished_callback=after_undo)
 
             slist.paste_selection(
-                data=[cast("list[Any]", clipboard)[0]],
+                data=[cast("list[list[object]]", clipboard)[0]],
                 dest=0,
                 how="after",
                 select_new_pages=True,

@@ -1401,7 +1401,7 @@ class Canvas(Gtk.DrawingArea):
         """Draw text on the canvas with a box around it."""
         for _ in range(BATCH_SIZE):
             idx = cast("int", options["idx"])
-            box = cast("dict[str, Any]", options["box"])
+            box = cast("dict[str, object]", options["box"])
             depth = cast("int", box["depth"])
 
             parents = cast("list[Bbox]", options["parents"])

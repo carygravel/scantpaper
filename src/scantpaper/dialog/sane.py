@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import logging
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, cast
 
 from gi.repository import GLib, GObject, Gtk
 from typing_extensions import override
@@ -385,11 +385,11 @@ class SaneScanDialog(Scan):
     def _create_widget_combobox(self, opt: Option, val: object) -> DropDown:
         widget = DropDown()
         index = 0
-        for i, constraint in enumerate(cast("list[Any]", opt.constraint)):
+        for i, constraint in enumerate(cast("list[object]", opt.constraint)):
             if isinstance(constraint, (int, float)):
                 widget.append_text(format_number_precise(constraint))
             else:
-                widget.append_text(str(d_sane(constraint)))
+                widget.append_text(d_sane(str(constraint)))
             if val is not None and constraint == val:
                 index = i
 
@@ -406,7 +406,7 @@ class SaneScanDialog(Scan):
             options = self.available_scan_options
             updated_opt = options.by_name(opt.name)
             self.set_option(
-                updated_opt, value=cast("list[Any]", updated_opt.constraint)[i]
+                updated_opt, value=cast("list[object]", updated_opt.constraint)[i]
             )
 
         widget.signal = widget.connect("changed", changed_combobox_cb)

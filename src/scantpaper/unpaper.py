@@ -503,7 +503,7 @@ class Unpaper:
         default = self.default
         widget = None
         if (
-            "default" in cast("dict[str, Any]", hashref[option])
+            "default" in cast("dict[str, object]", hashref[option])
             and option not in default
         ):
             default[option] = hashref[option]["default"]
@@ -519,7 +519,7 @@ class Unpaper:
             method = cast("Callable[..., object]", getattr(self, method_name, None))
             widget = method(vbox, hashref, option)
 
-        cast("dict[str, Any]", hashref[option])["widget"] = widget
+        cast("dict[str, object]", hashref[option])["widget"] = widget
         return widget
 
     def _combobox_get_option(self, option: str) -> str | None:

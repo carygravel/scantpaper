@@ -6,7 +6,7 @@ import logging
 import re
 import weakref
 from copy import copy
-from typing import TYPE_CHECKING, Any, ClassVar, cast
+from typing import TYPE_CHECKING, ClassVar, cast
 
 from gi.repository import Gdk, GLib, GObject, Gtk, Pango
 from typing_extensions import override
@@ -968,7 +968,7 @@ class Scan(PageControls):
     ) -> None:
         widget.remove_all()
         index = 0
-        for i, entry in enumerate(cast("list[Any]", opt.constraint)):
+        for i, entry in enumerate(cast("list[object]", opt.constraint)):
             if isinstance(entry, (int, float)):
                 widget.append_text(format_number_precise(entry))
             else:
@@ -1579,7 +1579,7 @@ class Scan(PageControls):
     def _set_combobox_value(
         self, widget: Gtk.DropDown | DropDown, opt: Option, val: object
     ) -> None:
-        constraint = cast("list[Any]", opt.constraint)
+        constraint = cast("list[object]", opt.constraint)
         if constraint[widget.get_active()] != val:
             index = constraint.index(val)
             if index > NO_INDEX:
