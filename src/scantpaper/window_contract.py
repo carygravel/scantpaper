@@ -39,7 +39,7 @@ class WindowContract:
     _ann_editor: object = None
     _rotate_controls: object = None
     _args: object = None
-    _actions: dict[str, Any]
+    _actions: dict[str, object]
     _dependencies: dict[str, Any]
     _ocr_engine: list[list[str] | str]
     _hpaned: object = None

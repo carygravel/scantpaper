@@ -1,19 +1,19 @@
 {
   "src/scantpaper/canvas.py": {
-    "type-argument": 3
+    "type-argument": 1
   },
   "src/scantpaper/conftest.py": {
     "cast": 4
   },
   "src/scantpaper/doc_policy.py": {
-    "type-argument": 3
+    "type-argument": 2
   },
   "src/scantpaper/docthread.py": {
     "type-argument": 1
   },
   "src/scantpaper/document.py": {
     "cast": 3,
-    "type-argument": 11
+    "type-argument": 8
   },
   "src/scantpaper/file_menu_mixins.py": {
     "cast": 4
@@ -26,11 +26,11 @@
   },
   "src/scantpaper/page.py": {
     "cast": 2,
-    "type-argument": 4
+    "type-argument": 3
   },
   "src/scantpaper/savethread.py": {
     "cast": 4,
-    "type-argument": 19
+    "type-argument": 14
   },
   "src/scantpaper/tests/test_bboxtree.py": {
     "cast": 5
@@ -66,9 +66,9 @@
     "cast": 1
   },
   "src/scantpaper/unpaper.py": {
-    "type-argument": 16
+    "type-argument": 9
   },
   "src/scantpaper/window_contract.py": {
-    "type-argument": 3
+    "type-argument": 2
   }
 }

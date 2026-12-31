@@ -1358,10 +1358,10 @@ class Canvas(Gtk.DrawingArea):
 
     def _bbox_kwargs(
         self,
-        kwargs: dict[str, Any],
+        kwargs: dict[str, object],
         parent: Bbox | _CanvasRoot,
         transformation: list[int],
-    ) -> dict[str, Any]:
+    ) -> dict[str, object]:
         """Build the option dict for a new Bbox from the add_box kwargs."""
         options = {
             "canvas": self,

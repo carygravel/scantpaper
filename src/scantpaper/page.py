@@ -948,7 +948,7 @@ class Page:
         return xresolution, cast("Image.Image", self.image_object)
 
     def _original_jpeg_bytes(
-        self, compression: str | None, opts: dict[str, Any]
+        self, compression: str | None, opts: dict[str, object]
     ) -> bytes | None:
         """Return stored JPEG bytes when they would be embedded verbatim."""
         if (

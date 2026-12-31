@@ -204,7 +204,9 @@ class Document(BaseDocument):
         del rotate_options["finished_callback"]
         self.rotate(**rotate_options)
 
-    def _post_process_auto_rotate(self, page_id: int, options: dict[str, Any]) -> None:
+    def _post_process_auto_rotate(
+        self, page_id: int, options: dict[str, object]
+    ) -> None:
         """Auto-rotate a scanned page, then continue the postprocessing chain."""
 
         def summary_callback(response: Response) -> None:
@@ -222,7 +224,7 @@ class Document(BaseDocument):
         self.auto_rotate(**auto_options)
 
     def _post_process_enforce_depth(
-        self, page_id: int, options: dict[str, Any]
+        self, page_id: int, options: dict[str, object]
     ) -> None:
         """Convert a page delivered deeper than the requested 1-bit depth."""
 
@@ -335,7 +337,7 @@ class Document(BaseDocument):
 
         import_scan_kwargs = kwargs.copy()
 
-        def _post_process(page_id: int, options: dict[str, Any]) -> None:
+        def _post_process(page_id: int, options: dict[str, object]) -> None:
             self._post_process_scan(page_id, options)
 
         import_scan_kwargs["data_callback"] = partial(

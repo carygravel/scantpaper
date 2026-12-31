@@ -581,7 +581,7 @@ class Unpaper:
             return options[option]["default"]
         return None
 
-    def get_options(self) -> dict[str, Any]:
+    def get_options(self) -> dict[str, object]:
         """Return all options."""
         options = self.options
         default = self.default
@@ -592,19 +592,19 @@ class Unpaper:
 
         return default
 
-    def _combobox_set_option(self, option: str, options: dict[str, Any]) -> None:
+    def _combobox_set_option(self, option: str, options: dict[str, object]) -> None:
         """Set option for combobox."""
         hashref = self.options
         i = hashref[option]["options"][options[option]]["index"]
         if i is not None:
             hashref[option]["widget"].set_active(i)
 
-    def _checkbutton_set_option(self, option: str, options: dict[str, Any]) -> None:
+    def _checkbutton_set_option(self, option: str, options: dict[str, object]) -> None:
         """Set option for checkbutton."""
         self.options[option]["widget"].set_active(options[option])
 
     def _checkbuttongroup_set_option(
-        self, option: str, options: dict[str, Any]
+        self, option: str, options: dict[str, object]
     ) -> None:
         """Set option for checkbuttongroup."""
         hashref = self.options
@@ -617,11 +617,13 @@ class Unpaper:
         for key in cast("dict[str, dict[str, object]]", hashref[option]["options"]):
             hashref[option]["options"][key]["widget"].set_active(key in default)
 
-    def _spinbutton_set_option(self, option: str, options: dict[str, Any]) -> None:
+    def _spinbutton_set_option(self, option: str, options: dict[str, object]) -> None:
         """Set option for spinbutton."""
         self.options[option]["widget"].set_value(options[option])
 
-    def _spinbuttongroup_set_option(self, option: str, options: dict[str, Any]) -> None:
+    def _spinbuttongroup_set_option(
+        self, option: str, options: dict[str, object]
+    ) -> None:
         """Set option for spinbuttongroup."""
         hashref = self.options
         default = []
@@ -634,7 +636,7 @@ class Unpaper:
                     float(default.pop(0))
                 )
 
-    def set_options(self, options: dict[str, Any]) -> None:
+    def set_options(self, options: dict[str, object]) -> None:
         """Set options."""
         hashref = self.options
         for option in options:

@@ -361,7 +361,7 @@ class SaveThread(Importhread):
         # transcode a losslessly written page image to JPEG. Newer OCRmyPDF
         # keeps lossless images by default, but passing the value explicitly
         # keeps the behaviour independent of the installed version.
-        call_kwargs: dict[str, Any] = {}
+        call_kwargs: dict[str, object] = {}
         pdfa_compression = _pdfa_image_compression(has_lossless=has_lossless)
         if pdfa_compression is not None:
             call_kwargs["pdfa_image_compression"] = pdfa_compression
@@ -468,7 +468,7 @@ class SaveThread(Importhread):
 
     def _maybe_convert_to_jbig2(
         self,
-        options: dict[str, Any],
+        options: dict[str, object],
         outdir: pathlib.Path,
         filename: str,
         request: Request,
@@ -490,7 +490,7 @@ class SaveThread(Importhread):
         outdir: pathlib.Path,
         options: dict[str, Any],
         request: Request,
-        metadata: dict[str, Any],
+        metadata: dict[str, object],
     ) -> list[tuple[float, float]]:
         """Convert each page to an image, write origin.pdf, and return the resolutions.
 
@@ -611,7 +611,7 @@ class SaveThread(Importhread):
         request: Request,
         *,
         embed_ok: bool,
-        metadata: dict[str, Any],
+        metadata: dict[str, object],
     ) -> None:
         """Apply metadata, encryption, PS conversion, and post-save hooks."""
         # When embed fell back (embed_ok is False) the output PDF may be
@@ -734,7 +734,7 @@ class SaveThread(Importhread):
         )
 
     def _add_page_layers_to_djvu(
-        self, page: Page, djvu_path: str, options: dict[str, Any]
+        self, page: Page, djvu_path: str, options: dict[str, object]
     ) -> None:
         """Embed the page's text and annotation layers into its DjVu."""
         for name, payload, export, expression, message in (

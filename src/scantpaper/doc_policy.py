@@ -209,7 +209,7 @@ def is_placeholder_title(value: str) -> bool:
 
 def extract_metadata(info: dict[str, Any]) -> dict[str, Any]:
     """Extract document metadata fields from file information."""
-    metadata: dict[str, Any] = {}
+    metadata: dict[str, object] = {}
     for key, value in info.items():
         if (
             re.search(
