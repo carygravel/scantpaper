@@ -17,7 +17,7 @@ from scantpaper.i18n import _
 logger = logging.getLogger(__name__)
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Iterator
+    from collections.abc import Callable, Iterator, Mapping
 
     from scantpaper.basethread import Response
 
@@ -295,7 +295,9 @@ class Document(BaseDocument):
             display_callback=options.get("display_callback"),
         )
 
-    def _post_process_scan(self, page_id: int | None, options: dict[str, Any]) -> None:
+    def _post_process_scan(
+        self, page_id: int | None, options: Mapping[str, object]
+    ) -> None:
         options = defaultdict(None, options)
 
         if options.get("enforce_depth"):

@@ -13,7 +13,7 @@
   },
   "src/scantpaper/document.py": {
     "cast": 3,
-    "type-argument": 8
+    "type-argument": 7
   },
   "src/scantpaper/file_menu_mixins.py": {
     "cast": 4
@@ -26,11 +26,11 @@
   },
   "src/scantpaper/page.py": {
     "cast": 2,
-    "type-argument": 3
+    "type-argument": 2
   },
   "src/scantpaper/savethread.py": {
     "cast": 4,
-    "type-argument": 13
+    "type-argument": 11
   },
   "src/scantpaper/tests/test_bboxtree.py": {
     "cast": 5

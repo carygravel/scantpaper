@@ -11,7 +11,10 @@ import re
 import subprocess
 import tempfile
 import uuid
-from typing import Any, cast
+from typing import TYPE_CHECKING, Any, cast
+
+if TYPE_CHECKING:
+    from collections.abc import Mapping
 
 import gi
 from PIL import Image, ImageChops, ImageFile, ImageStat
@@ -1005,7 +1008,7 @@ class Page:
         larger than its JPEG alternative.
         """
         image = cast("Image.Image", self.image_object)
-        opts: dict[str, Any] = {}
+        opts: Mapping[str, object] = {}
         if options is not None and options.get("options") is not None:
             opts = cast("dict[str, Any]", options["options"])
         compression = cast("str | None", opts.get("compression"))
