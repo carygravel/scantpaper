@@ -7,7 +7,7 @@ import logging
 import math
 import threading
 from types import SimpleNamespace
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, cast
 
 import sane
 from gi.repository import GLib
@@ -180,9 +180,9 @@ class SaneThread(BaseThread):
         name = request.args[0]
         return getattr(self.device_handle, name.replace("-", "_"))
 
-    def do_get_options(self, _request: Request) -> list[Any]:
+    def do_get_options(self, _request: Request) -> list[object]:
         """Get options."""
-        return self.device_handle.get_options()
+        return cast("list[object]", self.device_handle.get_options())
 
     def do_get_option_blocking(self, request: Request) -> None:
         """Read a single option value in the worker and signal the caller."""

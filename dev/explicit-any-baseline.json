@@ -18,9 +18,6 @@
   "src/scantpaper/file_menu_mixins.py": {
     "cast": 4
   },
-  "src/scantpaper/frontend/image_sane.py": {
-    "type-argument": 1
-  },
   "src/scantpaper/helpers.py": {
     "cast": 1
   },
@@ -36,8 +33,7 @@
     "type-argument": 21
   },
   "src/scantpaper/tests/test_bboxtree.py": {
-    "cast": 5,
-    "type-argument": 4
+    "cast": 5
   },
   "src/scantpaper/tests/test_canvas.py": {
     "cast": 9
@@ -73,11 +69,10 @@
     "type-argument": 1
   },
   "src/scantpaper/unpaper.py": {
-    "cast": 3,
     "type-argument": 17
   },
   "src/scantpaper/window_contract.py": {
     "bare": 35,
-    "type-argument": 5
+    "type-argument": 3
   }
 }

@@ -41,7 +41,7 @@ class WindowContract:
     _args: Any = None
     _actions: dict[str, Any]
     _dependencies: dict[str, Any]
-    _ocr_engine: list[Any]
+    _ocr_engine: list[list[str] | str]
     _hpaned: Any = None
     _hpanei: Any = None
     _vpanei: Any = None
@@ -60,7 +60,7 @@ class WindowContract:
     _scan_udt_hbox: Any = None
     _scan_udt_button: Any = None
     _pdf_email: Any = None
-    _crashed_session_locks: list[Any]
+    _crashed_session_locks: list[object]
     _alternate_flatbed_count: int = 0
     _alternate_rotation_button: Any = None
     _suppress_full_display: bool = False

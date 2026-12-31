@@ -1457,7 +1457,7 @@ def test_to_hocr_line_without_words_keeps_effective_angle() -> None:
     assert lines[0]["text"] == "caption", "line text is unchanged"
 
 
-def _exported_lines(bbox_tree: list[Any]) -> list[BBox]:
+def _exported_lines(bbox_tree: list[object]) -> list[BBox]:
     """Return the synthetic lines a flat layer exports as, after a round trip."""
     tree = Bboxtree()
     tree.bbox_tree = bbox_tree
@@ -1468,7 +1468,7 @@ def _exported_lines(bbox_tree: list[Any]) -> list[BBox]:
 
 def test_group_bare_words_per_row_with_tall_rotated_word() -> None:
     """A tall rotated word does not merge upright rows into one line."""
-    bbox_tree: list[Any] = [
+    bbox_tree: list[object] = [
         {"type": "page", "depth": 0, "bbox": [0, 0, 1000, 1400]},
         {"type": "word", "depth": 1, "bbox": [100, 100, 200, 120], "text": "a"},
         {"type": "word", "depth": 1, "bbox": [220, 100, 320, 120], "text": "b"},
@@ -1499,7 +1499,7 @@ def test_group_bare_words_per_row_with_tall_rotated_word() -> None:
 
 def test_group_equal_height_row_and_spaced_rotated_words() -> None:
     """Aligned words share a line while spaced rotated words stay separate."""
-    bbox_tree: list[Any] = [
+    bbox_tree: list[object] = [
         {"type": "page", "depth": 0, "bbox": [0, 0, 1000, 1400]},
         {"type": "word", "depth": 1, "bbox": [100, 100, 200, 120], "text": "a"},
         {"type": "word", "depth": 1, "bbox": [220, 100, 320, 120], "text": "b"},
@@ -1534,7 +1534,7 @@ def test_group_equal_height_row_and_spaced_rotated_words() -> None:
 
 def test_group_different_height_upright_words_do_not_merge() -> None:
     """A taller upright word is not merged into a neighbouring row's line."""
-    bbox_tree: list[Any] = [
+    bbox_tree: list[object] = [
         {"type": "page", "depth": 0, "bbox": [0, 0, 1000, 1400]},
         {"type": "word", "depth": 1, "bbox": [100, 100, 200, 120], "text": "a"},
         {"type": "word", "depth": 1, "bbox": [220, 100, 320, 120], "text": "b"},

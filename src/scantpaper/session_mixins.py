@@ -153,7 +153,7 @@ class SessionMixins(WindowContract):
             locks.append(lockfile)
             crashed.append(str(db))
 
-        self._crashed_session_locks = locks
+        self._crashed_session_locks = cast("list[object]", cast("object", locks))
         return crashed
 
     @override
