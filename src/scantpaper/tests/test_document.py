@@ -14,7 +14,7 @@ import weakref
 from collections import defaultdict
 from functools import partial
 from types import FunctionType
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, cast
 from unittest.mock import MagicMock, Mock, patch
 
 import gi
@@ -49,6 +49,8 @@ from gi.repository import (  # noqa: E402
 
 if TYPE_CHECKING:
     from collections.abc import Callable
+
+    from scantpaper.payload import ResponseInfo
 
 
 pytestmark = pytest.mark.integration
@@ -1773,7 +1775,7 @@ def test_import_files_encrypted_password_callback() -> None:
             response.info = {"encrypted": True, "path": path}
             if password == "secret":
                 response.info["encrypted"] = False
-                cast("Any", response.info)["pages"] = 1
+                cast("ResponseInfo", response.info)["pages"] = 1
                 response.info["format"] = "PDF"
 
             finished_callback(response)

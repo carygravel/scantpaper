@@ -13,7 +13,7 @@ import weakref
 from contextlib import contextmanager
 from dataclasses import dataclass
 from functools import lru_cache
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, cast
 
 import gi
 
@@ -370,11 +370,12 @@ def exec_command_run(  # noqa: PLR0913 - mirrors subprocess.run()'s surface; key
         kwargs["stderr"] = subprocess.PIPE
     kwargs["text"] = text
     try:
-        with subprocess.Popen(  # noqa: S603 - shell forwarded deliberately; defaults to False
+        # shell is forwarded deliberately; defaults to False
+        with cast("Callable[..., subprocess.Popen[str]]", subprocess.Popen)(
             cmd,
             shell=shell,
             encoding=locale.getpreferredencoding(),
-            **cast("Any", kwargs),
+            **kwargs,
         ) as proc:
             if pidfile is not None:
                 pidfile.write(str(proc.pid))

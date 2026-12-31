@@ -284,7 +284,9 @@ class SaveToolBoundary(ToolBoundary):
         **kwargs: object,
     ) -> subprocess.CompletedProcess[str]:
         """Run a command through the save module's checked-command seam."""
-        return exec_command_run(cmd, pidfile, **cast("Any", kwargs))
+        return cast(
+            "Callable[..., subprocess.CompletedProcess[str]]", exec_command_run
+        )(cmd, pidfile, **kwargs)
 
     def convert_pdf(self, filenames: list[str], **metadata: object) -> bytes:
         """Assemble page images into a PDF with img2pdf."""

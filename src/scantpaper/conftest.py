@@ -11,7 +11,7 @@ import queue
 import subprocess
 import tempfile
 from types import SimpleNamespace
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, cast
 
 # GTK4 auto-selects a GL-based renderer (ngl/gl), which under pytest-xvfb's
 # Xvfb (no DRI3) runs on Mesa's software rasteriser and segfaults the suite
@@ -266,9 +266,9 @@ def read_only_session(mocker: pytest.MockerFixture) -> SimpleNamespace:
     PID-file creation fail deterministically instead of calling chmod.
     """
     state = SimpleNamespace(read_only=False)
-    # Cast to Any: the wrapper forwards arbitrary arguments, which no single
-    # TemporaryFile overload signature accepts.
-    real_temporary_file = cast("Any", tempfile.TemporaryFile)
+    # Cast to a callable: the wrapper forwards arbitrary arguments, which no
+    # single TemporaryFile overload signature accepts.
+    real_temporary_file = cast("Callable[..., object]", tempfile.TemporaryFile)
 
     def temporary_file(*args: object, **kwargs: object) -> object:
         if state.read_only:
@@ -892,7 +892,7 @@ def temp_txt() -> object:
 def _create_rose_image() -> Image.Image:
     """Create a 70x46 RGB image resembling the ImageMagick rose: sample."""
     img = Image.new("RGB", (70, 46))
-    pixels = cast("Any", img.load())
+    pixels = cast("dict[tuple[int, int], tuple[int, int, int]]", img.load())
     for y in range(46):
         for x in range(70):
             r = int(255 * (1 - ((x - 35) ** 2 + (y - 23) ** 2) / 2000))

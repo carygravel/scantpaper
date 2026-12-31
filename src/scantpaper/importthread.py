@@ -8,7 +8,7 @@ import re
 import subprocess
 import tempfile
 import threading
-from typing import TYPE_CHECKING, Any, TextIO, cast
+from typing import TYPE_CHECKING, TextIO, cast
 
 from PIL import Image
 from typing_extensions import override
@@ -24,6 +24,7 @@ from scantpaper.page import Page
 
 if TYPE_CHECKING:
     import uuid
+    from collections.abc import Callable
 
     from scantpaper.payload import ImportOptions
 
@@ -57,7 +58,9 @@ class ToolBoundary:
         **kwargs: object,
     ) -> subprocess.CompletedProcess[str]:
         """Run a command with subprocess.run-like options."""
-        return exec_command_run(cmd, pidfile, **cast("Any", kwargs))
+        return cast(
+            "Callable[..., subprocess.CompletedProcess[str]]", exec_command_run
+        )(cmd, pidfile, **kwargs)
 
 
 class Importhread(BaseThread):

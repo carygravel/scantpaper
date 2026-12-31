@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import tempfile
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, cast
 
 import pytest
 
@@ -21,6 +21,9 @@ from scantpaper.loop_helpers import safe_mainloop
 from scantpaper.page import Page
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
+    from scantpaper.basethread import Request
     from scantpaper.docthread import DocThread
     from scantpaper.imageview import ImageView
 
@@ -1296,10 +1299,10 @@ def make_real_editor(
             for i, box in enumerate(bboxes)
             if box.get("type") == "word" and box.get("text", "")
         ]
-        cast("Any", finished_callback)(
+        cast("Callable[..., object]", finished_callback)(
             Response(
                 type=ResponseType.FINISHED,
-                request=cast("Any", None),
+                request=cast("Request", cast("object", None)),
                 info={"bboxes": bboxes, "sorted_word_indices": indices},
                 status=None,
                 num_completed_jobs=0,

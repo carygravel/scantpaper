@@ -5,7 +5,7 @@ from __future__ import annotations
 import locale
 import subprocess
 from types import SimpleNamespace
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, cast
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -236,7 +236,7 @@ def test_pytest_configure_rejects_bad_override(
     monkeypatch.setenv(_FONT_ENV, str(missing))
     config = SimpleNamespace()
     with pytest.raises(pytest.UsageError, match=_FONT_ENV):
-        pytest_configure(cast("Any", config))
+        pytest_configure(cast("pytest.Config", cast("object", config)))
 
 
 def test_pytest_configure_rejects_empty_override(
@@ -246,7 +246,7 @@ def test_pytest_configure_rejects_empty_override(
     monkeypatch.setenv(_FONT_ENV, "")
     config = SimpleNamespace()
     with pytest.raises(pytest.UsageError, match=_FONT_ENV):
-        pytest_configure(cast("Any", config))
+        pytest_configure(cast("pytest.Config", cast("object", config)))
 
 
 def test_pytest_configure_accepts_valid_override(
@@ -258,7 +258,7 @@ def test_pytest_configure_accepts_valid_override(
     monkeypatch.setenv(_FONT_ENV, str(font))
     config = SimpleNamespace()
     with patch("PIL.ImageFont.truetype"):
-        pytest_configure(cast("Any", config))
+        pytest_configure(cast("pytest.Config", cast("object", config)))
     assert config.timeout == 10000
 
 
@@ -266,7 +266,7 @@ def test_pytest_configure_without_override(monkeypatch: pytest.MonkeyPatch) -> N
     """No override leaves the timeout setting as the only work."""
     monkeypatch.delenv(_FONT_ENV, raising=False)
     config = SimpleNamespace()
-    pytest_configure(cast("Any", config))
+    pytest_configure(cast("pytest.Config", cast("object", config)))
     assert config.timeout == 10000
 
 

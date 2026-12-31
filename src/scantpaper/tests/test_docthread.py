@@ -10,7 +10,7 @@ import sqlite3
 import subprocess
 import tempfile
 import threading
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, cast
 
 import pytest
 import tesserocr
@@ -1475,7 +1475,7 @@ def test_do_threshold_colour(mocker: pytest.MockerFixture) -> None:
     page.dirty_time = None
     page.saved = True
     img = Image.new("RGB", (4, 3))
-    pixels = cast("Any", img.load())
+    pixels = cast("dict[tuple[int, int], tuple[int, int, int]]", img.load())
     rows = [
         [(255, 255, 255), (250, 250, 250), (240, 240, 240), (255, 255, 255)],
         [(255, 0, 0), (255, 255, 0), (0, 0, 255), (0, 180, 0)],
@@ -1494,7 +1494,7 @@ def test_do_threshold_colour(mocker: pytest.MockerFixture) -> None:
 
     out = page.image_object
     assert out.mode == "1", "output is 1-bit"
-    pix = cast("Any", out.load())
+    pix = cast("dict[tuple[int, int], int]", out.load())
     assert [pix[x, 0] for x in range(4)] == [255, 255, 255, 255], "white stays white"
     assert [pix[x, 1] for x in range(4)] == [0, 0, 0, 0], "saturated colours kept"
     assert [pix[x, 2] for x in range(4)] == [0, 0, 0, 0], "light colours kept"
@@ -1520,7 +1520,7 @@ def test_do_threshold_percent(mocker: pytest.MockerFixture) -> None:
     request.args = [{"page": 1, "threshold": 20}]
     thread.do_threshold(request)
     assert page.image_object.mode == "1"
-    pix = cast("Any", page.image_object.load())
+    pix = cast("dict[tuple[int, int], int]", page.image_object.load())
     assert [pix[x, 0] for x in range(len(values))] == [0, 0, 0, 0, 0, 255, 255, 255]
 
     img = Image.new("L", (len(values), 1))
@@ -1529,7 +1529,7 @@ def test_do_threshold_percent(mocker: pytest.MockerFixture) -> None:
     request.args = [{"page": 1, "threshold": 80}]
     thread.do_threshold(request)
     assert page.image_object.mode == "1"
-    pix = cast("Any", page.image_object.load())
+    pix = cast("dict[tuple[int, int], int]", page.image_object.load())
     assert [pix[x, 0] for x in range(len(values))] == [
         0,
         0,

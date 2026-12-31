@@ -11,7 +11,7 @@ import re
 import sqlite3
 import sys
 import tempfile
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, cast
 
 import gi
 from typing_extensions import override
@@ -42,6 +42,7 @@ if TYPE_CHECKING:
     from typing import TextIO
 
     from scantpaper.basethread import Response
+    from scantpaper.config import ConfigDict
     from scantpaper.payload import SaveOptions
     from scantpaper.window_state import MetadataDialogLike
 
@@ -262,7 +263,7 @@ class FileMenuMixins(WindowContract):
             if dialog is not None:
                 dialog.update_from_import_metadata(metadata)
         config.update_config_from_imported_metadata(
-            cast("Any", self.settings), metadata
+            cast("ConfigDict", self.settings), metadata
         )
 
     def _import_files(self, filenames: list[str], *, all_pages: bool = False) -> None:

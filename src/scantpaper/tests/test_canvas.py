@@ -5,7 +5,7 @@ from __future__ import annotations
 import json
 import logging
 import tempfile
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, cast
 from unittest.mock import MagicMock, patch
 
 import cairo
@@ -675,7 +675,7 @@ def test_drag_text_layer(mocker: pytest.MockerFixture) -> None:
         type="page",
         transformation=[0, 0, 0],
     )
-    canvas.set_root_item(cast("Any", page))
+    canvas.set_root_item(cast("_CanvasRoot", page))
     canvas._pixbuf_size = {
         "width": 100,
         "height": 100,
