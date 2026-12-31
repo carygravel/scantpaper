@@ -1434,7 +1434,7 @@ def _fix_pdf_metadata(path: str, *, remove_title: bool) -> None:
         pdf.save(path, preserve_pdfa=True, linearize=True)
 
 
-def prepare_output_metadata(ftype: str, metadata: dict[str, Any]) -> dict[str, Any]:
+def prepare_output_metadata(ftype: str, metadata: dict[str, Any]) -> dict[str, object]:
     """Format metadata for PDF or DjVu."""
     out = {}
     if metadata and ftype in ["PDF", "DjVu"]:

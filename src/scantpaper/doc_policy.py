@@ -207,7 +207,7 @@ def is_placeholder_title(value: str) -> bool:
     return value.strip().strip("'").strip().lower() == "untitled"
 
 
-def extract_metadata(info: dict[str, Any]) -> dict[str, Any]:
+def extract_metadata(info: dict[str, Any]) -> dict[str, object]:
     """Extract document metadata fields from file information."""
     metadata: dict[str, object] = {}
     for key, value in info.items():
