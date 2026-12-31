@@ -1779,7 +1779,7 @@ def test_editor_add_when_focused_is_the_new_parent(
         selection = Gdk.Rectangle()
         selection.x, selection.y = 440, 40
         selection.width, selection.height = 20, 20
-        cast("Any", editor._view).get_selection.return_value = selection
+        editor._view.get_selection.return_value = selection
 
         editor.add(None)
 
@@ -1817,7 +1817,7 @@ def test_editor_add_sibling_inherits_focused_angle(
         selection = Gdk.Rectangle()
         selection.x, selection.y = 440, 40
         selection.width, selection.height = 20, 20
-        cast("Any", editor._view).get_selection.return_value = selection
+        editor._view.get_selection.return_value = selection
 
         editor.add(None)
 
@@ -1872,7 +1872,7 @@ def test_editor_add_guesses_vertical_for_tall_selection(
         selection = Gdk.Rectangle()
         selection.x, selection.y = 440, 40
         selection.width, selection.height = 20, 50
-        cast("Any", editor._view).get_selection.return_value = selection
+        editor._view.get_selection.return_value = selection
 
         editor.add(None)
 
@@ -1907,7 +1907,7 @@ def test_editor_copy_guesses_vertical_and_keeps_focus(
         selection = Gdk.Rectangle()
         selection.x, selection.y = 440, 40
         selection.width, selection.height = 20, 50
-        cast("Any", editor._view).get_selection.return_value = selection
+        editor._view.get_selection.return_value = selection
 
         editor.copy(None)
 
@@ -1935,7 +1935,7 @@ def test_editor_first_slice_guesses_vertical(
         selection = Gdk.Rectangle()
         selection.x, selection.y = 440, 40
         selection.width, selection.height = 20, 50
-        cast("Any", editor._view).get_selection.return_value = selection
+        editor._view.get_selection.return_value = selection
         editor.controls.textbuffer.set_text("VERTICAL")
 
         editor.add(None)
@@ -1965,7 +1965,7 @@ def test_editor_guessed_rotation_is_correctable(
         selection = Gdk.Rectangle()
         selection.x, selection.y = 440, 40
         selection.width, selection.height = 20, 50
-        cast("Any", editor._view).get_selection.return_value = selection
+        editor._view.get_selection.return_value = selection
 
         editor.add(None)
 
@@ -2000,7 +2000,7 @@ def test_editor_add_guesses_upright_for_wide_selection(
         selection = Gdk.Rectangle()
         selection.x, selection.y = 440, 40
         selection.width, selection.height = 50, 20
-        cast("Any", editor._view).get_selection.return_value = selection
+        editor._view.get_selection.return_value = selection
 
         editor.add(None)
 

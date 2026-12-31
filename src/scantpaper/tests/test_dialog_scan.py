@@ -1860,7 +1860,7 @@ def test_infinite_loop_reproduction(
             *cast("tuple[Profile, Iterator[int]]", args), **kwargs
         )
 
-    dialog._set_option_profile = cast("Any", tracked_set_option_profile)
+    dialog._set_option_profile = tracked_set_option_profile
 
     # 4. Mock thread to simulate null handle during operation
     open_started = threading.Event()

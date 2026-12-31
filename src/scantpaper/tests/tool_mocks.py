@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import shutil
 import subprocess
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 from typing_extensions import override
 
@@ -96,7 +96,7 @@ class FakeSaveToolBoundary(FakeToolBoundary, SaveToolBoundary):
         outdir: pathlib.Path,
         filename: pathlib.Path,
         *,
-        call_kwargs: dict[str, Any],
+        call_kwargs: dict[str, object],
     ) -> None:
         """Record OCR text embedding without running OCRmyPDF."""
         self.ocr_calls.append((outdir, filename, call_kwargs))

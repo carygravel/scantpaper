@@ -2486,7 +2486,7 @@ def test_draw_bbox_full(mocker: pytest.MockerFixture) -> None:
         del ctx
         return make_layout(bbox.text)
 
-    cast("Any", canvas)._create_pango_layout = patched_create_pango_layout
+    canvas._create_pango_layout = patched_create_pango_layout
 
     surface = cairo.ImageSurface(cairo.FORMAT_ARGB32, 200, 200)
     ctx = cairo.Context(surface)
@@ -3167,9 +3167,7 @@ def test_drag_in_container_whitespace_emits_selection(
 ) -> None:
     """A drag in container whitespace emits its rectangle in image coords."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
-    canvas = canvas_from_hocr(
-        THREE_WORD_LINE_HOCR, edit_callback=cast("Any", MagicMock())
-    )
+    canvas = canvas_from_hocr(THREE_WORD_LINE_HOCR, edit_callback=MagicMock())
     received = []
     canvas.connect(
         "selection-drawn",
@@ -3263,9 +3261,7 @@ def test_container_press_does_not_focus_or_crash_in_confidence_order(
     """A press in container whitespace draws a selection, not a container edit."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
     edit_callback = MagicMock()
-    canvas = canvas_from_hocr(
-        THREE_WORD_LINE_HOCR, edit_callback=cast("Any", edit_callback)
-    )
+    canvas = canvas_from_hocr(THREE_WORD_LINE_HOCR, edit_callback=edit_callback)
     canvas.sort_by_confidence()
 
     canvas._button_pressed(_gesture(1), 1, 400, 50)
@@ -3281,9 +3277,7 @@ def test_plain_click_in_container_whitespace_is_inert(
     """A press and release without motion neither focuses nor selects."""
     mocker.patch("gi.repository.Gdk.Display.get_default")
     edit_callback = MagicMock()
-    canvas = canvas_from_hocr(
-        THREE_WORD_LINE_HOCR, edit_callback=cast("Any", edit_callback)
-    )
+    canvas = canvas_from_hocr(THREE_WORD_LINE_HOCR, edit_callback=edit_callback)
     canvas.sort_by_confidence()
     received = []
     canvas.connect("selection-drawn", lambda _c, rect: received.append(rect))
@@ -4420,11 +4414,11 @@ def test_bbox_text_placement_with_baseline_raises() -> None:
         )
         return layout
 
-    c._layout_for = cast("Any", bad_layout_for)
+    c._layout_for = bad_layout_for
     try:
         c._draw_bbox(pg_ctx, w)
     finally:
-        c._layout_for = cast("Any", original)
+        c._layout_for = original
 
 
 @pytest.mark.integration
