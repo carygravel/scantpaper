@@ -27,14 +27,9 @@
       "translation_sha256": "75ebb381bcc42211e88d6c7ffb8a1e64cdd497824edf631a366c6bb824a286b8",
       "provenance_class": "human-historical",
       "evidence": {
-        "reason": "model rewrite reverted to the pre-2026 human text",
-        "parked_fuzzy": true,
-        "model_variant": {
-          "msgstr": "Несколько страниц",
-          "msgstr_plural": {}
-        }
+        "reason": "unchanged pre-2026 human text"
       },
-      "evidence_sha256": "4b4391450648b5584b2e3ec5a29627b7c6ddc60bb14dd97b5c821a941eebf9e3",
+      "evidence_sha256": "aeef0c4cb6f9e0a449db980dbef2fe51213c1504b26948e3b2c41984be6ccc34",
       "model_release": null,
       "deployment": null,
       "approval_date": "2026-02-28",
@@ -1023,14 +1018,9 @@
       "translation_sha256": "75517613bb1d4e0a12c4b0f3e1b1d5a8fdb54fd166204fd6c9d3b671f1aee23d",
       "provenance_class": "human-historical",
       "evidence": {
-        "reason": "model rewrite reverted to the pre-2026 human text",
-        "parked_fuzzy": true,
-        "model_variant": {
-          "msgstr": "Примечания",
-          "msgstr_plural": {}
-        }
+        "reason": "unchanged pre-2026 human text"
       },
-      "evidence_sha256": "c003e309d5d370a4a05ec0c0b3e4b55f3bd8aa7cee05da3e08b5b0e5cba6d407",
+      "evidence_sha256": "aeef0c4cb6f9e0a449db980dbef2fe51213c1504b26948e3b2c41984be6ccc34",
       "model_release": null,
       "deployment": null,
       "approval_date": "2026-02-28",
@@ -2207,6 +2197,84 @@
     {
       "language": "ru",
       "msgctxt": null,
+      "msgid": "Clear metadata when starting a new document",
+      "msgid_plural": null,
+      "translation_sha256": "1081d3300cb377aa40af6cf6be2fed03c60d2f3a351daf3654d03c49a047a709",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "tie": true,
+          "verdict": "identical",
+          "families": [
+            "deepseek-flash",
+            "minimax"
+          ]
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "backtranslation": true,
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "3e24ebae1728a67d10807911821b7c43d5443f29f291fa19005fcd98ae4dd23f",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2027-01-01",
+      "msgstr": "Очищать метаданные при создании нового документа"
+    },
+    {
+      "language": "ru",
+      "msgctxt": null,
+      "msgid": "Clear the title, author, subject, keywords and date from the previous document when starting a new one",
+      "msgid_plural": null,
+      "translation_sha256": "5fc1dda0fa53241ca70180f459c16386e0f61d329f3615ea961c4cb44a8bc881",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "deployment": "opencode/glm-5.3",
+          "verdict": "A"
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "backtranslation": true,
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "93121aa9558722ca5914b43dff267e393dd53fd85c591fe8e0c1d75bcc7b71d9",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2027-01-01",
+      "msgstr": "Очищайте название, автора, тему, ключевые слова и дату предыдущего документа при создании нового."
+    },
+    {
+      "language": "ru",
+      "msgctxt": null,
       "msgid": "Clears all pages",
       "msgid_plural": null,
       "translation_sha256": "d157292af03aee50fe051e26ce4e3fdfc8a1227af8fa0e30ba7adfc173434d62",
@@ -2877,14 +2945,9 @@
       "translation_sha256": "8f22039e929c27c2c436eea85c092cceb98a5df68616e941bf38b904557cce94",
       "provenance_class": "human-historical",
       "evidence": {
-        "reason": "model rewrite reverted to the pre-2026 human text",
-        "parked_fuzzy": true,
-        "model_variant": {
-          "msgstr": "Аварийные сеансы",
-          "msgstr_plural": {}
-        }
+        "reason": "unchanged pre-2026 human text"
       },
-      "evidence_sha256": "4e7e2ffc26440fc6f31118eed2e7686ff836b87b463c807c92f28ac5c200c07f",
+      "evidence_sha256": "aeef0c4cb6f9e0a449db980dbef2fe51213c1504b26948e3b2c41984be6ccc34",
       "model_release": null,
       "deployment": null,
       "approval_date": "2026-02-28",
@@ -3154,6 +3217,43 @@
       "deployment": null,
       "approval_date": "2026-02-28",
       "msgstr": "Deja Vu"
+    },
+    {
+      "language": "ru",
+      "msgctxt": null,
+      "msgid": "Delay between flatbed scans (s)",
+      "msgid_plural": null,
+      "translation_sha256": "70692542d517577eacff60dace359b4102ac9416f4854b13b2206b809c151262",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "deployment": "opencode/glm-5.3",
+          "verdict": "A"
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "backtranslation": true,
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "596a6a4db1a994bda3bc5ae22ce92129a86683baa8b64c90bdcee54a2027b091",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2027-01-01",
+      "msgstr": "Задержка между сканированиями на планшетном сканере (с)"
     },
     {
       "language": "ru",
@@ -14382,6 +14482,87 @@
     {
       "language": "ru",
       "msgctxt": null,
+      "msgid": "Wait this many seconds between pages of an automatic flatbed batch. 0 disables the delay; document feeder scans are not delayed.",
+      "msgid_plural": null,
+      "translation_sha256": "122be347179e078de6f098c3f24ef57f81005a93d6168aff53df7fcb65939d15",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "deployment": "opencode/glm-5.3",
+          "verdict": "A"
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "backtranslation": true,
+        "high_impact": false,
+        "prompt_version": "2026-11-01",
+        "prompt_hash": "sha256:fc72dc4e5cf7e6f0"
+      },
+      "evidence_sha256": "029d135d7d400bbe8e6338cef107f4a5b2f8b214972f1dc3ddfee989ea6164b3",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2027-01-01",
+      "msgstr": "Ждать указанное число секунд между страницами автоматического пакетного сканирования на планшете. 0 отключает задержку; сканирование через автоподатчик документов не задерживается."
+    },
+    {
+      "language": "ru",
+      "msgctxt": null,
+      "msgid": "Waiting %(delay)d second before the next scan",
+      "msgid_plural": "Waiting %(delay)d seconds before the next scan",
+      "translation_sha256": "49a7ac449ab784808fd9a16953054a28cf33fc1756cd86a9d87768fd5599b57c",
+      "provenance_class": "machine-strong",
+      "evidence": {
+        "proposals": [
+          {
+            "deployment": "opencode/deepseek-v4.1-flash",
+            "family": "deepseek-flash"
+          },
+          {
+            "deployment": "opencode/minimax-m3",
+            "family": "minimax"
+          }
+        ],
+        "judge": {
+          "deployment": "opencode/glm-5.3",
+          "verdict": "A"
+        },
+        "checks": {
+          "opencode/deepseek-v4.1-flash": [],
+          "opencode/minimax-m3": []
+        },
+        "backtranslation": {
+          "0": true,
+          "1": true,
+          "2": true
+        },
+        "high_impact": false,
+        "prompt_hash": "sha256:50f4b0df2b7bae35"
+      },
+      "evidence_sha256": "e512102760253c22943ed6055d74c5e3aceaa47957965e1cfcc5c2fb57b0898e",
+      "model_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "deployment": "opencode/deepseek-v4.1-flash",
+      "approval_date": "2027-01-01",
+      "msgstr_plural": {
+        "0": "Подождать %(delay)d секунду перед следующим сканированием",
+        "1": "Подождать %(delay)d секунды перед следующим сканированием",
+        "2": "Подождать %(delay)d секунд перед следующим сканированием"
+      }
+    },
+    {
+      "language": "ru",
+      "msgctxt": null,
       "msgid": "Warn if available space less than (Mb)",
       "msgid_plural": null,
       "translation_sha256": "eee967c42a9a87713cc85192a1f8fe08c0d08356bec3ca9937712712c5e04f68",
@@ -14557,14 +14738,9 @@
       "translation_sha256": "c23ae9e76840b20a2c2dd33903ca0f5a35e2edbeac9595ac4f665a4d93310a6f",
       "provenance_class": "human-historical",
       "evidence": {
-        "reason": "model rewrite reverted to the pre-2026 human text",
-        "parked_fuzzy": true,
-        "model_variant": {
-          "msgstr": "Устройство было выключено. Попробовать теперь.",
-          "msgstr_plural": {}
-        }
+        "reason": "unchanged pre-2026 human text"
       },
-      "evidence_sha256": "92cdfe286e3ae645f8bf6f8f176f2f5e1d5c422db7fe0951654fb67238dc5e76",
+      "evidence_sha256": "aeef0c4cb6f9e0a449db980dbef2fe51213c1504b26948e3b2c41984be6ccc34",
       "model_release": null,
       "deployment": null,
       "approval_date": "2026-02-28",
@@ -21128,6 +21304,91 @@
       "total_cost_usd": 0.000317,
       "latency_ms": 4405.598,
       "evidence_sha256": "3ac669e093cbac32a033a32fb7969737d91b54633a79e1f9bbc97c019c099acb"
+    },
+    {
+      "action": "gate",
+      "language": "ru",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2027-01-01T19:12:38+00:00",
+      "winning_deployment": "opencode/deepseek-v4.1-flash",
+      "winning_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "proposers": [
+        "opencode/deepseek-v4.1-flash",
+        "opencode/minimax-m3"
+      ],
+      "call_count": 3,
+      "total_cost_usd": 0.001283,
+      "latency_ms": 4401.524,
+      "evidence_sha256": "3cfc9d0a39ffaaf2a428425b36f8dec22cf21db9a73b0ae86e1b6d9a0eeeef1e"
+    },
+    {
+      "action": "gate",
+      "language": "ru",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2027-01-01T19:12:55+00:00",
+      "winning_deployment": "opencode/deepseek-v4.1-flash",
+      "winning_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "proposers": [
+        "opencode/deepseek-v4.1-flash",
+        "opencode/minimax-m3"
+      ],
+      "call_count": 4,
+      "total_cost_usd": 0.010212,
+      "latency_ms": 18935.205,
+      "evidence_sha256": "27fccfbaf5bb35ffe8ce618c2bec0a291fbbe0449130f9a829376efecb0efc3a"
+    },
+    {
+      "action": "gate",
+      "language": "ru",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2027-01-01T19:13:01+00:00",
+      "winning_deployment": "opencode/deepseek-v4.1-flash",
+      "winning_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "proposers": [
+        "opencode/deepseek-v4.1-flash",
+        "opencode/minimax-m3"
+      ],
+      "call_count": 4,
+      "total_cost_usd": 0.002576,
+      "latency_ms": 7822.198,
+      "evidence_sha256": "686ab522f83655a34fc22f592bc5f4941351547456d3e208c3ac134db796b084"
+    },
+    {
+      "action": "gate",
+      "language": "ru",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2027-01-01T19:13:12+00:00",
+      "winning_deployment": "opencode/deepseek-v4.1-flash",
+      "winning_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "proposers": [
+        "opencode/deepseek-v4.1-flash",
+        "opencode/minimax-m3"
+      ],
+      "call_count": 4,
+      "total_cost_usd": 0.006802,
+      "latency_ms": 13428.053,
+      "evidence_sha256": "8b82988453bdc34a77c31d2da238575d6b83b56c77a501ef250ac1f9681d4967"
+    },
+    {
+      "action": "gate",
+      "language": "ru",
+      "outcome": "approved",
+      "reason": "every check and the judge agree",
+      "timestamp": "2027-01-01T19:14:32+00:00",
+      "winning_deployment": "opencode/deepseek-v4.1-flash",
+      "winning_release": "deepseek-flash/deepseek-v4.1-flash@2026-10-17",
+      "proposers": [
+        "opencode/deepseek-v4.1-flash",
+        "opencode/minimax-m3"
+      ],
+      "call_count": 6,
+      "total_cost_usd": 0.048149,
+      "latency_ms": 82534.279,
+      "evidence_sha256": "dc28d8c03127bc11af4058bdae26ce39dc3353645ae001ceae942c4d7033dd95"
     }
   ]
 }
