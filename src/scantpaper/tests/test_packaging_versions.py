@@ -43,6 +43,22 @@ def test_specs_recommend_the_jbig2_encoder() -> None:
         assert re.search(r"(?m)^Recommends:\s+jbig2enc$", text), spec
 
 
+def test_fedora_spec_recommends_the_osd_language_data() -> None:
+    """Make Auto-rotate data available on a default Fedora install."""
+    text = (REPO_ROOT / "packaging" / "fedora" / "scantpaper.spec").read_text(
+        encoding="utf-8"
+    )
+    assert re.search(r"(?m)^Recommends:\s+tesseract-osd$", text)
+
+
+def test_opensuse_spec_recommends_the_osd_language_data() -> None:
+    """Make Auto-rotate data available on a default openSUSE install."""
+    text = (REPO_ROOT / "packaging" / "opensuse" / "scantpaper.spec").read_text(
+        encoding="utf-8"
+    )
+    assert re.search(r"(?m)^Recommends:\s+tesseract-ocr-traineddata-osd$", text)
+
+
 def test_jbig2enc_specs_pin_the_upstream_source() -> None:
     """Build the same upstream tag for Fedora and openSUSE."""
     specs = (

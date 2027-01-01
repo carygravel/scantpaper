@@ -72,6 +72,8 @@ jobs:
         run: |
           rpm -q scantpaper
           rpm -qa 'python3*-sane'
+          rpm -q tesseract-ocr-traineddata-osd
+          python3 -c 'from scantpaper.tesseract import osd_available; assert osd_available()'
           scantpaper --version
           python3 -c 'import sane, tesserocr, iso639, img2pdf, ocrmypdf, dateparser; print("imports ok")'
 
@@ -184,6 +186,8 @@ jobs:
           rpm -q scantpaper
           rpm -qa 'python3*-sane'
           rpm -q jbig2enc
+          rpm -q tesseract-ocr-traineddata-osd
+          python3 -c 'from scantpaper.tesseract import osd_available; assert osd_available()'
           jbig2 --version 2>&1
           scantpaper --version
           python3 -c 'import sane, tesserocr, iso639, img2pdf, ocrmypdf, dateparser; print("imports ok")'

@@ -53,6 +53,7 @@ Recommends: djvulibre
 Recommends: jbig2enc
 Recommends: qpdf
 Recommends: tesseract
+Recommends: tesseract-osd
 Recommends: unpaper
 Recommends: xdg-utils
 

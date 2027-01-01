@@ -300,6 +300,8 @@ jobs:
         if: github.ref_type == 'tag'
         run: |
           dnf -y install ~/rpmbuild/RPMS/noarch/scantpaper-*.rpm
+          rpm -q tesseract-osd
+          python3 -c 'from scantpaper.tesseract import osd_available; assert osd_available()'
           installed=$(scantpaper --version)
           echo "$installed"
           expected="scantpaper ${GITHUB_REF_NAME#v}"

@@ -1188,10 +1188,13 @@ To remove scantpaper afterwards:
 sudo dnf remove scantpaper
 ```
 
-Weak dependencies such as `qpdf` are installed by default, but can be skipped
-with `--setopt=install_weak_deps=0`, in which case the optional features they
-provide (e.g. PDF encryption) are disabled. The archive includes `jbig2enc`,
-so JBIG2 PDF compression works without a separate build.
+Weak dependencies such as `qpdf` and `tesseract-osd` are installed by
+default, but can be skipped with `--setopt=install_weak_deps=0`, in which
+case the optional features they provide (e.g. PDF encryption and
+Auto-rotate) are disabled. Install a skipped dependency explicitly; for
+example `sudo dnf install tesseract-osd` restores Auto-rotate. The archive
+includes `jbig2enc`, so JBIG2 PDF compression works without a separate
+build.
 
 #### From openSUSE RPM packages
 
@@ -1231,6 +1234,11 @@ The RPMs are unsigned (the workflow builds them from source), hence the
 `tiff2ps`, which is not packaged on Leap 16.0, so the PostScript save type is
 not available there.
 
+Weak dependencies such as `tesseract-ocr-traineddata-osd` are installed by
+default, but can be skipped with `zypper --no-recommends`. In that case
+Auto-rotate is disabled until the data is installed explicitly:
+`sudo zypper install tesseract-ocr-traineddata-osd`.
+
 ##### Tumbleweed
 
 Download the `opensuse-tumbleweed` archive from
@@ -1251,6 +1259,10 @@ Tumbleweed's unpatched `2.9.2` build, so Epson `epsonscan2` scanners get the
 until the fix is upstreamed. PostScript export has the same limitation as
 Leap: `tiff2ps` is not packaged on Tumbleweed (`tiff` 4.7.2), so the
 PostScript save type is not available.
+
+The `tesseract-ocr-traineddata-osd` package supplies the Auto-rotate data; if
+weak dependencies were skipped, install it explicitly:
+`sudo zypper install tesseract-ocr-traineddata-osd`.
 
 ##### Upgrading from an affected release
 

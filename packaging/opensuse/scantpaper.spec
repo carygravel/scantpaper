@@ -131,6 +131,7 @@ Recommends: djvulibre
 Recommends: jbig2enc
 Recommends: qpdf
 Recommends: tesseract-ocr
+Recommends: tesseract-ocr-traineddata-osd
 Recommends: unpaper
 Recommends: xdg-utils
 

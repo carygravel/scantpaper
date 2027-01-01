@@ -271,6 +271,8 @@ jobs:
       - name: Verify scantpaper installation
         run: |
           rpm -q scantpaper python313-sane python313-tesserocr python313-python-iso639
+          rpm -q tesseract-ocr-traineddata-osd
+          python3 -c 'from scantpaper.tesseract import osd_available; assert osd_available()'
           python3 -c 'import sane, tesserocr, iso639; print("imports ok")'
 
       - name: List RPMs
