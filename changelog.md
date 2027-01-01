@@ -46,9 +46,9 @@
   **Scan options** and **General options** pages, so configuring many
   user-defined tools no longer makes it taller than the screen. Rows keep
   their natural height and the tool list stays reachable by scrolling.
-* The Fedora and openSUSE RPMs now recommend their Tesseract OSD data package
-  (`tesseract-osd` and `tesseract-ocr-traineddata-osd`), so Auto-rotate works
-  after a default install without a separate manual install. Closes #151
+* The Fedora RPM now recommends `tesseract-osd` and the openSUSE RPMs now
+  require `tesseract-ocr-traineddata-osd`, so Auto-rotate works after a
+  default install without a separate manual install. Closes #151
 
 
 ## 4.3.0 (2026-12-25)

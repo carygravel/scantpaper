@@ -124,6 +124,11 @@ Requires:  poppler-tools
 Requires:  rsvg-convert
 Requires:  ghostscript
 
+# Auto-rotate requires the Tesseract OSD language data. zypper does not
+# resolve Recommends on local RPMs, so the release archive needs a hard
+# dependency to pull the data from the distribution repositories.
+Requires:  tesseract-ocr-traineddata-osd
+
 # TIFF-to-PostScript conversion (tiff2ps) is not packaged on openSUSE
 # (libtiff 4.7 dropped tiff2ps); the "save as PS" path degrades with an
 # error dialog rather than being offered.
@@ -131,7 +136,6 @@ Recommends: djvulibre
 Recommends: jbig2enc
 Recommends: qpdf
 Recommends: tesseract-ocr
-Recommends: tesseract-ocr-traineddata-osd
 Recommends: unpaper
 Recommends: xdg-utils
 

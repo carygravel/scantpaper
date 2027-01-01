@@ -51,12 +51,12 @@ def test_fedora_spec_recommends_the_osd_language_data() -> None:
     assert re.search(r"(?m)^Recommends:\s+tesseract-osd$", text)
 
 
-def test_opensuse_spec_recommends_the_osd_language_data() -> None:
-    """Make Auto-rotate data available on a default openSUSE install."""
+def test_opensuse_spec_requires_the_osd_language_data() -> None:
+    """Pull Auto-rotate data on a local openSUSE RPM install."""
     text = (REPO_ROOT / "packaging" / "opensuse" / "scantpaper.spec").read_text(
         encoding="utf-8"
     )
-    assert re.search(r"(?m)^Recommends:\s+tesseract-ocr-traineddata-osd$", text)
+    assert re.search(r"(?m)^Requires:\s+tesseract-ocr-traineddata-osd$", text)
 
 
 def test_jbig2enc_specs_pin_the_upstream_source() -> None:
