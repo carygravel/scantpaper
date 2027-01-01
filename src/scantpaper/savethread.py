@@ -50,7 +50,10 @@ from scantpaper.page import (
 if TYPE_CHECKING:
     import uuid
     from collections.abc import Callable, Generator, Mapping, Sequence
-    from typing import Self
+    from typing import Self, TypedDict
+
+    class _OcrEmbedKwargs(TypedDict, total=False):
+        pdfa_image_compression: str
 
     from pikepdf._core import _ObjectMapping
 
@@ -297,7 +300,7 @@ class SaveToolBoundary(ToolBoundary):
         outdir: pathlib.Path,
         filename: pathlib.Path,
         *,
-        call_kwargs: dict[str, Any],
+        call_kwargs: dict[str, object],
     ) -> None:
         """Embed the OCR text layer with OCRmyPDF."""
         ocrmypdf.api._hocr_to_ocr_pdf(  # noqa: SLF001 - no public API for the hOCR->PDF step alone
@@ -305,7 +308,7 @@ class SaveToolBoundary(ToolBoundary):
             filename,
             optimize=0,
             plugins=["scantpaper.savethread"],
-            **call_kwargs,
+            **cast("_OcrEmbedKwargs", call_kwargs),
         )
 
     def embed_djvu_payload(
