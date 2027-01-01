@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import logging
 import re
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, cast
 
 import gi
 
@@ -16,6 +16,25 @@ from scantpaper.i18n import _
 
 if TYPE_CHECKING:
     from collections.abc import Callable
+    from typing import TypedDict
+
+    class UnpaperOption(TypedDict, total=False):
+        """One entry in the unpaper options table."""
+
+        type: str
+        string: str
+        tooltip: str
+        options: dict[str, UnpaperOption]
+        default: object
+        min: int | float
+        max: int | float
+        step: int | float
+        fractional: bool
+        export: bool
+        widget: object
+        order: int
+        index: int | None
+
 
 gi.require_version("Gtk", "4.0")
 from gi.repository import Gtk  # noqa: E402
@@ -35,7 +54,7 @@ class Unpaper:
         self.default = default if default is not None else {}
 
         # Set up hash for options
-        self.options: dict[str, dict[str, Any]] = {
+        self.options: dict[str, UnpaperOption] = {
             "layout": {
                 "type": "ComboBox",
                 "string": _("Layout"),
@@ -257,7 +276,9 @@ class Unpaper:
             },
         }
 
-    def _add_notebook_page_1(self, vbox: Gtk.Box, options: dict[str, Any]) -> Gtk.Box:
+    def _add_notebook_page_1(
+        self, vbox: Gtk.Box, options: dict[str, UnpaperOption]
+    ) -> Gtk.Box:
         vbox1 = Gtk.Box(
             orientation=Gtk.Orientation.VERTICAL, spacing=DIALOG_ROW_SPACING
         )
@@ -289,7 +310,9 @@ class Unpaper:
 
         return vbox1
 
-    def _add_notebook_page_2(self, vbox: Gtk.Box, options: dict[str, Any]) -> Gtk.Box:
+    def _add_notebook_page_2(
+        self, vbox: Gtk.Box, options: dict[str, UnpaperOption]
+    ) -> Gtk.Box:
         vbox2 = Gtk.Box(
             orientation=Gtk.Orientation.VERTICAL, spacing=DIALOG_ROW_SPACING
         )
@@ -409,7 +432,7 @@ class Unpaper:
         self.set_options(self.default)
 
     def _add_combobox(
-        self, vbox: Gtk.Box, hashref: dict[str, Any], option: str
+        self, vbox: Gtk.Box, hashref: dict[str, UnpaperOption], option: str
     ) -> DropDown:
         hbox = Gtk.Box(spacing=DIALOG_ROW_SPACING)
         vbox.append(hbox)
@@ -433,7 +456,7 @@ class Unpaper:
         return widget
 
     def _add_checkbutton(
-        self, vbox: Gtk.Box, hashref: dict[str, Any], option: str
+        self, vbox: Gtk.Box, hashref: dict[str, UnpaperOption], option: str
     ) -> Gtk.CheckButton:
         widget = Gtk.CheckButton(label=hashref[option]["string"])
         widget.set_tooltip_text(hashref[option]["tooltip"])
@@ -441,7 +464,7 @@ class Unpaper:
         return widget
 
     def _add_checkbuttongroup(
-        self, vbox: Gtk.Box, hashref: dict[str, Any], option: str
+        self, vbox: Gtk.Box, hashref: dict[str, UnpaperOption], option: str
     ) -> Gtk.Frame:
         widget = Gtk.Frame(label=hashref[option]["string"])
         vbox.append(widget)
@@ -460,7 +483,7 @@ class Unpaper:
         return widget
 
     def _add_spinbutton(
-        self, vbox: Gtk.Box, hashref: dict[str, Any], option: str
+        self, vbox: Gtk.Box, hashref: dict[str, UnpaperOption], option: str
     ) -> Gtk.SpinButton:
         default = self.default
         hbox = Gtk.Box(spacing=DIALOG_ROW_SPACING)
@@ -474,12 +497,12 @@ class Unpaper:
         widget.set_tooltip_text(hashref[option]["tooltip"])
         if option in default:
             widget.set_value(default[option])
-        if hashref[option].get("fractional"):
+        if bool(hashref[option].get("fractional", False)):
             configure_fractional_spinbutton(widget)
         return widget
 
     def _add_spinbuttongroup(
-        self, vbox: Gtk.Box, hashref: dict[str, Any], option: str
+        self, vbox: Gtk.Box, hashref: dict[str, UnpaperOption], option: str
     ) -> Gtk.Frame:
         widget = Gtk.Frame(label=hashref[option]["string"])
         vbox.append(widget)
@@ -497,7 +520,7 @@ class Unpaper:
         return widget
 
     def add_widget(
-        self, vbox: Gtk.Box, hashref: dict[str, Any], option: str
+        self, vbox: Gtk.Box, hashref: dict[str, UnpaperOption], option: str
     ) -> Gtk.Widget | None:
         """Add widget to unpaper dialog."""
         default = self.default
@@ -526,7 +549,7 @@ class Unpaper:
         """Get option for combobox."""
         hashref = self.options
         i = hashref[option]["widget"].get_active()
-        for key in cast("dict[str, dict[str, object]]", hashref[option]["options"]):
+        for key in hashref[option]["options"]:
             if hashref[option]["options"][key]["index"] == i:
                 return str(key)
         return None
@@ -550,13 +573,13 @@ class Unpaper:
 
     def _spinbutton_get_option(self, option: str) -> int | float:
         """Get option for spinbutton."""
-        if cast("float", self.options[option]["step"]) >= 1:
+        if self.options[option]["step"] >= 1:
             return cast("float", (self.options[option]["widget"].get_value_as_int()))
         return cast("float", (self.options[option]["widget"].get_value()))
 
     def _spinbuttongroup_get_option(self, option: str) -> str:
         """Get option for spinbuttongroup."""
-        options = cast("dict[str, dict[str, object]]", self.options[option]["options"])
+        options = self.options[option]["options"]
         items = [str(options[key]["widget"].get_value()) for key in options]
         return ",".join(items) if items else ""
 
@@ -595,7 +618,7 @@ class Unpaper:
     def _combobox_set_option(self, option: str, options: dict[str, object]) -> None:
         """Set option for combobox."""
         hashref = self.options
-        i = hashref[option]["options"][options[option]]["index"]
+        i = hashref[option]["options"][cast("str", options[option])]["index"]
         if i is not None:
             hashref[option]["widget"].set_active(i)
 
@@ -614,7 +637,7 @@ class Unpaper:
                 # Only membership in default is ever tested.
                 default[key] = True  # gremlin: pardon[equivalent] value is unused
 
-        for key in cast("dict[str, dict[str, object]]", hashref[option]["options"]):
+        for key in hashref[option]["options"]:
             hashref[option]["options"][key]["widget"].set_active(key in default)
 
     def _spinbutton_set_option(self, option: str, options: dict[str, object]) -> None:

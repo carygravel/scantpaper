@@ -5,9 +5,6 @@
   "src/scantpaper/savethread.py": {
     "type-argument": 11
   },
-  "src/scantpaper/unpaper.py": {
-    "type-argument": 9
-  },
   "src/scantpaper/window_contract.py": {
     "type-argument": 2
   }
