@@ -96,7 +96,7 @@ msgid_plural "%(mb)dMb free in %(name)s."
 msgstr[0] "%(mb)dMb ελεύθερο στο %(name)s."
 msgstr[1] "%(mb)dMb ελεύθερα στο %(name)s."
 
-#: app_window.py:1213 helpers.py:520
+#: app_window.py:1213 helpers.py:522
 msgid "Messages"
 msgstr "Μηνύματα"
 
@@ -126,11 +126,11 @@ msgstr "Επανεκκινήστε το scantpaper."
 msgid "Just ignore the error. I don't need the scanner yet."
 msgstr "Απλά αγνοήστε το σφάλμα. Δεν χρειάζομαι τον σαρωτή ακόμα."
 
-#: app_window.py:1319 dialog/preferences.py:189
+#: app_window.py:1319 dialog/preferences.py:224
 msgid "Cache device list"
 msgstr "Λίστα συσκευών προσωρινής μνήμης"
 
-#: app_window.py:1322 dialog/__init__.py:275 session_mixins.py:535
+#: app_window.py:1322 dialog/__init__.py:275 session_mixins.py:550
 msgid "Don't show this message again"
 msgstr "Να μην εμφανισθεί ξανά αυτό το μήνυμα"
 
@@ -146,23 +146,23 @@ msgstr "Δεν υπάρχουν σελίδες προς επεξεργασία"
 msgid "No pages selected"
 msgstr "Δεν έχουν επιλεγεί σελίδες"
 
-#: config.py:120
+#: config.py:125
 msgid "A3"
 msgstr "A3"
 
-#: config.py:126
+#: config.py:131
 msgid "A4"
 msgstr "A4"
 
-#: config.py:132
+#: config.py:137
 msgid "US Letter"
 msgstr "Επιστολή με Αμερικανικά πρότυπα"
 
-#: config.py:138
+#: config.py:143
 msgid "US Legal"
 msgstr "Νομικής φύσεως (ΗΠΑ)"
 
-#: config.py:283
+#: config.py:288
 #, python-format
 msgid ""
 "The setting %(key)s is %(value)r and cannot be used as %(type)s, so it has "
@@ -171,7 +171,7 @@ msgstr ""
 "Η ρύθμιση %(key)s είναι %(value)r και δεν μπορεί να χρησιμοποιηθεί ως "
 "%(type)s, επομένως έχει παραμείνει αμετάβλητη."
 
-#: config.py:319
+#: config.py:324
 #, python-format
 msgid ""
 "The settings file %(filename)s could not be read in full. These settings "
@@ -183,7 +183,7 @@ msgstr ""
 "προεπιλεγμένες τιμές τους. Ένα αντίγραφο ασφαλείας αποθηκεύτηκε ως "
 "%(backup)s."
 
-#: config.py:330
+#: config.py:335
 #, python-format
 msgid ""
 "The settings file %(filename)s could not be read, so all settings have been "
@@ -194,7 +194,7 @@ msgstr ""
 "όλες οι ρυθμίσεις έχουν επαναφερθεί στις προεπιλεγμένες τιμές τους. Ένα "
 "αντίγραφο ασφαλείας του αρχικού αρχείου έχει αποθηκευτεί ως %(backup)s."
 
-#: dependencies.py:172 tests/test_app_window.py:1005
+#: dependencies.py:172 tests/test_app_window.py:1011
 msgid "Save image and Save as PDF both require imagemagick"
 msgstr ""
 "Η αποθήκευση εικόνας και η αποθήκευση ως PDF απαιτούν και οι δύο το "
@@ -204,7 +204,7 @@ msgstr ""
 msgid "Save image requires libtiff"
 msgstr "Η αποθήκευση εικόνας απαιτεί libtiff"
 
-#: dependencies.py:184 tests/test_app_window.py:1006
+#: dependencies.py:184 tests/test_app_window.py:1012
 msgid "Save as DjVu requires djvulibre-bin"
 msgstr "Η αποθήκευση ως DjVu απαιτεί το djvulibre-bin"
 
@@ -212,23 +212,23 @@ msgstr "Η αποθήκευση ως DjVu απαιτεί το djvulibre-bin"
 msgid "Email as PDF requires xdg-email"
 msgstr "Η αποστολή email ως PDF απαιτεί xdg-email"
 
-#: dependencies.py:195 tests/test_app_window.py:1007
+#: dependencies.py:195 tests/test_app_window.py:1013
 msgid "unpaper missing"
 msgstr "Λείπει το unpaper"
 
-#: dependencies.py:197 tests/test_app_window.py:1008
+#: dependencies.py:197 tests/test_app_window.py:1014
 msgid "OCR requires tesseract"
 msgstr "Το OCR απαιτεί το tesseract"
 
-#: dependencies.py:202 docthread.py:1888 tests/test_app_window.py:1044
+#: dependencies.py:202 docthread.py:1894 tests/test_app_window.py:1053
 msgid "Auto-rotate requires the tesseract osd language data"
 msgstr "Η αυτόματη περιστροφή απαιτεί τα δεδομένα γλώσσας tesseract osd"
 
-#: dependencies.py:208 tests/test_app_window.py:1009
+#: dependencies.py:208 tests/test_app_window.py:1015
 msgid "PDF encryption requires qpdf"
 msgstr "Η κρυπτογράφηση PDF απαιτεί qpdf"
 
-#: dependencies.py:214 tests/test_app_window.py:1010
+#: dependencies.py:214 tests/test_app_window.py:1016
 msgid "JBIG2 PDF compression requires jbig2"
 msgstr "Η συμπίεση PDF με JBIG2 απαιτεί το jbig2"
 
@@ -344,7 +344,7 @@ msgstr "εικονοστοιχεία"
 msgid "hOCR file"
 msgstr "αρχείο hOCR"
 
-#: dialog/importhocr.py:50 dialog/preferences.py:272
+#: dialog/importhocr.py:50 dialog/preferences.py:322
 #: postprocess_controls.py:692
 msgid "Browse"
 msgstr "Εξερεύνηση"
@@ -353,21 +353,21 @@ msgstr "Εξερεύνηση"
 msgid "Pages are matched to the hOCR pages in order."
 msgstr "Οι σελίδες αντιστοιχίζονται με τις σελίδες hOCR κατά σειρά."
 
-#: dialog/importhocr.py:62 dialog/preferences.py:84 dialog/save.py:1013
-#: edit_menu_mixins.py:125 layer.py:256 scan_menu_item_mixins.py:478
+#: dialog/importhocr.py:62 dialog/preferences.py:98 dialog/save.py:1026
+#: edit_menu_mixins.py:142 layer.py:256 scan_menu_item_mixins.py:481
 #: tests/test_dialog_buttons.py:56 tools_menu_mixins.py:771
-#: tools_menu_mixins.py:842 tools_menu_mixins.py:947 tools_menu_mixins.py:1116
+#: tools_menu_mixins.py:842 tools_menu_mixins.py:947 tools_menu_mixins.py:1117
 msgid "_OK"
 msgstr "_ΟΚ"
 
-#: dialog/importhocr.py:62 dialog/preferences.py:84 dialog/save.py:1014
-#: edit_menu_mixins.py:125 file_menu_mixins.py:417 layer.py:259 progress.py:43
-#: scan_menu_item_mixins.py:479 session_mixins.py:179
+#: dialog/importhocr.py:62 dialog/preferences.py:98 dialog/save.py:1027
+#: edit_menu_mixins.py:142 file_menu_mixins.py:443 layer.py:259 progress.py:43
+#: scan_menu_item_mixins.py:482 session_mixins.py:187
 #: tests/test_dialog_buttons.py:56 tools_menu_mixins.py:212
 #: tools_menu_mixins.py:278 tools_menu_mixins.py:348 tools_menu_mixins.py:386
 #: tools_menu_mixins.py:489 tools_menu_mixins.py:531 tools_menu_mixins.py:664
 #: tools_menu_mixins.py:771 tools_menu_mixins.py:842 tools_menu_mixins.py:947
-#: tools_menu_mixins.py:1116
+#: tools_menu_mixins.py:1117
 msgid "_Cancel"
 msgstr "_Ακύρωση"
 
@@ -375,18 +375,18 @@ msgstr "_Ακύρωση"
 msgid "Open hOCR file"
 msgstr "Άνοιγμα αρχείου hOCR"
 
-#: dialog/importhocr.py:74 dialog/preferences.py:284 dialog/scan.py:1181
+#: dialog/importhocr.py:74 dialog/preferences.py:334 dialog/scan.py:1181
 #: dialog/scan.py:1671 dialog/scan.py:1698 dialog/scan.py:1739
-#: file_menu_mixins.py:119 file_menu_mixins.py:174 file_menu_mixins.py:511
-#: file_menu_mixins.py:834 postprocess_controls.py:715
+#: file_menu_mixins.py:144 file_menu_mixins.py:199 file_menu_mixins.py:534
+#: file_menu_mixins.py:861 postprocess_controls.py:715
 msgid "Cancel"
 msgstr "Ακύρωση"
 
-#: dialog/importhocr.py:76 file_menu_mixins.py:121
+#: dialog/importhocr.py:76 file_menu_mixins.py:146
 msgid "Open"
 msgstr "Άνοιγμα"
 
-#: dialog/importhocr.py:79 file_menu_mixins.py:495
+#: dialog/importhocr.py:79 file_menu_mixins.py:518
 msgid "hOCR files"
 msgstr "αρχεία hOCR"
 
@@ -483,11 +483,11 @@ msgstr "Ορίζει ποια πλευρά ενός διπλής όψης εγγ
 msgid "Name"
 msgstr "Όνομα"
 
-#: dialog/paperlist.py:26 unpaper.py:154 unpaper.py:182
+#: dialog/paperlist.py:26 unpaper.py:173 unpaper.py:201
 msgid "Left"
 msgstr "Αριστερά"
 
-#: dialog/paperlist.py:27 unpaper.py:159 unpaper.py:187
+#: dialog/paperlist.py:27 unpaper.py:178 unpaper.py:206
 msgid "Top"
 msgstr "Κορυφή"
 
@@ -499,23 +499,36 @@ msgstr "Μονάδες"
 msgid "Cannot delete all paper sizes"
 msgstr "Αδύνατη η διαγραφή όλων των μεγεθών σελίδας"
 
-#: dialog/preferences.py:53
+#: dialog/preferences.py:65
 msgid "Preferences"
 msgstr "Προτιμήσεις"
 
-#: dialog/preferences.py:72
+#: dialog/preferences.py:84
 msgid "Scan options"
 msgstr "Επιλογές σάρωσης"
 
-#: dialog/preferences.py:80
+#: dialog/preferences.py:93
 msgid "General options"
 msgstr "Γενικές επιλογές"
 
-#: dialog/preferences.py:88
+#: dialog/preferences.py:106
+msgid "Delay between flatbed scans (s)"
+msgstr "Καθυστέρηση μεταξύ σαρώσεων επίπεδης επιφάνειας (s)"
+
+#: dialog/preferences.py:113
+msgid ""
+"Wait this many seconds between pages of an automatic flatbed batch. 0 "
+"disables the delay; document feeder scans are not delayed."
+msgstr ""
+"Περιμένετε τόσα δευτερόλεπτα μεταξύ σελίδων μιας αυτόματης παρτίδας σάρωσης "
+"σε επίπεδη επιφάνεια. Το 0 απενεργοποιεί την καθυστέρηση· οι σαρώσεις από "
+"τον τροφοδότη εγγράφων δεν καθυστερούν."
+
+#: dialog/preferences.py:129
 msgid "Open scanner at program start"
 msgstr "Άνοιγμα σαρωτή κατά την εκκίνηση του προγράμματος"
 
-#: dialog/preferences.py:91
+#: dialog/preferences.py:132
 msgid ""
 "Automatically open the scan dialog in the background at program start. This "
 "saves time clicking the scan button and waiting for the program to find the "
@@ -525,15 +538,15 @@ msgstr ""
 "προγράμματος. Αυτό εξοικονομεί χρόνο από το κλικ στο κουμπί σάρωσης και την "
 "αναμονή του προγράμματος να βρει τη λίστα των σαρωτών"
 
-#: dialog/preferences.py:104
+#: dialog/preferences.py:144
 msgid "Device blacklist"
 msgstr "Μαύρη λίστα συσκευών"
 
-#: dialog/preferences.py:107
+#: dialog/preferences.py:147
 msgid "e.g. Camera or v4l:.*"
 msgstr "π.χ. Κάμερα ή v4l:.*"
 
-#: dialog/preferences.py:110
+#: dialog/preferences.py:150
 msgid ""
 "Regular expression matched case-insensitively against the device label and "
 "backend name, e.g. Camera or v4l:.*"
@@ -541,21 +554,21 @@ msgstr ""
 "Κανονική έκφραση που αντιστοιχίζεται χωρίς διάκριση πεζών-κεφαλαίων με την "
 "ετικέτα της συσκευής και το όνομα του backend, π.χ. Camera ή v4l:.*"
 
-#: dialog/preferences.py:122
+#: dialog/preferences.py:162
 msgid "Cycle SANE handle after scan"
 msgstr "Κύκλωσε την λαβή SANE μετά τη σάρωση"
 
-#: dialog/preferences.py:124
+#: dialog/preferences.py:164
 msgid "Some ADFs do not feed out the last page if this is not enabled"
 msgstr ""
 "Ορισμένοι ADF δεν τροφοδοτούν την τελευταία σελίδα εάν αυτό δεν είναι "
 "ενεργοποιημένο"
 
-#: dialog/preferences.py:132
+#: dialog/preferences.py:172
 msgid "Allow batch scanning from flatbed"
 msgstr "Να επιτρέπεται η μαζική σάρωση από την επίπεδη επιφάνεια"
 
-#: dialog/preferences.py:136
+#: dialog/preferences.py:176
 msgid ""
 "If not set, switching to a flatbed scanner will force # pages to 1 and "
 "single-sided mode."
@@ -563,11 +576,11 @@ msgstr ""
 "Εάν δεν έχει οριστεί, η μετάβαση σε σαρωτή επίπεδης επιφάνειας θα αναγκάσει "
 "τις # σελίδες σε 1 και λειτουργία μονής όψης."
 
-#: dialog/preferences.py:145
+#: dialog/preferences.py:186
 msgid "Ignore duplex capabilities of scanner"
 msgstr "Παράβλεψη δυνατοτήτων διπλής όψης του σαρωτή"
 
-#: dialog/preferences.py:149
+#: dialog/preferences.py:190
 msgid ""
 "If set, any duplex capabilities are ignored, and facing/reverse widgets are "
 "displayed to allow manual interleaving of pages."
@@ -576,11 +589,11 @@ msgstr ""
 "στοιχεία ελέγχου για αντικριστές/ανάστροφες σελίδες, ώστε να επιτρέπεται η "
 "μη αυτόματη παρεμβολή σελίδων."
 
-#: dialog/preferences.py:158
+#: dialog/preferences.py:199
 msgid "Force new scan job between pages"
 msgstr "Επιβολή νέας εργασίας σάρωσης μεταξύ σελίδων"
 
-#: dialog/preferences.py:162
+#: dialog/preferences.py:203
 msgid ""
 "Otherwise, some Brother scanners report out of documents, despite scanning "
 "from flatbed."
@@ -588,11 +601,11 @@ msgstr ""
 "Διαφορετικά, ορισμένοι σαρωτές Brother αναφέρουν εξάντληση εγγράφων, παρόλο "
 "που η σάρωση γίνεται από την επίπεδη επιφάνεια."
 
-#: dialog/preferences.py:178
+#: dialog/preferences.py:213
 msgid "Select # pages = all on selecting ADF"
 msgstr "Επιλογή # σελίδων = όλες κατά την επιλογή ADF"
 
-#: dialog/preferences.py:182
+#: dialog/preferences.py:217
 msgid ""
 "If this option is enabled, when switching to source=ADF, # pages = all is "
 "selected"
@@ -600,7 +613,7 @@ msgstr ""
 "Εάν αυτή η επιλογή είναι ενεργοποιημένη, κατά τη μετάβαση σε source=ADF, "
 "επιλέγεται # pages = all"
 
-#: dialog/preferences.py:192
+#: dialog/preferences.py:227
 msgid ""
 "If this option is enabled, opening the scanner is quicker, as scantpaper "
 "does not first search for available devices."
@@ -608,26 +621,38 @@ msgstr ""
 "Εάν αυτή η επιλογή είναι ενεργοποιημένη, το άνοιγμα του σαρωτή είναι πιο "
 "γρήγορο, καθώς το scantpaper δεν αναζητά πρώτα τις διαθέσιμες συσκευές."
 
-#: dialog/preferences.py:196
+#: dialog/preferences.py:231
 msgid ""
 "This is only effective if the device names do not change between sessions."
 msgstr ""
 "Αυτό είναι αποτελεσματικό μόνο εάν τα ονόματα των συσκευών δεν αλλάζουν "
 "μεταξύ των συνεδριών."
 
-#: dialog/preferences.py:205
+#: dialog/preferences.py:240
 msgid "Restore window settings on startup"
 msgstr "Ανάκτηση των ρυθμίσεων παραθύρου κατά την εκκίνηση"
 
-#: dialog/preferences.py:210
+#: dialog/preferences.py:245
 msgid "View files on saving"
 msgstr "Εμφάνιση αρχείων κατά την αποθήκευση"
 
-#: dialog/preferences.py:217
+#: dialog/preferences.py:251
+msgid "Clear metadata when starting a new document"
+msgstr "Εκκαθάριση μεταδεδομένων κατά την έναρξη νέου εγγράφου"
+
+#: dialog/preferences.py:255
+msgid ""
+"Clear the title, author, subject, keywords and date from the previous "
+"document when starting a new one"
+msgstr ""
+"Εκκαθάριση του τίτλου, του συγγραφέα, του θέματος, των λέξεων-κλειδιών και "
+"της ημερομηνίας από το προηγούμενο έγγραφο κατά την έναρξη ενός νέου"
+
+#: dialog/preferences.py:267
 msgid "Default PDF & DjVu filename"
 msgstr "Προεπιλεγμένο όνομα αρχείου για τα PDF"
 
-#: dialog/preferences.py:221
+#: dialog/preferences.py:271
 #, fuzzy
 msgid ""
 "strftime codes, e.g.:\n"
@@ -660,42 +685,42 @@ msgstr ""
 "%Dm\tμήνας εγγράφου\n"
 "%Dd\tημέρα εγγράφου\n"
 
-#: dialog/preferences.py:242
+#: dialog/preferences.py:292
 msgid "Replace whitespace in filenames with underscores"
 msgstr "Αντικατάσταση κενών στα ονόματα αρχείων με υπογράμμιση"
 
-#: dialog/preferences.py:248
+#: dialog/preferences.py:298
 msgid "Use timezone from locale"
 msgstr "Χρήση ζώνης ώρας από τις τοπικές ρυθμίσεις"
 
-#: dialog/preferences.py:253
+#: dialog/preferences.py:303
 msgid "Specify time as well as date"
 msgstr "Καθορίστε την ώρα καθώς και την ημερομηνία"
 
-#: dialog/preferences.py:259
+#: dialog/preferences.py:309
 msgid "Set access and modification times to metadata date"
 msgstr ""
 "Ορισμός χρόνων πρόσβασης και τροποποίησης στην ημερομηνία μεταδεδομένων"
 
-#: dialog/preferences.py:267
+#: dialog/preferences.py:317
 msgid "Temporary directory"
 msgstr "Προσωρινός κατάλογος"
 
-#: dialog/preferences.py:279
+#: dialog/preferences.py:329
 msgid "Select temporary directory"
 msgstr "Επιλογή προσωρινού φακέλλου"
 
-#: dialog/preferences.py:286 dialog/scan.py:1671 dialog/scan.py:1696
-#: dialog/scan.py:1739 file_menu_mixins.py:172 file_menu_mixins.py:513
+#: dialog/preferences.py:336 dialog/scan.py:1671 dialog/scan.py:1696
+#: dialog/scan.py:1739 file_menu_mixins.py:197 file_menu_mixins.py:536
 #: postprocess_controls.py:717
 msgid "OK"
 msgstr "Εντάξει"
 
-#: dialog/preferences.py:304
+#: dialog/preferences.py:354
 msgid "Warn if available space less than (Mb)"
 msgstr "Προειδοποίηση αν ο διαθέσιμος χώρος είναι μικρότερος από (Mb)"
 
-#: dialog/preferences.py:310
+#: dialog/preferences.py:360
 msgid ""
 "Warn if the available space in the temporary directory is less than this "
 "value"
@@ -703,82 +728,82 @@ msgstr ""
 "Προειδοποίηση αν ο διαθέσιμος χώρος στον προσωρινό κατάλογο είναι μικρότερος"
 " από αυτή την τιμή"
 
-#: dialog/preferences.py:318
+#: dialog/preferences.py:368
 msgid "Blank threshold"
 msgstr "Όριο ανοχής λευκού"
 
-#: dialog/preferences.py:323
+#: dialog/preferences.py:373
 msgid "Threshold used for selecting blank pages"
 msgstr "Το όριο που χρησιμοποιείται για την επιλογή κενών σελίδων"
 
-#: dialog/preferences.py:331
+#: dialog/preferences.py:381
 msgid "Dark threshold"
 msgstr "Όριο ανοχής σκοτεινού"
 
-#: dialog/preferences.py:335
+#: dialog/preferences.py:385
 msgid "Threshold used for selecting dark pages"
 msgstr "Το όριο που χρησιμοποιείται για την επιλογή σκοτεινών σελίδων"
 
-#: dialog/preferences.py:342
+#: dialog/preferences.py:392
 msgid "OCR output"
 msgstr "Έξοδος OCR"
 
-#: dialog/preferences.py:347
+#: dialog/preferences.py:397
 msgid "Replace"
 msgstr "Αντικατάσταση"
 
-#: dialog/preferences.py:349
+#: dialog/preferences.py:399
 msgid "Replace the contents of the text buffer with that from the OCR output."
 msgstr ""
 "Να γίνει αντικατάσταση των περιεχομένων του buffer κειμένου, με εκείνα από "
 "τη έξοδο OCR."
 
-#: dialog/preferences.py:352
+#: dialog/preferences.py:402
 msgid "Prepend"
 msgstr "Προσθήκη στην αρχή"
 
-#: dialog/preferences.py:352
+#: dialog/preferences.py:402
 msgid "Prepend the OCR output to the text buffer."
 msgstr "Προσθέστε το αποτέλεσμα OCR στην αρχή του buffer κειμένου."
 
-#: dialog/preferences.py:353
+#: dialog/preferences.py:403
 msgid "Append"
 msgstr "Προσάρτηση"
 
-#: dialog/preferences.py:353
+#: dialog/preferences.py:403
 msgid "Append the OCR output to the text buffer."
 msgstr "Προσάρτηση της εξόδου του OCR στο buffer κειμένου"
 
-#: dialog/preferences.py:362
+#: dialog/preferences.py:412
 msgid "Manage user-defined tools"
 msgstr "Διαχείριση εργαλείων που ορίζονται από τον χρήστη"
 
-#: dialog/preferences.py:370 tests/test_icon_buttons.py:200
+#: dialog/preferences.py:420 tests/test_icon_buttons.py:200
 #: tests/test_icon_buttons.py:201
 msgid "Add a user-defined tool"
 msgstr "Προσθήκη εργαλείου οριζόμενου από τον χρήστη"
 
-#: dialog/preferences.py:378
+#: dialog/preferences.py:428
 msgid "Bilevel compression"
 msgstr "Διεπίπεδη συμπίεση"
 
-#: dialog/preferences.py:383
+#: dialog/preferences.py:433
 msgid "Group 4"
 msgstr "Ομάδα 4"
 
-#: dialog/preferences.py:384
+#: dialog/preferences.py:434
 msgid "Compress bilevel images with CCITT Group 4 encoding."
 msgstr "Συμπίεση δυαδικών εικόνων με κωδικοποίηση CCITT Group 4."
 
-#: dialog/preferences.py:391 dialog/save.py:74
+#: dialog/preferences.py:441 dialog/save.py:74
 msgid "JBIG2"
 msgstr "JBIG2"
 
-#: dialog/preferences.py:392
+#: dialog/preferences.py:442
 msgid "Compress bilevel images with JBIG2 encoding."
 msgstr "Συμπίεση δυαδικών εικόνων με κωδικοποίηση JBIG2."
 
-#: dialog/preferences.py:414
+#: dialog/preferences.py:464
 #, python-format
 msgid ""
 "Use %%i and %%o for the input and output filenames respectively,\n"
@@ -793,55 +818,55 @@ msgstr ""
 "Η άλλη διαθέσιμη μεταβλητή είναι:\n"
 "%%r ανάλυση"
 
-#: dialog/preferences.py:424 layer.py:267 app.ui:74 app.ui:152 app.ui:254
+#: dialog/preferences.py:474 layer.py:267 app.ui:74 app.ui:152 app.ui:254
 #: menu.ui:69
 msgid "_Delete"
 msgstr "_Διαγραφή"
 
-#: dialog/preferences.py:462
+#: dialog/preferences.py:512
 #, fuzzy
 msgid "The following user-defined tools could not be found:\n"
 msgstr "Τα ακόλουθα εργαλεία που ορίζει ο χρήστης δεν βρέθηκαν:\n"
 
-#: dialog/preferences.py:465
+#: dialog/preferences.py:515
 msgid "Please check that the command is installed and in your PATH."
 msgstr ""
 "Παρακαλούμε ελέγξτε ότι η εντολή είναι εγκατεστημένη και βρίσκεται στο PATH "
 "σας."
 
-#: dialog/preferences.py:467
+#: dialog/preferences.py:517
 msgid "User-defined tool not found"
 msgstr "Το εργαλείο που ορίστηκε από τον χρήστη δεν βρέθηκε"
 
-#: dialog/sane.py:88
+#: dialog/sane.py:107
 msgid "Fetching list of devices"
 msgstr "Ανάκτηση καταλόγου συσκευών"
 
-#: dialog/sane.py:107 scan_menu_item_mixins.py:96
+#: dialog/sane.py:126 scan_menu_item_mixins.py:96
 msgid "No devices found"
 msgstr "Δε βρέθηκαν συσκευές"
 
-#: dialog/sane.py:151
+#: dialog/sane.py:170
 msgid "Opening device"
 msgstr "Γίνεται άνοιγμα συσκευής"
 
-#: dialog/sane.py:165
+#: dialog/sane.py:184
 msgid "Error opening device: "
 msgstr "Σφάλμα κατά το άνοιγμα της συσκευής:"
 
-#: dialog/sane.py:174 dialog/sane.py:553
+#: dialog/sane.py:193 dialog/sane.py:572
 msgid "Retrieving options"
 msgstr "Ανάκτηση επιλογών"
 
-#: dialog/sane.py:194 dialog/sane.py:567
+#: dialog/sane.py:213 dialog/sane.py:586
 msgid "Error retrieving scanner options: "
 msgstr "Σφάλμα κατά την ανάκτηση των επιλογών σαρωτή:"
 
-#: dialog/sane.py:245
+#: dialog/sane.py:264
 msgid "Scan Options"
 msgstr "Επιλογές σάρωσης"
 
-#: dialog/sane.py:328
+#: dialog/sane.py:347
 #, python-format
 msgid ""
 "Ignoring scan option '%(name)s', minimum range (%(minimum)s) > maximum "
@@ -850,21 +875,21 @@ msgstr ""
 "Παράβλεψη επιλογής σάρωσης '%(name)s', ελάχιστο εύρος (%(minimum)s) > "
 "μέγιστο (%(maximum)s)"
 
-#: dialog/sane.py:512
+#: dialog/sane.py:531
 #, python-format
 msgid "Setting option %s"
 msgstr "Ρύθμιση επιλογής %s"
 
-#: dialog/sane.py:531
+#: dialog/sane.py:550
 msgid "Error setting option: "
 msgstr "Σφάλμα κατά τη ρύθμιση της επιλογής:"
 
-#: dialog/sane.py:605
+#: dialog/sane.py:624
 msgid "Must scan facing pages first"
 msgstr "Πρέπει να σαρωθούν πρώτα οι μπροστινές πλευρές"
 
-#: dialog/sane.py:653 tests/test_dialog_scan_sane.py:2079
-#: tests/test_dialog_scan_sane.py:2144
+#: dialog/sane.py:672 tests/test_dialog_scan_sane.py:2319
+#: tests/test_dialog_scan_sane.py:2384
 msgid ""
 "Scanner did not deliver the requested 1-bit output; the page has been "
 "converted to black-and-white"
@@ -872,7 +897,14 @@ msgstr ""
 "Ο σαρωτής δεν απέδωσε την ζητούμενη έξοδο 1-bit· η σελίδα έχει μετατραπεί σε"
 " ασπρόμαυρη"
 
-#: dialog/sane.py:759
+#: dialog/sane.py:691
+#, python-format
+msgid "Waiting %(delay)d second before the next scan"
+msgid_plural "Waiting %(delay)d seconds before the next scan"
+msgstr[0] "Αναμονή %(delay)d δευτερολέπτου πριν από την επόμενη σάρωση"
+msgstr[1] "Αναμονή %(delay)d δευτερολέπτων πριν από την επόμενη σάρωση"
+
+#: dialog/sane.py:800
 msgid ""
 "The scanner did not respond to cancel. Reconnect the scanner or choose "
 "another device."
@@ -952,7 +984,7 @@ msgstr "hOCR"
 msgid "hOCR markup language"
 msgstr "γλώσσα σήμανσης hOCR"
 
-#: dialog/save.py:44 session_mixins.py:188
+#: dialog/save.py:44 session_mixins.py:196
 msgid "Session"
 msgstr "Συνεδρία"
 
@@ -1107,11 +1139,11 @@ msgstr "Μεταδεδομένα εγγράφου"
 msgid "Date/Time"
 msgstr "Ημερομηνία/Ώρα"
 
-#: dialog/save.py:420 dialog/save.py:735
+#: dialog/save.py:420 dialog/save.py:748
 msgid "Now"
 msgstr "Τώρα"
 
-#: dialog/save.py:421 dialog/save.py:736
+#: dialog/save.py:421 dialog/save.py:749
 msgid "Use current date and time"
 msgstr "Χρήση τρέχουσας ημερομηνίας και ώρας"
 
@@ -1136,7 +1168,7 @@ msgstr "Επιλέξτε ημερομηνία με ημερολόγιο"
 msgid "Select Date"
 msgstr "Επιλογή Ημερομηνίας"
 
-#: dialog/save.py:537 dialog/save.py:742
+#: dialog/save.py:537 dialog/save.py:755
 msgid "Today"
 msgstr "Σήμερα"
 
@@ -1166,48 +1198,48 @@ msgstr ""
 "Συμπληρώστε τα πεδία μεταδεδομένων από το κείμενο OCR των επιλεγμένων "
 "σελίδων"
 
-#: dialog/save.py:718
+#: dialog/save.py:731
 msgid "No OCR text was found in the selected pages."
 msgstr "Δεν βρέθηκε κείμενο OCR στις επιλεγμένες σελίδες."
 
-#: dialog/save.py:743
+#: dialog/save.py:756
 msgid "Use today's date"
 msgstr "Χρήση της σημερινής ημερομηνίας"
 
-#: dialog/save.py:753
+#: dialog/save.py:766
 msgid "Document type"
 msgstr "Τύπος εγγράφου"
 
-#: dialog/save.py:762
+#: dialog/save.py:775
 msgid "Postscript backend"
 msgstr "Υποσύστημα Postscript"
 
-#: dialog/save.py:779 dialog/save.py:920
+#: dialog/save.py:792 dialog/save.py:933
 msgid "Compression"
 msgstr "Συμπίεση"
 
-#: dialog/save.py:898
+#: dialog/save.py:911
 msgid "Quality"
 msgstr "Ποιότητα"
 
-#: dialog/save.py:935
+#: dialog/save.py:948
 msgid "Encrypt PDF"
 msgstr "Κρυπτογράφηση PDF"
 
-#: dialog/save.py:952
+#: dialog/save.py:965
 msgid "Downsample to"
 msgstr "Μείωση ανάλυσης σε"
 
-#: dialog/save.py:956 dialog/scan.py:1786 tests/test_dialog_scan.py:368
+#: dialog/save.py:969 dialog/scan.py:1786 tests/test_dialog_scan.py:368
 #: tests/test_dialog_scan.py:427 tests/test_dialog_scan.py:442
 msgid "ppi"
 msgstr "ppi"
 
-#: dialog/save.py:985
+#: dialog/save.py:998
 msgid "Set password"
 msgstr "Ορισμός κωδικού πρόσβασης"
 
-#: dialog/save.py:994
+#: dialog/save.py:1007
 msgid "User password"
 msgstr "Κωδικός πρόσβασης χρήστη"
 
@@ -1221,12 +1253,12 @@ msgstr "Χειροκίνητα"
 msgid "Scan profiles"
 msgstr "Προφίλ σάρωσης"
 
-#: dialog/scan.py:487 tests/test_dialog_scan.py:1328
-#: tests/test_dialog_scan.py:1346
+#: dialog/scan.py:487 tests/test_dialog_scan.py:1359
+#: tests/test_dialog_scan.py:1377
 msgid "No profile"
 msgstr "Χωρίς προφίλ"
 
-#: dialog/scan.py:505 file_menu_mixins.py:348 file_menu_mixins.py:836
+#: dialog/scan.py:505 file_menu_mixins.py:373 file_menu_mixins.py:863
 #: tests/test_icon_buttons.py:121 app.ui:88 app.ui:209 app.ui:507
 msgid "Save"
 msgstr "Αποθήκευση"
@@ -1308,12 +1340,12 @@ msgstr ""
 "Τα ακόλουθα μεγέθη σελίδας είναι πολύ μεγάλα για σάρωση από την επιλεγμένη "
 "συσκευή:"
 
-#: dialog/scan.py:1666 dialog/scan.py:1676 tests/test_dialog_scan.py:3789
-#: tests/test_dialog_scan.py:3820 tests/test_dialog_scan.py:4194
+#: dialog/scan.py:1666 dialog/scan.py:1676 tests/test_dialog_scan.py:3822
+#: tests/test_dialog_scan.py:3853 tests/test_dialog_scan.py:4227
 msgid "Name of scan profile"
 msgstr "Όνομα του προφίλ σάρωσης"
 
-#: dialog/scan.py:1689 tests/test_dialog_scan.py:4195
+#: dialog/scan.py:1689 tests/test_dialog_scan.py:4228
 #, python-format
 msgid "Profile '%s' exists. Overwrite?"
 msgstr "Το προφίλ '%s' υπάρχει. Αντικατάσταση;"
@@ -1432,21 +1464,21 @@ msgstr ""
 "Η σελίδα hOCR για τη σελίδα %(page)i είναι %(found_width)ix%(found_height)i,"
 " αλλά η σελίδα είναι %(width)ix%(height)i."
 
-#: docthread.py:1260
+#: docthread.py:1265
 #, python-format
 msgid "Error reading hOCR file %(path)s: %(error)s"
 msgstr "Σφάλμα κατά την ανάγνωση του αρχείου hOCR %(path)s: %(error)s"
 
-#: docthread.py:1268
+#: docthread.py:1273
 #, python-format
 msgid "Error parsing hOCR file %(path)s: %(error)s"
 msgstr "Σφάλμα κατά την ανάλυση του αρχείου hOCR %(path)s: %(error)s"
 
-#: docthread.py:1274
+#: docthread.py:1279
 msgid "The file contains no hOCR pages."
 msgstr "Το αρχείο δεν περιέχει σελίδες hOCR."
 
-#: docthread.py:1287
+#: docthread.py:1292
 #, python-format
 msgid ""
 "The hOCR file contains %(found)i pages, but %(expected)i pages are selected."
@@ -1454,78 +1486,78 @@ msgstr ""
 "Το αρχείο hOCR περιέχει %(found)i σελίδες, αλλά έχουν επιλεγεί %(expected)i "
 "σελίδες."
 
-#: docthread.py:1297
+#: docthread.py:1302
 #, python-format
 msgid "Checking hOCR page %(current)i of %(total)i"
 msgstr "Έλεγχος της σελίδας hOCR %(current)i από %(total)i"
 
-#: docthread.py:1316
+#: docthread.py:1321
 msgid "No pages selected for hOCR import."
 msgstr "Δεν έχουν επιλεγεί σελίδες για εισαγωγή hOCR."
 
-#: docthread.py:1335
+#: docthread.py:1340
 #, python-format
 msgid "Importing hOCR page %(current)i of %(total)i"
 msgstr "Εισαγωγή σελίδας hOCR %(current)i από %(total)i"
 
-#: docthread.py:1477
+#: docthread.py:1482
 #, python-format
 msgid "Analysing page %(current)i of %(total)i"
 msgstr "Ανάλυση σελίδας %(current)i από %(total)i"
 
-#: docthread.py:1783
+#: docthread.py:1789
 msgid "No tesseract language specified"
 msgstr "Δεν έχει καθοριστεί γλώσσα tesseract"
 
-#: docthread.py:1815
+#: docthread.py:1821
 #, python-format
 msgid "Failed to initialise OCR with the %(mode)s engine mode: %(error)s"
 msgstr ""
 "Αποτυχία αρχικοποίησης του OCR με τη λειτουργία μηχανής %(mode)s: %(error)s"
 
-#: docthread.py:1827 postprocess_controls.py:605
+#: docthread.py:1833 postprocess_controls.py:605
 #, python-format
 msgid "Unknown Tesseract option: %(variable)s"
 msgstr "Άγνωστη επιλογή Tesseract: %(variable)s"
 
-#: docthread.py:1899
+#: docthread.py:1905
 #, python-format
 msgid "Checking the orientation of page %(current)i of %(total)i"
 msgstr "Έλεγχος του προσανατολισμού της σελίδας %(current)i από %(total)i"
 
-#: document.py:91
+#: document.py:96
 msgid "Error: cannot open a session file at the same time as another file."
 msgstr ""
 "Σφάλμα: δεν είναι δυνατό το άνοιγμα αρχείου συνεδρίας ταυτόχρονα με άλλο "
 "αρχείο."
 
-#: document.py:107
+#: document.py:112
 msgid "Error: importing a multipage file at the same time as another file."
 msgstr "Σφάλμα: εισαγωγή αρχείου πολλαπλών σελίδων ταυτόχρονα με άλλο αρχείο."
 
-#: edit_menu_mixins.py:62 app.ui:80
+#: edit_menu_mixins.py:79 app.ui:80
 msgid "Properties"
 msgstr "Ιδιότητες"
 
-#: edit_menu_mixins.py:74 edit_menu_mixins.py:84
+#: edit_menu_mixins.py:91 edit_menu_mixins.py:101
 msgid "dpi"
 msgstr "dpi"
 
-#: edit_menu_mixins.py:379
+#: edit_menu_mixins.py:418
 msgid "Invalid regex. Try without special characters such as '*'"
 msgstr ""
 "Μη έγκυρη κανονική έκφραση. Δοκιμάστε χωρίς ειδικούς χαρακτήρες όπως '*'"
 
-#: edit_menu_mixins.py:411
+#: edit_menu_mixins.py:466
 msgid "Changes will only take effect after restarting scantpaper."
 msgstr ""
 "Οι αλλαγές θα τεθούν σε ισχύ μόνο μετά την επανεκκίνηση του scantpaper."
 
-#: edit_menu_mixins.py:413
+#: edit_menu_mixins.py:468
 msgid "Restart scantpaper now?"
 msgstr "Επανεκκίνηση του scantpaper τώρα;"
 
-#: file_menu_mixins.py:89
+#: file_menu_mixins.py:98
 msgid ""
 "Some pages have not been saved.\n"
 "Do you really want to clear all pages?"
@@ -1533,40 +1565,40 @@ msgstr ""
 "Ορισμένες σελίδες δεν αποθηκεύθηκαν.\n"
 "Θέλετε πραγματικά να καθαρίσετε όλες τις σελίδες;"
 
-#: file_menu_mixins.py:114
+#: file_menu_mixins.py:139
 msgid "Open image"
 msgstr "Άνοιγμα εικόνας"
 
-#: file_menu_mixins.py:130 file_menu_mixins.py:487 file_menu_mixins.py:844
+#: file_menu_mixins.py:155 file_menu_mixins.py:510 file_menu_mixins.py:871
 msgid "Image files"
 msgstr "Αρχεία εικόνων"
 
-#: file_menu_mixins.py:166
+#: file_menu_mixins.py:191
 msgid "Pages to extract"
 msgstr "Σελίδες για εξαγωγή"
 
-#: file_menu_mixins.py:183
+#: file_menu_mixins.py:208
 msgid "First page to extract"
 msgstr "Πρώτη σελίδα για εξαγωγή"
 
-#: file_menu_mixins.py:190
+#: file_menu_mixins.py:215
 msgid "Last page to extract"
 msgstr "Τελευταία σελίδα προς εξαγωγή"
 
-#: file_menu_mixins.py:203
+#: file_menu_mixins.py:228
 #, python-format
 msgid "Enter user password for PDF %s"
 msgstr "Εισαγάγετε τον κωδικό πρόσβασης χρήστη για το PDF %s"
 
-#: file_menu_mixins.py:272
+#: file_menu_mixins.py:297
 msgid "Import hOCR"
 msgstr "Εισαγωγή hOCR"
 
-#: file_menu_mixins.py:381
+#: file_menu_mixins.py:407
 msgid "Post-save hook"
 msgstr "Hook μετά την αποθήκευση"
 
-#: file_menu_mixins.py:384
+#: file_menu_mixins.py:410
 #, python-format
 msgid ""
 "Run command on saved file. The available commands are those user-defined "
@@ -1575,87 +1607,87 @@ msgstr ""
 "Εκτέλεση εντολής σε αποθηκευμένο αρχείο. Οι διαθέσιμες εντολές είναι εκείνα "
 "τα εργαλεία που ορίζονται από τον χρήστη και δεν καθορίζουν %o"
 
-#: file_menu_mixins.py:406 file_menu_mixins.py:407
+#: file_menu_mixins.py:432 file_menu_mixins.py:433
 msgid "Close dialog on save"
 msgstr "Κλείσιμο παραθύρου διαλόγου κατά την αποθήκευση"
 
-#: file_menu_mixins.py:414 menu.ui:24
+#: file_menu_mixins.py:440 menu.ui:24
 msgid "_Save"
 msgstr "_Αποθήκευση"
 
-#: file_menu_mixins.py:478
+#: file_menu_mixins.py:501
 msgid "PDF filename"
 msgstr "Όνομα αρχείου PDF"
 
-#: file_menu_mixins.py:479
+#: file_menu_mixins.py:502
 msgid "PDF files"
 msgstr "Αρχεία PDF"
 
-#: file_menu_mixins.py:482
+#: file_menu_mixins.py:505
 msgid "DjVu filename"
 msgstr "Όνομα αρχείου DjVu"
 
-#: file_menu_mixins.py:483
+#: file_menu_mixins.py:506
 msgid "DjVu files"
 msgstr "Αρχεία DjVu"
 
-#: file_menu_mixins.py:486
+#: file_menu_mixins.py:509
 msgid "TIFF filename"
 msgstr "Όνομα αρχείου TIFF"
 
-#: file_menu_mixins.py:490
+#: file_menu_mixins.py:513
 msgid "Text filename"
 msgstr "Όνομα αρχείου κειμένου"
 
-#: file_menu_mixins.py:491
+#: file_menu_mixins.py:514
 msgid "Text files"
 msgstr "Αρχεία κειμένου"
 
-#: file_menu_mixins.py:494
+#: file_menu_mixins.py:517
 msgid "hOCR filename"
 msgstr "Όνομα αρχείου hOCR"
 
-#: file_menu_mixins.py:498
+#: file_menu_mixins.py:521
 msgid "PS filename"
 msgstr "Όνομα PS αρχείου"
 
-#: file_menu_mixins.py:499
+#: file_menu_mixins.py:522
 msgid "Postscript files"
 msgstr "Αρχεία Postscript"
 
-#: file_menu_mixins.py:502
+#: file_menu_mixins.py:525
 msgid "scantpaper session filename"
 msgstr "Όνομα αρχείου συνεδρίας του scantpaper"
 
-#: file_menu_mixins.py:503
+#: file_menu_mixins.py:526
 msgid "scantpaper session files"
 msgstr "Αρχεία συνεδρίας του scantpaper"
 
-#: file_menu_mixins.py:612
+#: file_menu_mixins.py:635
 #, python-format
 msgid "Error saving %(filename)s: %(error)s"
 msgstr "Σφάλμα κατά την αποθήκευση του %(filename)s: %(error)s"
 
-#: file_menu_mixins.py:627
+#: file_menu_mixins.py:650
 #, python-format
 msgid "Directory %s is read-only"
 msgstr "Ο κατάλογος %s είναι μόνο για ανάγνωση"
 
-#: file_menu_mixins.py:637
+#: file_menu_mixins.py:660
 #, python-format
 msgid "File %s is read-only"
 msgstr "Το αρχείο %s είναι μόνο για ανάγνωση"
 
-#: file_menu_mixins.py:829
+#: file_menu_mixins.py:856
 msgid "Image filename"
 msgstr "Όνομα αρχείου εικόνας"
 
-#: file_menu_mixins.py:889
+#: file_menu_mixins.py:916
 #, python-format
 msgid "This operation would overwrite %s"
 msgstr "Αυτή η λειτουργία θα αντικαταστήσει το %s"
 
-#: file_menu_mixins.py:973
+#: file_menu_mixins.py:1011
 msgid ""
 "Some pages have not been saved.\n"
 "Do you really want to quit?"
@@ -1663,47 +1695,47 @@ msgstr ""
 "Κάποιες σελίδες δεν έχουν αποθηκευτεί.\n"
 "Θέλετε πράγματι να εγκαταλείψετε;"
 
-#: importthread.py:122
+#: importthread.py:127
 #, python-format
 msgid "File %s not found"
 msgstr "Το αρχείο %s δεν βρέθηκε"
 
-#: importthread.py:128
+#: importthread.py:133
 #, python-format
 msgid "Error getting file info for %(path)s: %(error)s"
 msgstr "Σφάλμα κατά τη λήψη πληροφοριών αρχείου για το %(path)s: %(error)s"
 
-#: importthread.py:134
+#: importthread.py:139
 #, python-format
 msgid "Error importing zero-length file %s."
 msgstr "Σφάλμα κατά την εισαγωγή αρχείου μηδενικού μήκους %s."
 
-#: importthread.py:172 importthread.py:215
+#: importthread.py:177 importthread.py:220
 #, python-format
 msgid "Please install djvulibre-bin in order to open DjVu files: %s"
 msgstr ""
 "Παρακαλώ εγκαταστήστε το djvulibre-bin για να ανοίξετε αρχεία DjVu: %s"
 
-#: importthread.py:203
+#: importthread.py:208
 msgid "Unknown DjVu file structure. Please contact the author."
 msgstr "Άγνωστη δομή αρχείου DjVu . Παρακαλώ, επικοινωνήστε με τον συγγραφέα."
 
-#: importthread.py:303
+#: importthread.py:308
 #, python-format
 msgid "Please install libtiff-tools in order to open TIFF files: %s"
 msgstr ""
 "Παρακαλώ εγκαταστήστε το libtiff-tools για να ανοίξετε αρχεία TIFF: %s"
 
-#: importthread.py:365 importthread.py:425
+#: importthread.py:370 importthread.py:430
 #, python-format
 msgid "Importing page %(current)i of %(total)i"
 msgstr "Εισαγωγή σελίδας %(current)i από %(total)i"
 
-#: importthread.py:546
+#: importthread.py:551
 msgid "Error extracting images from PDF"
 msgstr "Σημειώθηκε σφάλμα κατά την εξαγωγή εικόνων από το PDF"
 
-#: importthread.py:558
+#: importthread.py:563
 msgid ""
 "Warning: scantpaper expects one image per page, but this was not satisfied. "
 "It is probable that the PDF has not been correctly imported. If you wish to "
@@ -1715,11 +1747,11 @@ msgstr ""
 " προσθέσετε σαρώσεις σε ένα υπάρχον PDF, χρησιμοποιήστε τις επιλογές "
 "προσθήκης στην αρχή/στο τέλος του PDF στο παράθυρο διαλόγου Αποθήκευση."
 
-#: importthread.py:597
+#: importthread.py:602
 msgid "Error importing PDF"
 msgstr "Σφάλμα εισαγωγής PDF"
 
-#: importthread.py:624
+#: importthread.py:629
 msgid "Error extracting text layer from PDF"
 msgstr "Σφάλμα κατά την εξαγωγή του επιπέδου κειμένου από το PDF"
 
@@ -2041,28 +2073,28 @@ msgstr "Διαδικασία %(current)i από %(total)i (%(process)s)"
 msgid "Process %(current)i of %(total)i"
 msgstr "Διαδικασία %(current)i από %(total)i"
 
-#: savethread.py:216
+#: savethread.py:221
 msgid "Processing PDF"
 msgstr "Επεξεργασία PDF"
 
-#: savethread.py:355
+#: savethread.py:362
 msgid "Embedding text layer"
 msgstr "Ενσωμάτωση επιπέδου κειμένου"
 
-#: savethread.py:411
+#: savethread.py:418
 msgid "Setting up PDF"
 msgstr "Ρύθμιση του PDF"
 
-#: savethread.py:479 tests/test_savethread.py:2134
+#: savethread.py:490 tests/test_savethread.py:2157
 msgid "Converting to JBIG2"
 msgstr "Μετατροπή σε JBIG2"
 
-#: savethread.py:517 savethread.py:701
+#: savethread.py:529 savethread.py:712
 #, python-format
 msgid "Writing page %(current)i of %(total)i"
 msgstr "Εγγραφή σελίδας %(current)i από %(total)i"
 
-#: savethread.py:577
+#: savethread.py:589
 #, python-format
 msgid ""
 "The estimated PDF size (%.1f GiB) exceeds 2 GiB. Please save fewer pages."
@@ -2070,53 +2102,53 @@ msgstr ""
 "Το εκτιμώμενο μέγεθος PDF (%.1f GiB) υπερβαίνει τα 2 GiB.  Παρακαλώ "
 "αποθηκεύστε λιγότερες σελίδες."
 
-#: savethread.py:600 tests/test_savethread.py:1909
+#: savethread.py:612 tests/test_savethread.py:1932
 msgid "Writing PDF"
 msgstr "Εγγραφή PDF"
 
-#: savethread.py:650
+#: savethread.py:661
 msgid "Converting to PS"
 msgstr "Μετατροπή σε PS"
 
-#: savethread.py:663
+#: savethread.py:674
 #, python-format
 msgid "Error converting PDF to PS: %s"
 msgstr "Σφάλμα κατά τη μετατροπή PDF σε PS: %s"
 
-#: savethread.py:715
+#: savethread.py:730
 msgid "Merging DjVu"
 msgstr "Συγχώνευση DjVu"
 
-#: savethread.py:722
+#: savethread.py:740
 #, python-format
 msgid "Error merging DjVu: %s"
 msgstr "Σφάλμα συγχώνευσης DjVu: %s"
 
-#: savethread.py:746
+#: savethread.py:764
 #, python-format
 msgid "Error adding the text layer to the DjVu: %(detail)s"
 msgstr "Σφάλμα κατά την προσθήκη του επιπέδου κειμένου στο DjVu: %(detail)s"
 
-#: savethread.py:753
+#: savethread.py:771
 #, python-format
 msgid "Error adding the annotation layer to the DjVu: %(detail)s"
 msgstr "Σφάλμα κατά την προσθήκη του επιπέδου σχολιασμού στο DjVu: %(detail)s"
 
-#: savethread.py:817
+#: savethread.py:837
 #, python-format
 msgid "Error adding the metadata to the DjVu: %(detail)s"
 msgstr "Σφάλμα κατά την προσθήκη των μεταδεδομένων στο DjVu: %(detail)s"
 
-#: savethread.py:862
+#: savethread.py:888
 #, python-format
 msgid "Error converting TIFF to PS: %s"
 msgstr "Σφάλμα κατά τη μετατροπή TIFF σε PS: %s"
 
-#: savethread.py:1023
+#: savethread.py:1054
 msgid "Error copying page"
 msgstr "Σφάλμα κατά την αντιγραφή σελίδας"
 
-#: savethread.py:1094 tools_menu_mixins.py:963
+#: savethread.py:1127 tools_menu_mixins.py:963
 #, python-format
 msgid ""
 "Batch mode cannot be used with '%(tool)s' because it uses %(variable)s. Run "
@@ -2125,7 +2157,7 @@ msgstr ""
 "Η λειτουργία παρτίδας δεν μπορεί να χρησιμοποιηθεί με το «%(tool)s» επειδή "
 "χρησιμοποιεί %(variable)s. Εκτελέστε το μία σελίδα τη φορά."
 
-#: savethread.py:1155
+#: savethread.py:1190
 msgid ""
 "No pages were modified. If the tool was already running (for example GIMP), "
 "it may have opened the images in the existing instance."
@@ -2133,31 +2165,31 @@ msgstr ""
 "Δεν τροποποιήθηκε καμία σελίδα. Αν το εργαλείο εκτελούνταν ήδη (για "
 "παράδειγμα το GIMP), μπορεί να άνοιξε τις εικόνες στο υπάρχον στιγμιότυπο."
 
-#: savethread.py:1164
+#: savethread.py:1199
 #, python-format
 msgid "'%(tool)s' failed with status %(status)s."
 msgstr "'%(tool)s' απέτυχε με κατάσταση %(status)s."
 
-#: savethread.py:1170
+#: savethread.py:1205
 #, python-format
 msgid "Error running '%(tool)s': %(error)s."
 msgstr "Σφάλμα κατά την εκτέλεση του '%(tool)s': %(error)s."
 
-#: savethread.py:1474
+#: savethread.py:1511
 #, python-format
 msgid "Error prepending PDF: %s"
 msgstr "Σφάλμα κατά την προσθήκη PDF στην αρχή: %s"
 
-#: savethread.py:1482
+#: savethread.py:1520
 #, python-format
 msgid "Error appending PDF: %s"
 msgstr "Σφάλμα κατά την προσάρτηση PDF: %s"
 
-#: savethread.py:1491
+#: savethread.py:1529
 msgid "Error creating backup of PDF"
 msgstr "Σφάλμα κατά τη δημιουργία αντιγράφου ασφαλείας του PDF"
 
-#: savethread.py:1578
+#: savethread.py:1625
 #, python-format
 msgid "Error encrypting PDF: %s"
 msgstr "Σφάλμα κρυπτογράφησης PDF: %s"
@@ -2180,19 +2212,19 @@ msgstr ""
 msgid "Don't ask again"
 msgstr "Να μην ξαναρωτηθώ"
 
-#: scan_menu_item_mixins.py:176
+#: scan_menu_item_mixins.py:178
 msgid "Scan Document"
 msgstr "Σάρωση εγγράφου"
 
-#: scan_menu_item_mixins.py:291
+#: scan_menu_item_mixins.py:294
 msgid "Postprocessing"
 msgstr "Μετεπεξεργασία"
 
-#: scan_menu_item_mixins.py:405
+#: scan_menu_item_mixins.py:408
 msgid "Alternate rotation every 2nd page"
 msgstr "Εναλλασσόμενη περιστροφή σε κάθε 2η σελίδα"
 
-#: scan_menu_item_mixins.py:408
+#: scan_menu_item_mixins.py:411
 msgid ""
 "Rotate odd pages by the chosen angle and even pages by that angle plus 180 "
 "degrees. Use when scanning a book where every sheet is aligned to the same "
@@ -2205,11 +2237,11 @@ msgstr ""
 " η πίσω πλευρά κάθε φύλλου να είναι περιστραμμένη κατά 180 μοίρες σε σχέση "
 "με την μπροστινή του."
 
-#: scan_menu_item_mixins.py:429
+#: scan_menu_item_mixins.py:432
 msgid "Auto-rotate pages"
 msgstr "Αυτόματη περιστροφή σελίδων"
 
-#: scan_menu_item_mixins.py:432
+#: scan_menu_item_mixins.py:435
 msgid ""
 "Rotate scanned pages upright using Tesseract orientation detection. Pages "
 "whose orientation is not clear are left as scanned."
@@ -2218,31 +2250,31 @@ msgstr ""
 "προσανατολισμού Tesseract. Οι σελίδες των οποίων ο προσανατολισμός δεν είναι"
 " σαφής αφήνονται όπως σαρώθηκαν."
 
-#: scan_menu_item_mixins.py:448
+#: scan_menu_item_mixins.py:451
 msgid "Clean up images"
 msgstr "Καθαρισμός εικόνων"
 
-#: scan_menu_item_mixins.py:449
+#: scan_menu_item_mixins.py:452
 msgid "Clean up scanned images with unpaper"
 msgstr "Καθαρίστε τις σαρωμένες εικόνες με τον αποσελιδοποιητή"
 
-#: scan_menu_item_mixins.py:458
+#: scan_menu_item_mixins.py:461
 msgid "Options"
 msgstr "Επιλογές"
 
-#: scan_menu_item_mixins.py:459
+#: scan_menu_item_mixins.py:462
 msgid "Set unpaper options"
 msgstr "Ορισμός επιλογών αποχάρτισης"
 
-#: scan_menu_item_mixins.py:468
+#: scan_menu_item_mixins.py:471
 msgid "unpaper options"
 msgstr "Επιλογές αποχάρτισης"
 
-#: scan_menu_item_mixins.py:491
+#: scan_menu_item_mixins.py:494
 msgid "Process with user-defined tool"
 msgstr "Επεξεργασία με εργαλείο καθορισμένο από το χρήστη"
 
-#: scan_menu_item_mixins.py:492
+#: scan_menu_item_mixins.py:495
 msgid "Process scanned images with user-defined tool"
 msgstr "Επεξεργασία σαρωμένων εικόνων με εργαλείο καθορισμένο από τον χρήστη"
 
@@ -2253,7 +2285,7 @@ msgid_plural "%(count)d values"
 msgstr[0] "%(count)d τιμή"
 msgstr[1] "%(count)d τιμές"
 
-#: session_mixins.py:89
+#: session_mixins.py:94
 #, python-format
 msgid ""
 "Warning: unable to use %(configured)s for temporary storage. Defaulting to "
@@ -2262,27 +2294,27 @@ msgstr ""
 "Προειδοποίηση: δεν είναι δυνατή η χρήση του %(configured)s για προσωρινή "
 "αποθήκευση. Αντί αυτού, θα χρησιμοποιηθεί το %(default)s ως προεπιλογή."
 
-#: session_mixins.py:169
+#: session_mixins.py:177
 msgid "No crashed sessions found."
 msgstr "Δεν βρέθηκαν συνεδρίες που κατέρρευσαν."
 
-#: session_mixins.py:175
+#: session_mixins.py:183
 msgid "Crashed sessions"
 msgstr "Συνεδρίες που κατέρρευσαν"
 
-#: session_mixins.py:180
+#: session_mixins.py:188
 msgid "_Discard"
 msgstr "_Απόρριψη"
 
-#: session_mixins.py:181
+#: session_mixins.py:189
 msgid "_Restore"
 msgstr "_Επαναφορά"
 
-#: session_mixins.py:184
+#: session_mixins.py:192
 msgid "Restore or discard a crashed session"
 msgstr "Επαναφορά ή απόρριψη μιας συνεδρίας που κατέρρευσε"
 
-#: session_mixins.py:213
+#: session_mixins.py:221
 msgid ""
 "Some pages have not been saved.\n"
 "Do you really want to restore a crashed session?"
@@ -2290,54 +2322,54 @@ msgstr ""
 "Ορισμένες σελίδες δεν έχουν αποθηκευτεί.\n"
 "Θέλετε πραγματικά να επαναφέρετε μια συνεδρία που έχει καταρρεύσει;"
 
-#: session_mixins.py:248
+#: session_mixins.py:256
 msgid "Restore file"
 msgstr "Επαναφορά αρχείου"
 
-#: session_mixins.py:264
+#: session_mixins.py:272
 #, python-format
 msgid "Discard %(count)d crashed session?"
 msgid_plural "Discard %(count)d crashed sessions?"
 msgstr[0] "Απόρριψη %(count)d κατεστραμμένης συνεδρίας;"
 msgstr[1] "Απόρριψη %(count)d κατεστραμμένων συνεδριών;"
 
-#: session_mixins.py:286
+#: session_mixins.py:294
 #, python-format
 msgid "Could not remove %(count)d crashed session."
 msgid_plural "Could not remove %(count)d crashed sessions."
 msgstr[0] "Δεν ήταν δυνατή η κατάργηση %(count)d συνεδρίας που κατέρρευσε."
 msgstr[1] "Δεν ήταν δυνατή η κατάργηση %(count)d συνεδριών που κατέρρευσαν."
 
-#: session_mixins.py:307
+#: session_mixins.py:315
 msgid "GraphicsMagick is being used in ImageMagick compatibility mode."
 msgstr ""
 "Το GraphicsMagick χρησιμοποιείται σε λειτουργία συμβατότητας με το "
 "ImageMagick."
 
-#: session_mixins.py:309
+#: session_mixins.py:317
 msgid "Whilst this might work, it is not currently supported."
 msgstr ""
 "Παρόλο που αυτό μπορεί να λειτουργήσει, δεν υποστηρίζεται προς το παρόν."
 
-#: session_mixins.py:311
+#: session_mixins.py:319
 msgid "Please switch to ImageMagick in case of problems."
 msgstr "Παρακαλώ μεταβείτε στο ImageMagick σε περίπτωση προβλημάτων."
 
-#: session_mixins.py:324
+#: session_mixins.py:332
 msgid "Tesseract"
 msgstr "Tesseract"
 
-#: session_mixins.py:324
+#: session_mixins.py:332
 msgid "Process image with Tesseract."
 msgstr "Επεξεργασία εικόνας με Υπερκυβισμό (Tesseract)"
 
-#: session_mixins.py:337
+#: session_mixins.py:345
 msgid "Finished scanning facing pages. Scan reverse pages?"
 msgstr ""
 "Ολοκληρώθηκε η σάρωση των αντικριστών σελίδων. Σάρωση των αντίστροφων "
 "σελίδων;"
 
-#: session_mixins.py:340
+#: session_mixins.py:348
 msgid "Finished scanning reverse pages. Scan facing pages?"
 msgstr ""
 "Ολοκληρώθηκε η σάρωση των πίσω σελίδων. Να γίνει σάρωση των αντικριστών "
@@ -2523,7 +2555,7 @@ msgstr ""
 msgid "%"
 msgstr "%"
 
-#: tests/test_savethread.py:1899
+#: tests/test_savethread.py:1922
 msgid "Writing page"
 msgstr "Σελίδα γραφής"
 
@@ -2658,35 +2690,35 @@ msgstr "Επεξεργασία επιλεγμένων σελίδων ταυτό�
 msgid "Email as PDF"
 msgstr "Ηλεκτρονική ταχυδρόμιση ως PDF"
 
-#: tools_menu_mixins.py:1096
+#: tools_menu_mixins.py:1097
 msgid "Error creating email"
 msgstr "Σφάλμα κατά τη δημιουργία e-mail"
 
-#: tools_menu_mixins.py:1152
+#: tools_menu_mixins.py:1153
 msgid "To aid the scan-to-PDF process"
 msgstr "Για βοήθεια στην εξέλιξη του scan-to-PDF"
 
-#: tools_menu_mixins.py:1153
+#: tools_menu_mixins.py:1154
 msgid "Copyright 2006--2026 Jeffrey Ratcliffe"
 msgstr "Πνευματικά δικαιώματα 2006--2026 Jeffrey Ratcliffe"
 
-#: unpaper.py:41
+#: unpaper.py:60
 msgid "Layout"
 msgstr "Διάταξη"
 
-#: unpaper.py:44
+#: unpaper.py:63
 msgid "Single"
 msgstr "Μονό"
 
-#: unpaper.py:46
+#: unpaper.py:65
 msgid "One page per sheet, oriented upwards without rotation."
 msgstr "Μία σελίδα ανά φύλλο, προσανατολισμός προς τα επάνω χωρίς περιστροφή"
 
-#: unpaper.py:50
+#: unpaper.py:69
 msgid "Double"
 msgstr "Διπλό"
 
-#: unpaper.py:52
+#: unpaper.py:71
 msgid ""
 "Two pages per sheet, landscape orientation (one page on the left half, one "
 "page on the right half)."
@@ -2694,111 +2726,111 @@ msgstr ""
 "Δύο σελίδες ανά φύλλο, με οριζόντιο προσανατολισμό (μία σελίδα στο αριστερό "
 "μισό, μία σελίδα στο δεξί μισό)."
 
-#: unpaper.py:61
+#: unpaper.py:80
 msgid "# Output pages"
 msgstr "# Αριθμός εξαγώγιμων σελίδων"
 
-#: unpaper.py:62
+#: unpaper.py:81
 msgid "Number of pages to output."
 msgstr "Αριθμός σελίδων προς εξαγωγή."
 
-#: unpaper.py:70
+#: unpaper.py:89
 msgid "Writing system"
 msgstr "Σύστημα γραφής"
 
-#: unpaper.py:73
+#: unpaper.py:92
 msgid "Left-to-right"
 msgstr "Αριστερά προς δεξιά"
 
-#: unpaper.py:75
+#: unpaper.py:94
 msgid "Most writings systems, e.g. Latin, Greek, Cyrillic."
 msgstr "Τα περισσότερα συστήματα γραφής, π.χ. Λατινικό, Ελληνικό, Κυριλλικό."
 
-#: unpaper.py:79
+#: unpaper.py:98
 msgid "Right-to-left"
 msgstr "Δεξιά προς αριστερά"
 
-#: unpaper.py:80
+#: unpaper.py:99
 msgid "Scripts like Arabic or Hebrew."
 msgstr "Γραφές όπως η αραβική ή η εβραϊκή."
 
-#: unpaper.py:88
+#: unpaper.py:107
 msgid "No deskew"
 msgstr "Χωρίς αντιστρέβλωση"
 
-#: unpaper.py:89
+#: unpaper.py:108
 msgid "Disable deskewing."
 msgstr "Απενεργοποίηση αντιστρέβλωσης"
 
-#: unpaper.py:94
+#: unpaper.py:113
 msgid "No mask scan"
 msgstr "Χωρίς σάρωση μάσκας"
 
-#: unpaper.py:95
+#: unpaper.py:114
 msgid "Disable mask detection."
 msgstr "Άρση ανίχνευσης μάσκας"
 
-#: unpaper.py:100
+#: unpaper.py:119
 msgid "No mask centering"
 msgstr "Χωρίς κεντράρισμα μάσκας"
 
-#: unpaper.py:101
+#: unpaper.py:120
 msgid "Disable mask centering."
 msgstr "Απενεργοποίηση κεντραρίσματος μάσκας."
 
-#: unpaper.py:106
+#: unpaper.py:125
 msgid "No black filter"
 msgstr "Χωρίς φίλτρο μαύρου"
 
-#: unpaper.py:107
+#: unpaper.py:126
 msgid "Disable black area scan."
 msgstr "Άρση σάρωσης μαύρων περιοχών"
 
-#: unpaper.py:112
+#: unpaper.py:131
 msgid "No gray filter"
 msgstr "Χωρίς φίλτρο γρί"
 
-#: unpaper.py:113
+#: unpaper.py:132
 msgid "Disable gray area scan."
 msgstr "Άρση σάρωσης γκρι περιοχών"
 
-#: unpaper.py:118
+#: unpaper.py:137
 msgid "No noise filter"
 msgstr "Χωρίς φίλτρο θορύβου"
 
-#: unpaper.py:119
+#: unpaper.py:138
 msgid "Disable noise filter."
 msgstr "Άρση φίλτρου θορύβου"
 
-#: unpaper.py:124
+#: unpaper.py:143
 msgid "No blur filter"
 msgstr "Χωρίς φίλτρο θαμπώματος"
 
-#: unpaper.py:125
+#: unpaper.py:144
 msgid "Disable blur filter."
 msgstr "Άρση φίλτρου θαμπώματος"
 
-#: unpaper.py:130
+#: unpaper.py:149
 msgid "No border scan"
 msgstr "Χωρίς σάρωση περιθωρίων"
 
-#: unpaper.py:131
+#: unpaper.py:150
 msgid "Disable border scanning."
 msgstr "Απενεργοποίηση σάρωσης περιθωρίων"
 
-#: unpaper.py:136
+#: unpaper.py:155
 msgid "No border align"
 msgstr "Χωρίς στοίχιση περιθωρίου"
 
-#: unpaper.py:138
+#: unpaper.py:157
 msgid "Disable aligning of the area detected by border scanning."
 msgstr "Απενεργοποίηση στοίχισης"
 
-#: unpaper.py:144
+#: unpaper.py:163
 msgid "Deskew to edge"
 msgstr "Αντιστρέβλωση στο άκρο"
 
-#: unpaper.py:146
+#: unpaper.py:165
 msgid ""
 "Edges from which to scan for rotation. Each edge of a mask can be used to "
 "detect the mask's rotation. If multiple edges are specified, the average "
@@ -2810,94 +2842,94 @@ msgstr ""
 "ακμές, θα χρησιμοποιηθεί ο μέσος όρος, εκτός αν η στατιστική απόκλιση "
 "υπερβαίνει την απόκλιση --αντιστρέβλωσης-σάρωσης"
 
-#: unpaper.py:155
+#: unpaper.py:174
 msgid "Use 'left' for scanning from the left edge."
 msgstr "Χρησιμοποίησε το \"αριστερά\" για σάρωση από αριστερά"
 
-#: unpaper.py:160
+#: unpaper.py:179
 msgid "Use 'top' for scanning from the top edge."
 msgstr "Χρησιμοποίησε το \"κορυφή\" για σάρωση από την κορυφή"
 
-#: unpaper.py:164 unpaper.py:192
+#: unpaper.py:183 unpaper.py:211
 msgid "Right"
 msgstr "Δεξιά"
 
-#: unpaper.py:165
+#: unpaper.py:184
 msgid "Use 'right' for scanning from the right edge."
 msgstr "Χρησιμοποίησε το \"δεξιά\" για σάρωση από δεξιά"
 
-#: unpaper.py:169 unpaper.py:197
+#: unpaper.py:188 unpaper.py:216
 msgid "Bottom"
 msgstr "Βάση"
 
-#: unpaper.py:170
+#: unpaper.py:189
 msgid "Use 'bottom' for scanning from the bottom."
 msgstr "Χρησιμοποίησε το \"βάση\" για σάρωση από την βάση"
 
-#: unpaper.py:177
+#: unpaper.py:196
 msgid "Align to edge"
 msgstr "Στοίχιση στην ακμή"
 
-#: unpaper.py:178
+#: unpaper.py:197
 msgid "Edge to which to align the page."
 msgstr "Ακμή που θα ευθυγραμιστεί η σελίδα"
 
-#: unpaper.py:183
+#: unpaper.py:202
 msgid "Use 'left' to align to the left edge."
 msgstr "Χρησιμοποίησε το \"αριστερά\" για στοίχιση αριστερά"
 
-#: unpaper.py:188
+#: unpaper.py:207
 msgid "Use 'top' to align to the top edge."
 msgstr "Χρήση της επιλογής 'top' για να γίνει στοίχιση στο πάνω μέρος."
 
-#: unpaper.py:193
+#: unpaper.py:212
 msgid "Use 'right' to align to the right edge."
 msgstr "Χρήση της επιλογής 'right' για να γίνει στοίχιση στο δεξί μέρος."
 
-#: unpaper.py:198
+#: unpaper.py:217
 msgid "Use 'bottom' to align to the bottom."
 msgstr "Χρήση της επιλογής 'bottom' για να γίνει στοίχιση στο κάτω μέρος."
 
-#: unpaper.py:204
+#: unpaper.py:223
 msgid "Border margin"
 msgstr "περίγραμμα περιθωρίου"
 
-#: unpaper.py:208
+#: unpaper.py:227
 msgid "Vertical margin"
 msgstr "Κατακόρυφο περιθώριο"
 
-#: unpaper.py:210
+#: unpaper.py:229
 msgid ""
 "Vertical distance to keep from the sheet edge when aligning a border area."
 msgstr ""
 "Η κάθετη απόσταση από την άκρη του φύλλου, όταν γίνεται στοίχιση των "
 "περιθωρίων μιας περιοχής"
 
-#: unpaper.py:220
+#: unpaper.py:239
 msgid "Horizontal margin"
 msgstr "Οριζόντιο περιθώριο"
 
-#: unpaper.py:222
+#: unpaper.py:241
 msgid ""
 "Horizontal distance to keep from the sheet edge when aligning a border area."
 msgstr ""
 "Οριζόντια απόσταση από την ακμή του φύλλου για ευθυγράμμιση στο περιθώριο"
 
-#: unpaper.py:234
+#: unpaper.py:253
 msgid "White threshold"
 msgstr "Ανοχή λευκού"
 
-#: unpaper.py:236
+#: unpaper.py:255
 msgid "Brightness ratio above which a pixel is considered white."
 msgstr ""
 "Τιμή φωτεινότητας πάνω από την οποία ένα εικονοστοιχείο θα θεωρείται ως "
 "λευκό."
 
-#: unpaper.py:246
+#: unpaper.py:265
 msgid "Black threshold"
 msgstr "Ανοχή μαύρου"
 
-#: unpaper.py:248
+#: unpaper.py:267
 msgid ""
 "Brightness ratio below which a pixel is considered black (non-gray). This is"
 " used by the gray-filter. This value is also used when converting a "
@@ -2907,15 +2939,15 @@ msgstr ""
 "(όχι γκρι). Αυτό χρησιμοποιείται από το φίλτρο γκρι. Η ποσότητα αυτή επίσης "
 "χρησιμοποιείται στη μετατροπή μίας εικόνας από τόνους γκρι σε μαυρόασπρη."
 
-#: unpaper.py:374
+#: unpaper.py:397
 msgid "Deskew"
 msgstr "Αντιστρέβλωση"
 
-#: unpaper.py:378
+#: unpaper.py:401
 msgid "Border"
 msgstr "Περίγραμμα"
 
-#: unpaper.py:389
+#: unpaper.py:412
 msgid "Filters"
 msgstr "Φίλτρα"
 
