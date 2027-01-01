@@ -6,7 +6,7 @@ import datetime as dt
 import pathlib
 import sqlite3
 import unittest.mock
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 
 import gi
 import pytest
@@ -288,14 +288,17 @@ class TestFileMenuMixins:
             "ocr language": None,
             "clear-metadata-on-new-document": False,
         }
-        app._dependencies = {
-            "pdfunite": True,
-            "djvu": True,
-            "libtiff": True,
-            "pdf2ps": True,
-            "pdftops": True,
-            "qpdf": True,
-        }
+        app._dependencies = cast(
+            "dict[str, str | bool | None]",
+            {
+                "pdfunite": True,
+                "djvu": True,
+                "libtiff": True,
+                "pdf2ps": True,
+                "pdftops": True,
+                "qpdf": True,
+            },
+        )
         app.session = unittest.mock.Mock()
         app.session.name = str(tmp_path)
         return app

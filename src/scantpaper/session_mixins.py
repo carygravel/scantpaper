@@ -321,7 +321,7 @@ class SessionMixins(WindowContract):
                 )
 
         # OCR engine options
-        if self._dependencies["tesseract"]:
+        if bool(self._dependencies["tesseract"]):
             self._ocr_engine.append(
                 ["tesseract", _("Tesseract"), _("Process image with Tesseract.")]
             )

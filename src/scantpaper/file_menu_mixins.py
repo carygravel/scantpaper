@@ -357,15 +357,15 @@ class FileMenuMixins(WindowContract):
             "hocr",
             "sdb",
         ]
-        if self._dependencies["pdfunite"]:
+        if bool(self._dependencies["pdfunite"]):
             image_types.extend(["prependpdf", "appendpdf"])
 
-        if self._dependencies["djvu"]:
+        if bool(self._dependencies["djvu"]):
             image_types.append("djvu")
         ps_backends = [
             backend
             for backend in ["libtiff", "pdf2ps", "pdftops"]
-            if self._dependencies[backend]
+            if bool(self._dependencies[backend])
         ]
 
         self._windowi = SaveDialog(

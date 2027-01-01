@@ -40,7 +40,7 @@ class WindowContract:
     _rotate_controls: object = None
     _args: object = None
     _actions: dict[str, object]
-    _dependencies: dict[str, Any]
+    _dependencies: dict[str, str | bool | None]
     _ocr_engine: list[list[str] | str]
     _hpaned: object = None
     _hpanei: object = None

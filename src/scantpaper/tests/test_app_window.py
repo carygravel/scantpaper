@@ -819,18 +819,21 @@ def test_change_view_cb(app_window: ApplicationWindow) -> None:
 
 def test_create_toolbar_missing_deps(app_window: ApplicationWindow) -> None:
     """Test toolbar creation with missing dependencies."""
-    app_window._dependencies = {
-        "imagemagick": False,
-        "libtiff": False,
-        "djvu": False,
-        "xdg": False,
-        "unpaper": False,
-        "tesseract": False,
-        "osd": False,
-        "qpdf": False,
-        "jbig2": False,
-        "ocr": False,
-    }
+    app_window._dependencies = cast(
+        "dict[str, str | bool | None]",
+        {
+            "imagemagick": False,
+            "libtiff": False,
+            "djvu": False,
+            "xdg": False,
+            "unpaper": False,
+            "tesseract": False,
+            "osd": False,
+            "qpdf": False,
+            "jbig2": False,
+            "ocr": False,
+        },
+    )
     app_window._show_message_dialog = MagicMock()
     app_window._create_toolbar()
     app_window._show_message_dialog.assert_called()
@@ -986,18 +989,21 @@ def test_update_uimanager_unpaper_missing(app_window: ApplicationWindow) -> None
 
 def test_missing_packages_message_order(app_window: ApplicationWindow) -> None:
     """The startup warning lists missing packages in registry order."""
-    app_window._dependencies = {
-        "imagemagick": False,
-        "libtiff": True,
-        "djvu": False,
-        "xdg": True,
-        "unpaper": False,
-        "tesseract": False,
-        "osd": False,
-        "qpdf": False,
-        "jbig2": False,
-        "ocr": False,
-    }
+    app_window._dependencies = cast(
+        "dict[str, str | bool | None]",
+        {
+            "imagemagick": False,
+            "libtiff": True,
+            "djvu": False,
+            "xdg": True,
+            "unpaper": False,
+            "tesseract": False,
+            "osd": False,
+            "qpdf": False,
+            "jbig2": False,
+            "ocr": False,
+        },
+    )
     lines = [
         line for line in app_window._missing_packages_message().split("\n") if line
     ]
@@ -1016,18 +1022,21 @@ def test_missing_packages_message_osd(
     app_window: ApplicationWindow, mocker: pytest.MockerFixture
 ) -> None:
     """Missing OSD data is reported only when tesseract itself is present."""
-    app_window._dependencies = {
-        "imagemagick": True,
-        "libtiff": True,
-        "djvu": True,
-        "xdg": True,
-        "unpaper": True,
-        "tesseract": True,
-        "osd": False,
-        "qpdf": True,
-        "jbig2": True,
-        "ocr": True,
-    }
+    app_window._dependencies = cast(
+        "dict[str, str | bool | None]",
+        {
+            "imagemagick": True,
+            "libtiff": True,
+            "djvu": True,
+            "xdg": True,
+            "unpaper": True,
+            "tesseract": True,
+            "osd": False,
+            "qpdf": True,
+            "jbig2": True,
+            "ocr": True,
+        },
+    )
     mocker.patch("scantpaper.app_window.locale_installed", return_value="")
     mocker.patch(
         "scantpaper.app_window.resolve_tessdata_dir",

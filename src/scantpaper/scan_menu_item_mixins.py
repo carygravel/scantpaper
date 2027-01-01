@@ -452,7 +452,7 @@ class ScanMenuItemMixins(WindowContract):
         ubutton.set_tooltip_text(_("Clean up scanned images with unpaper"))
         hboxu.append(ubutton)
         ubutton.set_hexpand(True)
-        if not self._dependencies["unpaper"]:
+        if not bool(self._dependencies["unpaper"]):
             ubutton.set_sensitive(sensitive=False)
             ubutton.set_active(False)
         elif self.settings["unpaper on scan"]:
