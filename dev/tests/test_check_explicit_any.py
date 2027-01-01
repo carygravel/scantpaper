@@ -78,6 +78,14 @@ def test_count_file_classifies_every_shape() -> None:
     assert counts == {"bare": 3, "cast": 3, "type-argument": 4}
 
 
+def test_count_file_counts_class_base_annotations() -> None:
+    """Any in a class base is counted in the same shapes as annotations."""
+    counts = _check().count_file(
+        ast.parse("class C(dict[str, Any]):\n    pass\nclass D(Any):\n    pass\n")
+    )
+    assert counts == {"bare": 1, "type-argument": 1}
+
+
 def test_count_file_counts_one_occurrence_per_cast_site() -> None:
     """A cast string with two Any tokens is one site, annotations are not."""
     counts = _check().count_file(ast.parse('cast("dict[Any, Any]", {})\n'))

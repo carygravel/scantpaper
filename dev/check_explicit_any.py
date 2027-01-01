@@ -67,7 +67,7 @@ def _is_cast_with_any(call: ast.Call) -> bool:
 
 
 def _annotations(tree: ast.AST) -> Iterator[ast.expr]:
-    """Yield every argument, return and variable annotation in ``tree``."""
+    """Yield every argument, return, variable and class-base annotation."""
     for node in ast.walk(tree):
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
             arguments = node.args
@@ -84,6 +84,8 @@ def _annotations(tree: ast.AST) -> Iterator[ast.expr]:
                 yield node.returns
         elif isinstance(node, ast.AnnAssign):
             yield node.annotation
+        elif isinstance(node, ast.ClassDef):
+            yield from node.bases
 
 
 def _any_sites(expr: ast.expr) -> tuple[int, int]:

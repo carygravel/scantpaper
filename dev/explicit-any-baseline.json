@@ -1,1 +1,5 @@
-{}
+{
+  "src/scantpaper/config.py": {
+    "type-argument": 1
+  }
+}
