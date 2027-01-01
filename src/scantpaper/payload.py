@@ -34,7 +34,7 @@ if TYPE_CHECKING:
         {
             "path": str,
             "dir": str | None,
-            "pidfile": str | None,
+            "pidfile": TextIO | None,
             "list_of_pages": list[str],
             "options": dict[str, object],
             "metadata": dict[str, object],

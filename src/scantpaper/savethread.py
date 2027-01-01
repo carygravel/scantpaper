@@ -495,7 +495,7 @@ class SaveThread(Importhread):
     def _assemble_pdf(
         self,
         outdir: pathlib.Path,
-        options: dict[str, Any],
+        options: Mapping[str, object],
         request: Request,
         metadata: dict[str, object],
     ) -> list[tuple[float, float]]:
@@ -512,26 +512,27 @@ class SaveThread(Importhread):
         ) as fhd:  # turn off buffering
             filenames = []
             resolutions: list[tuple[float, float]] = []
-            opts = {}
+            opts: Mapping[str, object] = {}
             if options.get("options"):
-                opts = options["options"]
+                opts = cast("Mapping[str, object]", options["options"])
+            page_ids = cast("list[int]", options["list_of_pages"])
             estimated_size = 0
             saw_lossless = False
-            for i, page_id in enumerate(options["list_of_pages"], start=1):
+            for i, page_id in enumerate(page_ids, start=1):
                 page = self.get_page(id=page_id)
-                request.data(i / (len(options["list_of_pages"]) + 1))
+                request.data(i / (len(page_ids) + 1))
                 request.data(
                     _("Writing page %(current)i of %(total)i")
                     % {
                         "current": i,
-                        "total": len(options["list_of_pages"]),
+                        "total": len(page_ids),
                     }
                 )
 
                 codec, palette_size = resolve_pdf_encoding(
                     page.image_object,
-                    opts.get("compression"),
-                    opts.get("quality"),
+                    cast("str | None", opts.get("compression")),
+                    cast("float | None", opts.get("quality")),
                 )
 
                 # store the filename and not the tempfile object to avoid potentially
@@ -614,7 +615,7 @@ class SaveThread(Importhread):
     def _finalize_pdf(
         self,
         filename: str,
-        options: dict[str, Any],
+        options: Mapping[str, object],
         request: Request,
         *,
         embed_ok: bool,
@@ -645,23 +646,22 @@ class SaveThread(Importhread):
 
             _append_pdf(filename, options, request, tools=self.tools)
 
-            if (
-                options.get("options")
-                and options["options"].get("user-password")
-                and _encrypt_pdf(filename, options, request, tools=self.tools)
+            suboptions = cast("Mapping[str, object]", options.get("options") or {})
+            if suboptions.get("user-password") and _encrypt_pdf(
+                filename, options, request, tools=self.tools
             ):
                 return
 
             _set_timestamp(options)
-            if options.get("options") and options["options"].get("ps"):
+            if suboptions.get("ps"):
                 request.data(_("Converting to PS"))
                 proc = self.tools.run(
                     [
-                        options["options"]["pstool"],
+                        cast("str", suboptions["pstool"]),
                         filename,
-                        options["options"]["ps"],
+                        cast("str", suboptions["ps"]),
                     ],
-                    options["pidfile"],
+                    cast("TextIO | None", options["pidfile"]),
                 )
                 if proc.returncode != 0 or (
                     proc.stderr is not None and proc.stderr != ""
@@ -671,24 +671,24 @@ class SaveThread(Importhread):
                     return
 
                 _post_save_hook(
-                    options["options"]["ps"],
-                    options["options"],
-                    pidfile=options.get("pidfile"),
+                    cast("str", suboptions["ps"]),
+                    suboptions,
+                    pidfile=cast("TextIO | None", options.get("pidfile")),
                     tools=self.tools,
                 )
 
             else:
                 _post_save_hook(
                     filename,
-                    options.get("options"),
-                    pidfile=options.get("pidfile"),
+                    cast("Mapping[str, object] | None", options.get("options")),
+                    pidfile=cast("TextIO | None", options.get("pidfile")),
                     tools=self.tools,
                 )
         else:
             _post_save_hook(
                 filename,
-                options.get("options"),
-                pidfile=options.get("pidfile"),
+                cast("Mapping[str, object] | None", options.get("options")),
+                pidfile=cast("TextIO | None", options.get("pidfile")),
                 tools=self.tools,
             )
 
@@ -726,7 +726,7 @@ class SaveThread(Importhread):
         request.data(_("Merging DjVu"))
         proc = self.tools.run(
             ["djvm", "-c", args["path"], *filelist],
-            cast("TextIO | None", args["pidfile"]),
+            args["pidfile"],
         )
         for filename in filelist:
             pathlib.Path(filename).unlink()
@@ -864,9 +864,7 @@ class SaveThread(Importhread):
         # Create the tiff
         request.data(1.0)
         cmd = ["tiffcp", *compression, *filelist, str(options["path"])]
-        self.tools.run_checked(
-            cmd, cast("TextIO | None", options.get("pidfile")), check=True
-        )
+        self.tools.run_checked(cmd, options.get("pidfile"), check=True)
         for filename in filelist:
             pathlib.Path(filename).unlink()
         self.check_cancelled()
@@ -880,7 +878,7 @@ class SaveThread(Importhread):
                 cast("str", options["options"]["ps"]),
                 options["path"],
             ]
-            proc = self.tools.run(cmd, cast("TextIO | None", options["pidfile"]))
+            proc = self.tools.run(cmd, options["pidfile"])
             if proc.returncode != 0 or (proc.stderr is not None and proc.stderr != ""):
                 logger.info(proc.stderr)
                 request.error(_("Error converting TIFF to PS: %s") % (proc.stderr))
@@ -1064,7 +1062,7 @@ class SaveThread(Importhread):
                 )
                 sbp = self.tools.run_checked(  # noqa: S604 - shell=True is deliberate: the command template is user-authored
                     command,
-                    cast("TextIO | None", options.get("pidfile")),
+                    options.get("pidfile"),
                     capture_output=True,
                     check=True,
                     text=True,
@@ -1561,8 +1559,8 @@ def _set_timestamp(options: Mapping[str, object]) -> None:
 
 def _post_save_hook(
     filename: str,
-    options: dict[str, object] | None,
-    pidfile: str | None = None,
+    options: Mapping[str, object] | None,
+    pidfile: TextIO | None = None,
     *,
     tools: ToolBoundary | None = None,
 ) -> None:
@@ -1577,7 +1575,7 @@ def _post_save_hook(
         )
     logger.info(args)
     runner = SaveToolBoundary() if tools is None else tools
-    runner.run_checked(args, cast("TextIO | None", pidfile), check=True)
+    runner.run_checked(args, pidfile, check=True)
 
 
 def _encrypt_pdf(
