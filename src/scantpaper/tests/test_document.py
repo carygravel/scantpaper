@@ -50,7 +50,7 @@ from gi.repository import (  # noqa: E402
 if TYPE_CHECKING:
     from collections.abc import Callable
 
-    from scantpaper.payload import ResponseInfo
+    from scantpaper.payload import DocumentOptions, ResponseInfo
 
 
 pytestmark = pytest.mark.integration
@@ -125,7 +125,7 @@ def test_import_files_multiple_success() -> None:
         {"format": "image", "path": "i1.png", "pages": 1, "title": "T1"},
         {"format": "image", "path": "i2.png", "pages": 1, "title": "T2"},
     ]
-    options = {
+    options: DocumentOptions = {
         "metadata_callback": metadata_callback,
         "finished_callback": finished_callback,
         "paths": ["i1.png", "i2.png"],
@@ -146,7 +146,7 @@ def test_multiple_files_renumber_once_on_finish() -> None:
         {"format": "image", "path": "i1.png", "pages": 1, "title": "T1"},
         {"format": "image", "path": "i2.png", "pages": 1, "title": "T2"},
     ]
-    options = {
+    options: DocumentOptions = {
         "finished_callback": finished_callback,
         "paths": ["i1.png", "i2.png"],
         "error_callback": None,
@@ -195,7 +195,7 @@ def test_get_file_info_finished_callback2_session_file() -> None:
     """Test session file handling in get_file_info_finished_callback2."""
     doc = create_doc()
     info = [{"format": "session file", "path": "f.session"}]
-    options = {"finished_callback": unittest.mock.Mock()}
+    options: DocumentOptions = {"finished_callback": unittest.mock.Mock()}
     with unittest.mock.patch.object(doc, "open_session") as open_session:
         doc._get_file_info_finished_callback2(
             cast("list[dict[str, object]]", cast("object", info)), options
@@ -207,7 +207,10 @@ def test_post_process_rotate() -> None:
     """Test _post_process_rotate."""
     doc = create_doc()
     doc.rotate = unittest.mock.Mock()
-    options = {"rotate": 90, "finished_callback": unittest.mock.Mock()}
+    options: DocumentOptions = {
+        "rotate": 90,
+        "finished_callback": unittest.mock.Mock(),
+    }
     doc._post_process_rotate(cast("int", cast("object", "uuid")), options)
     doc.rotate.assert_called()
 
@@ -222,7 +225,10 @@ def test_post_process_unpaper() -> None:
     doc = create_doc()
     doc.unpaper = unittest.mock.Mock()
     unpaper_obj = unittest.mock.Mock()
-    options = {"unpaper": unpaper_obj, "finished_callback": unittest.mock.Mock()}
+    options: DocumentOptions = {
+        "unpaper": unpaper_obj,
+        "finished_callback": unittest.mock.Mock(),
+    }
     doc._post_process_unpaper(cast("int", cast("object", "uuid")), options)
     doc.unpaper.assert_called()
 
@@ -236,7 +242,10 @@ def test_post_process_udt() -> None:
     """Test _post_process_udt."""
     doc = create_doc()
     doc.user_defined = unittest.mock.Mock()
-    options = {"udt": "cmd", "finished_callback": unittest.mock.Mock()}
+    options: DocumentOptions = {
+        "udt": "cmd",
+        "finished_callback": unittest.mock.Mock(),
+    }
     doc._post_process_udt(cast("int", cast("object", "uuid")), options)
     doc.user_defined.assert_called()
     assert "finished_callback" not in doc.user_defined.call_args[1]
@@ -303,7 +312,7 @@ def test_post_process_ocr() -> None:
     """Test _post_process_ocr."""
     doc = create_doc()
     doc.ocr_pages = unittest.mock.Mock()
-    options = {
+    options: DocumentOptions = {
         "ocr": True,
         "engine": "t",
         "language": "l",

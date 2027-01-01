@@ -14,8 +14,11 @@ from __future__ import annotations
 from typing import TYPE_CHECKING, TypedDict
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable
+    from collections.abc import Callable, Iterable
     from typing import TextIO
+
+    from scantpaper.basethread import Response
+    from scantpaper.unpaper import Unpaper
 
     class ResponseInfo(TypedDict, total=False):
         """Fields of a DocThread ``Response.info`` payload."""
@@ -43,6 +46,37 @@ if TYPE_CHECKING:
         },
         total=False,
     )
+
+    class DocumentOptions(TypedDict, total=False):
+        """Options carried through Document import and post-processing chains."""
+
+        paths: list[str]
+        passwords: list[object]
+        pidfile: object | None
+        password_callback: Callable[[str], object]
+        queued_callback: Callable[..., object] | None
+        started_callback: Callable[..., object] | None
+        running_callback: Callable[..., object] | None
+        error_callback: Callable[..., object] | None
+        finished_callback: Callable[..., object] | None
+        metadata_callback: Callable[[dict[str, object]], object]
+        pagerange_callback: Callable[[dict[str, object]], tuple[object, object]]
+        display_callback: Callable[..., object] | None
+        rotate: int
+        unpaper: Unpaper
+        udt: str
+        ocr: bool
+        engine: str
+        language: str | None
+        psm: str | None
+        engine_mode: str | None
+        variables: str | None
+        threshold: object | None
+        angle: int
+        page: int
+        updated_page_callback: Callable[[Response], object]
+        options: dict[str, object]
+        command: str
 
     class ImportInfo(TypedDict, total=False):
         """File information nested in an import ``Request`` payload."""

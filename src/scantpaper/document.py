@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 from collections import defaultdict
 from functools import partial
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, cast
 
 from scantpaper.basedocument import BaseDocument
 from scantpaper.const import EMPTY
@@ -20,7 +20,7 @@ if TYPE_CHECKING:
     from collections.abc import Callable, Iterator, Mapping
 
     from scantpaper.basethread import Response
-    from scantpaper.payload import ResponseInfo
+    from scantpaper.payload import DocumentOptions, ResponseInfo
 
 
 class Document(BaseDocument):
@@ -31,17 +31,21 @@ class Document(BaseDocument):
         info: list[dict[str, object]] = []
         options["passwords"] = []
         for i in range(len(cast("list[object]", options["paths"]))):
-            self._get_file_info_finished_callback1(i, info, options)
+            self._get_file_info_finished_callback1(
+                i, info, cast("DocumentOptions", options)
+            )
 
     def _get_file_info_finished_callback1(
-        self, i: int, infolist: list[dict[str, object]], options: dict[str, Any]
+        self, i: int, infolist: list[dict[str, object]], options: DocumentOptions
     ) -> None:
-        options = defaultdict(None, options)
+        options = cast("DocumentOptions", cast("object", defaultdict(None, options)))
         path = options["paths"][i]
 
         # File in which to store the process ID
         # so that it can be killed if necessary
-        options["pidfile"] = self.create_pidfile(options, "get_file_info")
+        options["pidfile"] = self.create_pidfile(
+            cast("dict[str, object]", options), "get_file_info"
+        )
 
         def _select_next_finished_callback(response: Response) -> None:
             if (
@@ -77,7 +81,7 @@ class Document(BaseDocument):
         )
 
     def _get_file_info_finished_callback2_multiple_files(
-        self, info: list[dict[str, object]], options: dict[str, Any]
+        self, info: list[dict[str, object]], options: DocumentOptions
     ) -> None:
         for i in info:
             if i["format"] == "session file":
@@ -134,7 +138,7 @@ class Document(BaseDocument):
             self.import_file(info=item, first_page=1, last_page=1, **options)
 
     def _get_file_info_finished_callback2(
-        self, info: list[dict[str, object]], options: dict[str, Any]
+        self, info: list[dict[str, object]], options: DocumentOptions
     ) -> None:
         if len(info) > 1:
             self._get_file_info_finished_callback2_multiple_files(info, options)
@@ -158,7 +162,9 @@ class Document(BaseDocument):
                 if first_page is None or last_page is None:
                     return
 
-            password = options["passwords"][0] if options.get("passwords") else None
+            password = (
+                options["passwords"][0] if bool(options.get("passwords")) else None
+            )
             for key in ["paths", "passwords", "password_callback"]:
                 options.pop(key, None)
             self.import_file(
@@ -190,7 +196,7 @@ class Document(BaseDocument):
 
         self.thread.import_file(data_callback=_import_file_data_callback, **kwargs)
 
-    def _post_process_rotate(self, page_id: int, options: dict[str, Any]) -> None:
+    def _post_process_rotate(self, page_id: int, options: DocumentOptions) -> None:
 
         def updated_page_callback(response: Response) -> None:
             info = response.info
@@ -242,7 +248,7 @@ class Document(BaseDocument):
         del threshold_options["finished_callback"]
         self.threshold(**threshold_options)
 
-    def _post_process_unpaper(self, page_id: int, options: dict[str, Any]) -> None:
+    def _post_process_unpaper(self, page_id: int, options: DocumentOptions) -> None:
 
         def updated_page_callback(response: Response) -> None:
             info = response.info
@@ -260,7 +266,7 @@ class Document(BaseDocument):
         del unpaper_options["finished_callback"]
         self.unpaper(**unpaper_options)
 
-    def _post_process_udt(self, page_id: int, options: dict[str, Any]) -> None:
+    def _post_process_udt(self, page_id: int, options: DocumentOptions) -> None:
 
         def updated_page_callback(response: Response) -> None:
             info = response.info
@@ -275,7 +281,7 @@ class Document(BaseDocument):
         del udt_options["finished_callback"]
         self.user_defined(**udt_options)
 
-    def _post_process_ocr(self, page_id: int, options: dict[str, Any]) -> None:
+    def _post_process_ocr(self, page_id: int, options: DocumentOptions) -> None:
 
         def ocr_finished_callback(_response: Response) -> None:
             del options["ocr"]
@@ -299,33 +305,37 @@ class Document(BaseDocument):
     def _post_process_scan(
         self, page_id: int | None, options: Mapping[str, object]
     ) -> None:
-        options = defaultdict(None, options)
+        options = cast("DocumentOptions", cast("object", defaultdict(None, options)))
 
-        if options.get("enforce_depth"):
-            self._post_process_enforce_depth(cast("int", page_id), options)
+        if bool(options.get("enforce_depth", False)):
+            self._post_process_enforce_depth(
+                cast("int", page_id), cast("dict[str, object]", options)
+            )
             return
 
-        if options.get("rotate"):
+        if bool(options.get("rotate", 0)):
             self._post_process_rotate(cast("int", page_id), options)
             return
 
-        if options.get("auto_rotate"):
-            self._post_process_auto_rotate(cast("int", page_id), options)
+        if bool(options.get("auto_rotate", False)):
+            self._post_process_auto_rotate(
+                cast("int", page_id), cast("dict[str, object]", options)
+            )
             return
 
-        if options.get("unpaper"):
+        if bool(options.get("unpaper", None)):
             self._post_process_unpaper(cast("int", page_id), options)
             return
 
-        if options.get("udt"):
+        if bool(options.get("udt", None)):
             self._post_process_udt(cast("int", page_id), options)
             return
 
-        if options.get("ocr"):
+        if bool(options.get("ocr", False)):
             self._post_process_ocr(cast("int", page_id), options)
             return
 
-        if options.get("finished_callback"):
+        if bool(options.get("finished_callback", None)):
             cast("Callable[..., object]", options["finished_callback"])(None)
 
     def import_scan(self, **kwargs: object) -> None:

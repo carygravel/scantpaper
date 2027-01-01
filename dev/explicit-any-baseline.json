@@ -2,9 +2,6 @@
   "src/scantpaper/docthread.py": {
     "type-argument": 1
   },
-  "src/scantpaper/document.py": {
-    "type-argument": 7
-  },
   "src/scantpaper/savethread.py": {
     "type-argument": 11
   },
