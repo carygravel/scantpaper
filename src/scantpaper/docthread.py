@@ -12,7 +12,7 @@ import subprocess
 import tempfile
 import threading
 from pathlib import Path
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, TextIO, cast
 
 import gi
 import tesserocr
@@ -85,7 +85,7 @@ _UNSET = object()
 _SCHEMA_VERSION_PAGE_ORDER = 2
 
 
-def _request_options(request: Request) -> dict[str, Any]:
+def _request_options(request: Request) -> dict[str, object]:
     """Return the options mapping from a Request's first argument."""
     return cast("dict[str, object]", request.args[0])
 
@@ -787,7 +787,7 @@ class DocThread(SaveThread):
         self._take_snapshot()
         kwargs = _request_options(request)
         page_ids = cast("list[int]", kwargs["page_ids"])
-        dest = kwargs["dest"]
+        dest = cast("int", kwargs["dest"])
         self._execute(
             f"""SELECT po1.initial_page_id, page.image_id, page.x_res,
                        page.y_res, page.mean, page.std_dev, page.saved,
@@ -847,7 +847,7 @@ class DocThread(SaveThread):
             "SELECT MAX(row_id) FROM page_order WHERE action_id = ?",
             (self._action_id,),
         )
-        max_row_id = cast("tuple[object, ...]", self._fetchone())[0]
+        max_row_id = cast("int", cast("tuple[object, ...]", self._fetchone())[0])
 
         # if we are not adding the cloned pages to the end, shift the rows after dest
         if dest <= max_row_id:
@@ -891,8 +891,8 @@ class DocThread(SaveThread):
         """Reorder pages in the database."""
         self._check_write_tid()
         kwargs = _request_options(request)
-        page_ids = kwargs["page_ids"]
-        dest = kwargs["dest"]
+        page_ids = cast("list[int]", kwargs["page_ids"])
+        dest = cast("int", kwargs["dest"])
         self._execute(
             """SELECT initial_page_id FROM page_order
                WHERE action_id = ? ORDER BY row_id""",
@@ -1454,7 +1454,7 @@ class DocThread(SaveThread):
         """Rotate page in thread."""
         options = _request_options(request)
         page = self.get_page(id=options["page"])
-        self._rotate_page(page, options["angle"])
+        self._rotate_page(page, cast("int", options["angle"]))
         self.check_cancelled()
         request.data(
             {
@@ -1472,7 +1472,7 @@ class DocThread(SaveThread):
     def do_analyse(self, request: Request) -> None:
         """Analyse page in thread."""
         options = _request_options(request)
-        list_of_pages = options["list_of_pages"]
+        list_of_pages = cast("list[int]", options["list_of_pages"])
 
         i = 1
         total = len(list_of_pages)
@@ -1517,7 +1517,7 @@ class DocThread(SaveThread):
         page = self.get_page(id=options["page"])
         self.check_cancelled()
 
-        threshold = options["threshold"]
+        threshold = cast("int", options["threshold"])
         logger.info("Threshold %s with %s", page.id, threshold)
 
         # A pixel is ink when it differs from white in any channel by more than
@@ -1551,7 +1551,7 @@ class DocThread(SaveThread):
         page = self.get_page(id=options["page"])
         self.check_cancelled()
 
-        colours = int(options["colours"])
+        colours = int(cast("int", options["colours"]))
         logger.info("Reduce colours of %s to %s", page.id, colours)
 
         image = cast("Image.Image", page.image_object)
@@ -1581,7 +1581,8 @@ class DocThread(SaveThread):
     def do_brightness_contrast(self, request: Request) -> None:
         """Adjust brightness and contrast in thread."""
         options = _request_options(request)
-        brightness, contrast = options["brightness"], options["contrast"]
+        brightness = cast("float", options["brightness"])
+        contrast = cast("float", options["contrast"])
         page = self.get_page(id=options["page"])
         logger.info(
             "Enhance %s with brightness %s, contrast %s",
@@ -1644,9 +1645,9 @@ class DocThread(SaveThread):
         """Run unsharp mask in thread."""
         options = _request_options(request)
         page = self.get_page(id=options["page"])
-        radius = options["radius"]
-        percent = options["percent"]
-        threshold = options["threshold"]
+        radius = cast("float", options["radius"])
+        percent = cast("int", options["percent"])
+        threshold = cast("int", options["threshold"])
 
         logger.info(
             "Unsharp mask %s radius %s percent %s threshold %s",
@@ -1681,10 +1682,10 @@ class DocThread(SaveThread):
         """Crop page in thread."""
         options = _request_options(request)
         page = self.get_page(id=options["page"])
-        left = options["x"]
-        top = options["y"]
-        width = options["w"]
-        height = options["h"]
+        left = cast("int", options["x"])
+        top = cast("int", options["y"])
+        width = cast("int", options["w"])
+        height = cast("int", options["h"])
 
         if width <= 0 or height <= 0:
             msg = "Cannot crop with a selection of zero or negative size"
@@ -1810,7 +1811,7 @@ class DocThread(SaveThread):
             try:
                 api.InitFull(
                     path=path,
-                    lang=options["language"],
+                    lang=cast("str", options["language"]),
                     variables=variables,
                     oem=engine_mode,
                 )
@@ -1952,24 +1953,26 @@ class DocThread(SaveThread):
         options = _request_options(request)
         # SIM115: cross-scope file handle used intentionally
         out = tempfile.NamedTemporaryFile(  # noqa: SIM115
-            dir=options.get("dir"), suffix=".pnm"
+            dir=cast("str | None", options.get("dir")), suffix=".pnm"
         )
         out2 = None
-        options["options"]["command"][-2] = out.name
+        suboptions = cast("dict[str, object]", options["options"])
+        command = cast("list[str]", suboptions["command"])
+        command[-2] = out.name
 
-        index = options["options"]["command"].index("--output-pages")
-        if options["options"]["command"][index + 1] == "2":
+        index = command.index("--output-pages")
+        if command[index + 1] == "2":
             # SIM115: cross-scope file handle used intentionally
             out2 = tempfile.NamedTemporaryFile(  # noqa: SIM115
-                dir=options.get("dir"), suffix=".pnm"
+                dir=cast("str | None", options.get("dir")), suffix=".pnm"
             )
-            options["options"]["command"][-1] = out2.name
+            command[-1] = out2.name
         else:
-            del options["options"]["command"][-1]
+            del command[-1]
 
         spo = exec_command_run(
-            options["options"]["command"],
-            options.get("pidfile"),
+            command,
+            cast("TextIO | None", options.get("pidfile")),
             check=True,
             capture_output=True,
             text=True,
@@ -1979,9 +1982,7 @@ class DocThread(SaveThread):
             logger.error(spo.stderr)
             request.data(spo.stderr)
             if not Path(out.name).stat().st_size:
-                raise subprocess.CalledProcessError(
-                    spo.returncode, options["options"]["command"]
-                )
+                raise subprocess.CalledProcessError(spo.returncode, command)
 
         self.check_cancelled()
         spo.stdout = re.sub(
@@ -1995,14 +1996,9 @@ class DocThread(SaveThread):
             logger.warning(spo.stdout)
             request.data(spo.stdout)
             if not Path(out.name).stat().st_size:
-                raise subprocess.CalledProcessError(
-                    spo.returncode, options["options"]["command"]
-                )
+                raise subprocess.CalledProcessError(spo.returncode, command)
 
-        if (
-            options["options"]["command"][index + 1] == "2"
-            and options["options"].get("direction") == "rtl"
-        ):
+        if command[index + 1] == "2" and suboptions.get("direction") == "rtl":
             out, out2 = out2, out
         return out, out2
 
@@ -2020,7 +2016,7 @@ class DocThread(SaveThread):
 
             # Temporary filename for new file
             with tempfile.NamedTemporaryFile(
-                dir=options.get("dir"), suffix=suffix
+                dir=cast("str | None", options.get("dir")), suffix=suffix
             ) as infile:
                 logger.debug(
                     "Writing %s -> %s for unpaper",
@@ -2028,7 +2024,11 @@ class DocThread(SaveThread):
                     infile.name,
                 )
                 image.save(infile.name)
-                options["options"]["command"][-3] = infile.name
+                command = cast(
+                    "list[str]",
+                    cast("dict[str, object]", options["options"])["command"],
+                )
+                command[-3] = infile.name
                 out, out2 = self._run_unpaper_cmd(request)
 
                 # unpaper doesn't change the resolution, so we can safely copy it
@@ -2079,7 +2079,7 @@ class DocThread(SaveThread):
     def do_import_page(self, request: Request) -> None:
         """Import page from file or object."""
         kwargs = _request_options(request)
-        insert_after = kwargs.pop("insert_after", None)
+        insert_after = cast("int | str | None", kwargs.pop("insert_after", None))
         page = Page(**kwargs)
         xresolution, yresolution, units = page.get_resolution()
         row = self.add_page(page, insert_after=insert_after)
