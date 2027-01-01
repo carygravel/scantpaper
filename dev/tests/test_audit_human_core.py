@@ -397,7 +397,7 @@ def test_committed_report_accounts_for_every_shipped_entry() -> None:
     assert totals["unchanged"] == 9655
     assert totals["model-changed"] == 3274
     assert totals["approved"] + totals["pending"] == shipped
-    assert shipped == 23460
+    assert shipped == 23465
 
 
 def test_report_names_a_shipped_entry_without_an_approval(tmp_path: Path) -> None:
