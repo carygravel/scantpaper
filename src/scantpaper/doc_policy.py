@@ -6,7 +6,7 @@ import contextlib
 import datetime as dt
 import re
 import sys
-from typing import TYPE_CHECKING, Any, Protocol, cast
+from typing import TYPE_CHECKING, Protocol, cast
 
 import tesserocr
 
@@ -207,7 +207,7 @@ def is_placeholder_title(value: str) -> bool:
     return value.strip().strip("'").strip().lower() == "untitled"
 
 
-def extract_metadata(info: dict[str, Any]) -> dict[str, object]:
+def extract_metadata(info: Mapping[str, object]) -> dict[str, object]:
     """Extract document metadata fields from file information."""
     metadata: dict[str, object] = {}
     for key, value in info.items():
@@ -218,9 +218,12 @@ def extract_metadata(info: dict[str, Any]) -> dict[str, object]:
                 re.MULTILINE | re.DOTALL | re.VERBOSE,
             )
             and value != "NONE"
-            and not (key == "title" and is_placeholder_title(unescape_utf8(value)))
+            and not (
+                key == "title"
+                and is_placeholder_title(unescape_utf8(cast("str", value)))
+            )
         ):
-            metadata[key] = unescape_utf8(value)
+            metadata[key] = unescape_utf8(cast("str", value))
 
     if "datetime" in info and info["format"] in ["Portable Document Format", "DJVU"]:
         # before python 3.11, fromisoformat() did not understand Z==UTC, or TZs without minutes
@@ -232,6 +235,8 @@ def extract_metadata(info: dict[str, Any]) -> dict[str, object]:
             ):
                 info["datetime"] = cast("str", info["datetime"]) + ":00"
         with contextlib.suppress(ValueError):
-            metadata["datetime"] = dt.datetime.fromisoformat(info["datetime"])
+            metadata["datetime"] = dt.datetime.fromisoformat(
+                cast("str", info["datetime"])
+            )
 
     return metadata

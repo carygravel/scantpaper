@@ -3093,7 +3093,7 @@ def test_boxed_text_no_callback(mocker: pytest.MockerFixture) -> None:
         "skip_confidence_index": True,
         "finished_callback": None,
     }
-    result = canvas._boxed_text(options)
+    result = canvas._boxed_text(cast("dict[str, object]", cast("object", options)))
     assert result == GLib.SOURCE_REMOVE
 
 

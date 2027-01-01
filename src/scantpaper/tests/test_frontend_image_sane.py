@@ -5,7 +5,7 @@ from __future__ import annotations
 import logging
 import threading
 from types import SimpleNamespace
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, cast
 from unittest.mock import MagicMock, patch
 
 import pytest
@@ -767,7 +767,7 @@ def test_get_option_value_timeout() -> None:
 
 
 def _run_with_fake(
-    fake: FakeBrscan5Device, scan_kwargs: dict[str, Any]
+    fake: FakeBrscan5Device, scan_kwargs: object
 ) -> tuple[SaneThread, list[int], list[str]]:
     """Open a fake device, run scan_pages with the given kwargs, then quit."""
     thread = SaneThread()

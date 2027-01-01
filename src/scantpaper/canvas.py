@@ -6,7 +6,7 @@ import html
 import logging
 import math
 import re
-from typing import TYPE_CHECKING, Any, ClassVar, cast
+from typing import TYPE_CHECKING, ClassVar, cast
 
 import cairo
 import gi
@@ -46,7 +46,7 @@ from scantpaper.gobject import property_
 from scantpaper.helpers import saved_style_context, widget_allocation
 
 if TYPE_CHECKING:
-    from collections.abc import Callable
+    from collections.abc import Callable, Iterator
 
     from scantpaper.bboxtree import BBox
 
@@ -1397,7 +1397,7 @@ class Canvas(Gtk.DrawingArea):
         options["edit_callback"] = kwargs.get("edit_callback")
         return options
 
-    def _boxed_text(self, options: dict[str, Any]) -> bool:
+    def _boxed_text(self, options: dict[str, object]) -> bool:
         """Draw text on the canvas with a box around it."""
         for _ in range(BATCH_SIZE):
             idx = cast("int", options["idx"])
@@ -1437,7 +1437,9 @@ class Canvas(Gtk.DrawingArea):
             else:
                 parents[depth + 1] = bbox
             try:
-                options["idx"], options["box"] = next(options["iter"])
+                options["idx"], options["box"] = next(
+                    cast("Iterator[tuple[object, object]]", options["iter"])
+                )
             except StopIteration:
                 if options["finished_callback"]:
                     cast("Callable[..., object]", options["finished_callback"])()

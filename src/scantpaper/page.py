@@ -11,10 +11,11 @@ import re
 import subprocess
 import tempfile
 import uuid
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, cast
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
+    from typing import TextIO
 
     from scantpaper.payload import SubOptions
 
@@ -1107,7 +1108,7 @@ class Page:
             written = PDF_CODEC_FLATE
         return written
 
-    def write_image_for_djvu(self, filename: str, options: dict[str, Any]) -> None:
+    def write_image_for_djvu(self, filename: str, options: dict[str, object]) -> None:
         """Save the image as a DjVu file.
 
         The text and annotation layers are embedded by the save thread, which
@@ -1141,12 +1142,12 @@ class Page:
                     tempimage.name,
                     filename,
                 ],
-                options["pidfile"],
+                cast("TextIO | None", options["pidfile"]),
             )
             if proc.returncode:
                 logger.error("Error creating DjVu: %s", proc.stderr)
 
-    def write_image_for_tiff(self, filename: str, options: dict[str, Any]) -> None:
+    def write_image_for_tiff(self, filename: str, options: dict[str, object]) -> None:
         """Save the image as a TIFF file."""
         with tempfile.NamedTemporaryFile(
             dir=cast("str | None", options.get("dir")), suffix=".tif"
@@ -1158,13 +1159,14 @@ class Page:
 
             # Convert to tiff
             depth = []
-            if "compression" in cast("dict[str, object]", options["options"]):
-                if options["options"]["compression"] == "jpeg":
+            opts = cast("dict[str, object]", options["options"])
+            if "compression" in opts:
+                if opts["compression"] == "jpeg":
                     depth = ["-depth", "8"]
 
                 elif re.search(
                     r"g[34]",
-                    options["options"]["compression"],
+                    cast("str", opts["compression"]),
                     re.MULTILINE | re.DOTALL | re.VERBOSE,
                 ):
                     depth = ["-threshold", "40%", "-depth", "1"]

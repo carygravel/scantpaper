@@ -1,24 +1,12 @@
 {
-  "src/scantpaper/canvas.py": {
-    "type-argument": 1
-  },
-  "src/scantpaper/doc_policy.py": {
-    "type-argument": 1
-  },
   "src/scantpaper/docthread.py": {
     "type-argument": 1
   },
   "src/scantpaper/document.py": {
     "type-argument": 7
   },
-  "src/scantpaper/page.py": {
-    "type-argument": 2
-  },
   "src/scantpaper/savethread.py": {
     "type-argument": 11
-  },
-  "src/scantpaper/tests/test_frontend_image_sane.py": {
-    "type-argument": 1
   },
   "src/scantpaper/unpaper.py": {
     "type-argument": 9
