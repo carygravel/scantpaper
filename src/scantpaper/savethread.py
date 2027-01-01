@@ -17,7 +17,7 @@ import subprocess
 import tempfile
 from collections import defaultdict
 from types import ModuleType, SimpleNamespace
-from typing import TYPE_CHECKING, Any, TextIO, cast
+from typing import TYPE_CHECKING, TextIO, cast
 
 import img2pdf
 import ocrmypdf
@@ -420,8 +420,10 @@ class SaveThread(Importhread):
             dir=cast("str | None", options.get("dir"))
         ) as tempdir:
             outdir = pathlib.Path(tempdir)
-            filename = options["path"]
-            if _need_temp_pdf(options.get("options")):
+            filename = cast("str", options["path"])
+            if _need_temp_pdf(
+                cast("Mapping[str, object] | None", options.get("options"))
+            ):
                 # SIM115 — cross-scope file handle used intentionally
                 temp_pdf = tempfile.NamedTemporaryFile(  # noqa: SIM115
                     dir=cast("str | None", options.get("dir")), suffix=".pdf"
@@ -430,7 +432,9 @@ class SaveThread(Importhread):
 
             metadata = {}
             if "metadata" in options and "ps" not in options:
-                metadata = prepare_output_metadata("PDF", options["metadata"])
+                metadata = prepare_output_metadata(
+                    "PDF", cast("Mapping[str, object]", options["metadata"])
+                )
 
             self._assemble_pdf(outdir, options, request, metadata)
 
@@ -910,20 +914,19 @@ class SaveThread(Importhread):
     def do_save_image(self, request: Request) -> None:
         """Save pages as image files in thread."""
         options = _options_from_request(request)
+        page_ids = cast("list[int]", options["list_of_pages"])
 
-        for i, page_id in enumerate(options["list_of_pages"], start=1):
+        for i, page_id in enumerate(page_ids, start=1):
             page = self.get_page(id=page_id)
-            if len(options["list_of_pages"]) > 1:
-                filename = cast("str", options["path"]) % (i)
-            else:
-                filename = options["path"]
+            path = cast("str", options["path"])
+            filename = path % (i) if len(page_ids) > 1 else path
             page.image_object.save(filename)
             self.check_cancelled()
 
             _post_save_hook(
                 filename,
-                options.get("options"),
-                pidfile=options.get("pidfile"),
+                cast("Mapping[str, object] | None", options.get("options")),
+                pidfile=cast("TextIO | None", options.get("pidfile")),
                 tools=self.tools,
             )
         self.do_set_saved(
@@ -945,15 +948,17 @@ class SaveThread(Importhread):
             string += page.export_text()
             self.check_cancelled()
 
-        with pathlib.Path(options["path"]).open("w", encoding="utf-8") as fhd:
+        with pathlib.Path(cast("str", options["path"])).open(
+            "w", encoding="utf-8"
+        ) as fhd:
             fhd.write(string)
 
         if "options" not in options:
             options["options"] = None
         _post_save_hook(
-            options["path"],
-            options["options"],
-            pidfile=options.get("pidfile"),
+            cast("str", options["path"]),
+            cast("Mapping[str, object] | None", options["options"]),
+            pidfile=cast("TextIO | None", options.get("pidfile")),
             tools=self.tools,
         )
 
@@ -966,7 +971,9 @@ class SaveThread(Importhread):
         """Save hocr file in thread."""
         options = _options_from_request(request)
 
-        with pathlib.Path(options["path"]).open("w", encoding="utf-8") as fhd:
+        with pathlib.Path(cast("str", options["path"])).open(
+            "w", encoding="utf-8"
+        ) as fhd:
             written_header = False
             for page_id in cast("list[int]", options["list_of_pages"]):
                 page = self.get_page(id=page_id)
@@ -992,9 +999,9 @@ class SaveThread(Importhread):
         if "options" not in options:
             options["options"] = None
         _post_save_hook(
-            options["path"],
-            options["options"],
-            pidfile=options.get("pidfile"),
+            cast("str", options["path"]),
+            cast("Mapping[str, object] | None", options["options"]),
+            pidfile=cast("TextIO | None", options.get("pidfile")),
             tools=self.tools,
         )
 
@@ -1209,14 +1216,14 @@ def _file_digest(path: str) -> bytes:
     return hashlib.sha256(pathlib.Path(path).read_bytes()).digest()
 
 
-def _options_from_request(request: Request) -> defaultdict[str, Any]:
+def _options_from_request(request: Request) -> dict[str, object]:
     """Return the options mapping from a save Request's first positional argument."""
-    options = defaultdict(None)
+    options: defaultdict[str, object] = defaultdict(None)
     options.update(cast("dict[str, object]", request.args[0]))
     return options
 
 
-def _need_temp_pdf(options: dict[str, object] | None) -> bool:
+def _need_temp_pdf(options: Mapping[str, object] | None) -> bool:
     return options is not None and (
         "prepend" in options
         or "append" in options
