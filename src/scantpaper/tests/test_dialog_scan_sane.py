@@ -5042,9 +5042,9 @@ def test_legacy_default_scan_options_applied_and_saved(
         )
         settings = read_config(str(rc))
 
-        assert "frontend" in settings["default-scan-options"], (
-            "legacy scan options gain a frontend key on load"
-        )
+        assert "frontend" in cast(
+            "dict[str, object]", settings["default-scan-options"]
+        ), "legacy scan options gain a frontend key on load"
 
         expected = Profile(backend=[("mode", "Color"), ("resolution", 600)])
         dialog = sane_scan_dialog
@@ -5071,7 +5071,9 @@ def test_legacy_default_scan_options_applied_and_saved(
         dialog.connect("changed-current-scan-options", changed_current_scan_options_cb)
         # This is what scan_menu_item_mixins._reloaded_scan_options_callback
         # does.
-        dialog.set_current_scan_options(Profile(settings["default-scan-options"]))
+        dialog.set_current_scan_options(
+            Profile(cast("dict[str, object]", settings["default-scan-options"]))
+        )
         loop.run()
 
         assert settled, (

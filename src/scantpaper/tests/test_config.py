@@ -86,7 +86,7 @@ def test_config() -> None:
 
     output = {"version": "1.3.3"}
     output["non-existant-option"] = None
-    add_defaults(cast("ConfigDict", output))
+    add_defaults(cast("ConfigDict", cast("object", output)))
     example = DEFAULTS.copy()
     example["version"] = "1.3.3"
     example["viewer_tools"] = "tabbed"
@@ -156,7 +156,7 @@ def test_legacy_profile_gains_frontend_key() -> None:
         )
 
         output = read_config(str(rc))
-        profile = output["profile"]["default"]
+        profile = cast("dict[str, dict[str, object]]", output["profile"])["default"]
         assert "frontend" in profile, "legacy profile gains a frontend key"
         assert "backend" in profile, "legacy profile keeps its backend key"
         assert profile["frontend"] == {}, "frontend defaults to empty dict"
@@ -176,7 +176,8 @@ def test_well_formed_profile_unaffected_by_migration() -> None:
         )
 
         output = read_config(str(rc))
-        assert output["profile"]["default"] == {
+        profile = cast("dict[str, dict[str, object]]", output["profile"])["default"]
+        assert profile == {
             "frontend": {"num_pages": 1},
             "backend": [{"mode": "Color"}],
         }, "well-formed profile is untouched"
@@ -193,7 +194,7 @@ def test_legacy_default_scan_options_gain_frontend_key() -> None:
         )
 
         output = read_config(str(rc))
-        scan_options = output["default-scan-options"]
+        scan_options = cast("dict[str, object]", output["default-scan-options"])
         assert "frontend" in scan_options, "legacy scan options gain a frontend key"
         assert "backend" in scan_options, "legacy scan options keep their backend key"
         assert scan_options["frontend"] == {}, "frontend defaults to empty dict"
@@ -346,7 +347,8 @@ def test_config2(mocker: pytest.MockerFixture) -> None:
         "datetime": datetime(2017, 12, 31, 0, 0, 0, tzinfo=_LOCAL_TZ),
     }
     update_config_from_imported_metadata(
-        cast("ConfigDict", config), cast("dict[str, object]", cast("object", metadata))
+        cast("ConfigDict", cast("object", config)),
+        cast("dict[str, object]", cast("object", metadata)),
     )
     example = {
         "datetime offset": timedelta(days=-1),
@@ -789,7 +791,8 @@ def test_write_config_is_copied_and_never_writes_old() -> None:
 
         output = read_config(str(rc))
         assert output["version"] == "1.7.3", "written file is still readable"
-        assert output["device list"][0].name == "name", "device list round-trips"
+        device_list = cast("list[SimpleNamespace]", output["device list"])
+        assert device_list[0].name == "name", "device list round-trips"
         assert output["datetime offset"] == timedelta(seconds=60), (
             "datetime offset round-trips"
         )

@@ -549,7 +549,7 @@ class ApplicationWindow(
         )
         self._config_warnings_acknowledged = not self._config_load_warnings
         config.add_defaults(self.settings)
-        config.remove_invalid_paper(self.settings["Paper"])
+        config.remove_invalid_paper(cast("dict[str, object]", self.settings["Paper"]))
 
     def _populate_main_window(self) -> None:
         """Populate the main window with various UI components and set up necessary callbacks."""

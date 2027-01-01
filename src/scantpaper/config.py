@@ -11,7 +11,7 @@ import re
 import shutil
 import sys
 from types import SimpleNamespace
-from typing import TYPE_CHECKING, Any, cast
+from typing import TYPE_CHECKING, cast
 
 if TYPE_CHECKING:
     from collections.abc import MutableMapping
@@ -183,7 +183,7 @@ def _version_tuple(version: str | None) -> tuple[int, ...]:
     return parsed or (sys.maxsize,)
 
 
-class ConfigDict(dict[str, Any]):
+class ConfigDict(dict[str, object]):
     """A dict that carries warnings raised while loading the configuration."""
 
     def __init__(self, *args: object, **kwargs: object) -> None:
@@ -354,27 +354,29 @@ def _deserialise_and_migrate(config: ConfigDict) -> None:
         config["user_defined_tools"] = [config["user_defined_tools"]]
 
     # deserialise device list
+    device_list = config.get("device list")
     if (
-        isinstance(config.get("device list"), list)
-        and len(config["device list"]) > 0
-        and isinstance(config["device list"][0], dict)
+        isinstance(device_list, list)
+        and len(device_list) > 0
+        and isinstance(device_list[0], dict)
     ):
-        config["device list"] = [SimpleNamespace(**x) for x in config["device list"]]
+        config["device list"] = [
+            SimpleNamespace(**x) for x in cast("list[dict[str, object]]", device_list)
+        ]
 
     _migrate_null_image_type(config)
     _normalise_profiles(config)
     _normalise_scan_options(config.get("default-scan-options"))
 
     # deserialise timedelta
-    if (
-        isinstance(config.get("datetime offset"), list)
-        and len(config["datetime offset"]) == TIMEDELTA_FIELDS
-    ):
+    offset = config.get("datetime offset")
+    if isinstance(offset, list) and len(offset) == TIMEDELTA_FIELDS:
+        values = cast("list[int]", offset)
         config["datetime offset"] = dt.timedelta(
-            days=config["datetime offset"][0],
-            hours=config["datetime offset"][1],
-            minutes=config["datetime offset"][2],
-            seconds=config["datetime offset"][3],
+            days=values[0],
+            hours=values[1],
+            minutes=values[2],
+            seconds=values[3],
         )
 
     _remove_legacy_int_tools(config)
@@ -470,7 +472,8 @@ def _migrate_threshold_tool(config: ConfigDict) -> None:
     if (
         "threshold tool" in config
         and isinstance(config["threshold tool"], int)
-        and _version_tuple(config.get("version")) < THRESHOLD_MIGRATION_VERSION
+        and _version_tuple(cast("str | None", config.get("version")))
+        < THRESHOLD_MIGRATION_VERSION
     ):
         config["threshold tool"] = 100 - config["threshold tool"]
 
@@ -492,7 +495,7 @@ def _migrate_pdf_compression(config: ConfigDict) -> None:
     """
     value = config.get("pdf compression")
     if value in PDF_COMPRESSION_MIGRATIONS:
-        new = PDF_COMPRESSION_MIGRATIONS[value]
+        new = PDF_COMPRESSION_MIGRATIONS[cast("str", value)]
         config["pdf compression"] = new
         logger.info(
             "The setting pdf compression is %r and has been migrated to %r.",
