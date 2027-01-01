@@ -82,7 +82,7 @@ msgid "%(mb)dMb free in %(name)s."
 msgid_plural "%(mb)dMb free in %(name)s."
 msgstr[0] "%(name)s 中有 %(mb)d MB 可用空间。"
 
-#: app_window.py:1213 helpers.py:520
+#: app_window.py:1213 helpers.py:522
 msgid "Messages"
 msgstr "消息"
 
@@ -110,11 +110,11 @@ msgstr "重启 scantpaper。"
 msgid "Just ignore the error. I don't need the scanner yet."
 msgstr "忽略错误即可。我暂时还不需要扫描仪。"
 
-#: app_window.py:1319 dialog/preferences.py:189
+#: app_window.py:1319 dialog/preferences.py:224
 msgid "Cache device list"
 msgstr "缓存设备列表"
 
-#: app_window.py:1322 dialog/__init__.py:275 session_mixins.py:535
+#: app_window.py:1322 dialog/__init__.py:275 session_mixins.py:550
 msgid "Don't show this message again"
 msgstr "不再显示此信息"
 
@@ -130,30 +130,30 @@ msgstr "没有要处理的页面"
 msgid "No pages selected"
 msgstr "未选择任何页面"
 
-#: config.py:120
+#: config.py:125
 msgid "A3"
 msgstr "A3"
 
-#: config.py:126
+#: config.py:131
 msgid "A4"
 msgstr "A4"
 
-#: config.py:132
+#: config.py:137
 msgid "US Letter"
 msgstr "美式信纸"
 
-#: config.py:138
+#: config.py:143
 msgid "US Legal"
 msgstr "美国国标"
 
-#: config.py:283
+#: config.py:288
 #, python-format
 msgid ""
 "The setting %(key)s is %(value)r and cannot be used as %(type)s, so it has "
 "been left unchanged."
 msgstr "设置 %(key)s 的值为 %(value)r，无法用作 %(type)s，因此保持不变。"
 
-#: config.py:319
+#: config.py:324
 #, python-format
 msgid ""
 "The settings file %(filename)s could not be read in full. These settings "
@@ -162,7 +162,7 @@ msgid ""
 msgstr ""
 "设置文件 %(filename)s 无法完整读取。已恢复以下设置：%(settings)s。其余设置已重置为默认值。备份已保存为 %(backup)s。"
 
-#: config.py:330
+#: config.py:335
 #, python-format
 msgid ""
 "The settings file %(filename)s could not be read, so all settings have been "
@@ -170,7 +170,7 @@ msgid ""
 "%(backup)s."
 msgstr "无法读取设置文件 %(filename)s，因此所有设置均已重置为默认值。原始文件的备份已保存为 %(backup)s。"
 
-#: dependencies.py:172 tests/test_app_window.py:1005
+#: dependencies.py:172 tests/test_app_window.py:1011
 msgid "Save image and Save as PDF both require imagemagick"
 msgstr "保存图片和另存为 PDF 都需要 imagemagick"
 
@@ -178,7 +178,7 @@ msgstr "保存图片和另存为 PDF 都需要 imagemagick"
 msgid "Save image requires libtiff"
 msgstr "保存图像需要 libtiff"
 
-#: dependencies.py:184 tests/test_app_window.py:1006
+#: dependencies.py:184 tests/test_app_window.py:1012
 msgid "Save as DjVu requires djvulibre-bin"
 msgstr "另存为 DjVu 需要 djvulibre-bin"
 
@@ -186,23 +186,23 @@ msgstr "另存为 DjVu 需要 djvulibre-bin"
 msgid "Email as PDF requires xdg-email"
 msgstr "以 PDF 格式发送邮件需要 xdg-email"
 
-#: dependencies.py:195 tests/test_app_window.py:1007
+#: dependencies.py:195 tests/test_app_window.py:1013
 msgid "unpaper missing"
 msgstr "缺少 unpaper"
 
-#: dependencies.py:197 tests/test_app_window.py:1008
+#: dependencies.py:197 tests/test_app_window.py:1014
 msgid "OCR requires tesseract"
 msgstr "OCR 需要 tesseract"
 
-#: dependencies.py:202 docthread.py:1888 tests/test_app_window.py:1044
+#: dependencies.py:202 docthread.py:1894 tests/test_app_window.py:1053
 msgid "Auto-rotate requires the tesseract osd language data"
 msgstr "自动旋转需要 tesseract osd 语言数据"
 
-#: dependencies.py:208 tests/test_app_window.py:1009
+#: dependencies.py:208 tests/test_app_window.py:1015
 msgid "PDF encryption requires qpdf"
 msgstr "PDF 加密需要 qpdf"
 
-#: dependencies.py:214 tests/test_app_window.py:1010
+#: dependencies.py:214 tests/test_app_window.py:1016
 msgid "JBIG2 PDF compression requires jbig2"
 msgstr "JBIG2 PDF 压缩需要 jbig2"
 
@@ -312,7 +312,7 @@ msgstr "像素"
 msgid "hOCR file"
 msgstr "hOCR 文件"
 
-#: dialog/importhocr.py:50 dialog/preferences.py:272
+#: dialog/importhocr.py:50 dialog/preferences.py:322
 #: postprocess_controls.py:692
 msgid "Browse"
 msgstr "浏览"
@@ -321,21 +321,21 @@ msgstr "浏览"
 msgid "Pages are matched to the hOCR pages in order."
 msgstr "页面按顺序与 hOCR 页面匹配。"
 
-#: dialog/importhocr.py:62 dialog/preferences.py:84 dialog/save.py:1013
-#: edit_menu_mixins.py:125 layer.py:256 scan_menu_item_mixins.py:478
+#: dialog/importhocr.py:62 dialog/preferences.py:98 dialog/save.py:1026
+#: edit_menu_mixins.py:142 layer.py:256 scan_menu_item_mixins.py:481
 #: tests/test_dialog_buttons.py:56 tools_menu_mixins.py:771
-#: tools_menu_mixins.py:842 tools_menu_mixins.py:947 tools_menu_mixins.py:1116
+#: tools_menu_mixins.py:842 tools_menu_mixins.py:947 tools_menu_mixins.py:1117
 msgid "_OK"
 msgstr "确定(_O)"
 
-#: dialog/importhocr.py:62 dialog/preferences.py:84 dialog/save.py:1014
-#: edit_menu_mixins.py:125 file_menu_mixins.py:417 layer.py:259 progress.py:43
-#: scan_menu_item_mixins.py:479 session_mixins.py:179
+#: dialog/importhocr.py:62 dialog/preferences.py:98 dialog/save.py:1027
+#: edit_menu_mixins.py:142 file_menu_mixins.py:443 layer.py:259 progress.py:43
+#: scan_menu_item_mixins.py:482 session_mixins.py:187
 #: tests/test_dialog_buttons.py:56 tools_menu_mixins.py:212
 #: tools_menu_mixins.py:278 tools_menu_mixins.py:348 tools_menu_mixins.py:386
 #: tools_menu_mixins.py:489 tools_menu_mixins.py:531 tools_menu_mixins.py:664
 #: tools_menu_mixins.py:771 tools_menu_mixins.py:842 tools_menu_mixins.py:947
-#: tools_menu_mixins.py:1116
+#: tools_menu_mixins.py:1117
 msgid "_Cancel"
 msgstr "_取消"
 
@@ -343,18 +343,18 @@ msgstr "_取消"
 msgid "Open hOCR file"
 msgstr "打开 hOCR 文件"
 
-#: dialog/importhocr.py:74 dialog/preferences.py:284 dialog/scan.py:1181
+#: dialog/importhocr.py:74 dialog/preferences.py:334 dialog/scan.py:1181
 #: dialog/scan.py:1671 dialog/scan.py:1698 dialog/scan.py:1739
-#: file_menu_mixins.py:119 file_menu_mixins.py:174 file_menu_mixins.py:511
-#: file_menu_mixins.py:834 postprocess_controls.py:715
+#: file_menu_mixins.py:144 file_menu_mixins.py:199 file_menu_mixins.py:534
+#: file_menu_mixins.py:861 postprocess_controls.py:715
 msgid "Cancel"
 msgstr "取消"
 
-#: dialog/importhocr.py:76 file_menu_mixins.py:121
+#: dialog/importhocr.py:76 file_menu_mixins.py:146
 msgid "Open"
 msgstr "打开"
 
-#: dialog/importhocr.py:79 file_menu_mixins.py:495
+#: dialog/importhocr.py:79 file_menu_mixins.py:518
 msgid "hOCR files"
 msgstr "hOCR 文件"
 
@@ -450,11 +450,11 @@ msgstr "设置扫描双面文档的哪一面"
 msgid "Name"
 msgstr "名称"
 
-#: dialog/paperlist.py:26 unpaper.py:154 unpaper.py:182
+#: dialog/paperlist.py:26 unpaper.py:173 unpaper.py:201
 msgid "Left"
 msgstr "左侧"
 
-#: dialog/paperlist.py:27 unpaper.py:159 unpaper.py:187
+#: dialog/paperlist.py:27 unpaper.py:178 unpaper.py:206
 msgid "Top"
 msgstr "顶部"
 
@@ -466,116 +466,136 @@ msgstr "单位"
 msgid "Cannot delete all paper sizes"
 msgstr "无法删除全部纸张尺寸"
 
-#: dialog/preferences.py:53
+#: dialog/preferences.py:65
 msgid "Preferences"
 msgstr "首选项"
 
-#: dialog/preferences.py:72
+#: dialog/preferences.py:84
 msgid "Scan options"
 msgstr "扫描选项"
 
-#: dialog/preferences.py:80
+#: dialog/preferences.py:93
 msgid "General options"
 msgstr "常规选项"
 
-#: dialog/preferences.py:88
+#: dialog/preferences.py:106
+msgid "Delay between flatbed scans (s)"
+msgstr "平板扫描之间的延迟 (秒)"
+
+#: dialog/preferences.py:113
+msgid ""
+"Wait this many seconds between pages of an automatic flatbed batch. 0 "
+"disables the delay; document feeder scans are not delayed."
+msgstr "自动平板批量扫描时，在页面之间等待此秒数。0 表示禁用延迟；输稿器扫描不会延迟。"
+
+#: dialog/preferences.py:129
 msgid "Open scanner at program start"
 msgstr "程序启动时打开扫描仪"
 
-#: dialog/preferences.py:91
+#: dialog/preferences.py:132
 msgid ""
 "Automatically open the scan dialog in the background at program start. This "
 "saves time clicking the scan button and waiting for the program to find the "
 "list of scanners"
 msgstr "程序启动时自动在后台打开扫描对话框。这样可以节省点击扫描按钮并等待程序查找扫描仪列表的时间。"
 
-#: dialog/preferences.py:104
+#: dialog/preferences.py:144
 msgid "Device blacklist"
 msgstr "设备黑名单"
 
-#: dialog/preferences.py:107
+#: dialog/preferences.py:147
 msgid "e.g. Camera or v4l:.*"
 msgstr "例如 Camera 或 v4l:.*"
 
-#: dialog/preferences.py:110
+#: dialog/preferences.py:150
 msgid ""
 "Regular expression matched case-insensitively against the device label and "
 "backend name, e.g. Camera or v4l:.*"
 msgstr "针对设备标签和后端名称进行不区分大小写的正则表达式匹配，例如 Camera 或 v4l:.*"
 
-#: dialog/preferences.py:122
+#: dialog/preferences.py:162
 msgid "Cycle SANE handle after scan"
 msgstr "扫描后循环 SANE 句柄"
 
-#: dialog/preferences.py:124
+#: dialog/preferences.py:164
 #, fuzzy
 msgid "Some ADFs do not feed out the last page if this is not enabled"
 msgstr "如果未启用此选项，某些ADF不会送出最后一页"
 
-#: dialog/preferences.py:132
+#: dialog/preferences.py:172
 msgid "Allow batch scanning from flatbed"
 msgstr "允许从平板扫描仪进行批量扫描"
 
-#: dialog/preferences.py:136
+#: dialog/preferences.py:176
 msgid ""
 "If not set, switching to a flatbed scanner will force # pages to 1 and "
 "single-sided mode."
 msgstr "如果未设置，切换到平板扫描仪将强制 # 页数为 1 并使用单面模式。"
 
-#: dialog/preferences.py:145
+#: dialog/preferences.py:186
 msgid "Ignore duplex capabilities of scanner"
 msgstr "忽略扫描仪的双面功能"
 
-#: dialog/preferences.py:149
+#: dialog/preferences.py:190
 msgid ""
 "If set, any duplex capabilities are ignored, and facing/reverse widgets are "
 "displayed to allow manual interleaving of pages."
 msgstr "如果设置此项，任何双面打印功能将被忽略，并显示正面/反面控件以允许手动交错排列页面。"
 
-#: dialog/preferences.py:158
+#: dialog/preferences.py:199
 msgid "Force new scan job between pages"
 msgstr "在页面之间强制新建扫描作业"
 
-#: dialog/preferences.py:162
+#: dialog/preferences.py:203
 msgid ""
 "Otherwise, some Brother scanners report out of documents, despite scanning "
 "from flatbed."
 msgstr "否则，即使是从平板扫描，某些 Brother 扫描仪也会报告文档已用完。"
 
-#: dialog/preferences.py:178
+#: dialog/preferences.py:213
 msgid "Select # pages = all on selecting ADF"
 msgstr "在选择 ADF 时选择 # 页 = 全部"
 
-#: dialog/preferences.py:182
+#: dialog/preferences.py:217
 msgid ""
 "If this option is enabled, when switching to source=ADF, # pages = all is "
 "selected"
 msgstr "如果启用此选项，则在切换到 source=ADF 时，将选择“# 页数 = 全部”。"
 
-#: dialog/preferences.py:192
+#: dialog/preferences.py:227
 msgid ""
 "If this option is enabled, opening the scanner is quicker, as scantpaper "
 "does not first search for available devices."
 msgstr "如果启用此选项，则打开扫描仪的速度会更快，因为 scantpaper 不会先搜索可用设备。"
 
-#: dialog/preferences.py:196
+#: dialog/preferences.py:231
 msgid ""
 "This is only effective if the device names do not change between sessions."
 msgstr "仅当设备名称在会话之间保持不变时，此功能才有效。"
 
-#: dialog/preferences.py:205
+#: dialog/preferences.py:240
 msgid "Restore window settings on startup"
 msgstr "启动时恢复窗口设置"
 
-#: dialog/preferences.py:210
+#: dialog/preferences.py:245
 msgid "View files on saving"
 msgstr "保存时查看文件"
 
-#: dialog/preferences.py:217
+#: dialog/preferences.py:251
+msgid "Clear metadata when starting a new document"
+msgstr "新建文档时清除元数据"
+
+#: dialog/preferences.py:255
+msgid ""
+"Clear the title, author, subject, keywords and date from the previous "
+"document when starting a new one"
+msgstr "新建文档时清除上一文档的标题、作者、主题、关键词和日期"
+
+#: dialog/preferences.py:267
 msgid "Default PDF & DjVu filename"
 msgstr "PDF 默认文件名"
 
-#: dialog/preferences.py:221
+#: dialog/preferences.py:271
 #, fuzzy
 msgid ""
 "strftime codes, e.g.:\n"
@@ -608,120 +628,120 @@ msgstr ""
 "%Dm\t文档月份\n"
 "%Dd\t文档日期\n"
 
-#: dialog/preferences.py:242
+#: dialog/preferences.py:292
 msgid "Replace whitespace in filenames with underscores"
 msgstr "将文件名中的空白字符替换为下划线"
 
-#: dialog/preferences.py:248
+#: dialog/preferences.py:298
 msgid "Use timezone from locale"
 msgstr "使用区域设置的时区"
 
-#: dialog/preferences.py:253
+#: dialog/preferences.py:303
 msgid "Specify time as well as date"
 msgstr "指定时间以及日期"
 
-#: dialog/preferences.py:259
+#: dialog/preferences.py:309
 msgid "Set access and modification times to metadata date"
 msgstr "将访问和修改时间设置为元数据日期"
 
-#: dialog/preferences.py:267
+#: dialog/preferences.py:317
 msgid "Temporary directory"
 msgstr "临时目录"
 
-#: dialog/preferences.py:279
+#: dialog/preferences.py:329
 msgid "Select temporary directory"
 msgstr "选择临时目录"
 
-#: dialog/preferences.py:286 dialog/scan.py:1671 dialog/scan.py:1696
-#: dialog/scan.py:1739 file_menu_mixins.py:172 file_menu_mixins.py:513
+#: dialog/preferences.py:336 dialog/scan.py:1671 dialog/scan.py:1696
+#: dialog/scan.py:1739 file_menu_mixins.py:197 file_menu_mixins.py:536
 #: postprocess_controls.py:717
 msgid "OK"
 msgstr "确定"
 
-#: dialog/preferences.py:304
+#: dialog/preferences.py:354
 msgid "Warn if available space less than (Mb)"
 msgstr "可用空间小于 (Mb) 时发出警告"
 
-#: dialog/preferences.py:310
+#: dialog/preferences.py:360
 msgid ""
 "Warn if the available space in the temporary directory is less than this "
 "value"
 msgstr "当临时目录的可用空间小于此值时发出警告"
 
-#: dialog/preferences.py:318
+#: dialog/preferences.py:368
 msgid "Blank threshold"
 msgstr "空白阈值"
 
-#: dialog/preferences.py:323
+#: dialog/preferences.py:373
 msgid "Threshold used for selecting blank pages"
 msgstr "用于选择空白页的阈值"
 
-#: dialog/preferences.py:331
+#: dialog/preferences.py:381
 msgid "Dark threshold"
 msgstr "深色阈值"
 
-#: dialog/preferences.py:335
+#: dialog/preferences.py:385
 msgid "Threshold used for selecting dark pages"
 msgstr "用于选择深色页面的阈值"
 
-#: dialog/preferences.py:342
+#: dialog/preferences.py:392
 msgid "OCR output"
 msgstr "OCR 输出"
 
-#: dialog/preferences.py:347
+#: dialog/preferences.py:397
 msgid "Replace"
 msgstr "替换"
 
-#: dialog/preferences.py:349
+#: dialog/preferences.py:399
 msgid "Replace the contents of the text buffer with that from the OCR output."
 msgstr "使用 OCR 输出替换文本缓存内容。"
 
-#: dialog/preferences.py:352
+#: dialog/preferences.py:402
 msgid "Prepend"
 msgstr "前置添加"
 
-#: dialog/preferences.py:352
+#: dialog/preferences.py:402
 msgid "Prepend the OCR output to the text buffer."
 msgstr "将 OCR 输出添加到文本缓冲区前面。"
 
-#: dialog/preferences.py:353
+#: dialog/preferences.py:403
 msgid "Append"
 msgstr "追加"
 
-#: dialog/preferences.py:353
+#: dialog/preferences.py:403
 msgid "Append the OCR output to the text buffer."
 msgstr "将 OCR 输出追加到文本缓冲区。"
 
-#: dialog/preferences.py:362
+#: dialog/preferences.py:412
 msgid "Manage user-defined tools"
 msgstr "管理用户自定义工具"
 
-#: dialog/preferences.py:370 tests/test_icon_buttons.py:200
+#: dialog/preferences.py:420 tests/test_icon_buttons.py:200
 #: tests/test_icon_buttons.py:201
 msgid "Add a user-defined tool"
 msgstr "添加用户自定义工具"
 
-#: dialog/preferences.py:378
+#: dialog/preferences.py:428
 msgid "Bilevel compression"
 msgstr "二值压缩"
 
-#: dialog/preferences.py:383
+#: dialog/preferences.py:433
 msgid "Group 4"
 msgstr "第 4 组"
 
-#: dialog/preferences.py:384
+#: dialog/preferences.py:434
 msgid "Compress bilevel images with CCITT Group 4 encoding."
 msgstr "使用 CCITT Group 4 编码压缩二值图像。"
 
-#: dialog/preferences.py:391 dialog/save.py:74
+#: dialog/preferences.py:441 dialog/save.py:74
 msgid "JBIG2"
 msgstr "JBIG2"
 
-#: dialog/preferences.py:392
+#: dialog/preferences.py:442
 msgid "Compress bilevel images with JBIG2 encoding."
 msgstr "使用 JBIG2 编码压缩二值图像。"
 
-#: dialog/preferences.py:414
+#: dialog/preferences.py:464
 #, python-format
 msgid ""
 "Use %%i and %%o for the input and output filenames respectively,\n"
@@ -736,80 +756,86 @@ msgstr ""
 "另一个可用的变量是：\n"
 "%%r 分辨率"
 
-#: dialog/preferences.py:424 layer.py:267 app.ui:74 app.ui:152 app.ui:254
+#: dialog/preferences.py:474 layer.py:267 app.ui:74 app.ui:152 app.ui:254
 #: menu.ui:69
 msgid "_Delete"
 msgstr "删除(_D)"
 
-#: dialog/preferences.py:462
+#: dialog/preferences.py:512
 #, fuzzy
 msgid "The following user-defined tools could not be found:\n"
 msgstr "找不到以下用户自定义工具：\n"
 
-#: dialog/preferences.py:465
+#: dialog/preferences.py:515
 msgid "Please check that the command is installed and in your PATH."
 msgstr "请检查该命令是否已安装并位于您的 PATH 中。"
 
-#: dialog/preferences.py:467
+#: dialog/preferences.py:517
 msgid "User-defined tool not found"
 msgstr "未找到用户定义的工具"
 
-#: dialog/sane.py:88
+#: dialog/sane.py:107
 msgid "Fetching list of devices"
 msgstr "获取设备列表"
 
-#: dialog/sane.py:107 scan_menu_item_mixins.py:96
+#: dialog/sane.py:126 scan_menu_item_mixins.py:96
 msgid "No devices found"
 msgstr "没有找到设备"
 
-#: dialog/sane.py:151
+#: dialog/sane.py:170
 msgid "Opening device"
 msgstr "正在打开设备"
 
-#: dialog/sane.py:165
+#: dialog/sane.py:184
 msgid "Error opening device: "
 msgstr "打开设备时出错："
 
-#: dialog/sane.py:174 dialog/sane.py:553
+#: dialog/sane.py:193 dialog/sane.py:572
 msgid "Retrieving options"
 msgstr "正在获取选项"
 
-#: dialog/sane.py:194 dialog/sane.py:567
+#: dialog/sane.py:213 dialog/sane.py:586
 msgid "Error retrieving scanner options: "
 msgstr "检索扫描仪选项时出错："
 
-#: dialog/sane.py:245
+#: dialog/sane.py:264
 msgid "Scan Options"
 msgstr "扫描选项"
 
-#: dialog/sane.py:328
+#: dialog/sane.py:347
 #, python-format
 msgid ""
 "Ignoring scan option '%(name)s', minimum range (%(minimum)s) > maximum "
 "(%(maximum)s)"
 msgstr "忽略扫描选项 '%(name)s'，最小值 (%(minimum)s) 大于最大值 (%(maximum)s)"
 
-#: dialog/sane.py:512
+#: dialog/sane.py:531
 #, python-format
 msgid "Setting option %s"
 msgstr "正在设置选项 %s"
 
-#: dialog/sane.py:531
+#: dialog/sane.py:550
 msgid "Error setting option: "
 msgstr "设置选项时出错："
 
-#: dialog/sane.py:605
+#: dialog/sane.py:624
 msgid "Must scan facing pages first"
 msgstr "必须先扫描正面"
 
-#: dialog/sane.py:653 tests/test_dialog_scan_sane.py:2079
-#: tests/test_dialog_scan_sane.py:2144
+#: dialog/sane.py:672 tests/test_dialog_scan_sane.py:2319
+#: tests/test_dialog_scan_sane.py:2384
 msgid ""
 "Scanner did not deliver the requested 1-bit output; the page has been "
 "converted to black-and-white"
 msgstr "扫描仪未提供所请求的 1 位输出；该页面已转换为黑白"
 
-#: dialog/sane.py:759
+#: dialog/sane.py:691
+#, python-format
+msgid "Waiting %(delay)d second before the next scan"
+msgid_plural "Waiting %(delay)d seconds before the next scan"
+msgstr[0] "等待 %(delay)d 秒后进行下一次扫描"
+
+#: dialog/sane.py:800
 msgid ""
 "The scanner did not respond to cancel. Reconnect the scanner or choose "
 "another device."
@@ -887,7 +913,7 @@ msgstr "hOCR"
 msgid "hOCR markup language"
 msgstr "hOCR 标记语言"
 
-#: dialog/save.py:44 session_mixins.py:188
+#: dialog/save.py:44 session_mixins.py:196
 msgid "Session"
 msgstr "会话"
 
@@ -1035,11 +1061,11 @@ msgstr "文档元数据"
 msgid "Date/Time"
 msgstr "日期/时间"
 
-#: dialog/save.py:420 dialog/save.py:735
+#: dialog/save.py:420 dialog/save.py:748
 msgid "Now"
 msgstr "现在"
 
-#: dialog/save.py:421 dialog/save.py:736
+#: dialog/save.py:421 dialog/save.py:749
 msgid "Use current date and time"
 msgstr "使用当前日期和时间"
 
@@ -1065,7 +1091,7 @@ msgstr "使用日历选择日期"
 msgid "Select Date"
 msgstr "选择日期"
 
-#: dialog/save.py:537 dialog/save.py:742
+#: dialog/save.py:537 dialog/save.py:755
 msgid "Today"
 msgstr "今天"
 
@@ -1093,48 +1119,48 @@ msgstr "从 OCR 建议"
 msgid "Fill the metadata fields from the selected pages' OCR text"
 msgstr "从所选页面的 OCR 文本中填充元数据字段"
 
-#: dialog/save.py:718
+#: dialog/save.py:731
 msgid "No OCR text was found in the selected pages."
 msgstr "在所选页面中未找到 OCR 文本。"
 
-#: dialog/save.py:743
+#: dialog/save.py:756
 msgid "Use today's date"
 msgstr "使用今天的日期"
 
-#: dialog/save.py:753
+#: dialog/save.py:766
 msgid "Document type"
 msgstr "文档类型"
 
-#: dialog/save.py:762
+#: dialog/save.py:775
 msgid "Postscript backend"
 msgstr "PostScript 后端"
 
-#: dialog/save.py:779 dialog/save.py:920
+#: dialog/save.py:792 dialog/save.py:933
 msgid "Compression"
 msgstr "压缩"
 
-#: dialog/save.py:898
+#: dialog/save.py:911
 msgid "Quality"
 msgstr "质量"
 
-#: dialog/save.py:935
+#: dialog/save.py:948
 msgid "Encrypt PDF"
 msgstr "加密 PDF"
 
-#: dialog/save.py:952
+#: dialog/save.py:965
 msgid "Downsample to"
 msgstr "降采样至"
 
-#: dialog/save.py:956 dialog/scan.py:1786 tests/test_dialog_scan.py:368
+#: dialog/save.py:969 dialog/scan.py:1786 tests/test_dialog_scan.py:368
 #: tests/test_dialog_scan.py:427 tests/test_dialog_scan.py:442
 msgid "ppi"
 msgstr "ppi"
 
-#: dialog/save.py:985
+#: dialog/save.py:998
 msgid "Set password"
 msgstr "设置密码"
 
-#: dialog/save.py:994
+#: dialog/save.py:1007
 msgid "User password"
 msgstr "用户密码"
 
@@ -1148,12 +1174,12 @@ msgstr "使用说明"
 msgid "Scan profiles"
 msgstr "扫描配置"
 
-#: dialog/scan.py:487 tests/test_dialog_scan.py:1328
-#: tests/test_dialog_scan.py:1346
+#: dialog/scan.py:487 tests/test_dialog_scan.py:1359
+#: tests/test_dialog_scan.py:1377
 msgid "No profile"
 msgstr "无配置文件"
 
-#: dialog/scan.py:505 file_menu_mixins.py:348 file_menu_mixins.py:836
+#: dialog/scan.py:505 file_menu_mixins.py:373 file_menu_mixins.py:863
 #: tests/test_icon_buttons.py:121 app.ui:88 app.ui:209 app.ui:507
 msgid "Save"
 msgstr "保存"
@@ -1231,12 +1257,12 @@ msgid ""
 "The following paper sizes are too big to be scanned by the selected device:"
 msgstr "以下纸张尺寸过大，所选设备无法扫描："
 
-#: dialog/scan.py:1666 dialog/scan.py:1676 tests/test_dialog_scan.py:3789
-#: tests/test_dialog_scan.py:3820 tests/test_dialog_scan.py:4194
+#: dialog/scan.py:1666 dialog/scan.py:1676 tests/test_dialog_scan.py:3822
+#: tests/test_dialog_scan.py:3853 tests/test_dialog_scan.py:4227
 msgid "Name of scan profile"
 msgstr "扫描配置的名称"
 
-#: dialog/scan.py:1689 tests/test_dialog_scan.py:4195
+#: dialog/scan.py:1689 tests/test_dialog_scan.py:4228
 #, python-format
 msgid "Profile '%s' exists. Overwrite?"
 msgstr "配置文件 '%s' 已存在。是否覆盖？"
@@ -1353,93 +1379,93 @@ msgstr ""
 "第 %(page)i 页的 hOCR 页面为 %(found_width)ix%(found_height)i，但该页为 "
 "%(width)ix%(height)i。"
 
-#: docthread.py:1260
+#: docthread.py:1265
 #, python-format
 msgid "Error reading hOCR file %(path)s: %(error)s"
 msgstr "读取 hOCR 文件 %(path)s 时出错：%(error)s"
 
-#: docthread.py:1268
+#: docthread.py:1273
 #, python-format
 msgid "Error parsing hOCR file %(path)s: %(error)s"
 msgstr "解析 hOCR 文件 %(path)s 时出错：%(error)s"
 
-#: docthread.py:1274
+#: docthread.py:1279
 msgid "The file contains no hOCR pages."
 msgstr "该文件不包含任何 hOCR 页面。"
 
-#: docthread.py:1287
+#: docthread.py:1292
 #, python-format
 msgid ""
 "The hOCR file contains %(found)i pages, but %(expected)i pages are selected."
 msgstr "hOCR 文件包含 %(found)i 页，但已选择 %(expected)i 页。"
 
-#: docthread.py:1297
+#: docthread.py:1302
 #, python-format
 msgid "Checking hOCR page %(current)i of %(total)i"
 msgstr "正在检查 hOCR 页面 %(current)i，共 %(total)i 页"
 
-#: docthread.py:1316
+#: docthread.py:1321
 msgid "No pages selected for hOCR import."
 msgstr "未选择用于 hOCR 导入的页面。"
 
-#: docthread.py:1335
+#: docthread.py:1340
 #, python-format
 msgid "Importing hOCR page %(current)i of %(total)i"
 msgstr "正在导入 hOCR 页面 %(current)i（共 %(total)i 页）"
 
-#: docthread.py:1477
+#: docthread.py:1482
 #, python-format
 msgid "Analysing page %(current)i of %(total)i"
 msgstr "正在分析第 %(current)i 页，共 %(total)i 页"
 
-#: docthread.py:1783
+#: docthread.py:1789
 msgid "No tesseract language specified"
 msgstr "未指定 Tesseract 语言"
 
-#: docthread.py:1815
+#: docthread.py:1821
 #, python-format
 msgid "Failed to initialise OCR with the %(mode)s engine mode: %(error)s"
 msgstr "使用 %(mode)s 引擎模式初始化 OCR 失败：%(error)s"
 
-#: docthread.py:1827 postprocess_controls.py:605
+#: docthread.py:1833 postprocess_controls.py:605
 #, python-format
 msgid "Unknown Tesseract option: %(variable)s"
 msgstr "未知的 Tesseract 选项：%(variable)s"
 
-#: docthread.py:1899
+#: docthread.py:1905
 #, python-format
 msgid "Checking the orientation of page %(current)i of %(total)i"
 msgstr "正在检查第 %(current)i 页（共 %(total)i 页）的方向"
 
-#: document.py:91
+#: document.py:96
 msgid "Error: cannot open a session file at the same time as another file."
 msgstr "错误：无法同时打开会话文件与另一个文件。"
 
-#: document.py:107
+#: document.py:112
 msgid "Error: importing a multipage file at the same time as another file."
 msgstr "错误：无法同时导入多页文件和其他文件。"
 
-#: edit_menu_mixins.py:62 app.ui:80
+#: edit_menu_mixins.py:79 app.ui:80
 msgid "Properties"
 msgstr "属性"
 
-#: edit_menu_mixins.py:74 edit_menu_mixins.py:84
+#: edit_menu_mixins.py:91 edit_menu_mixins.py:101
 msgid "dpi"
 msgstr "dpi"
 
-#: edit_menu_mixins.py:379
+#: edit_menu_mixins.py:418
 msgid "Invalid regex. Try without special characters such as '*'"
 msgstr "无效的正则表达式。请尝试不使用“*”等特殊字符"
 
-#: edit_menu_mixins.py:411
+#: edit_menu_mixins.py:466
 msgid "Changes will only take effect after restarting scantpaper."
 msgstr "更改仅在重新启动 scantpaper 后生效。"
 
-#: edit_menu_mixins.py:413
+#: edit_menu_mixins.py:468
 msgid "Restart scantpaper now?"
 msgstr "现在重新启动 scantpaper 吗？"
 
-#: file_menu_mixins.py:89
+#: file_menu_mixins.py:98
 msgid ""
 "Some pages have not been saved.\n"
 "Do you really want to clear all pages?"
@@ -1447,127 +1473,127 @@ msgstr ""
 "部分页面还没有保存。\n"
 "您真要清除所有页面吗？"
 
-#: file_menu_mixins.py:114
+#: file_menu_mixins.py:139
 msgid "Open image"
 msgstr "打开图像"
 
-#: file_menu_mixins.py:130 file_menu_mixins.py:487 file_menu_mixins.py:844
+#: file_menu_mixins.py:155 file_menu_mixins.py:510 file_menu_mixins.py:871
 msgid "Image files"
 msgstr "图像文件"
 
-#: file_menu_mixins.py:166
+#: file_menu_mixins.py:191
 msgid "Pages to extract"
 msgstr "要展开的页面"
 
-#: file_menu_mixins.py:183
+#: file_menu_mixins.py:208
 msgid "First page to extract"
 msgstr "要展开的第一页"
 
-#: file_menu_mixins.py:190
+#: file_menu_mixins.py:215
 msgid "Last page to extract"
 msgstr "要提取的最后一页"
 
-#: file_menu_mixins.py:203
+#: file_menu_mixins.py:228
 #, python-format
 msgid "Enter user password for PDF %s"
 msgstr "输入 PDF %s 的用户密码"
 
-#: file_menu_mixins.py:272
+#: file_menu_mixins.py:297
 msgid "Import hOCR"
 msgstr "导入 hOCR"
 
-#: file_menu_mixins.py:381
+#: file_menu_mixins.py:407
 msgid "Post-save hook"
 msgstr "保存后钩子"
 
-#: file_menu_mixins.py:384
+#: file_menu_mixins.py:410
 #, python-format
 msgid ""
 "Run command on saved file. The available commands are those user-defined "
 "tools that do not specify %o"
 msgstr "对已保存的文件运行命令。可用命令是那些未指定 %o 的用户自定义工具。"
 
-#: file_menu_mixins.py:406 file_menu_mixins.py:407
+#: file_menu_mixins.py:432 file_menu_mixins.py:433
 msgid "Close dialog on save"
 msgstr "保存时关闭对话框"
 
-#: file_menu_mixins.py:414 menu.ui:24
+#: file_menu_mixins.py:440 menu.ui:24
 msgid "_Save"
 msgstr "保存(_S)"
 
-#: file_menu_mixins.py:478
+#: file_menu_mixins.py:501
 msgid "PDF filename"
 msgstr "PDF 文件名"
 
-#: file_menu_mixins.py:479
+#: file_menu_mixins.py:502
 msgid "PDF files"
 msgstr "PDF 文件"
 
-#: file_menu_mixins.py:482
+#: file_menu_mixins.py:505
 msgid "DjVu filename"
 msgstr "DjVu 文件名"
 
-#: file_menu_mixins.py:483
+#: file_menu_mixins.py:506
 msgid "DjVu files"
 msgstr "DjVu 文件"
 
-#: file_menu_mixins.py:486
+#: file_menu_mixins.py:509
 msgid "TIFF filename"
 msgstr "TIFF 文件名"
 
-#: file_menu_mixins.py:490
+#: file_menu_mixins.py:513
 msgid "Text filename"
 msgstr "文本文件名"
 
-#: file_menu_mixins.py:491
+#: file_menu_mixins.py:514
 msgid "Text files"
 msgstr "文本文件"
 
-#: file_menu_mixins.py:494
+#: file_menu_mixins.py:517
 msgid "hOCR filename"
 msgstr "hOCR 文件名"
 
-#: file_menu_mixins.py:498
+#: file_menu_mixins.py:521
 msgid "PS filename"
 msgstr "PS 文件名"
 
-#: file_menu_mixins.py:499
+#: file_menu_mixins.py:522
 msgid "Postscript files"
 msgstr "Postscript 文件"
 
-#: file_menu_mixins.py:502
+#: file_menu_mixins.py:525
 msgid "scantpaper session filename"
 msgstr "scantpaper 会话文件"
 
-#: file_menu_mixins.py:503
+#: file_menu_mixins.py:526
 msgid "scantpaper session files"
 msgstr "scantpaper 会话文件"
 
-#: file_menu_mixins.py:612
+#: file_menu_mixins.py:635
 #, python-format
 msgid "Error saving %(filename)s: %(error)s"
 msgstr "保存 %(filename)s 时出错：%(error)s"
 
-#: file_menu_mixins.py:627
+#: file_menu_mixins.py:650
 #, python-format
 msgid "Directory %s is read-only"
 msgstr "目录 %s 是只读的"
 
-#: file_menu_mixins.py:637
+#: file_menu_mixins.py:660
 #, python-format
 msgid "File %s is read-only"
 msgstr "文件 %s 是只读的"
 
-#: file_menu_mixins.py:829
+#: file_menu_mixins.py:856
 msgid "Image filename"
 msgstr "图像文件名"
 
-#: file_menu_mixins.py:889
+#: file_menu_mixins.py:916
 #, python-format
 msgid "This operation would overwrite %s"
 msgstr "此操作将覆盖 %s"
 
-#: file_menu_mixins.py:973
+#: file_menu_mixins.py:1011
 msgid ""
 "Some pages have not been saved.\n"
 "Do you really want to quit?"
@@ -1575,45 +1601,45 @@ msgstr ""
 "某些页面没有保存。\n"
 "确定要退出？"
 
-#: importthread.py:122
+#: importthread.py:127
 #, python-format
 msgid "File %s not found"
 msgstr "未找到文件 %s"
 
-#: importthread.py:128
+#: importthread.py:133
 #, python-format
 msgid "Error getting file info for %(path)s: %(error)s"
 msgstr "获取 %(path)s 的文件信息时出错：%(error)s"
 
-#: importthread.py:134
+#: importthread.py:139
 #, python-format
 msgid "Error importing zero-length file %s."
 msgstr "导入零长度文件 %s 时出错。"
 
-#: importthread.py:172 importthread.py:215
+#: importthread.py:177 importthread.py:220
 #, python-format
 msgid "Please install djvulibre-bin in order to open DjVu files: %s"
 msgstr "请安装 djvulibre-bin 以便打开 DjVu 文件：%s"
 
-#: importthread.py:203
+#: importthread.py:208
 msgid "Unknown DjVu file structure. Please contact the author."
 msgstr "未知 DjVu 文件结构。请联系作者。"
 
-#: importthread.py:303
+#: importthread.py:308
 #, python-format
 msgid "Please install libtiff-tools in order to open TIFF files: %s"
 msgstr "请安装 libtiff-tools 以打开 TIFF 文件：%s"
 
-#: importthread.py:365 importthread.py:425
+#: importthread.py:370 importthread.py:430
 #, python-format
 msgid "Importing page %(current)i of %(total)i"
 msgstr "正在导入第 %(current)i 页，共 %(total)i 页"
 
-#: importthread.py:546
+#: importthread.py:551
 msgid "Error extracting images from PDF"
 msgstr "从 PDF 提取图像时出错"
 
-#: importthread.py:558
+#: importthread.py:563
 msgid ""
 "Warning: scantpaper expects one image per page, but this was not satisfied. "
 "It is probable that the PDF has not been correctly imported. If you wish to "
@@ -1623,11 +1649,11 @@ msgstr ""
 "警告：scantpaper 要求每页一张图像，但此要求未得到满足。PDF 可能未正确导入。如果希望将扫描件添加到现有 "
 "PDF，请使用“保存”对话框中的“前置/追加到 PDF”选项。"
 
-#: importthread.py:597
+#: importthread.py:602
 msgid "Error importing PDF"
 msgstr "导入 PDF 时出错"
 
-#: importthread.py:624
+#: importthread.py:629
 msgid "Error extracting text layer from PDF"
 msgstr "从 PDF 提取文本层时出错"
 
@@ -1932,117 +1958,117 @@ msgstr "正在处理第 %(current)i 个，共 %(total)i 个 (%(process)s)"
 msgid "Process %(current)i of %(total)i"
 msgstr "正在处理第 %(current)i 个（共 %(total)i 个）"
 
-#: savethread.py:216
+#: savethread.py:221
 msgid "Processing PDF"
 msgstr "正在处理 PDF"
 
-#: savethread.py:355
+#: savethread.py:362
 msgid "Embedding text layer"
 msgstr "嵌入文本层"
 
-#: savethread.py:411
+#: savethread.py:418
 msgid "Setting up PDF"
 msgstr "正在设置 PDF"
 
-#: savethread.py:479 tests/test_savethread.py:2134
+#: savethread.py:490 tests/test_savethread.py:2157
 msgid "Converting to JBIG2"
 msgstr "正在转换为 JBIG2"
 
-#: savethread.py:517 savethread.py:701
+#: savethread.py:529 savethread.py:712
 #, python-format
 msgid "Writing page %(current)i of %(total)i"
 msgstr "正在写入第 %(current)i 页，共 %(total)i 页"
 
-#: savethread.py:577
+#: savethread.py:589
 #, python-format
 msgid ""
 "The estimated PDF size (%.1f GiB) exceeds 2 GiB. Please save fewer pages."
 msgstr "估计的 PDF 大小 (%.1f GiB) 超过 2 GiB。  请保存更少的页面。"
 
-#: savethread.py:600 tests/test_savethread.py:1909
+#: savethread.py:612 tests/test_savethread.py:1932
 msgid "Writing PDF"
 msgstr "正在写入 PDF"
 
-#: savethread.py:650
+#: savethread.py:661
 msgid "Converting to PS"
 msgstr "正在转换为 PS"
 
-#: savethread.py:663
+#: savethread.py:674
 #, python-format
 msgid "Error converting PDF to PS: %s"
 msgstr "将 PDF 转换为 PS 时出错：%s"
 
-#: savethread.py:715
+#: savethread.py:730
 msgid "Merging DjVu"
 msgstr "正在合并 DjVu"
 
-#: savethread.py:722
+#: savethread.py:740
 #, python-format
 msgid "Error merging DjVu: %s"
 msgstr "合并 DjVu 时出错：%s"
 
-#: savethread.py:746
+#: savethread.py:764
 #, python-format
 msgid "Error adding the text layer to the DjVu: %(detail)s"
 msgstr "向 DjVu 添加文本层时出错：%(detail)s"
 
-#: savethread.py:753
+#: savethread.py:771
 #, python-format
 msgid "Error adding the annotation layer to the DjVu: %(detail)s"
 msgstr "将注释层添加到 DjVu 时出错：%(detail)s"
 
-#: savethread.py:817
+#: savethread.py:837
 #, python-format
 msgid "Error adding the metadata to the DjVu: %(detail)s"
 msgstr "向 DjVu 添加元数据时出错：%(detail)s"
 
-#: savethread.py:862
+#: savethread.py:888
 #, python-format
 msgid "Error converting TIFF to PS: %s"
 msgstr "将 TIFF 转换为 PS 时出错：%s"
 
-#: savethread.py:1023
+#: savethread.py:1054
 msgid "Error copying page"
 msgstr "复制页面出错"
 
-#: savethread.py:1094 tools_menu_mixins.py:963
+#: savethread.py:1127 tools_menu_mixins.py:963
 #, python-format
 msgid ""
 "Batch mode cannot be used with '%(tool)s' because it uses %(variable)s. Run "
 "it one page at a time instead."
 msgstr "批处理模式不能与 '%(tool)s' 一起使用，因为它使用 %(variable)s。请改为一次处理一页。"
 
-#: savethread.py:1155
+#: savethread.py:1190
 msgid ""
 "No pages were modified. If the tool was already running (for example GIMP), "
 "it may have opened the images in the existing instance."
 msgstr "未修改任何页面。如果该工具已在运行（例如 GIMP），它可能已在现有实例中打开这些图像。"
 
-#: savethread.py:1164
+#: savethread.py:1199
 #, python-format
 msgid "'%(tool)s' failed with status %(status)s."
 msgstr "'%(tool)s' 执行失败，状态码 %(status)s。"
 
-#: savethread.py:1170
+#: savethread.py:1205
 #, python-format
 msgid "Error running '%(tool)s': %(error)s."
 msgstr "运行 '%(tool)s' 时出错：%(error)s。"
 
-#: savethread.py:1474
+#: savethread.py:1511
 #, python-format
 msgid "Error prepending PDF: %s"
 msgstr "在开头添加 PDF 时出错：%s"
 
-#: savethread.py:1482
+#: savethread.py:1520
 #, python-format
 msgid "Error appending PDF: %s"
 msgstr "追加 PDF 时出错：%s"
 
-#: savethread.py:1491
+#: savethread.py:1529
 msgid "Error creating backup of PDF"
 msgstr "创建 PDF 备份时出错"
 
-#: savethread.py:1578
+#: savethread.py:1625
 #, python-format
 msgid "Error encrypting PDF: %s"
 msgstr "加密 PDF 时出错：%s"
@@ -2062,19 +2088,19 @@ msgstr ""
 msgid "Don't ask again"
 msgstr "不再询问"
 
-#: scan_menu_item_mixins.py:176
+#: scan_menu_item_mixins.py:178
 msgid "Scan Document"
 msgstr "扫描文档"
 
-#: scan_menu_item_mixins.py:291
+#: scan_menu_item_mixins.py:294
 msgid "Postprocessing"
 msgstr "后处理"
 
-#: scan_menu_item_mixins.py:405
+#: scan_menu_item_mixins.py:408
 msgid "Alternate rotation every 2nd page"
 msgstr "每隔一页交替旋转"
 
-#: scan_menu_item_mixins.py:408
+#: scan_menu_item_mixins.py:411
 msgid ""
 "Rotate odd pages by the chosen angle and even pages by that angle plus 180 "
 "degrees. Use when scanning a book where every sheet is aligned to the same "
@@ -2083,41 +2109,41 @@ msgid ""
 msgstr ""
 "按所选角度旋转奇数页，按该角度加 180 度旋转偶数页。在扫描每张纸对齐到同一边缘的书籍时使用，这样每张纸的背面相对于正面旋转 180 度。"
 
-#: scan_menu_item_mixins.py:429
+#: scan_menu_item_mixins.py:432
 msgid "Auto-rotate pages"
 msgstr "自动旋转页面"
 
-#: scan_menu_item_mixins.py:432
+#: scan_menu_item_mixins.py:435
 msgid ""
 "Rotate scanned pages upright using Tesseract orientation detection. Pages "
 "whose orientation is not clear are left as scanned."
 msgstr "使用 Tesseract 方向检测将扫描页面旋转至正向。方向不明确的页面保持扫描原样。"
 
-#: scan_menu_item_mixins.py:448
+#: scan_menu_item_mixins.py:451
 msgid "Clean up images"
 msgstr "清理图像"
 
-#: scan_menu_item_mixins.py:449
+#: scan_menu_item_mixins.py:452
 msgid "Clean up scanned images with unpaper"
 msgstr "使用 unpaper 清理扫描图像"
 
-#: scan_menu_item_mixins.py:458
+#: scan_menu_item_mixins.py:461
 msgid "Options"
 msgstr "选项"
 
-#: scan_menu_item_mixins.py:459
+#: scan_menu_item_mixins.py:462
 msgid "Set unpaper options"
 msgstr "设置 unpaper 选项"
 
-#: scan_menu_item_mixins.py:468
+#: scan_menu_item_mixins.py:471
 msgid "unpaper options"
 msgstr "unpaper 选项"
 
-#: scan_menu_item_mixins.py:491
+#: scan_menu_item_mixins.py:494
 msgid "Process with user-defined tool"
 msgstr "使用用户自定义工具处理"
 
-#: scan_menu_item_mixins.py:492
+#: scan_menu_item_mixins.py:495
 msgid "Process scanned images with user-defined tool"
 msgstr "使用用户自定义工具处理扫描图像"
 
@@ -2127,34 +2153,34 @@ msgid "%(count)d value"
 msgid_plural "%(count)d values"
 msgstr[0] "%(count)d 个值"
 
-#: session_mixins.py:89
+#: session_mixins.py:94
 #, python-format
 msgid ""
 "Warning: unable to use %(configured)s for temporary storage. Defaulting to "
 "%(default)s instead."
 msgstr "警告：无法将 %(configured)s 用于临时存储。将改用 %(default)s。"
 
-#: session_mixins.py:169
+#: session_mixins.py:177
 msgid "No crashed sessions found."
 msgstr "未找到崩溃的会话。"
 
-#: session_mixins.py:175
+#: session_mixins.py:183
 msgid "Crashed sessions"
 msgstr "已崩溃的会话"
 
-#: session_mixins.py:180
+#: session_mixins.py:188
 msgid "_Discard"
 msgstr "放弃(_D)"
 
-#: session_mixins.py:181
+#: session_mixins.py:189
 msgid "_Restore"
 msgstr "还原(_R)"
 
-#: session_mixins.py:184
+#: session_mixins.py:192
 msgid "Restore or discard a crashed session"
 msgstr "恢复或丢弃崩溃的会话"
 
-#: session_mixins.py:213
+#: session_mixins.py:221
 msgid ""
 "Some pages have not been saved.\n"
 "Do you really want to restore a crashed session?"
@@ -2162,48 +2188,48 @@ msgstr ""
 "部分页面尚未保存。\n"
 "您确定要恢复崩溃的会话吗？"
 
-#: session_mixins.py:248
+#: session_mixins.py:256
 msgid "Restore file"
 msgstr "还原文件"
 
-#: session_mixins.py:264
+#: session_mixins.py:272
 #, python-format
 msgid "Discard %(count)d crashed session?"
 msgid_plural "Discard %(count)d crashed sessions?"
 msgstr[0] "丢弃 %(count)d 个崩溃的会话？"
 
-#: session_mixins.py:286
+#: session_mixins.py:294
 #, python-format
 msgid "Could not remove %(count)d crashed session."
 msgid_plural "Could not remove %(count)d crashed sessions."
 msgstr[0] "无法移除 %(count)d 个崩溃的会话。"
 
-#: session_mixins.py:307
+#: session_mixins.py:315
 msgid "GraphicsMagick is being used in ImageMagick compatibility mode."
 msgstr "GraphicsMagick 正在以 ImageMagick 兼容模式运行。"
 
-#: session_mixins.py:309
+#: session_mixins.py:317
 msgid "Whilst this might work, it is not currently supported."
 msgstr "虽然这可能有效，但目前不受支持。"
 
-#: session_mixins.py:311
+#: session_mixins.py:319
 #, fuzzy
 msgid "Please switch to ImageMagick in case of problems."
 msgstr "如果出现问题，请切换到ImageMagick。"
 
-#: session_mixins.py:324
+#: session_mixins.py:332
 msgid "Tesseract"
 msgstr "Tesseract"
 
-#: session_mixins.py:324
+#: session_mixins.py:332
 msgid "Process image with Tesseract."
 msgstr "用 Tesseract 处理图像。"
 
-#: session_mixins.py:337
+#: session_mixins.py:345
 msgid "Finished scanning facing pages. Scan reverse pages?"
 msgstr "已完成扫描对开页。是否扫描反面页？"
 
-#: session_mixins.py:340
+#: session_mixins.py:348
 msgid "Finished scanning reverse pages. Scan facing pages?"
 msgstr "已扫描完背面页。是否扫描正面页？"
 
@@ -2375,7 +2401,7 @@ msgstr "如果这是一个错误，请联系 scantpaper 开发者。"
 msgid "%"
 msgstr "%"
 
-#: tests/test_savethread.py:1899
+#: tests/test_savethread.py:1922
 msgid "Writing page"
 msgstr "写作页面"
 
@@ -2505,145 +2531,145 @@ msgstr "一次性处理所选页面"
 msgid "Email as PDF"
 msgstr "发送 PDF 到电子邮件"
 
-#: tools_menu_mixins.py:1096
+#: tools_menu_mixins.py:1097
 msgid "Error creating email"
 msgstr "创建邮件时出错"
 
-#: tools_menu_mixins.py:1152
+#: tools_menu_mixins.py:1153
 msgid "To aid the scan-to-PDF process"
 msgstr "跟踪 scan-to-PDF 进程"
 
-#: tools_menu_mixins.py:1153
+#: tools_menu_mixins.py:1154
 msgid "Copyright 2006--2026 Jeffrey Ratcliffe"
 msgstr "版权所有 2006--2026 Jeffrey Ratcliffe"
 
-#: unpaper.py:41
+#: unpaper.py:60
 msgid "Layout"
 msgstr "布局"
 
-#: unpaper.py:44
+#: unpaper.py:63
 msgid "Single"
 msgstr "单"
 
-#: unpaper.py:46
+#: unpaper.py:65
 msgid "One page per sheet, oriented upwards without rotation."
 msgstr "每页一张，向上排列，不旋转。"
 
-#: unpaper.py:50
+#: unpaper.py:69
 msgid "Double"
 msgstr "双"
 
-#: unpaper.py:52
+#: unpaper.py:71
 msgid ""
 "Two pages per sheet, landscape orientation (one page on the left half, one "
 "page on the right half)."
 msgstr "每张纸两页，横向方向（左半部分一页，右半部分一页）。"
 
-#: unpaper.py:61
+#: unpaper.py:80
 msgid "# Output pages"
 msgstr "# 输出页面"
 
-#: unpaper.py:62
+#: unpaper.py:81
 msgid "Number of pages to output."
 msgstr "输出页面的页码。"
 
-#: unpaper.py:70
+#: unpaper.py:89
 msgid "Writing system"
 msgstr "文字系统"
 
-#: unpaper.py:73
+#: unpaper.py:92
 msgid "Left-to-right"
 msgstr "从左到右"
 
-#: unpaper.py:75
+#: unpaper.py:94
 msgid "Most writings systems, e.g. Latin, Greek, Cyrillic."
 msgstr "大多数书写系统，例如拉丁字母、希腊字母、西里尔字母。"
 
-#: unpaper.py:79
+#: unpaper.py:98
 msgid "Right-to-left"
 msgstr "从右到左"
 
-#: unpaper.py:80
+#: unpaper.py:99
 msgid "Scripts like Arabic or Hebrew."
 msgstr "像阿拉伯语或希伯来语这样的文字。"
 
-#: unpaper.py:88
+#: unpaper.py:107
 msgid "No deskew"
 msgstr "不使用抗扭曲"
 
-#: unpaper.py:89
+#: unpaper.py:108
 msgid "Disable deskewing."
 msgstr "禁用抗扭曲功能。"
 
-#: unpaper.py:94
+#: unpaper.py:113
 msgid "No mask scan"
 msgstr "无遮盖扫描"
 
-#: unpaper.py:95
+#: unpaper.py:114
 msgid "Disable mask detection."
 msgstr "禁用档板检测。"
 
-#: unpaper.py:100
+#: unpaper.py:119
 msgid "No mask centering"
 msgstr "蒙版不居中"
 
-#: unpaper.py:101
+#: unpaper.py:120
 msgid "Disable mask centering."
 msgstr "禁用蒙版居中。"
 
-#: unpaper.py:106
+#: unpaper.py:125
 msgid "No black filter"
 msgstr "无黑色过滤"
 
-#: unpaper.py:107
+#: unpaper.py:126
 msgid "Disable black area scan."
 msgstr "禁用黑色区域扫描。"
 
-#: unpaper.py:112
+#: unpaper.py:131
 msgid "No gray filter"
 msgstr "无灰色过滤"
 
-#: unpaper.py:113
+#: unpaper.py:132
 msgid "Disable gray area scan."
 msgstr "禁用灰色区域扫描。"
 
-#: unpaper.py:118
+#: unpaper.py:137
 msgid "No noise filter"
 msgstr "无杂点过滤"
 
-#: unpaper.py:119
+#: unpaper.py:138
 msgid "Disable noise filter."
 msgstr "禁用杂点过滤。"
 
-#: unpaper.py:124
+#: unpaper.py:143
 msgid "No blur filter"
 msgstr "无模糊过滤"
 
-#: unpaper.py:125
+#: unpaper.py:144
 msgid "Disable blur filter."
 msgstr "禁用模糊过滤。"
 
-#: unpaper.py:130
+#: unpaper.py:149
 msgid "No border scan"
 msgstr "无边界扫描"
 
-#: unpaper.py:131
+#: unpaper.py:150
 msgid "Disable border scanning."
 msgstr "禁用边界扫描。"
 
-#: unpaper.py:136
+#: unpaper.py:155
 msgid "No border align"
 msgstr "无边界对齐"
 
-#: unpaper.py:138
+#: unpaper.py:157
 msgid "Disable aligning of the area detected by border scanning."
 msgstr "禁用对边框扫描检测到的区域进行对齐。"
 
-#: unpaper.py:144
+#: unpaper.py:163
 msgid "Deskew to edge"
 msgstr "边界抗扭曲"
 
-#: unpaper.py:146
+#: unpaper.py:165
 msgid ""
 "Edges from which to scan for rotation. Each edge of a mask can be used to "
 "detect the mask's rotation. If multiple edges are specified, the average "
@@ -2653,105 +2679,105 @@ msgstr ""
 "用于扫描旋转的边缘。掩膜的每条边缘均可用于检测掩膜的旋转。如果指定了多条边缘，则将使用平均值，除非统计偏差超过 --deskew-scan-"
 "deviation。"
 
-#: unpaper.py:155
+#: unpaper.py:174
 msgid "Use 'left' for scanning from the left edge."
 msgstr "左侧：从左侧开始扫描。"
 
-#: unpaper.py:160
+#: unpaper.py:179
 msgid "Use 'top' for scanning from the top edge."
 msgstr "顶部：从顶部开始扫描。"
 
-#: unpaper.py:164 unpaper.py:192
+#: unpaper.py:183 unpaper.py:211
 msgid "Right"
 msgstr "右侧"
 
-#: unpaper.py:165
+#: unpaper.py:184
 msgid "Use 'right' for scanning from the right edge."
 msgstr "右侧：从右侧开始扫描。"
 
-#: unpaper.py:169 unpaper.py:197
+#: unpaper.py:188 unpaper.py:216
 msgid "Bottom"
 msgstr "底部"
 
-#: unpaper.py:170
+#: unpaper.py:189
 msgid "Use 'bottom' for scanning from the bottom."
 msgstr "底部：：从底部开始扫描。"
 
-#: unpaper.py:177
+#: unpaper.py:196
 msgid "Align to edge"
 msgstr "对齐到边界"
 
-#: unpaper.py:178
+#: unpaper.py:197
 msgid "Edge to which to align the page."
 msgstr "页面对齐的边界"
 
-#: unpaper.py:183
+#: unpaper.py:202
 msgid "Use 'left' to align to the left edge."
 msgstr "左侧：对齐到左边界。"
 
-#: unpaper.py:188
+#: unpaper.py:207
 msgid "Use 'top' to align to the top edge."
 msgstr "顶部：对齐到上边界。"
 
-#: unpaper.py:193
+#: unpaper.py:212
 msgid "Use 'right' to align to the right edge."
 msgstr "右侧：对齐到右边界。"
 
-#: unpaper.py:198
+#: unpaper.py:217
 msgid "Use 'bottom' to align to the bottom."
 msgstr "底部：对齐到下边界。"
 
-#: unpaper.py:204
+#: unpaper.py:223
 msgid "Border margin"
 msgstr "边界余量"
 
-#: unpaper.py:208
+#: unpaper.py:227
 msgid "Vertical margin"
 msgstr "垂直余量"
 
-#: unpaper.py:210
+#: unpaper.py:229
 msgid ""
 "Vertical distance to keep from the sheet edge when aligning a border area."
 msgstr "对齐边框区域时与纸张边缘保持的垂直距离。"
 
-#: unpaper.py:220
+#: unpaper.py:239
 msgid "Horizontal margin"
 msgstr "水平余量"
 
-#: unpaper.py:222
+#: unpaper.py:241
 #, fuzzy
 msgid ""
 "Horizontal distance to keep from the sheet edge when aligning a border area."
 msgstr "对齐边界区域时与纸张边缘保持的水平距离。"
 
-#: unpaper.py:234
+#: unpaper.py:253
 msgid "White threshold"
 msgstr "白色临界值"
 
-#: unpaper.py:236
+#: unpaper.py:255
 msgid "Brightness ratio above which a pixel is considered white."
 msgstr "亮度比率高于此值时，像素即被视为白色。"
 
-#: unpaper.py:246
+#: unpaper.py:265
 msgid "Black threshold"
 msgstr "黑色临界值"
 
-#: unpaper.py:248
+#: unpaper.py:267
 msgid ""
 "Brightness ratio below which a pixel is considered black (non-gray). This is"
 " used by the gray-filter. This value is also used when converting a "
 "grayscale image to black-and-white mode."
 msgstr "低于此亮度比率时，像素会被视为黑色（非灰色）。灰度滤镜会使用此值。将灰度图像转换为黑白模式时也会使用此值。"
 
-#: unpaper.py:374
+#: unpaper.py:397
 msgid "Deskew"
 msgstr "抗扭曲"
 
-#: unpaper.py:378
+#: unpaper.py:401
 msgid "Border"
 msgstr "边框"
 
-#: unpaper.py:389
+#: unpaper.py:412
 msgid "Filters"
 msgstr "过滤"
 
