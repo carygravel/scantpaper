@@ -77,17 +77,20 @@ def mock_session_window(
     window._dependencies = {}
     window._ocr_engine = []
     window._actions = {}
-    window.settings = {
-        "TMPDIR": "/tmp",
-        "message": {},
-        "selection": None,
-        "quality": 80,
-        "post_save_hook": False,
-        "current_psh": None,
-        "user_defined_tools": [],
-        "imagemagick": None,
-        "graphicsmagick": None,
-    }
+    window.settings = cast(
+        "dict[str, object]",
+        {
+            "TMPDIR": "/tmp",
+            "message": {},
+            "selection": None,
+            "quality": 80,
+            "post_save_hook": False,
+            "current_psh": None,
+            "user_defined_tools": [],
+            "imagemagick": None,
+            "graphicsmagick": None,
+        },
+    )
 
     window.slist = mocker.MagicMock()
     window.view = mocker.Mock()
@@ -1137,7 +1140,7 @@ def test_import_files_session_opens_full_resolution(
     window._ann_editor = mocker.Mock()
     window._current_page = None
     window._windowc = None
-    window.settings = {"selection": None, "TMPDIR": "/tmp"}
+    window.settings = cast("dict[str, object]", {"selection": None, "TMPDIR": "/tmp"})
     window.post_process_progress = mocker.Mock()
 
     slist = Document(dir=tmp_path)

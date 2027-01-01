@@ -87,7 +87,7 @@ class FileMenuMixins(WindowContract):
     def _chdir_cwd(self) -> None:
         """Change directory to settings['cwd'], falling back to HOME if it doesn't exist."""
         try:
-            os.chdir(self.settings["cwd"])
+            os.chdir(cast("str", self.settings["cwd"]))
         except FileNotFoundError:
             self.settings["cwd"] = str(pathlib.Path("~").expanduser())
             os.chdir(self.settings["cwd"])
@@ -295,8 +295,8 @@ class FileMenuMixins(WindowContract):
         ImportHocrDialog(
             transient_for=self,
             title=_("Import hOCR"),
-            page_range=self.settings["Page range"],
-            cwd=self.settings["cwd"],
+            page_range=cast("str", self.settings["Page range"]),
+            cwd=cast("str", self.settings["cwd"]),
             on_accept=self._import_hocr,
         ).present()
 
@@ -374,7 +374,8 @@ class FileMenuMixins(WindowContract):
             hide_on_delete=True,
             page_range=self.settings["Page range"],
             include_time=self.settings["use_time"],
-            meta_datetime=dt.datetime.now(_LOCAL_TZ) + self.settings["datetime offset"],
+            meta_datetime=dt.datetime.now(_LOCAL_TZ)
+            + cast("dt.timedelta", self.settings["datetime offset"]),
             select_datetime=bool(self.settings["datetime offset"]),
             meta_title=self.settings["title"],
             meta_title_suggestions=self.settings["title-suggestions"],
@@ -503,27 +504,27 @@ class FileMenuMixins(WindowContract):
         if self.settings["image type"] == "djvu":
             title = _("DjVu filename")
             filter_desc = _("DjVu files")
-            filter_list = [self.settings["image type"]]
+            filter_list = [cast("str", self.settings["image type"])]
         elif self.settings["image type"] == "tif":
             title = _("TIFF filename")
             filter_desc = _("Image files")
-            filter_list = [self.settings["image type"]]
+            filter_list = [cast("str", self.settings["image type"])]
         elif self.settings["image type"] == "txt":
             title = _("Text filename")
             filter_desc = _("Text files")
-            filter_list = [self.settings["image type"]]
+            filter_list = [cast("str", self.settings["image type"])]
         elif self.settings["image type"] == "hocr":
             title = _("hOCR filename")
             filter_desc = _("hOCR files")
-            filter_list = [self.settings["image type"]]
+            filter_list = [cast("str", self.settings["image type"])]
         elif self.settings["image type"] == "ps":
             title = _("PS filename")
             filter_desc = _("Postscript files")
-            filter_list = [self.settings["image type"]]
+            filter_list = [cast("str", self.settings["image type"])]
         elif self.settings["image type"] == "sdb":
             title = _("scantpaper session filename")
             filter_desc = _("scantpaper session files")
-            filter_list = [self.settings["image type"]]
+            filter_list = [cast("str", self.settings["image type"])]
         file_chooser = Gtk.FileChooserDialog(
             title=title,
             transient_for=self._windowi,
@@ -713,7 +714,7 @@ class FileMenuMixins(WindowContract):
             self.slist.thread.send("set_saved", list_of_page_uuids)
             if self.settings.get("view files toggle"):
                 if "ps" in options:
-                    launch_default_for_file(options["ps"])
+                    launch_default_for_file(cast("str", options["ps"]))
                 else:
                     launch_default_for_file(filename)
 
@@ -973,7 +974,7 @@ class FileMenuMixins(WindowContract):
                 ).comboboxpsh = DropDown()
 
             # fill it again
-            for tool in self.settings["user_defined_tools"]:
+            for tool in cast("list[str]", self.settings["user_defined_tools"]):
                 if not re.search(r"%o", tool, re.MULTILINE | re.DOTALL | re.VERBOSE):
                     self._windowi.comboboxpsh.append_text(tool)
 

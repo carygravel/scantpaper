@@ -63,7 +63,10 @@ class SessionMixins(WindowContract):
 
     def _create_temp_directory(self) -> None:
         """Create a temporary directory for the session."""
-        tmpdir = get_tmp_dir(self.settings["TMPDIR"], r"scantpaper-\w\w\w\w\w\w\w\w")
+        tmpdir = get_tmp_dir(
+            cast("str | None", self.settings["TMPDIR"]),
+            r"scantpaper-\w\w\w\w\w\w\w\w",
+        )
         if tmpdir is None or tmpdir == EMPTY:
             self.session = tempfile.TemporaryDirectory(prefix="scantpaper-")
         else:
@@ -135,7 +138,10 @@ class SessionMixins(WindowContract):
     def _find_crashed_sessions(self) -> list[str]:
         """Return crashed snapshots that are not in use."""
         self._release_crashed_session_locks()
-        tmpdir = get_tmp_dir(self.settings["TMPDIR"], r"scantpaper-\w\w\w\w\w\w\w\w")
+        tmpdir = get_tmp_dir(
+            cast("str | None", self.settings["TMPDIR"]),
+            r"scantpaper-\w\w\w\w\w\w\w\w",
+        )
         if tmpdir is None or tmpdir == EMPTY:
             tmpdir = tempfile.gettempdir()
 
@@ -515,13 +521,20 @@ class SessionMixins(WindowContract):
         """Display a message dialog, wait for a response, and return it."""
         # replace any numbers with metacharacters to compare to filter
         text = filter_message(cast("str", kwargs["text"]))
-        if response_stored(text, self.settings["message"]):
+        if response_stored(
+            text,
+            cast("dict[str, dict[str, object]]", self.settings["message"]),
+        ):
             logger.debug(
                 "Skipped MessageDialog with '%s', automatically replying '%s'",
                 kwargs["text"],
-                self.settings["message"][text]["response"],
+                cast("dict[str, dict[str, object]]", self.settings["message"])[text][
+                    "response"
+                ],
             )
-            return self.settings["message"][text]["response"]
+            return cast("dict[str, dict[str, object]]", self.settings["message"])[text][
+                "response"
+            ]
 
         cb = None
         dialog = Gtk.MessageDialog(
@@ -552,9 +565,12 @@ class SessionMixins(WindowContract):
                         break
 
             if flag:
-                if text not in self.settings["message"]:
-                    self.settings["message"][text] = {}
-                self.settings["message"][text]["response"] = response
+                messages = cast(
+                    "dict[str, dict[str, object]]", self.settings["message"]
+                )
+                if text not in messages:
+                    messages[text] = {}
+                messages[text]["response"] = response
 
         logger.debug("Replied '%s'", response)
         return response

@@ -132,7 +132,7 @@ class MockApp(unittest.mock.Mock, FileMenuMixins, WindowContract):
         """Initialise MockWindows."""
         super().__init__(**kwargs)
         self.slist = MockSlist()
-        self.settings = {"cwd": "/tmp"}
+        self.settings = cast("dict[str, object]", {"cwd": "/tmp"})
         self.view = MockView()
         self.t_canvas = MockCanvas()
         self.a_canvas = MockCanvas()
@@ -256,38 +256,41 @@ class TestFileMenuMixins:
     def app(self, tmp_path: pathlib.Path) -> MockApp:
         """Set up a mock application for testing."""
         app = MockApp()
-        app.settings = {
-            "cwd": "/tmp",
-            "close_dialog_on_save": False,
-            "post_save_hook": False,
-            "pdf compression": "jpeg",
-            "bilevel compression": "g4",
-            "downsample": True,
-            "downsample dpi": 150,
-            "quality": 80,
-            "set_timestamp": True,
-            "convert whitespace to underscores": True,
-            "current_psh": "tool",
-            "tiff compression": "jpeg",
-            "default filename": "default",
-            "author": "author",
-            "title": "title",
-            "subject": "subject",
-            "keywords": "keywords",
-            "view files toggle": True,
-            "ps_backend": "pdf2ps",
-            "Page range": "all",
-            "use_time": True,
-            "datetime offset": dt.timedelta(0),
-            "title-suggestions": [],
-            "author-suggestions": [],
-            "subject-suggestions": [],
-            "keywords-suggestions": [],
-            "image type": "pdf",
-            "user_defined_tools": ["tool"],
-            "ocr language": None,
-            "clear-metadata-on-new-document": False,
-        }
+        app.settings = cast(
+            "dict[str, object]",
+            {
+                "cwd": "/tmp",
+                "close_dialog_on_save": False,
+                "post_save_hook": False,
+                "pdf compression": "jpeg",
+                "bilevel compression": "g4",
+                "downsample": True,
+                "downsample dpi": 150,
+                "quality": 80,
+                "set_timestamp": True,
+                "convert whitespace to underscores": True,
+                "current_psh": "tool",
+                "tiff compression": "jpeg",
+                "default filename": "default",
+                "author": "author",
+                "title": "title",
+                "subject": "subject",
+                "keywords": "keywords",
+                "view files toggle": True,
+                "ps_backend": "pdf2ps",
+                "Page range": "all",
+                "use_time": True,
+                "datetime offset": dt.timedelta(0),
+                "title-suggestions": [],
+                "author-suggestions": [],
+                "subject-suggestions": [],
+                "keywords-suggestions": [],
+                "image type": "pdf",
+                "user_defined_tools": ["tool"],
+                "ocr language": None,
+                "clear-metadata-on-new-document": False,
+            },
+        )
         app._dependencies = cast(
             "dict[str, str | bool | None]",
             {

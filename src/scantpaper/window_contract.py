@@ -8,7 +8,7 @@ without moving any method bodies.
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
     from gi.repository import Gtk
@@ -21,7 +21,7 @@ if TYPE_CHECKING:
 class WindowContract:
     """State and shared helpers available to every window mixin."""
 
-    settings: dict[str, Any]
+    settings: dict[str, object]
     slist: object = None
     view: object = None
     t_canvas: object = None

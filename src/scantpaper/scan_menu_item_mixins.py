@@ -211,7 +211,7 @@ class ScanMenuItemMixins(WindowContract):
         elif (
             not scan
             and self.settings["cache-device-list"]
-            and len(self.settings["device list"])
+            and len(cast("list[object]", self.settings["device list"]))
         ):
             cached = cast("list[SimpleNamespace]", self.settings["device list"])
             device_list = _filter_blacklisted_devices(list(cached), self.settings)
@@ -252,7 +252,7 @@ class ScanMenuItemMixins(WindowContract):
         self._connect_scan_progress_cancel(window)
 
         def removed_profile_callback(_widget: Gtk.Widget, profile: str) -> None:
-            del self.settings["profile"][profile]
+            del cast("dict[str, object]", self.settings["profile"])[profile]
 
         window.connect("removed-profile", removed_profile_callback)
 
@@ -508,7 +508,9 @@ class ScanMenuItemMixins(WindowContract):
     @override
     def _add_udt_combobox(self, hbox: Gtk.Box) -> DropDown:
         """Add a DropDown widget to the given hbox containing user-defined tools."""
-        toolarray = [[t, t] for t in self.settings["user_defined_tools"]]
+        toolarray = [
+            [t, t] for t in cast("list[str]", self.settings["user_defined_tools"])
+        ]
 
         combobox = DropDown(data=toolarray)
         if toolarray:
@@ -661,7 +663,7 @@ class ScanMenuItemMixins(WindowContract):
     def _added_profile_callback(
         self, _widget: Gtk.Widget, name: str, profile: Profile
     ) -> None:
-        self.settings["profile"][name] = profile.get()
+        cast("dict[str, object]", self.settings["profile"])[name] = profile.get()
 
     def _new_scan_callback(
         self,
@@ -682,10 +684,11 @@ class ScanMenuItemMixins(WindowContract):
             return
         enforce_depth = bool(args[0]) if args else False
 
-        rotate = (
+        rotate = cast(
+            "int",
             self.settings["rotate facing"]
             if side == "facing"
-            else self.settings["rotate reverse"]
+            else self.settings["rotate reverse"],
         )
         if side == "facing" and self._alternating_rotation_active():
             count = getattr(self, "_alternate_flatbed_count", 0) + 1
@@ -745,7 +748,12 @@ class ScanMenuItemMixins(WindowContract):
 
         elif "default-scan-options" in self.settings:
             widget.set_current_scan_options(
-                Profile(self.settings["default-scan-options"])
+                Profile(
+                    cast(
+                        "dict[str, object] | None",
+                        self.settings["default-scan-options"],
+                    )
+                )
             )
 
         elif profiles:

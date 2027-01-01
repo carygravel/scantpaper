@@ -1015,7 +1015,8 @@ class ToolsMenuMixins(WindowContract):
             hide_on_delete=True,
             page_range=self.settings["Page range"],
             include_time=self.settings["use_time"],
-            meta_datetime=dt.datetime.now(_LOCAL_TZ) + self.settings["datetime offset"],
+            meta_datetime=dt.datetime.now(_LOCAL_TZ)
+            + cast("dt.timedelta", self.settings["datetime offset"]),
             select_datetime=bool(self.settings["datetime offset"]),
             meta_title=self.settings["title"],
             meta_title_suggestions=self.settings["title-suggestions"],

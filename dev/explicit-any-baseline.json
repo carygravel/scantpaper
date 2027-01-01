@@ -1,8 +1,5 @@
 {
   "src/scantpaper/docthread.py": {
     "type-argument": 1
-  },
-  "src/scantpaper/window_contract.py": {
-    "type-argument": 1
   }
 }

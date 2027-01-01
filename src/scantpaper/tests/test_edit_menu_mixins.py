@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import datetime as dt
 from types import MethodType, SimpleNamespace
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 from unittest.mock import MagicMock, call
 
 import gi
@@ -60,21 +60,24 @@ def mock_edit_window(
     }
 
     # Default settings
-    window.settings = {
-        "device blacklist": "",
-        "cycle sane handle": False,
-        "cancel-between-pages": False,
-        "allow-batch-flatbed": False,
-        "delay-between-flatbed-scans": 0,
-        "ignore-duplex-capabilities": False,
-        "use_time": False,
-        "user_defined_tools": [],
-        "current_udt": "",
-        "TMPDIR": "/tmp",
-        "Blank threshold": 0.5,
-        "Dark threshold": 0.5,
-        "clear-metadata-on-new-document": False,
-    }
+    window.settings = cast(
+        "dict[str, object]",
+        {
+            "device blacklist": "",
+            "cycle sane handle": False,
+            "cancel-between-pages": False,
+            "allow-batch-flatbed": False,
+            "delay-between-flatbed-scans": 0,
+            "ignore-duplex-capabilities": False,
+            "use_time": False,
+            "user_defined_tools": [],
+            "current_udt": "",
+            "TMPDIR": "/tmp",
+            "Blank threshold": 0.5,
+            "Dark threshold": 0.5,
+            "clear-metadata-on-new-document": False,
+        },
+    )
 
     yield window
 

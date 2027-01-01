@@ -5,7 +5,7 @@ from __future__ import annotations
 import datetime as dt
 from datetime import date, timedelta
 from types import SimpleNamespace
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, cast
 from unittest.mock import MagicMock
 
 import gi
@@ -37,18 +37,21 @@ class WorkflowWindow(Gtk.Window, FileMenuMixins, EditMenuMixins, WindowContract)
 def window() -> Generator[WorkflowWindow, None, None]:
     """Return a window composed of the file and edit mixins."""
     result = WorkflowWindow()
-    result.settings = {
-        "clear-metadata-on-new-document": True,
-        "title": "Old title",
-        "author": "Old author",
-        "subject": "Old subject",
-        "keywords": "old, keywords",
-        "datetime offset": timedelta(days=2),
-        "title-suggestions": ["Old title", "Another title"],
-        "author-suggestions": ["Old author"],
-        "subject-suggestions": ["Old subject"],
-        "keywords-suggestions": ["old, keywords"],
-    }
+    result.settings = cast(
+        "dict[str, object]",
+        {
+            "clear-metadata-on-new-document": True,
+            "title": "Old title",
+            "author": "Old author",
+            "subject": "Old subject",
+            "keywords": "old, keywords",
+            "datetime offset": timedelta(days=2),
+            "title-suggestions": ["Old title", "Another title"],
+            "author-suggestions": ["Old author"],
+            "subject-suggestions": ["Old subject"],
+            "keywords-suggestions": ["old, keywords"],
+        },
+    )
     result.slist = MagicMock()
     result.slist.data = [1]
     result.clipboard = SimpleNamespace(data=None)
