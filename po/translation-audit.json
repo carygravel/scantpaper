@@ -3,12 +3,12 @@
   "snapshot": "1a3037183eadc10004f7f4d6228bd7f9192aa2ec",
   "snapshot_date": "2026-02-28",
   "totals": {
-    "shipped": 23410,
+    "shipped": 23415,
     "unchanged": 9655,
     "model-changed": 3274,
-    "model-added": 10481,
+    "model-added": 10486,
     "approved": 9672,
-    "pending": 13738,
+    "pending": 13743,
     "restored": 6
   },
   "languages": {
@@ -63,12 +63,12 @@
       "has_snapshot": 1
     },
     "de": {
-      "shipped": 696,
+      "shipped": 701,
       "unchanged": 463,
       "model-changed": 0,
-      "model-added": 233,
+      "model-added": 238,
       "approved": 463,
-      "pending": 233,
+      "pending": 238,
       "restored": 0,
       "has_snapshot": 1
     },
@@ -9933,6 +9933,22 @@
       "category": "model-added",
       "reason": "model-added",
       "msgctxt": null,
+      "msgid": "Delay between flatbed scans (s)",
+      "msgid_plural": null
+    },
+    {
+      "language": "de",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Wait this many seconds between pages of an automatic flatbed batch. 0 disables the delay; document feeder scans are not delayed.",
+      "msgid_plural": null
+    },
+    {
+      "language": "de",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
       "msgid": "e.g. Camera or v4l:.*",
       "msgid_plural": null
     },
@@ -9942,6 +9958,22 @@
       "reason": "model-added",
       "msgctxt": null,
       "msgid": "Regular expression matched case-insensitively against the device label and backend name, e.g. Camera or v4l:.*",
+      "msgid_plural": null
+    },
+    {
+      "language": "de",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Clear metadata when starting a new document",
+      "msgid_plural": null
+    },
+    {
+      "language": "de",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Clear the title, author, subject, keywords and date from the previous document when starting a new one",
       "msgid_plural": null
     },
     {
@@ -10063,6 +10095,14 @@
       "msgctxt": null,
       "msgid": "Scanner did not deliver the requested 1-bit output; the page has been converted to black-and-white",
       "msgid_plural": null
+    },
+    {
+      "language": "de",
+      "category": "model-added",
+      "reason": "model-added",
+      "msgctxt": null,
+      "msgid": "Waiting %(delay)d second before the next scan",
+      "msgid_plural": "Waiting %(delay)d seconds before the next scan"
     },
     {
       "language": "de",
@@ -110352,6 +110392,6 @@
     }
   ],
   "notes": [
-    "The planning estimate of 13,615 shipped, 2,240 model-added and 1,467 model-changed covered the catalogs with a pre-2026 snapshot. The measured snapshot-covered total is 22467 with 9538 model-added and 3274 model-changed; the remaining difference is a boundary in the estimate, not an unaccounted entry. The report also measures 696 entries in en_US and 247 entries in ie, which have no snapshot, so the grand total is 23410."
+    "The planning estimate of 13,615 shipped, 2,240 model-added and 1,467 model-changed covered the catalogs with a pre-2026 snapshot. The measured snapshot-covered total is 22472 with 9543 model-added and 3274 model-changed; the remaining difference is a boundary in the estimate, not an unaccounted entry. The report also measures 696 entries in en_US and 247 entries in ie, which have no snapshot, so the grand total is 23415."
   ]
 }
