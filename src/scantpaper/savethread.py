@@ -781,7 +781,7 @@ class SaveThread(Importhread):
         expression: str,
         payload: str,
         message: str,
-        options: dict[str, Any],
+        options: Mapping[str, object],
     ) -> None:
         """Write one payload into a DjVu, reporting cancel before failure."""
         proc = self.tools.embed_djvu_payload(
@@ -789,7 +789,7 @@ class SaveThread(Importhread):
             expression,
             payload,
             dirname=cast("str | None", options.get("dir")),
-            pidfile=options.get("pidfile"),
+            pidfile=cast("TextIO | None", options.get("pidfile")),
         )
         if proc.returncode:
             self.check_cancelled()
@@ -798,9 +798,11 @@ class SaveThread(Importhread):
             )
         self.check_cancelled()
 
-    def _add_metadata_to_djvu(self, options: dict[str, Any]) -> None:
+    def _add_metadata_to_djvu(self, options: Mapping[str, object]) -> None:
         if "metadata" in options and options["metadata"] is not None:
-            metadata = prepare_output_metadata("DjVu", options["metadata"])
+            metadata = prepare_output_metadata(
+                "DjVu", cast("Mapping[str, object]", options["metadata"])
+            )
 
             payload = "(metadata\n"
             for key, raw_val in metadata.items():
@@ -822,7 +824,7 @@ class SaveThread(Importhread):
             payload += ")\n"
 
             self._embed_djvu_payload(
-                options["path"],
+                cast("str", options["path"]),
                 "set-meta",
                 payload,
                 _("Error adding the metadata to the DjVu: %(detail)s"),
@@ -1105,7 +1107,9 @@ class SaveThread(Importhread):
                 f"Error creating file in {options.get('dir')}: {err}.",
             )
 
-    def _do_user_defined_batch(self, request: Request, options: dict[str, Any]) -> None:
+    def _do_user_defined_batch(
+        self, request: Request, options: Mapping[str, object]
+    ) -> None:
         """Run one user defined command over several pages in thread."""
         command = cast("str", options["command"])
         if re.search("%o|%r", command):
@@ -1124,7 +1128,9 @@ class SaveThread(Importhread):
         try:
             for page_id in page_ids:
                 page = self.get_page(id=page_id)
-                fd, work_path = tempfile.mkstemp(dir=options.get("dir"), suffix=".png")
+                fd, work_path = tempfile.mkstemp(
+                    dir=cast("str | None", options.get("dir")), suffix=".png"
+                )
                 os.close(fd)
                 page.image_object.save(work_path)
                 work_paths[page_id] = work_path
@@ -1137,7 +1143,7 @@ class SaveThread(Importhread):
             )
             sbp = self.tools.run_checked(  # noqa: S604 - shell=True is deliberate: the command template is user-authored
                 batched,
-                options.get("pidfile"),
+                cast("TextIO | None", options.get("pidfile")),
                 capture_output=True,
                 check=True,
                 text=True,
@@ -1221,14 +1227,16 @@ def _need_temp_pdf(options: dict[str, object] | None) -> bool:
 def _estimate_page_pdf_size(
     image: Image.Image,
     temp_filename: str,
-    opts: dict[str, Any],
+    opts: Mapping[str, object],
     *,
     codec: str | None = None,
 ) -> int:
     """Estimate a page's contribution to the output PDF size in bytes."""
     if codec is None:
         codec = resolve_pdf_encoding(
-            image, opts.get("compression"), opts.get("quality")
+            image,
+            cast("str | None", opts.get("compression")),
+            cast("float | None", opts.get("quality")),
         )[0]
     if codec == PDF_CODEC_PALETTE:
         # The palette PNG is the stream that is embedded, so its size is exact.
@@ -1478,26 +1486,29 @@ def prepare_output_metadata(
 
 def _append_pdf(
     filename: str,
-    options: dict[str, Any],
+    options: Mapping[str, object],
     request: Request,
     *,
     tools: ToolBoundary | None = None,
 ) -> int | None:
     if "options" not in options or options["options"] is None:
         return None
-    if "prepend" in cast("dict[str, object]", options["options"]):
+    suboptions = cast("Mapping[str, object]", options["options"])
+    if "prepend" in suboptions:
         file1 = filename
-        file2 = options["options"]["prepend"] + ".bak"
+        prepend = cast("str", suboptions["prepend"])
+        file2 = prepend + ".bak"
         bak = file2
-        out = options["options"]["prepend"]
+        out = prepend
         message = _("Error prepending PDF: %s")
         logger.info("Prepending PDF")
 
-    elif "append" in cast("dict[str, object]", options["options"]):
+    elif "append" in suboptions:
         file2 = filename
-        file1 = options["options"]["append"] + ".bak"
+        append = cast("str", suboptions["append"])
+        file1 = append + ".bak"
         bak = file1
-        out = options["options"]["append"]
+        out = append
         message = _("Error appending PDF: %s")
         logger.info("Appending PDF")
 
@@ -1511,23 +1522,27 @@ def _append_pdf(
         return None
 
     runner = SaveToolBoundary() if tools is None else tools
-    proc = runner.run(["pdfunite", file1, file2, out], options["pidfile"])
+    proc = runner.run(
+        ["pdfunite", file1, file2, out],
+        cast("TextIO | None", options["pidfile"]),
+    )
     if proc.returncode:
         logger.info(proc.stderr)
         request.error(message % (proc.stderr))
     return proc.returncode
 
 
-def _set_timestamp(options: dict[str, Any]) -> None:
+def _set_timestamp(options: Mapping[str, object]) -> None:
+    suboptions = cast("Mapping[str, object]", options.get("options") or {})
     if (
-        not options.get("options")
-        or options["options"].get("set_timestamp") is None
-        or options["options"].get("ps")
+        not suboptions
+        or suboptions.get("set_timestamp") is None
+        or suboptions.get("ps")
     ):
         return
 
-    metadata = options["metadata"]
-    adatetime = metadata["datetime"]
+    metadata = cast("Mapping[str, object]", options["metadata"])
+    adatetime = cast("dt.datetime", metadata["datetime"])
 
     # Ensure adatetime is timezone-aware
     if adatetime.tzinfo is None:
@@ -1538,7 +1553,7 @@ def _set_timestamp(options: dict[str, Any]) -> None:
     if adatetime < 0:
         msg = "Unable to set file timestamp for dates prior to 1970"
         raise ValueError(msg)
-    os.utime(options["path"], (adatetime, adatetime))
+    os.utime(cast("str", options["path"]), (adatetime, adatetime))
 
 
 def _post_save_hook(
@@ -1564,23 +1579,25 @@ def _post_save_hook(
 
 def _encrypt_pdf(
     filename: str,
-    options: dict[str, Any],
+    options: Mapping[str, object],
     request: Request,
     *,
     tools: ToolBoundary | None = None,
 ) -> int:
     cmd = ["qpdf"]
-    if "user-password" in cast("dict[str, object]", options["options"]):
+    suboptions = cast("Mapping[str, object]", options["options"])
+    if "user-password" in suboptions:
         # qpdf < 11 only accepts the positional --encrypt form
         # (user-password owner-password key-length); the
         # --owner-password/--user-password/--bits option style was added
         # in qpdf 11. Ubuntu 22.04 (jammy) ships qpdf 10 and is supported
         # until its EOL in June 2027; switch back to the option form once
         # jammy is no longer supported.
+        password = cast("str", suboptions["user-password"])
         cmd += [
             "--encrypt",
-            options["options"]["user-password"],
-            options["options"]["user-password"],
+            password,
+            password,
             "256",
             "--allow-insecure",
             "--",
@@ -1590,7 +1607,7 @@ def _encrypt_pdf(
     runner = SaveToolBoundary() if tools is None else tools
     spo = runner.run_checked(
         cmd,
-        options.get("pidfile"),
+        cast("TextIO | None", options.get("pidfile")),
         check=True,
         capture_output=True,
         text=True,
