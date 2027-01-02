@@ -41,7 +41,6 @@ DEFAULTS = {
     "scan_window_width": None,
     "scan_window_height": None,
     "message_window_width": 600,
-    "message_window_height": 200,
     "TMPDIR": None,
     "Page range": "all",
     "version": None,

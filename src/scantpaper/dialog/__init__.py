@@ -12,6 +12,9 @@ from scantpaper.const import (
     DIALOG_BUTTON_SPACING,
     DIALOG_CONTENT_MARGIN,
     DIALOG_ROW_SPACING,
+    MESSAGE_MAX_CONTENT_HEIGHT,
+    MESSAGE_MAX_CONTENT_HEIGHT_FRACTION,
+    MESSAGE_MIN_COLUMN_WIDTH,
 )
 from scantpaper.i18n import _
 from scantpaper.pagerange import PageRange
@@ -25,6 +28,7 @@ from gi.repository import (  # noqa: E402
     Gdk,
     GObject,
     Gtk,
+    Pango,
 )
 
 
@@ -238,6 +242,33 @@ TYPES = {
 }
 
 
+def message_dialog_max_content_height(parent: object | None) -> int:
+    """Return the permitted message-list height for the parent's monitor."""
+    display = None
+    surface = None
+    if isinstance(parent, Gtk.Widget):
+        display = parent.get_display()
+        surface = parent.get_surface()
+    if display is None:
+        display = Gdk.Display.get_default()
+
+    monitor = None
+    if display is not None:
+        if surface is not None:
+            monitor = display.get_monitor_at_surface(surface)
+        if monitor is None:
+            monitors = display.get_monitors()
+            if monitors.get_n_items() > 0:
+                monitor = cast("Gdk.Monitor", monitors.get_item(0))
+
+    if monitor is None:
+        return MESSAGE_MAX_CONTENT_HEIGHT
+    monitor_height = monitor.get_geometry().height
+    if monitor_height <= 0:
+        return MESSAGE_MAX_CONTENT_HEIGHT
+    return int(monitor_height * MESSAGE_MAX_CONTENT_HEIGHT_FRACTION)
+
+
 class MultipleMessage(Dialog):
     """Subclass of Dialog to display messages and let the user respond or ignore."""
 
@@ -246,8 +277,11 @@ class MultipleMessage(Dialog):
         super().__init__(*args, **kwargs)
 
         # to ensure dialog can't grow too big if we have too many messages,
-        # but let the list use the height the dialog makes available
+        # let the list use the height the dialog makes available, and fit its
+        # natural height to the messages until the caller's monitor cap
         self.scrolled_window = Gtk.ScrolledWindow()
+        self.scrolled_window.set_policy(Gtk.PolicyType.NEVER, Gtk.PolicyType.AUTOMATIC)
+        self.scrolled_window.set_propagate_natural_height(True)
         self.scrolled_window.set_vexpand(True)
         self.get_content_area().append(self.scrolled_window)
         self.grid = Gtk.Grid()
@@ -282,6 +316,12 @@ class MultipleMessage(Dialog):
         self.get_content_area().append(self.global_row)
         self.cbn.connect("toggled", self.on_toggled)
         self.add_actions([(_("_Close"), close_callback)])
+
+    def fit_to_parent(self, parent: object | None) -> None:
+        """Cap the message-list height to the parent display's monitor area."""
+        self.scrolled_window.set_max_content_height(
+            message_dialog_max_content_height(parent)
+        )
 
     @override
     def _on_close_request(self, _widget: Gtk.Widget) -> bool:
@@ -338,8 +378,10 @@ class MultipleMessage(Dialog):
         view = Gtk.Label(label=row["text"])
         view.set_selectable(True)
         view.set_wrap(True)
+        view.set_wrap_mode(Pango.WrapMode.WORD_CHAR)
         view.set_xalign(0.0)
         view.set_hexpand(True)
+        view.set_size_request(MESSAGE_MIN_COLUMN_WIDTH, -1)
         self.grid.attach(view, COL_MESSAGE, self.grid_rows, 1, 1)
         self.grid_rows += 1
         if row.get("store_response"):

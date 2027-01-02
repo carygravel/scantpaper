@@ -12,12 +12,16 @@ from scantpaper.const import (
     DIALOG_BUTTON_SPACING,
     DIALOG_CONTENT_MARGIN,
     DIALOG_ROW_SPACING,
+    MESSAGE_MAX_CONTENT_HEIGHT,
+    MESSAGE_MAX_CONTENT_HEIGHT_FRACTION,
+    MESSAGE_MIN_COLUMN_WIDTH,
 )
 from scantpaper.dialog import (
     COL_MESSAGE,
     Dialog,
     MultipleMessage,
     filter_message,
+    message_dialog_max_content_height,
     munge_message,
     pad_action_area,
     pad_content_area,
@@ -25,9 +29,11 @@ from scantpaper.dialog import (
 
 gi.require_version("Gdk", "4.0")
 gi.require_version("Gtk", "4.0")
+gi.require_version("Pango", "1.0")
 from gi.repository import (  # noqa: E402
     Gdk,
     Gtk,
+    Pango,
 )
 
 if TYPE_CHECKING:
@@ -854,3 +860,331 @@ def test_close_request_closes_with_a_response() -> None:
     assert dialog._on_close_request(dialog)
     assert responses == [Gtk.ResponseType.CLOSE]
     assert not dialog.get_visible(), "dialog is hidden"
+
+
+def test_message_dialog_structure_avoids_horizontal_scroll() -> None:
+    """The message list wraps unbroken tokens and never scrolls sideways."""
+    dialog = MultipleMessage()
+    dialog.add_row(
+        {
+            "page": 1,
+            "process": "scan",
+            "message_type": "error",
+            "text": "message",
+        }
+    )
+    label = cast("Gtk.Label", dialog.grid.get_child_at(COL_MESSAGE, 1))
+
+    hpolicy, vpolicy = dialog.scrolled_window.get_policy()
+    assert hpolicy == Gtk.PolicyType.NEVER
+    assert vpolicy == Gtk.PolicyType.AUTOMATIC
+    assert dialog.scrolled_window.get_propagate_natural_height()
+    assert label.get_wrap_mode() == Pango.WrapMode.WORD_CHAR
+    assert label.get_size_request() == (MESSAGE_MIN_COLUMN_WIDTH, -1)
+    dialog.destroy()
+
+
+def test_fit_to_parent_sets_max_content_height(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """fit_to_parent applies the computed work-area limit to the list."""
+    calculate = mocker.patch(
+        "scantpaper.dialog.message_dialog_max_content_height",
+        return_value=321,
+    )
+    parent = Gtk.Window()
+    dialog = MultipleMessage()
+    dialog.fit_to_parent(parent)
+
+    calculate.assert_called_once_with(parent)
+    assert dialog.scrolled_window.get_max_content_height() == 321
+    dialog.destroy()
+    parent.destroy()
+
+
+def test_message_dialog_max_content_height_falls_back_without_display(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """No display uses the fixed fallback height."""
+    mocker.patch("scantpaper.dialog.Gdk.Display.get_default", return_value=None)
+
+    assert message_dialog_max_content_height(None) == MESSAGE_MAX_CONTENT_HEIGHT
+
+
+def test_message_dialog_max_content_height_uses_parent_monitor() -> None:
+    """A widget parent's surface monitor bounds the message list."""
+    monitor = MagicMock()
+    monitor.get_geometry.return_value.height = 1000
+    surface = MagicMock()
+    display = MagicMock()
+    display.get_monitor_at_surface.return_value = monitor
+    parent = MagicMock(spec=Gtk.Window)
+    parent.get_display.return_value = display
+    parent.get_surface.return_value = surface
+
+    assert message_dialog_max_content_height(parent) == int(
+        1000 * MESSAGE_MAX_CONTENT_HEIGHT_FRACTION
+    )
+    display.get_monitor_at_surface.assert_called_once_with(surface)
+
+
+def test_message_dialog_max_content_height_uses_first_monitor(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """A parent without a surface uses the first monitor's work area."""
+    monitor = MagicMock()
+    monitor.get_geometry.return_value.height = 1200
+    monitors = MagicMock()
+    monitors.get_n_items.return_value = 1
+    monitors.get_item.return_value = monitor
+    display = MagicMock()
+    display.get_monitors.return_value = monitors
+    mocker.patch("scantpaper.dialog.Gdk.Display.get_default", return_value=display)
+
+    assert message_dialog_max_content_height(None) == int(
+        1200 * MESSAGE_MAX_CONTENT_HEIGHT_FRACTION
+    )
+    monitors.get_item.assert_called_once_with(0)
+
+
+def test_message_dialog_max_content_height_falls_back_without_monitors(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """A display with no monitors uses the fixed fallback height."""
+    monitors = MagicMock()
+    monitors.get_n_items.return_value = 0
+    display = MagicMock()
+    display.get_monitors.return_value = monitors
+    mocker.patch("scantpaper.dialog.Gdk.Display.get_default", return_value=display)
+
+    assert message_dialog_max_content_height(None) == MESSAGE_MAX_CONTENT_HEIGHT
+
+
+def test_message_dialog_max_content_height_falls_back_for_empty_monitor() -> None:
+    """A non-positive monitor height uses the fixed fallback height."""
+    monitor = MagicMock()
+    monitor.get_geometry.return_value.height = 0
+    surface = MagicMock()
+    display = MagicMock()
+    display.get_monitor_at_surface.return_value = monitor
+    parent = MagicMock(spec=Gtk.Window)
+    parent.get_display.return_value = display
+    parent.get_surface.return_value = surface
+
+    assert message_dialog_max_content_height(parent) == MESSAGE_MAX_CONTENT_HEIGHT
+
+
+def _assert_message_inside_viewport(dialog: MultipleMessage, label: Gtk.Label) -> None:
+    """Assert the grid and message label stay within the viewport width."""
+    scrolled = dialog.scrolled_window
+    label_found, label_bounds = label.compute_bounds(scrolled)
+    assert label_found
+    assert label_bounds is not None
+    assert label_bounds.get_x() >= -1
+    assert label_bounds.get_x() + label_bounds.get_width() <= (scrolled.get_width() + 1)
+
+    grid_found, grid_bounds = dialog.grid.compute_bounds(scrolled)
+    assert grid_found
+    assert grid_bounds is not None
+    assert grid_bounds.get_x() + grid_bounds.get_width() <= scrolled.get_width() + 1
+
+    hadj = scrolled.get_hadjustment()
+    assert hadj.get_upper() <= hadj.get_page_size() + 1
+
+
+def _wait_for_message_dialog(
+    dialog: MultipleMessage,
+    label: Gtk.Label,
+    wait_until: Callable[[Callable[[], bool]], None],
+) -> None:
+    """Wait until the dialog, viewport and message label are laid out."""
+
+    def laid_out() -> bool:
+        return bool(
+            dialog.get_mapped()
+            and label.get_mapped()
+            and label.get_height() > 0
+            and dialog.scrolled_window.get_width() > 0
+            and dialog.scrolled_window.get_height() > 0
+            and dialog.grid.get_width() > 0
+        )
+
+    wait_until(laid_out)
+
+
+def test_message_dialog_widens_narrow_saved_width(
+    wait_until: Callable[[Callable[[], bool]], None],
+) -> None:
+    """A narrow stored width is widened so the message column remains visible."""
+    dialog = MultipleMessage()
+    dialog.add_row(
+        {
+            "page": 1,
+            "process": "scan",
+            "message_type": "error",
+            "text": "message",
+        }
+    )
+    label = cast("Gtk.Label", dialog.grid.get_child_at(COL_MESSAGE, 1))
+    dialog.set_default_size(200, -1)
+    dialog.fit_to_parent(None)
+    dialog.present()
+    try:
+        _wait_for_message_dialog(dialog, label, wait_until)
+
+        assert dialog.get_width() > 200
+        assert label.get_width() >= MESSAGE_MIN_COLUMN_WIDTH
+        _assert_message_inside_viewport(dialog, label)
+    finally:
+        dialog.destroy()
+
+
+def test_message_dialog_localized_headers_keep_message_visible(
+    wait_until: Callable[[Callable[[], bool]], None],
+) -> None:
+    """Longer translated headers do not push the message column off screen."""
+    dialog = MultipleMessage()
+    headers = ["Seite", "Verarbeitungsschritt", "Nachrichtentyp"]
+    for column, text in enumerate(headers):
+        header = dialog.grid.get_child_at(column, 0)
+        assert isinstance(header, Gtk.Label)
+        header.set_label(text)
+    dialog.add_row(
+        {
+            "page": 12,
+            "process": "scan",
+            "message_type": "error",
+            "text": "Fehlermeldung",
+        }
+    )
+    label = cast("Gtk.Label", dialog.grid.get_child_at(COL_MESSAGE, 1))
+    dialog.set_default_size(300, -1)
+    dialog.fit_to_parent(None)
+    dialog.present()
+    try:
+        _wait_for_message_dialog(dialog, label, wait_until)
+
+        assert label.get_width() >= MESSAGE_MIN_COLUMN_WIDTH
+        _assert_message_inside_viewport(dialog, label)
+    finally:
+        dialog.destroy()
+
+
+def test_message_dialog_long_unbroken_token_wraps(
+    wait_until: Callable[[Callable[[], bool]], None],
+) -> None:
+    """An unbroken path wraps inside the message column instead of overflowing."""
+    dialog = MultipleMessage()
+    path = "/var/tmp/" + ("segment" * 30) + "/broken.pdf"
+    dialog.add_row(
+        {
+            "page": 1,
+            "process": "scan",
+            "message_type": "error",
+            "text": f"Could not open {path}",
+        }
+    )
+    label = cast("Gtk.Label", dialog.grid.get_child_at(COL_MESSAGE, 1))
+    dialog.set_default_size(600, -1)
+    dialog.fit_to_parent(None)
+    dialog.present()
+    try:
+        _wait_for_message_dialog(dialog, label, wait_until)
+
+        assert label.get_wrap_mode() == Pango.WrapMode.WORD_CHAR
+        assert label.get_layout().get_line_count() > 1
+        _assert_message_inside_viewport(dialog, label)
+    finally:
+        dialog.destroy()
+
+
+def test_message_dialog_opens_fitted_to_one_message(
+    wait_until: Callable[[Callable[[], bool]], None],
+) -> None:
+    """A wrapped single message is fully visible without resizing or scrolling."""
+    dialog = MultipleMessage()
+    dialog.add_row(
+        {
+            "page": 1,
+            "process": "scan",
+            "message_type": "error",
+            "text": " ".join(["wrapped"] * 50),
+        }
+    )
+    label = cast("Gtk.Label", dialog.grid.get_child_at(COL_MESSAGE, 1))
+    dialog.set_default_size(600, -1)
+    dialog.fit_to_parent(None)
+    dialog.present()
+    try:
+        _wait_for_message_dialog(dialog, label, wait_until)
+
+        label_found, label_bounds = label.compute_bounds(dialog.scrolled_window)
+        assert label_found
+        assert label_bounds is not None
+        assert label_bounds.get_y() >= -1
+        assert label_bounds.get_y() + label_bounds.get_height() <= (
+            dialog.scrolled_window.get_height() + 1
+        )
+        vadj = dialog.scrolled_window.get_vadjustment()
+        assert vadj.get_upper() <= vadj.get_page_size() + 1
+        _assert_message_inside_viewport(dialog, label)
+    finally:
+        dialog.destroy()
+
+
+def test_message_dialog_caps_tall_content_and_scrolls(
+    wait_until: Callable[[Callable[[], bool]], None],
+) -> None:
+    """Many messages stay bounded by the work area and scroll vertically."""
+    dialog = MultipleMessage()
+    for index in range(25):
+        dialog.add_row(
+            {
+                "page": index + 1,
+                "process": "scan",
+                "message_type": "error",
+                "text": f"Message {index} " + " ".join(["wrapped"] * 15),
+            }
+        )
+    dialog.set_default_size(600, -1)
+    dialog.fit_to_parent(None)
+    dialog.present()
+    label = cast("Gtk.Label", dialog.grid.get_child_at(COL_MESSAGE, 1))
+    try:
+        _wait_for_message_dialog(dialog, label, wait_until)
+
+        def scrollable() -> bool:
+            vadj = dialog.scrolled_window.get_vadjustment()
+            return bool(
+                dialog.scrolled_window.get_height() > 0
+                and vadj.get_upper() > vadj.get_page_size()
+                and dialog.cbn.get_mapped()
+            )
+
+        wait_until(scrollable)
+
+        scrolled = dialog.scrolled_window
+        cap = scrolled.get_max_content_height()
+        assert cap == message_dialog_max_content_height(None)
+        assert scrolled.get_height() <= cap + 1
+        vadj = scrolled.get_vadjustment()
+        assert vadj.get_upper() > vadj.get_page_size()
+
+        assert dialog.cbn.get_mapped()
+        checkbox_found, checkbox_bounds = dialog.cbn.compute_bounds(dialog)
+        assert checkbox_found
+        assert checkbox_bounds is not None
+        action_found, action_bounds = _action_area(dialog).compute_bounds(dialog)
+        assert action_found
+        assert action_bounds is not None
+        assert (
+            checkbox_bounds.get_y() + checkbox_bounds.get_height()
+            <= action_bounds.get_y()
+        )
+
+        display = Gdk.Display.get_default()
+        assert display is not None
+        monitor = display.get_monitors().get_item(0)
+        assert dialog.get_height() <= monitor.get_geometry().height
+    finally:
+        dialog.destroy()

@@ -1213,12 +1213,12 @@ class ApplicationWindow(
                 title=_("Messages"), transient_for=kwargs["parent"]
             )
             self._message_dialog.set_default_size(
-                self.settings["message_window_width"],
-                self.settings["message_window_height"],
+                self.settings["message_window_width"], -1
             )
 
         kwargs["responses"] = self.settings["message"]
         self._message_dialog.add_message(kwargs)
+        self._message_dialog.fit_to_parent(kwargs["parent"])
         response = None
         if self._message_dialog.grid_rows > 1:
             response = run_dialog(self._message_dialog)
@@ -1229,7 +1229,6 @@ class ApplicationWindow(
         )
         # GTK4 removed the Gtk3 PyGObject Widget.get_size() tuple helper.
         self.settings["message_window_width"] = self._message_dialog.get_width()
-        self.settings["message_window_height"] = self._message_dialog.get_height()
         self._message_dialog.destroy()
         self._message_dialog = None
 

@@ -39,7 +39,7 @@ TEST_ROOTS = (
 # Partial branches in test code at the current ratchet. Ratchet this DOWN as
 # branches are exercised; raise it only when a defensive branch is deliberately
 # added.
-PARTIAL_BRANCH_BASELINE = 73
+PARTIAL_BRANCH_BASELINE = 72
 
 # Partial branches in shipped code, ratcheted separately so a fall in one scope
 # cannot mask a rise in the other. Ratchet this DOWN as branches are exercised;

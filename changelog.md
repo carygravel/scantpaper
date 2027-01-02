@@ -1,3 +1,13 @@
+## 4.4.1 (unreleased)
+
+* The message dialog no longer opens with the error text pushed off the right
+  edge or clipped below the window. Its message column keeps a usable minimum
+  width, stops scrolling horizontally, and wraps long paths or URLs inside the
+  column. The dialog opens tall enough for its current messages up to a limit
+  derived from the display monitor, then scrolls vertically, and remembers its
+  width rather than an undersized saved height. Closes #154
+
+
 ## 4.4.0 (2027-01-02)
 
 * A new **Delay between flatbed scans (s)** preference in **Edit →

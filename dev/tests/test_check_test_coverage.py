@@ -195,7 +195,7 @@ def test_main_passes_when_both_scopes_are_complete(
     output = capsys.readouterr().out
     assert (
         "Audited 1 test modules: 0 unexecuted statements, "
-        "40 partial branches (baseline 73)."
+        "40 partial branches (baseline 72)."
     ) in output
     assert (
         "Audited 1 application modules: 0 unexecuted statements, "
@@ -221,7 +221,7 @@ def test_main_suggests_lowering_a_ratchet_below_its_baseline(
     assert status == 0
     output = capsys.readouterr().out
     assert (
-        "[RATCHET] test partial branches 39 are below baseline 73; "
+        "[RATCHET] test partial branches 39 are below baseline 72; "
         "lower PARTIAL_BRANCH_BASELINE to 39."
     ) in output
     assert (

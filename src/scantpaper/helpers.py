@@ -520,13 +520,12 @@ def show_message_dialog(**options: object) -> None:
     dialog = _MESSAGE_DIALOG["dialog"]
     if not dialog:
         dialog = MultipleMessage(title=_("Messages"), transient_for=options["parent"])
-        dialog.set_default_size(
-            SETTING["message_window_width"], SETTING["message_window_height"]
-        )
+        dialog.set_default_size(SETTING["message_window_width"], -1)
         _MESSAGE_DIALOG["dialog"] = dialog
 
     options["responses"] = SETTING["message"]
     dialog.add_message(options)
+    dialog.fit_to_parent(options["parent"])
 
     response = None
     if dialog.grid_rows > 1:
@@ -536,7 +535,6 @@ def show_message_dialog(**options: object) -> None:
         dialog.store_responses(response, SETTING["message"])
     # GTK4 removed the Gtk3 PyGObject Widget.get_size() tuple helper.
     SETTING["message_window_width"] = dialog.get_width()
-    SETTING["message_window_height"] = dialog.get_height()
     dialog.destroy()
 
 

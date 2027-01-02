@@ -20,7 +20,7 @@ from scantpaper.const import (
     STYLE_CLASS_IMAGEVIEW,
     STYLE_CLASS_RUBBERBAND,
 )
-from scantpaper.dialog import Dialog
+from scantpaper.dialog import COL_MESSAGE, Dialog, MultipleMessage
 from scantpaper.helpers import (
     PROCESS_FAILED,
     Proc,
@@ -436,7 +436,6 @@ def test_show_message_dialog(mocker: pytest.MockerFixture) -> None:
     helpers._MESSAGE_DIALOG = {"dialog": None}
     helpers.SETTING = {
         "message_window_width": 100,
-        "message_window_height": 100,
         "message": {},
     }
 
@@ -444,17 +443,23 @@ def test_show_message_dialog(mocker: pytest.MockerFixture) -> None:
     mock_mm.grid_rows = 2
     mocker.patch("scantpaper.helpers.run_dialog", return_value=1)
     mock_mm.get_width.return_value = 200
-    mock_mm.get_height.return_value = 200
+    parent = MagicMock()
 
-    show_message_dialog(parent=MagicMock())
+    show_message_dialog(parent=parent)
 
+    mock_mm.set_default_size.assert_called_once_with(100, -1)
+    mock_mm.fit_to_parent.assert_called_once_with(parent)
     assert helpers.SETTING["message_window_width"] == 200
+    assert "message_window_height" not in helpers.SETTING
     mock_mm.destroy.assert_called()
 
     # Test second call when MESSAGE_DIALOG already exists
+    mock_mm.reset_mock()
     helpers._MESSAGE_DIALOG = {"dialog": mock_mm}
     mock_mm.grid_rows = 2
-    show_message_dialog(parent=MagicMock())
+    show_message_dialog(parent=parent)
+    mock_mm.set_default_size.assert_not_called()
+    mock_mm.fit_to_parent.assert_called_once_with(parent)
 
 
 def test_get_tmp_dir() -> None:
@@ -556,7 +561,6 @@ def test_show_message_dialog_real_dialog_size(mocker: pytest.MockerFixture) -> N
     helpers._MESSAGE_DIALOG = {"dialog": None}
     helpers.SETTING = {
         "message_window_width": 100,
-        "message_window_height": 100,
         # already acknowledged, so no row is added and no dialog is run
         "message": {"already seen": {"response": Gtk.ResponseType.OK}},
     }
@@ -568,10 +572,83 @@ def test_show_message_dialog_real_dialog_size(mocker: pytest.MockerFixture) -> N
 
         mock_run.assert_not_called()
         assert isinstance(helpers.SETTING["message_window_width"], int)
-        assert isinstance(helpers.SETTING["message_window_height"], int)
+        assert "message_window_height" not in helpers.SETTING
     finally:
         helpers._MESSAGE_DIALOG = original_dialog
         helpers.SETTING = original_setting
+
+
+@pytest.mark.integration
+def test_show_message_dialog_fits_wrapped_message_with_saved_small_height(
+    mocker: pytest.MockerFixture,
+    wait_until: Callable[..., None],
+) -> None:
+    """A saved undersized height cannot clip a real wrapped message."""
+    original_dialog = helpers._MESSAGE_DIALOG
+    original_setting = helpers.SETTING
+    helpers._MESSAGE_DIALOG = {"dialog": None}
+    helpers.SETTING = {
+        "message_window_width": 250,
+        "message_window_height": 100,
+        "message": {},
+    }
+    parent = Gtk.Window()
+    seen: dict[str, int] = {}
+
+    def inspect_dialog(dialog: MultipleMessage) -> int:
+        dialog.present()
+        label = cast("Gtk.Label", dialog.grid.get_child_at(COL_MESSAGE, 1))
+        scrolled = dialog.scrolled_window
+
+        def laid_out() -> bool:
+            return bool(
+                dialog.get_mapped()
+                and label.get_mapped()
+                and label.get_height() > 0
+                and scrolled.get_height() > 0
+            )
+
+        wait_until(laid_out)
+        label_found, label_bounds = label.compute_bounds(scrolled)
+        assert label_found
+        assert label_bounds is not None
+        seen.update(
+            dialog_height=dialog.get_height(),
+            label_right=label_bounds.get_x() + label_bounds.get_width(),
+            label_bottom=label_bounds.get_y() + label_bounds.get_height(),
+            viewport_width=scrolled.get_width(),
+            viewport_height=scrolled.get_height(),
+            hadj_upper=scrolled.get_hadjustment().get_upper(),
+            hadj_page=scrolled.get_hadjustment().get_page_size(),
+            vadj_upper=scrolled.get_vadjustment().get_upper(),
+            vadj_page=scrolled.get_vadjustment().get_page_size(),
+        )
+        dialog.response(Gtk.ResponseType.CLOSE)
+        return int(Gtk.ResponseType.CLOSE)
+
+    mock_run = mocker.patch("scantpaper.helpers.run_dialog", side_effect=inspect_dialog)
+    try:
+        show_message_dialog(
+            parent=parent,
+            page=1,
+            process="scan",
+            message_type="error",
+            text=" ".join(["wrapped"] * 50),
+            store_response=False,
+        )
+        persisted_width = helpers.SETTING["message_window_width"]
+    finally:
+        parent.destroy()
+        helpers._MESSAGE_DIALOG = original_dialog
+        helpers.SETTING = original_setting
+
+    mock_run.assert_called_once()
+    assert seen["dialog_height"] > 100
+    assert seen["label_right"] <= seen["viewport_width"] + 1
+    assert seen["label_bottom"] <= seen["viewport_height"] + 1
+    assert seen["hadj_upper"] <= seen["hadj_page"] + 1
+    assert seen["vadj_upper"] <= seen["vadj_page"] + 1
+    assert persisted_width > 0
 
 
 def _current_folder(chooser: Gtk.FileChooser) -> str:

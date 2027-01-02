@@ -367,11 +367,15 @@ next time scantpaper starts.
   row. The Preferences pages scroll within a bounded window, so adding
   user-defined tools never makes the dialog taller than a small screen. A
   message dialog keeps its "Don't show this message again" control in
-  a fixed row below the scrolling list, gives the spare height to the list,
-  and shows each message as selectable text. A message without a page number
-  leaves its Page cell empty instead of showing "None". Escape and the window
-  close control close it with a response, so the caller returns and the dialog
-  does not trip the GTK4 IBus module's focus-out crash.
+  a fixed row below the scrolling list and shows each message as selectable
+  text. Its message column keeps a usable minimum width and wraps long paths
+  or URLs inside the column, so the list never scrolls horizontally. The
+  dialog opens tall enough for its current messages up to a limit derived from
+  the display monitor, then scrolls vertically; it remembers its width but not
+  its height. A message without a page number leaves its Page cell empty
+  instead of showing "None". Escape and the window close control close it with
+  a response, so the caller returns and the dialog does not trip the GTK4 IBus
+  module's focus-out crash.
 
 ### JBIG2 and the Xerox character-substitution bug
 

@@ -57,6 +57,17 @@ def test_quantize_colours_default_and_preserved() -> None:
     assert stored["quantize colours"] == 4
 
 
+def test_message_dialog_height_is_not_stored() -> None:
+    """The message dialog height follows content instead of the config."""
+    assert "message_window_height" not in DEFAULTS
+    assert DEFAULTS["message_window_width"] == 600
+
+    output = ConfigDict({"message_window_height": 200, "message_window_width": 450})
+    add_defaults(output)
+    assert "message_window_height" not in output
+    assert output["message_window_width"] == 450
+
+
 def test_config() -> None:
     """Test config helper functions."""
     rc = "test"

@@ -22,6 +22,7 @@ from scantpaper.app_window import (
 )
 from scantpaper.config import ConfigDict
 from scantpaper.const import SELECTORDRAGGER_TOOL
+from scantpaper.dialog import COL_MESSAGE, MultipleMessage
 from scantpaper.i18n import _
 
 if TYPE_CHECKING:
@@ -255,7 +256,6 @@ def mock_config(mocker: pytest.MockerFixture) -> Generator[object, None, None]:
         "viewer_tools": "tabbed",
         "available-tmp-warning": 100,
         "message_window_width": 200,
-        "message_window_height": 200,
         "message": {},
         "cache-device-list": False,
         "selection": None,
@@ -2430,19 +2430,20 @@ def test_show_message_dialog(
         "scantpaper.app_window.run_dialog", return_value=Gtk.ResponseType.OK
     )
     mock_mm.get_width.return_value = 300
-    mock_mm.get_height.return_value = 400
 
     # Initial call
     app_window._show_message_dialog(parent=app_window, text="test message")
 
     mock_mm_cls.assert_called_once()
+    mock_mm.set_default_size.assert_called_once_with(200, -1)
     mock_mm.add_message.assert_called_once()
+    mock_mm.fit_to_parent.assert_called_once_with(app_window)
     mock_run.assert_called_once()
     mock_mm.store_responses.assert_called_once()
     mock_mm.destroy.assert_called_once()
     assert app_window._message_dialog is None
     assert app_window.settings["message_window_width"] == 300
-    assert app_window.settings["message_window_height"] == 400
+    assert "message_window_height" not in app_window.settings
 
 
 def test_show_message_dialog_already_exists(
@@ -2461,6 +2462,71 @@ def test_show_message_dialog_already_exists(
     mock_mm.add_message.assert_called_once()
     mock_mm.destroy.assert_called_once()
     assert app_window._message_dialog is None
+
+
+def test_show_message_dialog_real_message_fits_without_resizing(
+    app_window: ApplicationWindow,
+    mocker: pytest.MockerFixture,
+    wait_until: Callable[..., None],
+) -> None:
+    """The real message dialog shows a wrapped message with a saved small height."""
+    mocker.patch("scantpaper.app_window.MultipleMessage", MultipleMessage)
+    app_window.settings["message_window_width"] = 250
+    app_window.settings["message_window_height"] = 100
+    app_window.settings["message"] = {}
+    seen: dict[str, int] = {}
+
+    def inspect_dialog(dialog: MultipleMessage) -> int:
+        dialog.present()
+        label = cast("Gtk.Label", dialog.grid.get_child_at(COL_MESSAGE, 1))
+        scatter = dialog.scrolled_window
+
+        def laid_out() -> bool:
+            return bool(
+                dialog.get_mapped()
+                and label.get_mapped()
+                and label.get_height() > 0
+                and scatter.get_height() > 0
+            )
+
+        wait_until(laid_out)
+        label_found, label_bounds = label.compute_bounds(scatter)
+        assert label_found
+        assert label_bounds is not None
+        seen.update(
+            dialog_height=dialog.get_height(),
+            label_right=label_bounds.get_x() + label_bounds.get_width(),
+            label_bottom=label_bounds.get_y() + label_bounds.get_height(),
+            viewport_width=scatter.get_width(),
+            viewport_height=scatter.get_height(),
+            hadj_upper=scatter.get_hadjustment().get_upper(),
+            hadj_page=scatter.get_hadjustment().get_page_size(),
+            vadj_upper=scatter.get_vadjustment().get_upper(),
+            vadj_page=scatter.get_vadjustment().get_page_size(),
+        )
+        dialog.response(Gtk.ResponseType.CLOSE)
+        return int(Gtk.ResponseType.CLOSE)
+
+    mock_run = mocker.patch(
+        "scantpaper.app_window.run_dialog", side_effect=inspect_dialog
+    )
+    app_window._show_message_dialog(
+        parent=app_window,
+        page=1,
+        process="scan",
+        message_type="error",
+        text=" ".join(["wrapped"] * 50),
+        store_response=False,
+    )
+
+    mock_run.assert_called_once()
+    assert seen["dialog_height"] > 100
+    assert seen["label_right"] <= seen["viewport_width"] + 1
+    assert seen["label_bottom"] <= seen["viewport_height"] + 1
+    assert seen["hadj_upper"] <= seen["hadj_page"] + 1
+    assert seen["vadj_upper"] <= seen["vadj_page"] + 1
+    assert app_window._message_dialog is None
+    assert app_window.settings["message_window_width"] > 0
 
 
 @pytest.mark.usefixtures("mock_builder", "mock_config")
@@ -2714,7 +2780,6 @@ def _real_layout_window(
         "viewer_tools": viewer_tools,
         "available-tmp-warning": 100,
         "message_window_width": 200,
-        "message_window_height": 200,
         "message": {},
         "cache-device-list": False,
         "selection": None,

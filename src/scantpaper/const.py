@@ -183,6 +183,14 @@ DIALOG_ROW_SPACING = 6
 # between adjacent action buttons.
 DIALOG_BUTTON_SPACING = 6
 
+# Minimum message-column width in the message dialog so localized headers and
+# metadata cannot squeeze or hide the message. Message lists fit their content
+# height up to this fraction of the monitor's height, falling back to the fixed
+# pixel height when no monitor geometry is available.
+MESSAGE_MIN_COLUMN_WIDTH = 280
+MESSAGE_MAX_CONTENT_HEIGHT_FRACTION = 0.75
+MESSAGE_MAX_CONTENT_HEIGHT = 600
+
 # The Preferences notebook pages scroll inside this bounded default height, so
 # a long user-defined tool list cannot grow the window past a small screen.
 PREFERENCES_DEFAULT_HEIGHT = 600
