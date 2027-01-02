@@ -4,13 +4,13 @@ Upstream-Contact: Jeffrey Ratcliffe <jffry@posteo.net>
 Source: https://github.com/carygravel/scantpaper
 
 Files: *
-Copyright: 2006--2026 Jeffrey Ratcliffe
+Copyright: 2006--2027 Jeffrey Ratcliffe
 License: GPL-3
  The full text of the GPL is available on Debian systems in
  /usr/share/common-licenses/GPL-3
 
 Files: org.scantpaper.desktop.metainfo.xml
-Copyright: 2006--2026 Jeffrey Ratcliffe
+Copyright: 2006--2027 Jeffrey Ratcliffe
 License: CC0-1.0
  The full text of the CC0-1.0 licence is available on Debian systems in
  /usr/share/common-licenses/CC0-1.0

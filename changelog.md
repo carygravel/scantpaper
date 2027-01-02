@@ -1,4 +1,4 @@
-## 4.4.0 (unreleased)
+## 4.4.0 (2027-01-02)
 
 * A new **Delay between flatbed scans (s)** preference in **Edit →
   Preferences** waits a configurable number of seconds (0 to 60, off by
