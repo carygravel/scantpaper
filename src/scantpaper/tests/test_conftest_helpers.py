@@ -3,7 +3,11 @@
 from __future__ import annotations
 
 import locale
+import os
+import pathlib
 import subprocess
+import sys
+import threading
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 from unittest.mock import MagicMock, patch
@@ -11,7 +15,9 @@ from unittest.mock import MagicMock, patch
 import pytest
 from gi.repository import GLib
 from PIL import Image, ImageFont
+from typing_extensions import override
 
+from scantpaper.basethread import BaseThread
 from scantpaper.conftest import (
     _FONT_ENV,
     _FONT_PATHS,
@@ -19,14 +25,18 @@ from scantpaper.conftest import (
     _create_qbfox_image,
     _fc_match_font,
     _require_de_locale,
+    _stop_lingering_threads,
     load_font_from,
     pytest_configure,
     resolve_test_font_path,
 )
+from scantpaper.const import IN_PROCESS_WAIT_MS, REAL_TOOL_WAIT_MS
 
 if TYPE_CHECKING:
-    import pathlib
     from collections.abc import Callable
+
+    from scantpaper.basethread import Request
+    from scantpaper.loop_helpers import _MainLoopWrapper
 
 
 def test_qbfox_uses_font_path() -> None:
@@ -252,22 +262,22 @@ def test_pytest_configure_rejects_empty_override(
 def test_pytest_configure_accepts_valid_override(
     monkeypatch: pytest.MonkeyPatch, tmp_path: pathlib.Path
 ) -> None:
-    """A valid override is accepted and the timeout is still set."""
+    """A valid override is accepted without setting a config timeout."""
     font = tmp_path / "font.ttf"
     font.write_bytes(b"font")
     monkeypatch.setenv(_FONT_ENV, str(font))
     config = SimpleNamespace()
     with patch("PIL.ImageFont.truetype"):
         pytest_configure(cast("pytest.Config", cast("object", config)))
-    assert config.timeout == 10000
+    assert not hasattr(config, "timeout")
 
 
 def test_pytest_configure_without_override(monkeypatch: pytest.MonkeyPatch) -> None:
-    """No override leaves the timeout setting as the only work."""
+    """No override leaves the config untouched."""
     monkeypatch.delenv(_FONT_ENV, raising=False)
     config = SimpleNamespace()
     pytest_configure(cast("pytest.Config", cast("object", config)))
-    assert config.timeout == 10000
+    assert not hasattr(config, "timeout")
 
 
 def test_test_font_path_fixture(test_font_path: str | None) -> None:
@@ -322,6 +332,41 @@ def test_get_page_sync_error(get_page_sync: Callable[..., object]) -> None:
 
 
 @pytest.mark.integration
+def test_mainloop_with_timeout_uses_budget(
+    mainloop_with_timeout: Callable[..., _MainLoopWrapper],
+    mocker: pytest.MockerFixture,
+) -> None:
+    """The fixture defaults to the in-process budget and accepts the tool one."""
+    add_timeout = mocker.patch(
+        "scantpaper.loop_helpers.GLib.timeout_add", return_value=1
+    )
+
+    default_wrapper = mainloop_with_timeout()
+    add_timeout.assert_called_once_with(IN_PROCESS_WAIT_MS, default_wrapper.on_timeout)
+
+    add_timeout.reset_mock()
+    tool_wrapper = mainloop_with_timeout(timeout=REAL_TOOL_WAIT_MS)
+    add_timeout.assert_called_once_with(REAL_TOOL_WAIT_MS, tool_wrapper.on_timeout)
+
+
+@pytest.mark.integration
+def test_import_in_mainloop_passes_budget(
+    import_in_mainloop: Callable[..., None],
+    mocker: pytest.MockerFixture,
+) -> None:
+    """The import fixture applies the budget passed for a real-tool import."""
+    mlp = MagicMock()
+    safe = mocker.patch("scantpaper.conftest.safe_mainloop", return_value=mlp)
+
+    class _Doc:
+        def import_files(self, **kwargs: object) -> None:
+            cast("Callable[..., object]", kwargs["finished_callback"])(None)
+
+    import_in_mainloop(_Doc(), ["image.png"], timeout=REAL_TOOL_WAIT_MS)
+    safe.assert_called_once_with(REAL_TOOL_WAIT_MS)
+
+
+@pytest.mark.integration
 def test_wait_until_reports_timeout(wait_until: Callable[..., None]) -> None:
     """An unmet wait fails promptly and names the condition."""
     with pytest.raises(TimeoutError, match="wait condition"):
@@ -337,4 +382,159 @@ def test_wait_until_reraises_predicate_error(wait_until: Callable[..., None]) ->
         raise ValueError(msg)
 
     with pytest.raises(ValueError, match="bad predicate"):
-        wait_until(fail, timeout=2000)
+        wait_until(fail, timeout=IN_PROCESS_WAIT_MS)
+
+
+class _BlockingThread(BaseThread):
+    """Worker that blocks until teardown releases it."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        self.started = threading.Event()
+        self.release = threading.Event()
+        self.executed: list[str] = []
+
+    @override
+    def input_handler(self, request: Request) -> object:
+        self.executed.append(request.process)
+        self.started.set()
+        self.release.wait(timeout=5)
+        return request.args
+
+    def do_block(self, _request: Request) -> None:
+        """Wait in input_handler only."""
+
+    def do_mark(self, _request: Request) -> None:
+        """Record that queued work was not cancelled."""
+
+    @override
+    def drain_cancelled_requests(self) -> None:
+        super().drain_cancelled_requests()
+        self.release.set()
+
+
+@pytest.mark.integration
+def test_stop_lingering_threads_cancels_queued_work() -> None:
+    """Teardown drops queued requests, joins the worker, and clears responses."""
+    thread = _BlockingThread()
+    thread.start()
+    try:
+        thread.send("block")
+        assert thread.started.wait(timeout=5)
+        thread.send("mark")
+        assert thread in BaseThread.LiveThreads
+        _stop_lingering_threads()
+        assert thread.requests.empty(), "queued request drained"
+        assert "mark" not in thread.executed, "queued work never ran"
+        assert not thread.is_alive(), "worker joined"
+        assert thread.responses.empty(), "responses drained"
+        assert thread not in BaseThread.LiveThreads, "worker released"
+    finally:
+        thread.release.set()
+        thread.join(timeout=5)
+
+
+_STRAY_WORKER_TESTS = """
+from __future__ import annotations
+
+import logging
+import threading
+from typing import TYPE_CHECKING
+
+import pytest
+from typing_extensions import override
+
+from scantpaper.basethread import BaseThread
+
+if TYPE_CHECKING:
+    from scantpaper.basethread import Request
+
+_STRAY = "stray worker log from previous test"
+_GO = threading.Event()
+_NOISY_DONE = threading.Event()
+_WORKER: BaseThread | None = None
+
+
+class _Worker(BaseThread):
+    def __init__(self) -> None:
+        super().__init__()
+        self.started = threading.Event()
+
+    @override
+    def input_handler(self, request: Request) -> object:
+        if request.process == "block":
+            self.started.set()
+            _GO.wait(timeout=5)
+        return request.args
+
+    def do_block(self, _request: Request) -> None:
+        pass
+
+    def do_noisy(self, _request: Request) -> None:
+        try:
+            logging.getLogger("scantpaper.tests.stray").error(_STRAY)
+        finally:
+            _NOISY_DONE.set()
+
+    @override
+    def drain_cancelled_requests(self) -> None:
+        super().drain_cancelled_requests()
+        _GO.set()
+
+
+def test_first_leaves_a_queued_noisy_request() -> None:
+    global _WORKER
+    worker = _Worker()
+    _WORKER = worker
+    worker.start()
+    worker.send("block")
+    assert worker.started.wait(timeout=5)
+    worker.send("noisy")
+
+
+def test_second_does_not_capture_previous_log(
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    assert _WORKER is not None
+    if _WORKER.is_alive():
+        _GO.set()
+        _NOISY_DONE.wait(timeout=5)
+    assert _STRAY not in caplog.text
+"""
+
+
+@pytest.mark.integration
+def test_previous_worker_log_does_not_reach_next_test(
+    tmp_path: pathlib.Path,
+) -> None:
+    """A previous test's queued worker log stays out of the next test."""
+    project = tmp_path / "project"
+    project.mkdir()
+    (project / "test_stray.py").write_text(_STRAY_WORKER_TESTS, encoding="utf-8")
+    env = dict(os.environ)
+    env.pop("PYTEST_ADDOPTS", None)
+    env["PYTHONPATH"] = os.pathsep.join(
+        [
+            str(pathlib.Path(__file__).resolve().parents[3] / "src"),
+            env.get("PYTHONPATH", ""),
+        ]
+    ).rstrip(os.pathsep)
+    result = subprocess.run(
+        [
+            sys.executable,
+            "-m",
+            "pytest",
+            "-q",
+            "-p",
+            "scantpaper.conftest",
+            "-o",
+            "addopts=",
+            str(project / "test_stray.py"),
+        ],
+        cwd=project,
+        env=env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert result.returncode == 0, result.stdout + result.stderr

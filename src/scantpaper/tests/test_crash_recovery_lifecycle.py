@@ -10,6 +10,7 @@ from unittest.mock import Mock
 import pytest
 from PIL import Image
 
+from scantpaper.const import IN_PROCESS_WAIT_MS
 from scantpaper.docthread import DocThread
 from scantpaper.document import Document
 from scantpaper.file_menu_mixins import FileMenuMixins
@@ -39,7 +40,7 @@ def _make_snapshot(path: pathlib.Path) -> None:
 
 def _restore(slist: Document, snapshot: pathlib.Path) -> None:
     """Restore a snapshot and wait for the async chain to finish."""
-    loop = safe_mainloop(5000)
+    loop = safe_mainloop(IN_PROCESS_WAIT_MS)
     finished = Mock(side_effect=lambda _response: loop.quit())
     errors = Mock()
 
@@ -125,7 +126,7 @@ def test_restore_failure_leaves_snapshot(tmp_path: pathlib.Path) -> None:
     current = tmp_path / "scantpaper-currentx"
     current.mkdir()
     slist = Document(dir=str(current), db=f"{current}.sdb")
-    loop = safe_mainloop(5000)
+    loop = safe_mainloop(IN_PROCESS_WAIT_MS)
     errors = Mock(side_effect=lambda *_args: loop.quit())
     finished = Mock()
 

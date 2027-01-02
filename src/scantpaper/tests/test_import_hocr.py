@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING, cast
 import pytest
 from PIL import Image
 
+from scantpaper.const import IN_PROCESS_WAIT_MS, REAL_TOOL_WAIT_MS
 from scantpaper.document import Document
 from scantpaper.loop_helpers import safe_mainloop
 
@@ -42,7 +43,7 @@ def test_rebuild_session_and_import_hocr(
     set_text_in_mainloop(old, old_ids[0], text_layer)
 
     hocr_path = tmp_path / "text.hocr"
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     old.save_hocr(
         path=str(hocr_path),
         list_of_pages=old_ids,
@@ -56,7 +57,7 @@ def test_rebuild_session_and_import_hocr(
     new = Document(db=str(tmp_path / "new.sdb"))
     import_in_mainloop(new, [str(image_path), str(image_path)])
     new_ids = [cast("str", row[2]) for row in new.data]
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     new.import_hocr(
         path=str(hocr_path),
         list_of_pages=new_ids,
@@ -70,7 +71,7 @@ def test_rebuild_session_and_import_hocr(
     assert second.text_layer is None, "the empty page stays empty"
 
     pdf_path = tmp_path / "out.pdf"
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     new.save_pdf(
         path=str(pdf_path),
         list_of_pages=new_ids,

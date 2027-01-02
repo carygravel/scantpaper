@@ -56,6 +56,12 @@ EMPTY = ""
 EMPTY_LIST = -1
 NOT_FOUND = -1
 HALF = 0.5
+
+# Test wait budgets in milliseconds. In-process waits cover callbacks, signals,
+# database work and layout conditions; real-tool waits cover operations that
+# can spawn an external tool or subprocess.
+IN_PROCESS_WAIT_MS = 10_000
+REAL_TOOL_WAIT_MS = 60_000
 # The percent sign is a symbol, not a linguistic element: ISO 31-0/SI defines
 # it universally and it is not localised in any locale. It is deliberately not
 # wrapped in _(), so it never becomes a msgid that translators must confirm as

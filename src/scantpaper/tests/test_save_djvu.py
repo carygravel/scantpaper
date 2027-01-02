@@ -15,6 +15,7 @@ import pytest
 from PIL import Image
 
 from scantpaper import config
+from scantpaper.const import IN_PROCESS_WAIT_MS, REAL_TOOL_WAIT_MS
 from scantpaper.document import Document
 from scantpaper.loop_helpers import safe_mainloop
 from scantpaper.tests.environment import requires_tool
@@ -46,7 +47,7 @@ def test_save_djvu1(
         list_of_pages=[slist.data[0][2]],
         finished_callback=lambda _response: mlp.quit(),
     )
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     mlp.run()
 
     assert pathlib.Path(temp_djvu.name).stat().st_size > 0, (
@@ -85,7 +86,7 @@ def test_save_djvu_text_layer(
         },
         finished_callback=lambda _response: mlp.quit(),
     )
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     mlp.run()
 
     with pathlib.Path(temp_txt.name).open(encoding="utf-8") as f:
@@ -139,7 +140,7 @@ def test_save_djvu_with_hocr(
         list_of_pages=[slist.data[0][2]],
         finished_callback=lambda _response: mlp.quit(),
     )
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     mlp.run()
 
     capture = subprocess.check_output(["djvutxt", temp_djvu.name], text=True)
@@ -177,7 +178,7 @@ def test_cancel_save_djvu(
     )
 
     finished_callback = MagicMock()
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     called = False
 
     def cancelled_callback(_response: object) -> None:
@@ -201,7 +202,7 @@ def test_cancel_save_djvu(
         list_of_pages=[slist.data[0][2]],
         finished_callback=lambda _response: mlp.quit(),
     )
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     mlp.run()
 
     img = Image.open(temp_jpg.name)
@@ -233,7 +234,7 @@ def test_save_djvu_with_error(
             asserts += 1
             mlp.quit()
 
-        mlp = safe_mainloop(2000)
+        mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
         slist.save_djvu(
             path=temp_djvu.name,
             list_of_pages=[slist.data[0][2]],
@@ -247,7 +248,7 @@ def test_save_djvu_with_error(
             asserts += 1
             mlp.quit()
 
-        mlp = safe_mainloop(2000)
+        mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
         slist.save_djvu(
             path=temp_djvu.name,
             list_of_pages=[slist.data[0][2]],
@@ -276,7 +277,7 @@ def test_save_djvu_with_float_resolution(
         list_of_pages=[slist.data[0][2]],
         finished_callback=lambda _response: mlp.quit(),
     )
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     mlp.run()
 
     assert pathlib.Path(temp_djvu.name).stat().st_size > 0, (
@@ -306,7 +307,7 @@ def test_save_djvu_different_resolutions(
         list_of_pages=[slist.data[0][2]],
         finished_callback=lambda _response: mlp.quit(),
     )
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     mlp.run()
 
     capture = subprocess.check_output(["djvudump", temp_djvu.name], text=True)
@@ -338,7 +339,7 @@ def test_save_djvu_with_metadata(
         options={"set_timestamp": True},
         finished_callback=lambda _response: mlp.quit(),
     )
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     mlp.run()
 
     info = subprocess.check_output(
@@ -385,7 +386,7 @@ def test_save_djvu_non_ascii_layers_and_metadata(
         metadata=metadata,
         finished_callback=lambda _response: mlp.quit(),
     )
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     mlp.run()
 
     capture = subprocess.check_output(["djvutxt", temp_djvu.name], text=True)
@@ -427,7 +428,7 @@ def test_save_djvu_keeps_page_layers_separate(
         list_of_pages=[slist.data[0][2], slist.data[1][2]],
         finished_callback=lambda _response: mlp.quit(),
     )
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     mlp.run()
 
     first = subprocess.check_output(["djvutxt", "-page=1", temp_djvu.name], text=True)
@@ -469,7 +470,7 @@ def test_save_djvu_with_old_metadata(
         finished_callback=lambda _response: mlp.quit(),
         error_callback=error_callback,
     )
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     mlp.run()
 
     assert called, "caught errors setting timestamp"

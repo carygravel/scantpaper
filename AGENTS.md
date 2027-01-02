@@ -81,7 +81,15 @@ This document provides essential context for anyone working on this project. Adh
     sessions, external tools, or subprocesses. Tests needing any of those
     facilities carry the `integration` marker. The default `pytest` command
     runs both layers and enforces the coverage gate; the display-independent
-    fast lane is `pytest -m "not integration"` (it skips coverage). The
+    fast lane is `pytest -m "not integration"` (it skips coverage). Test waits
+    use two shared GLib budgets from `scantpaper.const`:
+    `IN_PROCESS_WAIT_MS` (10 seconds) for in-process callbacks, GTK, database
+    and worker synchronization, and `REAL_TOOL_WAIT_MS` (60 seconds) for
+    awaited external tools such as OCRmyPDF, Ghostscript, Tesseract, unpaper,
+    djvulibre, qpdf, user-defined tools and post-save hooks. Tests of timeout
+    behaviour pass an explicit short timeout instead of relying on either
+    budget; pytest's `--timeout=300` remains the last-resort limit for a hung
+    test. The
     save-PDF codec path has two layers: a fast layer covering the codec and
     compression decision logic and the conversion bodies, and a real-toolchain
     canary marked `slow` and also `integration`. Deselect the canary with

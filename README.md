@@ -1042,6 +1042,14 @@ gate:
 PYTHONPATH=src pytest -m "not integration"
 ```
 
+Test waits use two shared GLib budgets from `scantpaper.const`:
+`IN_PROCESS_WAIT_MS` (10 seconds) for in-process callbacks, GTK, database and
+worker synchronization, and `REAL_TOOL_WAIT_MS` (60 seconds) for awaited
+external tools such as OCRmyPDF, Ghostscript, Tesseract, unpaper, djvulibre,
+qpdf, user-defined tools and post-save hooks. Tests of timeout behaviour pass
+an explicit short timeout instead of relying on either budget. pytest's
+`--timeout=300` remains the last-resort limit for a hung test.
+
 `python3 dev/check_explicit_any.py` fails when a change adds an explicit
 `typing.Any` annotation or `cast` target. It compares `src/` and `dev/` with
 `dev/explicit-any-baseline.json`, which records the occurrences that predate

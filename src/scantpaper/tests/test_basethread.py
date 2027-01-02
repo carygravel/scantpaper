@@ -19,6 +19,7 @@ from scantpaper.basethread import (
     Response,
     ResponseType,
 )
+from scantpaper.const import IN_PROCESS_WAIT_MS
 from scantpaper.loop_helpers import safe_mainloop
 
 if TYPE_CHECKING:
@@ -157,19 +158,19 @@ def test_basethread_callbacks() -> None:
         finished_callback=callback,
     )
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     mlp.run()
     assert n_callbacks == 6, "checked all expected responses #1"
 
     thread.send("div", 1, 0, error_callback=callback)
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     mlp.run()
     assert n_callbacks == 7, "checked all expected responses #2"
 
     thread.send("nodiv", 1, 2, error_callback=callback)
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     mlp.run()
     assert n_callbacks == 8, "checked all expected responses #5"
 
@@ -179,18 +180,18 @@ def test_basethread_callbacks() -> None:
     thread.register_callback("after_finished", "after", "finished")
     thread.send("div", 1, 2, after_finished_callback=callback)
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     mlp.run()
     assert n_callbacks in (9, 10), "checked all expected responses #6"
 
     thread.send("quit", finished_callback=lambda _response: mlp.quit())
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     mlp.run()
 
 
 def test_mainloop_wrapper_getattr() -> None:
     """Test that __getattr__ proxies to the underlying GLib.MainLoop."""
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     ctx = cast("Callable[[], object]", mlp.get_context)()
     assert ctx is not None
 
@@ -216,7 +217,7 @@ def test_job_counters_do_not_leak_across_batches() -> None:
     # First batch: one job
     thread.send("div", 1, 2, finished_callback=callback)
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     mlp.run()
 
     # After first job finishes, callbacks dict should be empty
@@ -233,11 +234,11 @@ def test_job_counters_do_not_leak_across_batches() -> None:
         f"num_completed_jobs should be 0 for new batch, got {thread.num_completed_jobs}"
     )
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     mlp.run()
 
     thread.send("quit", finished_callback=lambda _response: mlp.quit())
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     mlp.run()
 
 
@@ -266,7 +267,7 @@ def test_job_counters_persist_within_batch() -> None:
     assert thread.num_completed_jobs == 0
 
     # Process all responses
-    mlp = safe_mainloop(4000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     mlp.run()
 
     # After all jobs complete, counters should reflect all 3 jobs
@@ -274,7 +275,7 @@ def test_job_counters_persist_within_batch() -> None:
     assert thread.num_completed_jobs == 3
 
     thread.send("quit", finished_callback=lambda _response: mlp.quit())
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     mlp.run()
 
 
@@ -300,7 +301,7 @@ def test_pipe_notification() -> None:
 
     thread.send("quit", finished_callback=on_finished)
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     mlp.run()
     assert len(responses_received) == 1
     assert responses_received[0].type == ResponseType.FINISHED
@@ -350,14 +351,14 @@ def test_none_callback() -> None:
         after_finished_callback=lambda _response: mlp.quit(),
     )
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     mlp.run()
 
     # Should not have any errors
     error_callback.assert_not_called()
 
     thread.send("quit", finished_callback=lambda _response: mlp.quit())
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     mlp.run()
 
 
@@ -574,13 +575,15 @@ def test_release_sources_close_oserror(mocker: pytest.MockerFixture) -> None:
 
 
 def test_quit_all_live_threads() -> None:
-    """Test quit_all_live_threads stops all registered live threads."""
+    """Test quit_all_live_threads stops started threads and skips idle ones."""
     t1 = BaseThread()
     t2 = BaseThread()
+    idle = BaseThread()
     t1.start()
     t2.start()
     assert t1 in BaseThread.LiveThreads
     assert t2 in BaseThread.LiveThreads
+    assert idle in BaseThread.LiveThreads
 
     BaseThread.quit_all_live_threads()
 
@@ -588,6 +591,8 @@ def test_quit_all_live_threads() -> None:
     t2.join(timeout=2)
     assert not t1.is_alive(), "t1 quit"
     assert not t2.is_alive(), "t2 quit"
+    assert not idle.is_alive(), "unstarted thread stays idle"
+    idle.release_resources()
 
 
 def test_quit_all_live_threads_stops_dropped_thread() -> None:

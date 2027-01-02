@@ -10,6 +10,7 @@ from unittest.mock import MagicMock
 import pytest
 
 from scantpaper import config
+from scantpaper.const import IN_PROCESS_WAIT_MS
 from scantpaper.document import Document
 from scantpaper.loop_helpers import safe_mainloop
 
@@ -28,7 +29,7 @@ def test_import_ppm(
 
     slist = Document(db=temp_db.name)
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
 
     slist.import_files(
         paths=[temp_ppm.name],
@@ -59,7 +60,7 @@ def test_import_truncated_ppm(
 
     slist = Document(db=temp_db.name)
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
 
     slist.import_files(
         paths=[temp_pnm.name],
@@ -76,7 +77,7 @@ def test_import_corrupt_png(temp_png: object, temp_db: object) -> None:
     """Test importing PNG."""
     slist = Document(db=temp_db.name)
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
 
     asserts = 0
 

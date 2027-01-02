@@ -33,6 +33,7 @@ from scantpaper.canvas import (
 )
 from scantpaper.const import (
     DRAGGER_TOOL,
+    IN_PROCESS_WAIT_MS,
     POINTS_PER_INCH,
     SELECTOR_TOOL,
     SELECTORDRAGGER_TOOL,
@@ -263,7 +264,7 @@ def test_canvas_basics(rose_pnm: str) -> None:
 
         canvas = Canvas()
         canvas.sort_by_confidence()
-        mlp = safe_mainloop(2000)
+        mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
         bboxes, indices = get_bboxes_and_indices(cast("str", page.text_layer))
         canvas.set_text(
             bboxes=bboxes,
@@ -325,7 +326,7 @@ def test_canvas_basics2(rose_pnm: str) -> None:
 
         canvas = Canvas()
         canvas.sort_by_confidence()
-        mlp = safe_mainloop(2000)
+        mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
         bboxes, indices = get_bboxes_and_indices(cast("str", page.text_layer))
         canvas.set_text(
             bboxes=bboxes,
@@ -518,7 +519,7 @@ def test_hocr(rose_pnm: str) -> None:
         )
 
         canvas = Canvas()
-        mlp = safe_mainloop(2000)
+        mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
         bboxes, indices = get_bboxes_and_indices(cast("str", page.text_layer))
         canvas.set_text(
             bboxes=bboxes,
@@ -610,7 +611,7 @@ def test_bbox_text_placement(rose_pnm: str) -> None:
  """
         )
         canvas = Canvas()
-        mlp = safe_mainloop(2000)
+        mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
         bboxes, indices = get_bboxes_and_indices(cast("str", page.text_layer))
         canvas.set_text(
             bboxes=bboxes,
@@ -890,7 +891,7 @@ def test_canvas_hocr_header_uses_resolved_version(rose_pnm: str) -> None:
 """
         )
         canvas = Canvas()
-        mlp = safe_mainloop(2000)
+        mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
         bboxes, indices = get_bboxes_and_indices(cast("str", page.text_layer))
         canvas.set_text(
             bboxes=bboxes,
@@ -1570,7 +1571,7 @@ def test_canvas_set_text_full(rose_pnm: str) -> None:
         )
         canvas_obj = Canvas()
         # Test without idles
-        mlp = safe_mainloop(2000)
+        mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
         bboxes, indices = get_bboxes_and_indices(page.text_layer)
         canvas_obj.set_text(
             bboxes=bboxes,
@@ -2326,7 +2327,7 @@ def test_canvas_no_stack_overflow(rose_pnm: str) -> None:
         page.text_layer = create_test_page_with_words(num_words)
         # This should not raise RecursionError
         canvas = Canvas()
-        mlp = safe_mainloop(10000)
+        mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
         bboxes, indices = get_bboxes_and_indices(page.text_layer)
         canvas.set_text(
             bboxes=bboxes,
@@ -2958,7 +2959,7 @@ def test_canvas_set_text_finished_with_rebuild_edge(
             ]
         )
         canvas_obj = Canvas()
-        mlp = safe_mainloop(2000)
+        mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
         bboxes, indices = get_bboxes_and_indices(page.text_layer)
         callback_mock = MagicMock()
         canvas_obj.set_text(

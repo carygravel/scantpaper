@@ -10,6 +10,7 @@ from unittest.mock import MagicMock
 import pytest
 
 from scantpaper import config
+from scantpaper.const import REAL_TOOL_WAIT_MS
 from scantpaper.document import Document
 from scantpaper.loop_helpers import safe_mainloop
 from scantpaper.tests.environment import requires_tool
@@ -65,7 +66,7 @@ def test_process_chain(
             assert True, "Triggered display callback"
             asserts += 1
 
-    mlp = safe_mainloop(10000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.import_scan(
         filename=temp_pnm.name,
         page=1,
@@ -114,7 +115,7 @@ def test_process_chain2(
     )
     slist = Document(db=temp_db.name)
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.import_scan(
         filename=temp_pnm.name,
         page=1,
@@ -125,7 +126,7 @@ def test_process_chain2(
     )
     mlp.run()
 
-    mlp = safe_mainloop()
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.analyse(
         list_of_pages=[slist.data[0][2]],
         finished_callback=lambda _response: mlp.quit(),
@@ -151,7 +152,7 @@ def test_tesseract_in_process_chain(
         nonlocal asserts
         asserts += 1
 
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.import_scan(
         filename=rotated_qbfox_pnm_im.name,
         page=1,
@@ -183,7 +184,7 @@ def test_error_in_process_chain1(temp_db: object, rotated_qbfox_pnm: str) -> Non
     slist = Document(db=temp_db.name)
 
     asserts = 0
-    mlp = safe_mainloop()
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
 
     def started_callback(_response: Response) -> None:
         slist.select(0)
@@ -216,7 +217,7 @@ def test_error_in_process_chain1(temp_db: object, rotated_qbfox_pnm: str) -> Non
 def test_error_in_process_chain2(temp_db: object, rotated_qbfox_pnm: str) -> None:
     """Test error handling in process chain."""
     slist = Document(db=temp_db.name)
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     error_callback = MagicMock()
     slist.import_scan(
         filename=rotated_qbfox_pnm,
@@ -240,7 +241,7 @@ def test_error_in_process_chain3(temp_db: object, rotated_qbfox_pnm: str) -> Non
     slist = Document(db=temp_db.name)
 
     asserts = 0
-    mlp = safe_mainloop()
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
 
     def started_callback(_response: Response) -> None:
         slist.select(0)

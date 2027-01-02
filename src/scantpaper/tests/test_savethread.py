@@ -32,7 +32,7 @@ from scantpaper import config
 from scantpaper.basethread import Request, Response
 from scantpaper.bboxtree import Bboxtree
 from scantpaper.conftest import load_font_from
-from scantpaper.const import POINTS_PER_INCH
+from scantpaper.const import IN_PROCESS_WAIT_MS, POINTS_PER_INCH, REAL_TOOL_WAIT_MS
 from scantpaper.dependencies import (
     _ghostscript_rewrites_bilevel_to_flate,
     ghostscript_version,
@@ -3499,7 +3499,7 @@ def _save_bilevel_pages(
     slist: Document, output: str, options: dict[str, object]
 ) -> None:
     """Save the imported pages of ``slist`` to ``output``."""
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.save_pdf(
         path=output,
         list_of_pages=[slist.data[0][2]],
@@ -3828,7 +3828,7 @@ def test_save_pdf_end_to_end(
         started_callback=import_files_started_cb,
         finished_callback=import_files_finished_cb,
     )
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     mlp.run()
 
     def save_pdf_started_cb(result: object) -> None:
@@ -3853,7 +3853,7 @@ def test_save_pdf_end_to_end(
         started_callback=save_pdf_started_cb,
         finished_callback=save_pdf_finished_cb,
     )
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     mlp.run()
     assert asserts == 5, "ran all callbacks"
 
@@ -3881,7 +3881,7 @@ def test_save_pdf_with_locale(
 
     import_in_mainloop(slist, [rose_pnm])
 
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.save_pdf(
         path=temp_pdf.name,
         list_of_pages=[slist.data[0][2]],
@@ -3916,7 +3916,7 @@ def test_save_pdf_with_error(
             asserts += 1
             mlp.quit()
 
-        mlp = safe_mainloop(5000)
+        mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
         slist.save_pdf(
             path=temp_pdf.name,
             list_of_pages=[slist.data[0][2]],
@@ -3930,7 +3930,7 @@ def test_save_pdf_with_error(
             asserts += 1
             mlp.quit()
 
-        mlp = safe_mainloop(5000)
+        mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
         slist.save_pdf(
             path=temp_pdf.name,
             list_of_pages=[slist.data[0][2]],
@@ -3959,7 +3959,7 @@ def test_save_pdf_different_resolutions(
 
     import_in_mainloop(slist, [temp_png.name])
 
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.save_pdf(
         path=temp_pdf.name,
         list_of_pages=[slist.data[0][2]],
@@ -3982,7 +3982,7 @@ def test_save_encrypted_pdf(
     """Test saving an encrypted PDF."""
     slist = Document(db=temp_db.name)
     import_in_mainloop(slist, [rose_jpg])
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.save_pdf(
         path=temp_pdf.name,
         options={"user-password": "123"},
@@ -3997,7 +3997,7 @@ def test_save_encrypted_pdf(
 
 @pytest.mark.integration
 def test_save_pdf_with_hocr_end_to_end(
-    import_in_mainloop: Callable[[object, list[str]], None],
+    import_in_mainloop: Callable[..., None],
     set_text_in_mainloop: Callable[[object, str, str], None],
     temp_db: object,
     temp_pdf: object,
@@ -4065,7 +4065,7 @@ def test_save_pdf_with_hocr_end_to_end(
     page.import_hocr(hocr)
     set_text_in_mainloop(slist, cast("str", cast("object", 1)), page.text_layer)
 
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.save_pdf(
         path=temp_pdf.name,
         list_of_pages=[slist.data[0][2]],
@@ -4078,7 +4078,7 @@ def test_save_pdf_with_hocr_end_to_end(
         r"Thr?e.*quick.*brow[mn].*f", capture, re.DOTALL
     ), "PDF with expected text"
 
-    import_in_mainloop(slist, [temp_pdf.name])
+    import_in_mainloop(slist, [temp_pdf.name], timeout=REAL_TOOL_WAIT_MS)
 
     # Because we cannot reproduce the exact typeface used
     # in the original, we cannot expect to be able to
@@ -4117,7 +4117,7 @@ def test_save_pdf_with_rotated_text_layer(
     )
     set_text_in_mainloop(slist, page_id, horizontal)
     horizontal_pdf = tmp_path / "horizontal.pdf"
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.save_pdf(
         path=str(horizontal_pdf),
         list_of_pages=[slist.data[0][2]],
@@ -4142,7 +4142,7 @@ def test_save_pdf_with_rotated_text_layer(
         '"textangle": 90, "depth": 1}]'
     )
     set_text_in_mainloop(slist, page_id, rotated)
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.save_pdf(
         path=temp_pdf.name,
         list_of_pages=[slist.data[0][2]],
@@ -4209,7 +4209,7 @@ def test_save_pdf_mixed_angle_flat_layer_keeps_upright_size(
         '"textangle": 90, "depth": 1}]'
     )
     set_text_in_mainloop(slist, page_id, layer)
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.save_pdf(
         path=temp_pdf.name,
         list_of_pages=[slist.data[0][2]],
@@ -4265,7 +4265,7 @@ def test_save_pdf_with_utf8(
         '{"bbox": [51, 14, 77, 48], "type": "word", "text": "сохранению", "depth": 3}]',
     )
 
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.save_pdf(
         path=temp_pdf.name,
         list_of_pages=[slist.data[0][2]],
@@ -4296,7 +4296,7 @@ def test_save_pdf_with_1bpp(
 
     import_in_mainloop(slist, [temp_pbm.name])
 
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.save_pdf(
         path=temp_pdf.name,
         list_of_pages=[slist.data[0][2]],
@@ -4328,7 +4328,7 @@ def test_save_pdf_g4(
     """Test writing PDF with group 4 compression."""
     slist = Document(db=temp_db.name)
     import_in_mainloop(slist, [rose_png])
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.save_pdf(
         path=temp_pdf.name,
         list_of_pages=[slist.data[0][2]],
@@ -4358,7 +4358,7 @@ def test_save_pdf_g4_alpha(
     temp_png: object,
     temp_db: object,
     temp_pdf: object,
-    import_in_mainloop: Callable[[object, list[str]], None],
+    import_in_mainloop: Callable[..., None],
 ) -> None:
     """Test writing PDF with group 4 compression."""
     subprocess.run(
@@ -4376,9 +4376,9 @@ def test_save_pdf_g4_alpha(
 
     slist = Document(db=temp_db.name)
 
-    import_in_mainloop(slist, [temp_tif.name])
+    import_in_mainloop(slist, [temp_tif.name], timeout=REAL_TOOL_WAIT_MS)
 
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.save_pdf(
         path=temp_pdf.name,
         list_of_pages=[slist.data[0][2]],
@@ -4441,7 +4441,7 @@ def test_save_pdf_auto_colour_is_jpeg(
     """Automatic compression embeds a continuous-tone page as JPEG."""
     slist = Document(db=temp_db.name)
     import_in_mainloop(slist, [rose_png])
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.save_pdf(
         path=temp_pdf.name,
         list_of_pages=[slist.data[0][2]],
@@ -4457,7 +4457,7 @@ def test_save_pdf_auto_colour_is_jpeg(
 def test_save_pdf_low_colour_depth_grayscale_is_flate(
     temp_db: object,
     temp_pdf: object,
-    import_in_mainloop: Callable[[object, list[str]], None],
+    import_in_mainloop: Callable[..., None],
 ) -> None:
     """Automatic compression embeds a posterised grayscale page as Flate."""
     with tempfile.NamedTemporaryFile(suffix=".tif") as src:
@@ -4465,8 +4465,8 @@ def test_save_pdf_low_colour_depth_grayscale_is_flate(
         image.putdata([(i % 8) * 36 for i in range(64 * 64)])
         image.save(src.name)
         slist = Document(db=temp_db.name)
-        import_in_mainloop(slist, [src.name])
-        mlp = safe_mainloop(5000)
+        import_in_mainloop(slist, [src.name], timeout=REAL_TOOL_WAIT_MS)
+        mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
         slist.save_pdf(
             path=temp_pdf.name,
             list_of_pages=[slist.data[0][2]],
@@ -4491,7 +4491,7 @@ def test_save_pdf_quality_shrinks_jpeg_stream(
     sizes = {}
     for quality in (20, 95):
         with tempfile.NamedTemporaryFile(suffix=".pdf") as out:
-            mlp = safe_mainloop(5000)
+            mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
             slist.save_pdf(
                 path=out.name,
                 list_of_pages=[slist.data[0][2]],
@@ -4517,7 +4517,7 @@ def test_save_pdf_jp2(
     """An explicit jp2 save embeds a continuous-tone page as JPEG 2000."""
     slist = Document(db=temp_db.name)
     import_in_mainloop(slist, [rose_png])
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.save_pdf(
         path=temp_pdf.name,
         list_of_pages=[slist.data[0][2]],
@@ -4549,7 +4549,7 @@ def test_save_pdf_jp2_quality_shrinks_stream(
     sizes = {}
     for quality in (20, 95):
         with tempfile.NamedTemporaryFile(suffix=".pdf") as out:
-            mlp = safe_mainloop(5000)
+            mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
             slist.save_pdf(
                 path=out.name,
                 list_of_pages=[slist.data[0][2]],
@@ -4576,7 +4576,7 @@ def test_save_pdf_jp2_bilevel_is_group4(
     )
     slist = Document(db=temp_db.name)
     import_in_mainloop(slist, [temp_pbm.name])
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.save_pdf(
         path=temp_pdf.name,
         list_of_pages=[slist.data[0][2]],
@@ -4604,7 +4604,7 @@ def test_save_pdf_jp2_alpha_is_flate(
         )
         slist = Document(db=temp_db.name)
         import_in_mainloop(slist, [alpha.name])
-        mlp = safe_mainloop(5000)
+        mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
         slist.save_pdf(
             path=temp_pdf.name,
             list_of_pages=[slist.data[0][2]],
@@ -4627,7 +4627,7 @@ def test_save_pdf_flate_stays_flate_through_pdfa(
     """An explicit Flate save survives the PDF/A conversion as Flate."""
     slist = Document(db=temp_db.name)
     import_in_mainloop(slist, [rose_png])
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.save_pdf(
         path=temp_pdf.name,
         list_of_pages=[slist.data[0][2]],
@@ -4651,7 +4651,7 @@ def test_save_pdf_jpeg_stays_jpeg_through_pdfa(
     """An explicit JPEG save survives the PDF/A conversion as JPEG."""
     slist = Document(db=temp_db.name)
     import_in_mainloop(slist, [rose_jpg])
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.save_pdf(
         path=temp_pdf.name,
         list_of_pages=[slist.data[0][2]],
@@ -4797,7 +4797,7 @@ def test_save_pdf_auto_jbig2_preference_keeps_jpeg(
     """The bilevel preference never switches continuous-tone pages from JPEG."""
     slist = Document(db=temp_db.name)
     import_in_mainloop(slist, [rose_png])
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.save_pdf(
         path=temp_pdf.name,
         list_of_pages=[slist.data[0][2]],
@@ -4821,7 +4821,7 @@ def test_save_pdf_auto_imported_jpeg_verbatim(
     """An unmodified imported JPEG is embedded without re-encoding under auto."""
     slist = Document(db=temp_db.name)
     import_in_mainloop(slist, [rose_jpg])
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.save_pdf(
         path=temp_pdf.name,
         list_of_pages=[slist.data[0][2]],
@@ -4854,7 +4854,7 @@ def test_save_pdf_with_metadata(
         "title": "metadata title",
         "subject": "",
     }
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.save_pdf(
         path=temp_pdf.name,
         list_of_pages=[slist.data[0][2]],
@@ -4893,7 +4893,7 @@ def test_save_pdf_without_title_has_no_placeholder_title(
     metadata = {
         "datetime": dt.datetime(2016, 2, 10, 0, 0, tzinfo=dt.timezone.utc),
     }
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.save_pdf(
         path=temp_pdf.name,
         list_of_pages=[slist.data[0][2]],
@@ -4929,7 +4929,7 @@ def test_save_pdf_with_title_retains_title_in_xmp(
         "datetime": dt.datetime(2016, 2, 10, 0, 0, tzinfo=dt.timezone.utc),
         "title": "metadata title",
     }
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.save_pdf(
         path=temp_pdf.name,
         list_of_pages=[slist.data[0][2]],
@@ -4960,7 +4960,7 @@ def test_save_pdf_creator_branded(
     metadata = {
         "datetime": dt.datetime(2016, 2, 10, 0, 0, tzinfo=dt.timezone.utc),
     }
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.save_pdf(
         path=temp_pdf.name,
         list_of_pages=[slist.data[0][2]],
@@ -5001,7 +5001,7 @@ def test_save_pdf_creator_branded_with_title(
         "datetime": dt.datetime(2016, 2, 10, 0, 0, tzinfo=dt.timezone.utc),
         "title": "metadata title",
     }
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.save_pdf(
         path=temp_pdf.name,
         list_of_pages=[slist.data[0][2]],
@@ -5037,7 +5037,7 @@ def test_save_import_without_title_roundtrip(
     metadata = {
         "datetime": dt.datetime(2016, 2, 10, 0, 0, tzinfo=dt.timezone.utc),
     }
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.save_pdf(
         path=temp_pdf.name,
         list_of_pages=[slist.data[0][2]],
@@ -5056,7 +5056,7 @@ def test_save_import_without_title_roundtrip(
         asserts += 1
 
     slist2 = Document(db=temp_db.name)
-    mlp2 = safe_mainloop()
+    mlp2 = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist2.import_files(
         paths=[temp_pdf.name],
         metadata_callback=metadata_cb,
@@ -5091,7 +5091,7 @@ def test_save_pdf_with_old_metadata(
         called = True
         mlp.quit()
 
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.save_pdf(
         path=temp_pdf.name,
         list_of_pages=[slist.data[0][2]],
@@ -5145,7 +5145,7 @@ def test_save_pdf_with_downsample(
 
     import_in_mainloop(slist, [temp_png.name])
 
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.save_pdf(
         path=temp_pdf.name,
         list_of_pages=[slist.data[0][2]],
@@ -5154,7 +5154,7 @@ def test_save_pdf_with_downsample(
     mlp.run()
 
     with tempfile.NamedTemporaryFile(suffix=".pdf") as temp_pdf2:
-        mlp = safe_mainloop(5000)
+        mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
         slist.save_pdf(
             path=temp_pdf2.name,
             list_of_pages=[slist.data[0][2]],
@@ -5194,7 +5194,7 @@ def test_cancel_save_pdf(
     import_in_mainloop(slist, [rose_pnm])
 
     finished_callback = MagicMock()
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     called = False
 
     def cancelled_callback(_response: object) -> None:
@@ -5216,7 +5216,7 @@ def test_cancel_save_pdf(
         list_of_pages=[slist.data[0][2]],
         finished_callback=lambda _response: mlp.quit(),
     )
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     mlp.run()
 
     img = Image.open(temp_jpg.name)
@@ -5229,7 +5229,7 @@ def test_cancel_save_pdf(
 def test_import_pdf_without_text_and_resave(
     rose_png: str,
     temp_db: object,
-    import_in_mainloop: Callable[[object, list[str]], None],
+    import_in_mainloop: Callable[..., None],
     clean_up_files: Callable[[list[str]], None],
 ) -> None:
     """Regression test for importing a PDF without a text layer.
@@ -5247,12 +5247,12 @@ def test_import_pdf_without_text_and_resave(
 
         # Import the PDF without text layer
         slist = Document(db=temp_db.name)
-        import_in_mainloop(slist, [temp_pdf1.name])
+        import_in_mainloop(slist, [temp_pdf1.name], timeout=REAL_TOOL_WAIT_MS)
 
         assert len(slist.data) == 1, "imported 1 page"
 
         # Re-save it as PDF - this should not fail
-        mlp = safe_mainloop(10000)
+        mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
 
         slist.save_pdf(
             path=temp_pdf2.name,
@@ -5291,7 +5291,7 @@ def test_import_pdf_from_transparent_image_creates_one_page(
         slist = Document(db=temp_db.name)
         error_cb = MagicMock()
 
-        mlp = safe_mainloop(10000)
+        mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
 
         slist.import_files(
             paths=[temp_pdf.name],

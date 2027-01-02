@@ -11,6 +11,7 @@ from scantpaper.app_window import _attach_thumbnail_css, drag_motion_callback
 from scantpaper.basedocument import _RowDrag
 from scantpaper.const import THUMBNAIL
 from scantpaper.document import Document
+from scantpaper.tests.widget_helpers import wait_for_paint
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Iterator
@@ -18,7 +19,6 @@ if TYPE_CHECKING:
 gi.require_version("Gtk", "4.0")
 gi.require_version("Gsk", "4.0")
 from gi.repository import (  # noqa: E402
-    GLib,
     Gsk,
     Gtk,
 )
@@ -73,32 +73,17 @@ def _insertion_lines(node: Gsk.RenderNode) -> list[Gsk.ColorNode]:
     return lines
 
 
-def _wait_for(condition: Callable[[], bool], timeout_ms: int = 5000) -> None:
-    """Run the mainloop until the condition holds or the timeout expires."""
-    loop = GLib.MainLoop()
-    GLib.timeout_add(timeout_ms, loop.quit)
-
-    def check() -> bool:
-        if condition():
-            loop.quit()
-            return cast("bool", GLib.SOURCE_REMOVE)
-        return cast("bool", GLib.SOURCE_CONTINUE)
-
-    GLib.idle_add(check)
-    loop.run()
-
-
-def _snapshot_render_tree(slist: Gtk.Widget) -> Gsk.RenderNode:
+def _snapshot_render_tree(
+    slist: Gtk.Widget, wait_until: Callable[..., None]
+) -> Gsk.RenderNode:
     """Realize the thumbnail list in a mapped, allocated window and snapshot it."""
     win = Gtk.Window()
     win.set_child(slist)
     win.set_default_size(300, 400)
     win.present()
-    _wait_for(
-        lambda: win.get_mapped() and slist.get_width() > 1,
-    )
+    wait_until(lambda: win.get_mapped() and slist.get_width() > 1)
     # let the frame clock run one paint cycle now that the widget is allocated
-    _wait_for(lambda: False, timeout_ms=100)
+    wait_for_paint(wait_until, slist)
     snapshot = Gtk.Snapshot.new()
     win.snapshot_child(slist, snapshot)
     node = snapshot.to_node()
@@ -150,6 +135,7 @@ def _entry_texts(slist: Gtk.Widget) -> list[str]:
 
 def test_page_numbers_repaint_after_renumber(
     two_page_thumbnail_list: Document,
+    wait_until: Callable[..., None],
 ) -> None:
     """The thumbnail list repaints renumbered page numbers 1..n."""
     slist = two_page_thumbnail_list
@@ -158,12 +144,12 @@ def test_page_numbers_repaint_after_renumber(
     win.set_child(slist)
     win.set_default_size(300, 400)
     win.present()
-    _wait_for(lambda: win.get_mapped() and slist.get_width() > 1)
+    wait_until(lambda: win.get_mapped() and slist.get_width() > 1)
     try:
         assert _entry_texts(slist) == ["1", "2"]
         del slist.data[0]
         slist.renumber()
-        _wait_for(lambda: _entry_texts(slist) == ["1"])
+        wait_until(lambda: _entry_texts(slist) == ["1"])
         assert _entry_texts(slist) == ["1"]
     finally:
         win.destroy()
@@ -183,7 +169,10 @@ def test_thumbnail_generates_at_expected_size(thumbnail_list: Document) -> None:
     not SAFE_SNAPSHOT,
     reason="PyGObject 3.42 cannot marshal Gtk.Snapshot through snapshot_child",
 )
-def test_thumbnail_paints_at_generated_size(thumbnail_list: Document) -> None:
+def test_thumbnail_paints_at_generated_size(
+    thumbnail_list: Document,
+    wait_until: Callable[..., None],
+) -> None:
     """The thumbnail list paints a thumbnail at its generated size.
 
     GTK4's CellRendererPixbuf clamps its paint to the stylesheet's
@@ -193,7 +182,7 @@ def test_thumbnail_paints_at_generated_size(thumbnail_list: Document) -> None:
     newer versions additionally inspect the render tree.
     """
     pixbuf = thumbnail_list.data[0][1]
-    node = _snapshot_render_tree(thumbnail_list)
+    node = _snapshot_render_tree(thumbnail_list, wait_until)
     bounds = [n.get_bounds() for n in _texture_nodes(node)]
     assert bounds, "expected a texture node in the thumbnail list render tree"
     painted = [(b.size.width, b.size.height) for b in bounds]
@@ -212,6 +201,13 @@ def test_texture_nodes_walks_containers(mocker: pytest.MockerFixture) -> None:
     assert list(_texture_nodes(container)) == [texture]
 
 
+def test_texture_nodes_skips_empty_transform(mocker: pytest.MockerFixture) -> None:
+    """Texture traversal of an empty transform yields nothing."""
+    transform = mocker.MagicMock(spec=Gsk.TransformNode)
+    transform.get_child.return_value = None
+    assert list(_texture_nodes(transform)) == []
+
+
 def test_color_nodes_walks_containers_and_transforms(
     mocker: pytest.MockerFixture,
 ) -> None:
@@ -225,24 +221,6 @@ def test_color_nodes_walks_containers_and_transforms(
     transform = mocker.MagicMock(spec=Gsk.TransformNode)
     transform.get_child.return_value = None
     assert list(_color_nodes(transform)) == []
-
-
-def test_wait_for_stops_when_condition_holds() -> None:
-    """The idle callback ends the loop as soon as the condition holds."""
-    calls = 0
-
-    def condition() -> bool:
-        nonlocal calls
-        calls += 1
-        return calls == 3
-
-    _wait_for(condition, timeout_ms=100)
-    assert calls == 3
-
-
-def test_wait_for_stops_on_timeout() -> None:
-    """The timeout source ends the loop even when the condition never holds."""
-    _wait_for(lambda: False, timeout_ms=1)
 
 
 def _paint_scroll(scroll: Gtk.ScrolledWindow) -> Gsk.RenderNode:
@@ -277,7 +255,9 @@ def _row_point(slist: Document, position: int) -> tuple[float, float]:
     return (x + width / 2, y + height / 2)
 
 
-def _realize_and_paint(slist: Gtk.Widget) -> Gsk.RenderNode:
+def _realize_and_paint(
+    slist: Gtk.Widget, wait_until: Callable[..., None]
+) -> Gsk.RenderNode:
     """Map ``slist`` in the app's nesting and paint it.
 
     Like _snapshot_render_tree, but puts the list inside a Gtk.ScrolledWindow
@@ -291,11 +271,9 @@ def _realize_and_paint(slist: Gtk.Widget) -> Gsk.RenderNode:
     win.set_child(scroll)
     win.set_default_size(300, 400)
     win.present()
-    _wait_for(
-        lambda: win.get_mapped() and slist.get_width() > 1,
-    )
+    wait_until(lambda: win.get_mapped() and slist.get_width() > 1)
     # let the frame clock run one paint cycle now that the widget is allocated
-    _wait_for(lambda: False, timeout_ms=100)
+    wait_for_paint(wait_until, slist)
     node = _paint_scroll(scroll)
     win.destroy()
     return node
@@ -307,6 +285,7 @@ def _realize_and_paint(slist: Gtk.Widget) -> Gsk.RenderNode:
 )
 def test_drag_motion_does_not_arm_highlight_on_realized_tree(
     thumbnail_list: Document,
+    wait_until: Callable[..., None],
 ) -> None:
     """Display-backed regression: drag motion never arms the crashing highlight.
 
@@ -325,9 +304,9 @@ def test_drag_motion_does_not_arm_highlight_on_realized_tree(
     """
     slist = thumbnail_list
     slist.rows_drop_target.connect("motion", drag_motion_callback, slist)
-    _realize_and_paint(slist)
+    _realize_and_paint(slist, wait_until)
     slist.rows_drop_target.emit("motion", 20, 30)
-    _realize_and_paint(slist)  # repaint after motion: the former crash site
+    _realize_and_paint(slist, wait_until)  # repaint after motion: the former crash site
 
 
 @pytest.mark.skipif(
@@ -338,6 +317,7 @@ def test_drag_reorder_cycle_crash_free_and_single_undo(
     thumbnail_list: Document,
     import_in_mainloop: Callable[[object, list[str]], None],
     rose_png: str,
+    wait_until: Callable[..., None],
 ) -> None:
     """End-to-end: a drag reorder completes crash-free and undoes in one step.
 
@@ -372,8 +352,8 @@ def test_drag_reorder_cycle_crash_free_and_single_undo(
     win.set_child(scroll)
     win.set_default_size(300, 400)
     win.present()
-    _wait_for(lambda: win.get_mapped() and slist.get_width() > 1)
-    _wait_for(lambda: len(slist._positions) >= len(slist.data))
+    wait_until(lambda: win.get_mapped() and slist.get_width() > 1)
+    wait_until(lambda: len(slist._positions) >= len(slist.data))
     try:
         start_x, start_y = _row_point(slist, 0)
 
@@ -389,7 +369,7 @@ def test_drag_reorder_cycle_crash_free_and_single_undo(
             ids = [row[2] for row in slist.data]
             return ids[-1] == moved and ids != start_ids
 
-        _wait_for(reordered)
+        wait_until(reordered)
         assert [row[2] for row in slist.data] == [*start_ids[1:], moved], (
             "the reorder must land"
         )
@@ -403,7 +383,7 @@ def test_drag_reorder_cycle_crash_free_and_single_undo(
 
         restored = False
         slist.undo(finished_callback=after_undo)
-        _wait_for(lambda: restored)
+        wait_until(lambda: restored)
         assert [row[2] for row in slist.data] == start_ids, (
             "one undo restores the previous order"
         )
@@ -416,6 +396,7 @@ def test_drag_reorder_cycle_crash_free_and_single_undo(
 
 def test_drag_moves_grabbed_row_not_stale_selection(
     two_page_thumbnail_list: Document,
+    wait_until: Callable[..., None],
 ) -> None:
     """Dragging an unselected page moves it, not the highlighted one.
 
@@ -428,8 +409,8 @@ def test_drag_moves_grabbed_row_not_stale_selection(
     win.set_child(slist)
     win.set_default_size(300, 400)
     win.present()
-    _wait_for(lambda: win.get_mapped() and slist.get_width() > 1)
-    _wait_for(lambda: len(slist._positions) >= 2)
+    wait_until(lambda: win.get_mapped() and slist.get_width() > 1)
+    wait_until(lambda: len(slist._positions) >= 2)
     try:
         slist.get_selection().unselect_all()
         slist.select([1])
@@ -447,7 +428,7 @@ def test_drag_moves_grabbed_row_not_stale_selection(
         slist.rows_drop_target.emit("motion", x, 500)
         slist.rows_drop_target.emit("drop", "scantpaper-rows", x, 500)
 
-        _wait_for(
+        wait_until(
             lambda: [row[2] for row in slist.data] == [start_ids[1], start_ids[0]]
         )
         assert [row[2] for row in slist.data] == [start_ids[1], start_ids[0]], (
@@ -462,6 +443,7 @@ def test_drag_down_lands_after_the_indicated_row(
     thumbnail_list: Document,
     import_in_mainloop: Callable[[object, list[str]], None],
     rose_png: str,
+    wait_until: Callable[..., None],
 ) -> None:
     """A page dropped further down lands immediately after the target row."""
     slist = thumbnail_list
@@ -476,8 +458,10 @@ def test_drag_down_lands_after_the_indicated_row(
     win.set_child(slist)
     win.set_default_size(300, 400)
     win.present()
-    _wait_for(lambda: win.get_mapped() and slist.get_width() > 1)
-    _wait_for(lambda: 0 in slist._positions.values() and 2 in slist._positions.values())
+    wait_until(lambda: win.get_mapped() and slist.get_width() > 1)
+    wait_until(
+        lambda: 0 in slist._positions.values() and 2 in slist._positions.values()
+    )
     try:
         start_x, start_y = _row_point(slist, 0)
         row = next(widget for widget, pos in slist._positions.items() if pos == 2)
@@ -502,7 +486,7 @@ def test_drag_down_lands_after_the_indicated_row(
             start_ids[0],
             *start_ids[3:],
         ]
-        _wait_for(lambda: [r[2] for r in slist.data] == expected)
+        wait_until(lambda: [r[2] for r in slist.data] == expected)
         assert [row[2] for row in slist.data] == expected, (
             "page 1 lands immediately after page 3"
         )
@@ -517,6 +501,7 @@ def test_drag_down_lands_after_the_indicated_row(
 def test_drop_indicator_paints_the_insertion_gap(
     two_page_thumbnail_list: Document,
     mocker: pytest.MockerFixture,
+    wait_until: Callable[..., None],
 ) -> None:
     """The green line appears at the before/after/append gaps and clears."""
     slist = two_page_thumbnail_list
@@ -526,8 +511,8 @@ def test_drop_indicator_paints_the_insertion_gap(
     win.set_child(scroll)
     win.set_default_size(300, 400)
     win.present()
-    _wait_for(lambda: win.get_mapped() and slist.get_width() > 1)
-    _wait_for(lambda: len(slist._positions) >= 2)
+    wait_until(lambda: win.get_mapped() and slist.get_width() > 1)
+    wait_until(lambda: len(slist._positions) >= 2)
     try:
         x, top, width, height = _row_bounds(slist, 0)
         before = (x + width / 2, top + height * 0.25)
@@ -575,6 +560,7 @@ def test_drop_on_page_number_cell_reorders_without_editing(
     thumbnail_list: Document,
     import_in_mainloop: Callable[[object, list[str]], None],
     rose_png: str,
+    wait_until: Callable[..., None],
 ) -> None:
     """Dropping over the page-number cell reorders and never edits it."""
     slist = thumbnail_list
@@ -587,8 +573,8 @@ def test_drop_on_page_number_cell_reorders_without_editing(
     win.set_child(slist)
     win.set_default_size(300, 400)
     win.present()
-    _wait_for(lambda: win.get_mapped() and slist.get_width() > 1)
-    _wait_for(lambda: len(slist._positions) >= 3)
+    wait_until(lambda: win.get_mapped() and slist.get_width() > 1)
+    wait_until(lambda: len(slist._positions) >= 3)
     try:
         row = next(widget for widget, pos in slist._positions.items() if pos == 0)
         entry = row.get_first_child()
@@ -609,12 +595,12 @@ def test_drop_on_page_number_cell_reorders_without_editing(
         slist.rows_drop_target.emit("motion", drop_x, drop_y)
         slist.rows_drop_target.emit("drop", "scantpaper-rows", drop_x, drop_y)
 
-        _wait_for(lambda: [r[2] for r in slist.data] != start_ids)
+        wait_until(lambda: [r[2] for r in slist.data] != start_ids)
         order = [row[2] for row in slist.data]
         assert order != start_ids, "the row must reorder"
         assert start_ids[2] in order[:2], "the dragged page moved to the top"
 
-        _wait_for(lambda: sorted(_entry_texts(slist)) == ["1", "2", "3"])
+        wait_until(lambda: sorted(_entry_texts(slist)) == ["1", "2", "3"])
         texts = _entry_texts(slist)
         assert sorted(texts) == ["1", "2", "3"], "page numbers stay 1..n"
         assert all(text.isdigit() for text in texts), (

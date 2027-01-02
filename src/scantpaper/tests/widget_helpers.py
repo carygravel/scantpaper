@@ -11,7 +11,7 @@ gi.require_version("Gtk", "4.0")
 from gi.repository import Gdk, Gtk  # noqa: E402
 
 if TYPE_CHECKING:
-    from collections.abc import Generator, Iterable
+    from collections.abc import Callable, Generator, Iterable
 
 WidgetT = TypeVar("WidgetT", bound=Gtk.Widget)
 
@@ -32,6 +32,19 @@ def css_provider(
         yield provider
     finally:
         Gtk.StyleContext.remove_provider_for_display(display, provider)
+
+
+def wait_for_paint(wait_until: Callable[..., None], widget: Gtk.Widget) -> None:
+    """Wait for one frame-clock tick after *widget* has been allocated."""
+    painted = False
+
+    def on_tick(_widget: Gtk.Widget, _clock: Gdk.FrameClock) -> bool:
+        nonlocal painted
+        painted = True
+        return False
+
+    widget.add_tick_callback(on_tick)
+    wait_until(lambda: painted, description="paint cycle")
 
 
 def emit_spinbutton_enter(widget: Gtk.SpinButton) -> None:

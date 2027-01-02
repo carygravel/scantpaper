@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from gi.repository import GLib
 
-SAFETY_TIMEOUT = 2000  # ms - safety-net for GLib.MainLoop
+from scantpaper.const import IN_PROCESS_WAIT_MS
 
 
 class _MainLoopWrapper:
@@ -47,9 +47,9 @@ class _MainLoopWrapper:
             detail = f" ({self._description})" if bool(self._description) else ""
             msg = (
                 "Safety timeout fired - the operation under test did not "
-                "complete within the allowed time. If this test is expected "
-                "to be slow, increase SAFETY_TIMEOUT in loop_helpers.py."
-                f"{detail}"
+                "complete within the allowed time. Use IN_PROCESS_WAIT_MS "
+                "for in-process waits and REAL_TOOL_WAIT_MS for operations "
+                f"that run external tools.{detail}"
             )
             raise TimeoutError(msg)
 
@@ -64,7 +64,7 @@ class _MainLoopWrapper:
 
 
 def safe_mainloop(
-    timeout: int = SAFETY_TIMEOUT, description: str | None = None
+    timeout: int = IN_PROCESS_WAIT_MS, description: str | None = None
 ) -> _MainLoopWrapper:
     """Return a MainLoop wrapper that fails if the safety timeout fires."""
     loop = GLib.MainLoop()

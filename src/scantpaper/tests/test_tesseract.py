@@ -13,6 +13,7 @@ import tesserocr
 from PIL import Image
 
 from scantpaper import config
+from scantpaper.const import REAL_TOOL_WAIT_MS
 from scantpaper.document import Document
 from scantpaper.helpers import Proc
 from scantpaper.loop_helpers import safe_mainloop
@@ -547,7 +548,7 @@ def test_tesseract_in_thread(
 
     image_id_before = get_page_sync(slist.thread, id=1).image_id
 
-    mlp = safe_mainloop(10000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.tesseract(
         page=slist.data[0][2],
         language="eng",
@@ -597,7 +598,7 @@ def test_tesseract_with_multiple_languages(
     slist = Document(db=temp_db.name)
     import_in_mainloop(slist, [temp_png.name])
 
-    mlp = safe_mainloop(10000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.tesseract(
         page=slist.data[0][2],
         language=language,

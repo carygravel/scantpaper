@@ -14,6 +14,7 @@ from PIL import Image
 from typing_extensions import override
 
 from scantpaper.basethread import ResponseType
+from scantpaper.const import IN_PROCESS_WAIT_MS
 from scantpaper.frontend import enums
 from scantpaper.frontend.image_sane import SaneThread
 from scantpaper.loop_helpers import safe_mainloop
@@ -189,7 +190,7 @@ class StuckDevice(FakeBrscan5Device):
 
 def _open_fake_device(thread: SaneThread, fake: FakeBrscan5Device) -> None:
     """Open a fake SANE device and run the main loop until it is open."""
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     with patch("sane.open", return_value=fake):
         thread.open_device(device_name="fake", finished_callback=lambda _r: mlp.quit())
         mlp.run()
@@ -197,7 +198,7 @@ def _open_fake_device(thread: SaneThread, fake: FakeBrscan5Device) -> None:
 
 def _quit_thread(thread: SaneThread) -> None:
     """Quit a test worker and drain its terminal response."""
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     thread.send("quit", finished_callback=lambda _r: mlp.quit())
     mlp.run()
 
@@ -240,7 +241,7 @@ def test_error_handling() -> None:
 
     thread.scan_page(error_callback=scan_error_callback)
     thread.send("quit", finished_callback=lambda _: mlp.quit())
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     mlp.run()
     assert asserts == 1, "checked all expected responses #1"
 
@@ -262,7 +263,7 @@ def test_get_devices() -> None:
 
     thread.get_devices(finished_callback=get_devices_callback)
     thread.send("quit", finished_callback=lambda _: mlp.quit())
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     mlp.run()
     assert asserts == 1, "checked all expected responses #2"
 
@@ -281,7 +282,7 @@ def test_open_and_scan_pages() -> None:
 
     asserts = 0
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
 
     def open_callback(response: Response) -> None:
         nonlocal asserts
@@ -294,7 +295,7 @@ def test_open_and_scan_pages() -> None:
     assert thread.device_name == "test", "set device_name"
     assert asserts == 1, "checked all expected responses #3"
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
 
     def scan_page_finished_callback(response: Response) -> None:
         nonlocal asserts
@@ -320,7 +321,7 @@ def test_open_and_scan_pages() -> None:
         assert image.size[1] > 0, "scan_page finished_callback image height"
         asserts += 1
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
 
     def scan_pages_finished_callback(response: Response) -> None:
         nonlocal asserts
@@ -337,7 +338,7 @@ def test_open_and_scan_pages() -> None:
     mlp.run()
     assert asserts == 5, "checked all expected responses #5"
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
 
     def open_again_callback(response: Response) -> None:
         nonlocal asserts
@@ -356,7 +357,7 @@ def test_get_and_set_options() -> None:
     thread = SaneThread()
     thread.start()
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
 
     asserts = 0
 
@@ -373,7 +374,7 @@ def test_get_and_set_options() -> None:
     mlp.run()
     assert asserts == 1, "checked all expected responses #7"
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
 
     def get_option_callback(response: Response) -> None:
         nonlocal asserts
@@ -385,7 +386,7 @@ def test_get_and_set_options() -> None:
     mlp.run()
     assert asserts == 2, "checked all expected responses #8"
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     thread.set_option(
         "enable-test-options",
         value=True,
@@ -393,7 +394,7 @@ def test_get_and_set_options() -> None:
     )
     mlp.run()
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
 
     def get_option_callback2(response: Response) -> None:
         nonlocal asserts
@@ -405,7 +406,7 @@ def test_get_and_set_options() -> None:
     mlp.run()
     assert asserts == 3, "checked all expected responses #9"
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
 
     def close_device_callback(response: Response) -> None:
         nonlocal asserts
@@ -425,7 +426,7 @@ def test_set_option_readonly_and_inactive() -> None:
     thread = SaneThread()
     thread.start()
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     asserts = 0
 
     # Open device
@@ -470,7 +471,7 @@ def test_set_option_nonexistent_fixed_and_enable() -> None:
     thread = SaneThread()
     thread.start()
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     asserts = 0
 
     # Open device
@@ -569,7 +570,7 @@ def test_mock_device_option_reloads() -> None:
         thread = SaneThread()
         thread.start()
 
-        mlp = safe_mainloop(2000)
+        mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
         asserts = 0
 
         # Open device (mocks sane.open)
@@ -650,7 +651,7 @@ def test_close_device_not_open() -> None:
     thread = SaneThread()
     thread.start()
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     asserts = 0
 
     def data_callback(response: Response) -> None:
@@ -711,7 +712,7 @@ def test_queued_job_reports_cancelled(mocker: pytest.MockerFixture) -> None:
     thread.cancel()
     thread.start()
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     mlp.run()
 
     assert cancelled_calls, "dropped request reported cancelled"
@@ -731,7 +732,7 @@ def test_quit_handles_sane_exit_exception() -> None:
         thread = SaneThread()
         thread.start()
 
-        mlp = safe_mainloop(2000)
+        mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
 
         def open_callback(response: Response) -> None:
             assert response.request.process == "open_device"
@@ -786,12 +787,12 @@ def _run_with_fake(
     def quit_mlp(_response: Response) -> None:
         mlp.quit()
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     with patch("sane.open", return_value=fake):
         thread.open_device(device_name="fake", finished_callback=quit_mlp)
         mlp.run()
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     thread.scan_pages(
         new_page_callback=new_page,
         error_callback=error,
@@ -803,7 +804,7 @@ def _run_with_fake(
     )
     mlp.run()
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     thread.send("quit", finished_callback=quit_mlp)
     mlp.run()
     return thread, pages, errors
@@ -938,7 +939,7 @@ def test_cancel_from_new_page_stops_flatbed_batch() -> None:
     thread.start()
     pages: list[object] = []
     finished: list[Response] = []
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
 
     def quit_mlp(_response: Response) -> None:
         mlp.quit()
@@ -947,7 +948,7 @@ def test_cancel_from_new_page_stops_flatbed_batch() -> None:
         thread.open_device(device_name="fake", finished_callback=quit_mlp)
         mlp.run()
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
 
     def new_page(image: object) -> None:
         pages.append(image)
@@ -971,7 +972,7 @@ def test_cancel_from_new_page_stops_flatbed_batch() -> None:
     assert thread._active_batch_id is None
     assert thread._batch_cancelled is True
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     second_pages: list[object] = []
 
     def second_new_page(image: object) -> None:
@@ -988,7 +989,7 @@ def test_cancel_from_new_page_stops_flatbed_batch() -> None:
     assert second_pages == [3], "a new batch starts successfully"
     assert thread._batch_cancelled is False
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     thread.send("quit", finished_callback=quit_mlp)
     mlp.run()
 
@@ -1046,12 +1047,12 @@ def test_user_cancel_terminates_session(mocker: pytest.MockerFixture) -> None:
     def quit_mlp(_response: Response) -> None:
         mlp.quit()
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     with patch("sane.open", return_value=fake):
         thread.open_device(device_name="fake", finished_callback=quit_mlp)
         mlp.run()
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     thread.scan_pages(
         num_pages=2,
         started_callback=lambda _response: None,
@@ -1067,7 +1068,7 @@ def test_user_cancel_terminates_session(mocker: pytest.MockerFixture) -> None:
     error.assert_not_called()
     assert fake.cancel_calls >= 1, "user cancel terminated the session"
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     thread.send("quit", finished_callback=quit_mlp)
     mlp.run()
 
@@ -1089,12 +1090,12 @@ def test_feeder_empty_ends_batch_cleanly(
     def quit_mlp(_response: Response) -> None:
         mlp.quit()
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     with patch("sane.open", return_value=fake):
         thread.open_device(device_name="fake", finished_callback=quit_mlp)
         mlp.run()
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     thread.scan_pages(
         num_pages=0,
         started_callback=lambda _response: None,
@@ -1120,7 +1121,7 @@ def test_feeder_empty_ends_batch_cleanly(
     assert not log_tracebacks, "a feeder-empty batch end must not log a traceback"
     assert log_infos, "the end of batch is logged at INFO"
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     thread.send("quit", finished_callback=quit_mlp)
     mlp.run()
 
@@ -1147,12 +1148,12 @@ def test_cancel_raises_on_device_terminates_cleanly(
     def quit_mlp(_response: Response) -> None:
         mlp.quit()
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     with patch("sane.open", return_value=fake):
         thread.open_device(device_name="fake", finished_callback=quit_mlp)
         mlp.run()
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     thread.scan_pages(
         num_pages=2,
         started_callback=lambda _response: None,
@@ -1167,7 +1168,7 @@ def test_cancel_raises_on_device_terminates_cleanly(
     new_page.assert_not_called()
     error.assert_not_called()
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     thread.send("quit", finished_callback=quit_mlp)
     mlp.run()
 
@@ -1181,7 +1182,7 @@ def test_scan_phase_tracks_setup_and_transfer() -> None:
     thread.device_handle = device
     thread.device_name = "fake"
     pages: list[object] = []
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
 
     def finished_cb(_response: Response) -> None:
         mlp.quit()
@@ -1198,7 +1199,7 @@ def test_scan_phase_tracks_setup_and_transfer() -> None:
     assert device.phases == ["setup", "setup", "transfer"]
     assert thread._scan_phase is None
     assert pages
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     thread.send("quit", finished_callback=lambda _response: mlp.quit())
     mlp.run()
 
@@ -1213,7 +1214,7 @@ def test_cancel_during_setup_skips_transfer(block_stage: str) -> None:
     pages: list[object] = []
     finished: list[Response] = []
     main_thread = threading.get_ident()
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
 
     def finished_cb(response: Response) -> None:
         finished.append(response)
@@ -1231,7 +1232,7 @@ def test_cancel_during_setup_skips_transfer(block_stage: str) -> None:
     device.release.set()
     mlp.run()
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     thread.send("quit", finished_callback=lambda _response: mlp.quit())
     mlp.run()
 
@@ -1255,7 +1256,7 @@ def test_cancelled_scan_page_does_not_start_device() -> None:
     thread.device_name = "fake"
     thread._cancel_requested = True
     cancelled: list[Response] = []
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
 
     def cancelled_cb(response: Response) -> None:
         cancelled.append(response)
@@ -1268,7 +1269,7 @@ def test_cancelled_scan_page_does_not_start_device() -> None:
     assert len(cancelled) == 1
     assert cancelled[0].type == ResponseType.CANCELLED
     assert device.phases == []
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     thread.send("quit", finished_callback=lambda _response: mlp.quit())
     mlp.run()
 
@@ -1276,7 +1277,7 @@ def test_cancelled_scan_page_does_not_start_device() -> None:
 def _tick_once() -> list[bool]:
     """Run a short GLib loop and report whether its timer fired."""
     ticked: list[bool] = []
-    responsive_loop = safe_mainloop(2000)
+    responsive_loop = safe_mainloop(IN_PROCESS_WAIT_MS)
 
     def tick() -> bool:
         ticked.append(True)
@@ -1318,7 +1319,7 @@ def _run_stuck_retirement() -> tuple[
     assert device.snap_entered.wait(2), "worker did not reach the transfer"
 
     thread.cancel()
-    retired_loop = safe_mainloop(2000)
+    retired_loop = safe_mainloop(IN_PROCESS_WAIT_MS)
 
     def retired_cb(response: Response) -> None:
         retired.append(response)
@@ -1373,7 +1374,7 @@ def test_stuck_backend_retires_without_concurrent_teardown() -> None:
     later_thread.device_handle = later_device
     later_thread.device_name = "fake"
     later_pages: list[object] = []
-    later_loop = safe_mainloop(2000)
+    later_loop = safe_mainloop(IN_PROCESS_WAIT_MS)
 
     def later_finished(_response: Response) -> None:
         later_loop.quit()
@@ -1388,7 +1389,7 @@ def test_stuck_backend_retires_without_concurrent_teardown() -> None:
     later_loop.run()
     assert later_pages == [3]
 
-    later_loop = safe_mainloop(2000)
+    later_loop = safe_mainloop(IN_PROCESS_WAIT_MS)
     later_thread.send("quit", finished_callback=lambda _response: later_loop.quit())
     later_loop.run()
 
@@ -1421,7 +1422,7 @@ def test_flatbed_scan_delay_waits_between_finite_pages(
         quit_loop()
 
     for step in range(3):
-        mlp = safe_mainloop(2000)
+        mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
         current_loop[:] = [mlp]
         if step == 0:
             thread.scan_pages(
@@ -1497,7 +1498,7 @@ def test_flatbed_scan_delay_applies_to_unbounded_batch(
         quit_loop()
 
     for step in range(3):
-        mlp = safe_mainloop(2000)
+        mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
         current_loop[:] = [mlp]
         if step == 0:
             thread.scan_pages(
@@ -1533,7 +1534,7 @@ def test_flatbed_scan_delay_uses_per_batch_snapshot(
     pages: list[object] = []
     waits: list[int] = []
 
-    first_loop = safe_mainloop(2000)
+    first_loop = safe_mainloop(IN_PROCESS_WAIT_MS)
     thread.scan_pages(
         num_pages=2,
         flatbed_scan_delay=5,
@@ -1546,11 +1547,11 @@ def test_flatbed_scan_delay_uses_per_batch_snapshot(
     assert waits == [5]
     assert [interval for interval, _cb in fake_glib.pending.values()] == [5000]
     fake_glib.fire_next()
-    first_loop = safe_mainloop(2000)
+    first_loop = safe_mainloop(IN_PROCESS_WAIT_MS)
     first_loop.run()
     assert pages == [1, 2]
 
-    second_loop = safe_mainloop(2000)
+    second_loop = safe_mainloop(IN_PROCESS_WAIT_MS)
     thread.scan_pages(
         num_pages=2,
         flatbed_scan_delay=2,
@@ -1563,7 +1564,7 @@ def test_flatbed_scan_delay_uses_per_batch_snapshot(
     assert waits == [5, 2]
     assert [interval for interval, _cb in fake_glib.pending.values()] == [2000]
     fake_glib.fire_next()
-    second_loop = safe_mainloop(2000)
+    second_loop = safe_mainloop(IN_PROCESS_WAIT_MS)
     second_loop.run()
     assert pages == [1, 2, 3, 4]
     _quit_thread(thread)
@@ -1583,7 +1584,7 @@ def test_flatbed_scan_delay_cancel_interrupts_wait_and_next_batch_works(
     waits: list[int] = []
     finished: list[Response] = []
     errors: list[Response] = []
-    loop = safe_mainloop(2000)
+    loop = safe_mainloop(IN_PROCESS_WAIT_MS)
 
     thread.scan_pages(
         num_pages=0,
@@ -1609,7 +1610,7 @@ def test_flatbed_scan_delay_cancel_interrupts_wait_and_next_batch_works(
     assert source_id in fake_glib.removed
     assert not errors, "cancelling during the wait is not an error"
 
-    second_loop = safe_mainloop(2000)
+    second_loop = safe_mainloop(IN_PROCESS_WAIT_MS)
     second_pages: list[object] = []
 
     def second_finished(_response: Response) -> None:
@@ -1642,7 +1643,7 @@ def test_flatbed_scan_delay_new_batch_removes_stale_timer(
     _open_fake_device(thread, fake)
     pages: list[object] = []
     waits: list[int] = []
-    loop = safe_mainloop(2000)
+    loop = safe_mainloop(IN_PROCESS_WAIT_MS)
 
     thread.scan_pages(
         num_pages=0,
@@ -1656,7 +1657,7 @@ def test_flatbed_scan_delay_new_batch_removes_stale_timer(
     old_id = next(iter(fake_glib.pending))
     _interval, old_callback = fake_glib.pending[old_id]
 
-    second_loop = safe_mainloop(2000)
+    second_loop = safe_mainloop(IN_PROCESS_WAIT_MS)
     thread.scan_pages(
         num_pages=1,
         flatbed_scan_delay=0,
@@ -1685,7 +1686,7 @@ def test_flatbed_scan_delay_quit_removes_pending_timer(
     fake = FakeBrscan5Device(refill=True)
     _open_fake_device(thread, fake)
     pages: list[object] = []
-    loop = safe_mainloop(2000)
+    loop = safe_mainloop(IN_PROCESS_WAIT_MS)
 
     thread.scan_pages(
         num_pages=0,
@@ -1722,7 +1723,7 @@ def test_flatbed_scan_delay_without_waiting_callback_ignores_stale_batch(
         pages.append(image)
         current_loop[0].quit()
 
-    loop = safe_mainloop(2000)
+    loop = safe_mainloop(IN_PROCESS_WAIT_MS)
     current_loop[:] = [loop]
     thread.scan_pages(
         num_pages=2,
@@ -1760,7 +1761,7 @@ def test_flatbed_scan_delay_cancel_without_finished_callback(
         pages.append(image)
         current_loop[0].quit()
 
-    loop = safe_mainloop(2000)
+    loop = safe_mainloop(IN_PROCESS_WAIT_MS)
     current_loop[:] = [loop]
     thread.scan_pages(
         num_pages=0,

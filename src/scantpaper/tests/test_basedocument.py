@@ -2082,7 +2082,7 @@ def test_create_pidfile_ioerror() -> None:
         assert slist.create_pidfile({}) is None
 
 
-def test_open_session_error_callback() -> None:
+def test_open_session_error_callback(wait_until: Callable[..., None]) -> None:
     """Test open_session error callback during send."""
     slist = Document()
     temp_dir = tempfile.mkdtemp()
@@ -2106,9 +2106,7 @@ def test_open_session_error_callback() -> None:
     slist.open_session(
         db=str(db_path), error_callback=lambda _src, _msg, status: errors.append(status)
     )
-    mlp = safe_mainloop(500)
-    GLib.timeout_add(100, mlp.quit)
-    mlp.run()
+    wait_until(lambda: bool(errors), description="open_session error callback")
     assert errors == ["open failed"]
     pathlib.Path(str(slist.dir) + ".sdb").unlink(missing_ok=True)
     shutil.rmtree(temp_dir)

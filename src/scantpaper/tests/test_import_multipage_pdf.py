@@ -12,6 +12,7 @@ import img2pdf
 import pytest
 
 from scantpaper import config
+from scantpaper.const import REAL_TOOL_WAIT_MS
 from scantpaper.document import Document
 from scantpaper.loop_helpers import safe_mainloop
 from scantpaper.tests.environment import requires_tool
@@ -31,7 +32,7 @@ def test_import_multipage_pdf(rose_png: str, temp_pdf: object, temp_db: object) 
 
     slist = Document(db=temp_db.name)
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
 
     slist.import_files(
         paths=[temp_pdf.name],
@@ -127,7 +128,7 @@ startxref
 
     slist = Document(db=temp_db.name)
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
 
     asserts = 0
 
@@ -182,7 +183,7 @@ def test_import_pdf_bw(
 
     slist = Document(db=temp_db.name)
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
 
     slist.import_files(
         paths=[temp_pdf.name],
@@ -205,7 +206,7 @@ def test_import_pdf_with_error(
     with tempfile.TemporaryDirectory() as dirname:
         slist = Document(dir=dirname)
 
-        mlp = safe_mainloop()
+        mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
 
         asserts = 0
 
@@ -263,7 +264,7 @@ def test_import_encrypted_pdf(
 
     slist = Document(db=temp_db.name)
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
 
     asserts = 0
 
@@ -306,7 +307,7 @@ def test_import_pdf_with_metadata(
 
     slist = Document(db=temp_db.name)
 
-    mlp = safe_mainloop()
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
 
     asserts = 0
 
@@ -340,7 +341,7 @@ def test_import_pdf_with_placeholder_title(
 
     slist = Document(db=temp_db.name)
 
-    mlp = safe_mainloop()
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
 
     asserts = 0
 

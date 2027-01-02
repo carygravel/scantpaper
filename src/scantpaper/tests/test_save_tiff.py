@@ -11,6 +11,7 @@ import pytest
 from PIL import Image
 
 from scantpaper import config
+from scantpaper.const import IN_PROCESS_WAIT_MS, REAL_TOOL_WAIT_MS
 from scantpaper.document import Document
 from scantpaper.loop_helpers import safe_mainloop
 
@@ -36,7 +37,7 @@ def test_save_tiff(
 
     import_in_mainloop(slist, [rose_pnm])
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.save_tiff(
         path=temp_tif.name,
         list_of_pages=[slist.data[0][2]],
@@ -67,7 +68,7 @@ def test_save_tiff_without_hook_command(
 
     import_in_mainloop(slist, [rose_pnm])
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
 
     slist.save_tiff(
         path=temp_tif.name,
@@ -95,7 +96,7 @@ def test_cancel_save_tiff(
 
     import_in_mainloop(slist, [rose_pnm])
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     called = False
 
     def cancelled_callback(_response: object) -> None:
@@ -118,7 +119,7 @@ def test_cancel_save_tiff(
         list_of_pages=[slist.data[0][2]],
         finished_callback=lambda _response: mlp.quit(),
     )
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     mlp.run()
 
     img = Image.open(temp_jpg.name)
@@ -149,7 +150,7 @@ def test_save_tiff_with_error(
             asserts += 1
             mlp.quit()
 
-        mlp = safe_mainloop(2000)
+        mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
         slist.save_tiff(
             path=temp_tif.name,
             list_of_pages=[slist.data[0][2]],
@@ -163,7 +164,7 @@ def test_save_tiff_with_error(
             asserts += 1
             mlp.quit()
 
-        mlp = safe_mainloop(2000)
+        mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
         slist.save_tiff(
             path=temp_tif.name,
             list_of_pages=[slist.data[0][2]],
@@ -204,7 +205,7 @@ def test_save_tiff_with_alpha(
 
     import_in_mainloop(slist, [temp_png.name])
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.save_tiff(
         path=temp_tif.name,
         list_of_pages=[slist.data[0][2]],
@@ -233,7 +234,7 @@ def test_save_tiff_as_ps(
     import_in_mainloop(slist, [rose_pnm, rose_pnm])
 
     with tempfile.NamedTemporaryFile(suffix=".ps", prefix=" ") as temp_ps:
-        mlp = safe_mainloop(2000)
+        mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
         slist.save_tiff(
             path=temp_tif.name,
             list_of_pages=[slist.data[0][2], slist.data[1][2]],
@@ -266,7 +267,7 @@ def test_save_tiff_g4(
     """Test writing TIFF with group 4 compression."""
     slist = Document(db=temp_db.name)
     import_in_mainloop(slist, [rose_png])
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.save_tiff(
         path=temp_tif.name,
         list_of_pages=[slist.data[0][2]],

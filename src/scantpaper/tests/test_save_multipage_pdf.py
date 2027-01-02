@@ -13,6 +13,7 @@ import img2pdf
 import pikepdf
 import pytest
 
+from scantpaper.const import REAL_TOOL_WAIT_MS
 from scantpaper.document import Document
 from scantpaper.loop_helpers import safe_mainloop
 
@@ -48,7 +49,7 @@ def test_save_multipage_pdf(
         )
         pages.append(i + 1)
 
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.save_pdf(
         path=temp_pdf.name,
         list_of_pages=pages,
@@ -98,7 +99,7 @@ def test_save_multipage_pdf_with_utf8(
         )
         pages.append(i + 1)
 
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.save_pdf(
         path=temp_pdf.name,
         list_of_pages=pages,
@@ -145,7 +146,7 @@ def test_save_multipage_pdf_as_ps(
             },
             finished_callback=lambda _response: mlp.quit(),
         )
-        mlp = safe_mainloop(5000)
+        mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
         mlp.run()
 
         assert pathlib.Path(temp_ps.name).stat().st_size > 194000, (
@@ -182,7 +183,7 @@ def test_save_multipage_pdf_as_ps2(
             },
             finished_callback=lambda _response: mlp.quit(),
         )
-        mlp = safe_mainloop(5000)
+        mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
         mlp.run()
 
         assert pathlib.Path(temp_ps.name).stat().st_size > 14000, (
@@ -215,7 +216,7 @@ def test_prepend_pdf(
         },
         finished_callback=lambda _response: mlp.quit(),
     )
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     mlp.run()
 
     with pikepdf.open(temp_pdf.name) as pdf:
@@ -251,7 +252,7 @@ def test_append_pdf(
         },
         finished_callback=lambda _response: mlp.quit(),
     )
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     mlp.run()
 
     with pikepdf.open(temp_pdf.name) as pdf:
@@ -287,7 +288,7 @@ def test_prepend_with_space(
         },
         finished_callback=lambda _response: mlp.quit(),
     )
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     mlp.run()
 
     with pikepdf.open("te st.pdf") as pdf:
@@ -323,7 +324,7 @@ def test_prepend_with_inverted_comma(
         },
         finished_callback=lambda _response: mlp.quit(),
     )
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     mlp.run()
 
     with pikepdf.open("te'st.pdf") as pdf:
@@ -364,7 +365,7 @@ def test_append_pdf_with_timestamp(
         },
         finished_callback=lambda _response: mlp.quit(),
     )
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     mlp.run()
 
     with pikepdf.open(temp_pdf.name) as pdf:

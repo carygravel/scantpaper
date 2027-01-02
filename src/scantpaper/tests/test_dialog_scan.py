@@ -19,6 +19,7 @@ from scantpaper.const import (
     A4_HEIGHT_MM,
     A4_WIDTH_MM,
     DIALOG_ROW_SPACING,
+    IN_PROCESS_WAIT_MS,
     POINTS_PER_INCH,
 )
 from scantpaper.dialog.paperlist import PaperList
@@ -2293,7 +2294,7 @@ def test_doc_interaction(
         slist.import_scan(**options)
 
         asserts = 0
-        mlp = safe_mainloop(2000)
+        mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
 
         def finished_callback(_response: object) -> None:
             nonlocal asserts

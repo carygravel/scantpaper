@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from scantpaper.bboxtree import VERSION
+from scantpaper.const import IN_PROCESS_WAIT_MS, REAL_TOOL_WAIT_MS
 from scantpaper.document import Document
 from scantpaper.loop_helpers import safe_mainloop
 
@@ -41,7 +42,7 @@ def test_save_text(
     )
 
     with tempfile.NamedTemporaryFile(suffix=".txt") as temp_txt2:
-        mlp = safe_mainloop(2000)
+        mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
         slist.save_text(
             path=temp_txt.name,
             list_of_pages=[slist.data[0][2]],
@@ -69,7 +70,7 @@ def test_save_no_text(
     import_in_mainloop(slist, [rose_pnm])
 
     with tempfile.NamedTemporaryFile(suffix=".txt") as temp_txt2:
-        mlp = safe_mainloop(2000)
+        mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
         slist.save_text(
             path=temp_txt.name,
             list_of_pages=[slist.data[0][2]],
@@ -108,7 +109,7 @@ def test_save_utf8(
         '"пени способствовала сохранению", "depth": 3}]',
     )
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     slist.save_text(
         path=temp_txt.name,
         list_of_pages=[slist.data[0][2]],
@@ -160,7 +161,7 @@ def test_save_hocr_as_text(
     page.import_hocr(hocr)
     set_text_in_mainloop(slist, cast("str", cast("object", 1)), page.text_layer)
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     slist.save_text(
         path=temp_txt.name,
         list_of_pages=[slist.data[0][2]],
@@ -215,7 +216,7 @@ def test_save_hocr(
     set_text_in_mainloop(slist, cast("str", cast("object", 1)), page.text_layer)
 
     with tempfile.NamedTemporaryFile(suffix=".txt") as temp_txt2:
-        mlp = safe_mainloop(2000)
+        mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
         slist.save_hocr(
             path=temp_txt.name,
             list_of_pages=[slist.data[0][2]],
@@ -281,7 +282,7 @@ def test_save_hocr_with_encoding(
     page.import_hocr(hocr)
     set_text_in_mainloop(slist, cast("str", cast("object", 1)), page.text_layer)
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     slist.save_hocr(
         path=temp_txt.name,
         list_of_pages=[slist.data[0][2]],
@@ -336,7 +337,7 @@ def test_save_multipage_hocr(
     set_text_in_mainloop(slist, cast("str", cast("object", 1)), page.text_layer)
     set_text_in_mainloop(slist, cast("str", cast("object", 2)), page.text_layer)
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     slist.save_hocr(
         path=temp_txt.name,
         list_of_pages=[slist.data[0][2], slist.data[1][2]],
@@ -401,7 +402,7 @@ def test_save_multipage_hocr_includes_pages_without_text(
     import_in_mainloop(slist, [rose_pnm, rose_pnm])
     page_ids = [slist.data[0][2], slist.data[1][2]]
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     slist.save_hocr(
         path=temp_txt.name,
         list_of_pages=page_ids,
@@ -442,7 +443,7 @@ def test_save_multipage_hocr_includes_pages_without_text(
     set_text_in_mainloop(slist, cast("str", cast("object", 1)), page.text_layer)
 
     with tempfile.NamedTemporaryFile(suffix=".hocr") as mixed:
-        mlp = safe_mainloop(2000)
+        mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
         slist.save_hocr(
             path=mixed.name,
             list_of_pages=page_ids,
@@ -526,7 +527,7 @@ def test_save_hocr_structure(
     page.import_hocr(hocr)
     set_text_in_mainloop(slist, cast("str", cast("object", 1)), page.text_layer)
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     slist.save_hocr(
         path=temp_txt.name,
         list_of_pages=[slist.data[0][2]],

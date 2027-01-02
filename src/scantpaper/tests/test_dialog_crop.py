@@ -3,7 +3,7 @@
 import gi
 import pytest
 
-from scantpaper.const import DIALOG_ROW_SPACING
+from scantpaper.const import DIALOG_ROW_SPACING, IN_PROCESS_WAIT_MS
 from scantpaper.dialog.crop import Crop
 from scantpaper.loop_helpers import safe_mainloop
 
@@ -25,7 +25,7 @@ def test_crop_dialog_defaults_and_selection() -> None:
     assert dialog.page_height == 100, "default page-height"
 
     flag = False
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
 
     def on_changed_selection(*_: object) -> None:
         nonlocal flag

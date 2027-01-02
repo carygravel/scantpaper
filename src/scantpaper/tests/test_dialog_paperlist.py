@@ -10,29 +10,15 @@ import pytest
 
 from scantpaper.const import A4_HEIGHT_MM, A4_WIDTH_MM
 from scantpaper.dialog.paperlist import PaperList
+from scantpaper.tests.widget_helpers import wait_for_paint
 
 if TYPE_CHECKING:
     from collections.abc import Callable
 
 gi.require_version("Gtk", "4.0")
-from gi.repository import GLib, Gtk  # noqa: E402
+from gi.repository import Gtk  # noqa: E402
 
 pytestmark = pytest.mark.integration
-
-
-def _wait_for(condition: Callable[[], bool], timeout_ms: int = 2000) -> None:
-    """Run the main loop until *condition* returns True or the timeout expires."""
-    loop = GLib.MainLoop()
-    GLib.timeout_add(timeout_ms, loop.quit)
-
-    def check() -> bool:
-        if condition():
-            loop.quit()
-            return False
-        return True
-
-    GLib.idle_add(check)
-    loop.run()
 
 
 def _entries(widget: Gtk.Widget) -> list[Gtk.Entry]:
@@ -90,7 +76,9 @@ def test_paperlist() -> None:
         plist.do_remove_clicked()
 
 
-def test_duplicate_name_rename_repaints_entry() -> None:
+def test_duplicate_name_rename_repaints_entry(
+    wait_until: Callable[..., None],
+) -> None:
     """A duplicate-name rename updates the presented name entry."""
     plist = PaperList({"A4": {"x": A4_WIDTH_MM, "y": A4_HEIGHT_MM, "l": 0, "t": 0}})
     plist.data.append(["A4", A4_WIDTH_MM, A4_HEIGHT_MM, 0, 0, "mm"])
@@ -99,14 +87,14 @@ def test_duplicate_name_rename_repaints_entry() -> None:
     window.set_child(plist)
     window.set_default_size(600, 400)
     window.present()
-    _wait_for(lambda: window.get_mapped() and plist.get_width() > 1)
+    wait_until(lambda: window.get_mapped() and plist.get_width() > 1)
     # let the frame clock run one paint cycle now that the widget is allocated
-    _wait_for(lambda: False, timeout_ms=50)
+    wait_for_paint(wait_until, plist)
     try:
         names = [entry for entry in _entries(plist) if entry.get_text() == "A4"]
         assert len(names) == 2, "both rows show the duplicate name"
         names[-1].emit("activate")
-        _wait_for(lambda: names[-1].get_text() == "A4 (2)")
+        wait_until(lambda: names[-1].get_text() == "A4 (2)")
         assert names[-1].get_text() == "A4 (2)"
         assert plist.data[1][0] == "A4 (2)"
     finally:

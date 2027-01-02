@@ -13,7 +13,7 @@ from scantpaper.listview import ListView, _DropIndicator
 
 gi.require_version("GdkPixbuf", "2.0")
 gi.require_version("Gtk", "4.0")
-from gi.repository import GdkPixbuf, GLib, Gtk  # noqa: E402
+from gi.repository import GdkPixbuf, Gtk  # noqa: E402
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -241,28 +241,13 @@ def test_enable_search_is_false() -> None:
     assert ListView(col1="text").get_enable_search() is False
 
 
-def _wait_for(condition: Callable[[], bool], timeout_ms: int = 2000) -> None:
-    """Run the main loop until *condition* returns True or the timeout expires."""
-    loop = GLib.MainLoop()
-    GLib.timeout_add(timeout_ms, loop.quit)
-
-    def check() -> bool:
-        if condition():
-            loop.quit()
-            return False
-        return True
-
-    GLib.idle_add(check)
-    loop.run()
-
-
-def _present(slist: ListView) -> Gtk.Window:
+def _present(slist: ListView, wait_until: Callable[..., None]) -> Gtk.Window:
     """Present *slist* and wait for it to be mapped and allocated."""
     window = Gtk.Window()
     window.set_child(slist)
     window.set_default_size(300, 400)
     window.present()
-    _wait_for(lambda: window.get_mapped() and slist.get_width() > 1)
+    wait_until(lambda: window.get_mapped() and slist.get_width() > 1)
     return window
 
 
@@ -289,7 +274,7 @@ def _find_all(widget: Gtk.Widget, kind: type) -> list[Gtk.Widget]:
     return found
 
 
-def test_cells_bind_and_edit() -> None:
+def test_cells_bind_and_edit(wait_until: Callable[..., None]) -> None:
     """Every column kind binds, and the edit signals update the row."""
     pixbuf = GdkPixbuf.Pixbuf.new(
         colorspace=GdkPixbuf.Colorspace.RGB,
@@ -310,7 +295,7 @@ def test_cells_bind_and_edit() -> None:
     )
     slist.data.append(["row", 1, 1.0, 2.0, False, "s", "<b>m</b>", pixbuf])
     slist.set_column_editable(0, editable=True)
-    window = _present(slist)
+    window = _present(slist, wait_until)
     try:
         entries = [w for w in _find_all(slist, Gtk.Entry) if isinstance(w, Gtk.Entry)]
         assert len(entries) == 4, "text, int, double and mm entries"
@@ -343,7 +328,7 @@ def test_cells_bind_and_edit() -> None:
         window.destroy()
 
 
-def test_headerless_cells_bind() -> None:
+def test_headerless_cells_bind(wait_until: Callable[..., None]) -> None:
     """The headerless ListView row factory binds every visible cell."""
     slist = ListView(col1="text", col2="bool")
     slist.data.append(["row", True])
@@ -351,7 +336,7 @@ def test_headerless_cells_bind() -> None:
     slist.set_headers_visible(visible=False)  # early return
     assert slist.get_column(0) is None
     assert slist.get_columns() == []
-    window = _present(slist)
+    window = _present(slist, wait_until)
     try:
         assert isinstance(_find(slist, Gtk.Entry), Gtk.Entry)
         assert isinstance(_find(slist, Gtk.CheckButton), Gtk.CheckButton)
@@ -372,17 +357,17 @@ def test_row_changed_signal_reports_column() -> None:
     assert seen == [1], "the changed signal names the edited column"
 
 
-def test_in_place_value_repaints_cell() -> None:
+def test_in_place_value_repaints_cell(wait_until: Callable[..., None]) -> None:
     """An in-place row change repaints the bound entry."""
     slist = ListView(number="int")
     slist.data.append([1])
-    window = _present(slist)
+    window = _present(slist, wait_until)
     try:
         entry = _find(slist, Gtk.Entry)
         assert isinstance(entry, Gtk.Entry)
         assert entry.get_text() == "1"
         slist.data[0][0] = 7
-        _wait_for(lambda: entry.get_text() == "7")
+        wait_until(lambda: entry.get_text() == "7")
         assert entry.get_text() == "7"
     finally:
         window.destroy()
@@ -408,13 +393,15 @@ def test_rebinding_row_disconnects_old_handler() -> None:
     assert widget.get_text() == "3", "bound row still updates the widget"
 
 
-def test_renumber_repaints_and_keeps_selection() -> None:
+def test_renumber_repaints_and_keeps_selection(
+    wait_until: Callable[..., None],
+) -> None:
     """Renumbering after a delete and an insert repaints 1..n."""
     slist = ListView(number="int")
     slist.set_selection_mode(multiple=True)
     slist.data = [[1], [2], [3]]
     slist.select([1])
-    window = _present(slist)
+    window = _present(slist, wait_until)
     try:
 
         def _texts() -> list[str]:
@@ -428,20 +415,22 @@ def test_renumber_repaints_and_keeps_selection() -> None:
         del slist.data[0]
         for index, row in enumerate(slist.data):
             row[0] = index + 1
-        _wait_for(lambda: _texts() == ["1", "2"])
+        wait_until(lambda: _texts() == ["1", "2"])
         assert _texts() == ["1", "2"]
         assert slist.get_selected_indices() == [0]
         slist.data.insert(1, [99])
         for index, row in enumerate(slist.data):
             row[0] = index + 1
-        _wait_for(lambda: _texts() == ["1", "2", "3"])
+        wait_until(lambda: _texts() == ["1", "2", "3"])
         assert _texts() == ["1", "2", "3"]
         assert slist.get_selected_indices() == [0]
     finally:
         window.destroy()
 
 
-def test_selection_mode_and_scroll() -> None:
+def test_selection_mode_and_scroll(
+    wait_until: Callable[..., None],
+) -> None:
     """Selection mode switches and scroll helpers are exercised."""
     slist = ListView(col1="text")
     slist.data.append(["row"])
@@ -450,7 +439,7 @@ def test_selection_mode_and_scroll() -> None:
     slist.set_selection_mode(multiple=True)
     slist.set_selection_mode(multiple=False)
     slist.set_selection_mode(multiple=False)  # early return
-    window = _present(slist)
+    window = _present(slist, wait_until)
     try:
         slist.scroll_to_row(0)
         slist._on_view_activated(slist._view, 0)
@@ -472,30 +461,35 @@ def test_selection_mode_and_scroll() -> None:
         window.destroy()
 
 
-def test_scroll_to_row_headerless_list() -> None:
+def test_scroll_to_row_headerless_list(
+    wait_until: Callable[..., None],
+) -> None:
     """A headerless ListView scrolls with its own scroll_to signature."""
     slist = ListView(col1="text")
     slist.data.append(["row"])
     slist.set_headers_visible(visible=False)
     assert isinstance(slist._view, Gtk.ListView)
-    window = _present(slist)
+    window = _present(slist, wait_until)
     try:
         slist.scroll_to_row(0)
     finally:
         window.destroy()
 
 
-def test_drop_index_with_a_real_row(mocker: pytest.MockerFixture) -> None:
+def test_drop_index_with_a_real_row(
+    mocker: pytest.MockerFixture,
+    wait_until: Callable[..., None],
+) -> None:
     """A picked row yields its position and the before/after side."""
     slist = ListView(col1="text")
     slist.data.append(["row"])
-    window = _present(slist)
+    window = _present(slist, wait_until)
     try:
         widget = Gtk.Box()
         widget.set_size_request(10, 10)
         slist.append(widget)
         slist._positions[widget] = 0
-        _wait_for(lambda: widget.get_width() > 0)
+        wait_until(lambda: widget.get_width() > 0)
         mocker.patch.object(slist, "pick", return_value=widget)
         result = slist.get_drop_index(0, 0)
         assert result is not None
@@ -544,15 +538,17 @@ def test_get_row_at_returns_none_outside_a_row(
     assert slist.get_row_at(0, 0) is None
 
 
-def test_get_row_at_on_realized_headerless_row() -> None:
+def test_get_row_at_on_realized_headerless_row(
+    wait_until: Callable[..., None],
+) -> None:
     """A child of a realized ListView row resolves to the row position."""
     slist = ListView(col1="text", col2="pixbuf")
     slist.set_headers_visible(visible=False)
     slist.data.append(["row1", None])
     slist.data.append(["row2", None])
-    window = _present(slist)
+    window = _present(slist, wait_until)
     try:
-        _wait_for(lambda: len(slist._positions) >= 2)
+        wait_until(lambda: len(slist._positions) >= 2)
         row = next(widget for widget, pos in slist._positions.items() if pos == 1)
         result = row.compute_bounds(slist)
         assert result is not None, "expected allocated row bounds"
@@ -793,7 +789,7 @@ def test_overlay_keeps_the_indicator_across_a_view_rebuild() -> None:
     assert slist._drop_indicator.get_parent() is slist._overlay
 
 
-def test_scroll_to_row_fallback() -> None:
+def test_scroll_to_row_fallback(wait_until: Callable[..., None]) -> None:
     """The toolkit-floor fallback scrolls through the scrolled window."""
     slist = ListView(col1="text")
     slist.data.append(["row"])
@@ -804,7 +800,7 @@ def test_scroll_to_row_fallback() -> None:
     window.set_child(scroll)
     window.set_default_size(300, 400)
     window.present()
-    _wait_for(lambda: window.get_mapped() and slist.get_width() > 1)
+    wait_until(lambda: window.get_mapped() and slist.get_width() > 1)
     try:
         slist._scroll_to_row_fallback(0)
     finally:

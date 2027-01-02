@@ -4,7 +4,8 @@ from __future__ import annotations
 
 import pytest
 
-from scantpaper.loop_helpers import _MainLoopWrapper
+from scantpaper.const import IN_PROCESS_WAIT_MS, REAL_TOOL_WAIT_MS
+from scantpaper.loop_helpers import _MainLoopWrapper, safe_mainloop
 
 
 class _FakeLoop:
@@ -43,13 +44,34 @@ def test_mainloop_wrapper_quit_before_run() -> None:
     assert loop.quit_count == 1
 
 
-def test_mainloop_wrapper_timeout_message_includes_description() -> None:
-    """The timeout diagnostic names the operation under test."""
+def test_mainloop_wrapper_timeout_message_names_budgets() -> None:
+    """The timeout diagnostic names the shared wait budgets."""
     loop = _FakeLoop()
     wrapper = _MainLoopWrapper(loop, "write options")
     assert wrapper.on_timeout() is False
-    with pytest.raises(TimeoutError, match="write options"):
+    with pytest.raises(TimeoutError, match="write options") as excinfo:
         wrapper.run()
+    message = str(excinfo.value)
+    assert "IN_PROCESS_WAIT_MS" in message
+    assert "REAL_TOOL_WAIT_MS" in message
+
+
+def test_safe_mainloop_uses_shared_budgets(
+    mocker: pytest.MockerFixture,
+) -> None:
+    """safe_mainloop defaults to the in-process budget and accepts the tool one."""
+    loop = _FakeLoop()
+    mocker.patch("scantpaper.loop_helpers.GLib.MainLoop", return_value=loop)
+    add_timeout = mocker.patch(
+        "scantpaper.loop_helpers.GLib.timeout_add", return_value=42
+    )
+
+    wrapper = safe_mainloop()
+    add_timeout.assert_called_once_with(IN_PROCESS_WAIT_MS, wrapper.on_timeout)
+
+    add_timeout.reset_mock()
+    tool_wrapper = safe_mainloop(REAL_TOOL_WAIT_MS)
+    add_timeout.assert_called_once_with(REAL_TOOL_WAIT_MS, tool_wrapper.on_timeout)
 
 
 def test_mainloop_wrapper_removes_timeout_source_after_run(

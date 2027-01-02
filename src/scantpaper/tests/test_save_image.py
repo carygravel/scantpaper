@@ -9,6 +9,7 @@ import pytest
 from PIL import Image
 
 from scantpaper import config
+from scantpaper.const import IN_PROCESS_WAIT_MS, REAL_TOOL_WAIT_MS
 from scantpaper.document import Document
 from scantpaper.loop_helpers import safe_mainloop
 
@@ -32,7 +33,7 @@ def test_save_image(
 
     import_in_mainloop(slist, [rose_pnm])
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.save_image(
         path=temp_jpg.name,
         list_of_pages=[slist.data[0][2]],
@@ -61,7 +62,7 @@ def test_save_image_with_quote(
     slist = Document(db=temp_db.name)
     import_in_mainloop(slist, [rose_pnm])
     with tempfile.NamedTemporaryFile(prefix="'", suffix=".jpg") as temp_jpg:
-        mlp = safe_mainloop(2000)
+        mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
         slist.save_image(
             path=temp_jpg.name,
             list_of_pages=[slist.data[0][2]],
@@ -87,7 +88,7 @@ def test_save_image_with_ampersand(
 
     path = "sed & awk.png"
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     slist.save_image(
         path=path,
         list_of_pages=[slist.data[0][2]],

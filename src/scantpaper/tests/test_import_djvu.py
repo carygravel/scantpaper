@@ -13,6 +13,7 @@ from unittest.mock import MagicMock
 import pytest
 
 from scantpaper.bboxtree import VERSION
+from scantpaper.const import REAL_TOOL_WAIT_MS
 from scantpaper.document import Document
 from scantpaper.loop_helpers import safe_mainloop
 from scantpaper.page import Page
@@ -77,7 +78,7 @@ CreationDate	"2018-12-31 13:00:00+01:00"
 
     slist = Document(db=temp_db.name)
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
 
     asserts = 0
 
@@ -160,7 +161,7 @@ def test_import_djvu_with_error(
     with tempfile.TemporaryDirectory() as dirname:
         slist = Document(dir=dirname)
 
-        mlp = safe_mainloop(2000)
+        mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
 
         asserts = 0
 
@@ -210,7 +211,7 @@ def test_import_djvu_with_error2(
 
     slist = Document(db=temp_db.name)
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
 
     asserts = 0
 
@@ -244,7 +245,7 @@ def test_import_multipage_djvu(
 
         slist = Document(db=temp_db.name)
 
-        mlp = safe_mainloop(2000)
+        mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
 
         asserts = 0
 

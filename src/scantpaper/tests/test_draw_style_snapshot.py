@@ -23,6 +23,7 @@ gi.require_version("Gtk", "4.0")
 from gi.repository import Gdk, GdkPixbuf, GLib, Gtk
 
 from scantpaper.canvas import Canvas
+from scantpaper.const import IN_PROCESS_WAIT_MS
 from scantpaper.imageview import ImageView
 
 CSS = b'''
@@ -128,7 +129,7 @@ class App(Gtk.Application):
             return GLib.SOURCE_CONTINUE
 
         GLib.timeout_add(10, tick)
-        GLib.timeout_add(5000, self.quit)
+        GLib.timeout_add(IN_PROCESS_WAIT_MS, self.quit)
 
 
 app = App()

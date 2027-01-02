@@ -13,7 +13,7 @@ import pytest
 from PIL import Image
 
 from scantpaper import config
-from scantpaper.const import VERSION
+from scantpaper.const import IN_PROCESS_WAIT_MS, REAL_TOOL_WAIT_MS, VERSION
 from scantpaper.document import Document
 from scantpaper.loop_helpers import safe_mainloop
 
@@ -49,7 +49,7 @@ def test_rotate(
         assert True, "Triggered display callback"
         asserts += 1
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     slist.rotate(
         angle=-90,
         page=slist.data[0][2],
@@ -94,7 +94,7 @@ def test_rotate_quarter_turn_swaps_page_and_thumbnail_dimensions(
         assert True, "Triggered display callback"
         asserts += 1
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     slist.rotate(
         angle=angle,
         page=slist.data[0][2],
@@ -150,7 +150,7 @@ def test_rotate_quarter_turn_swaps_resolution(
         assert True, "Triggered display callback"
         asserts += 1
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     slist.rotate(
         angle=270,
         page=page_id,
@@ -194,7 +194,7 @@ def test_rotate_180_keeps_page_dimensions(
         assert True, "Triggered display callback"
         asserts += 1
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     slist.rotate(
         angle=180,
         page=slist.data[0][2],
@@ -234,7 +234,7 @@ def test_analyse_blank(
 
     import_in_mainloop(slist, ["white.pgm"])
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     slist.analyse(
         list_of_pages=[slist.data[0][2]],
         finished_callback=lambda _response: mlp.quit(),
@@ -262,7 +262,7 @@ def test_analyse_dark(
 
     import_in_mainloop(slist, ["black.pgm"])
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     slist.analyse(
         list_of_pages=[slist.data[0][2]],
         finished_callback=lambda _response: mlp.quit(),
@@ -297,7 +297,7 @@ def test_threshold(
         '"confidence":"93","text":"ACCOUNT","bbox":["218","84","401","109"]}]',
     )
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     slist.threshold(
         threshold=20,
         page=slist.data[0][2],
@@ -305,7 +305,7 @@ def test_threshold(
     )
     mlp.run()
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     slist.analyse(
         list_of_pages=[slist.data[0][2]],
         finished_callback=lambda _response: mlp.quit(),
@@ -338,7 +338,7 @@ def test_reduce_colours(
         '"confidence":"93","text":"ACCOUNT","bbox":["218","84","401","109"]}]',
     )
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     slist.reduce_colours(
         colours=4,
         page=slist.data[0][2],
@@ -377,7 +377,7 @@ def test_reduce_colours_undo_batch(
 
     slist.begin_undo_batch()
     for page in pages:
-        mlp = safe_mainloop(2000)
+        mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
         slist.reduce_colours(
             colours=4,
             page=page,
@@ -386,7 +386,7 @@ def test_reduce_colours_undo_batch(
         mlp.run()
     slist.end_undo_batch()
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     slist.undo(finished_callback=mlp.quit)
     mlp.run()
 
@@ -409,7 +409,7 @@ def test_reduce_colours_skips_transparent(
     import_in_mainloop(slist, [rose_jpg, str(transparent)])
 
     for index in (0, 1):
-        mlp = safe_mainloop(2000)
+        mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
         slist.reduce_colours(
             colours=4,
             page=slist.data[index][2],
@@ -433,7 +433,7 @@ def test_brightness_contrast_palette(
     slist = Document(db=temp_db.name)
     import_in_mainloop(slist, [rose_jpg])
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     slist.reduce_colours(
         colours=4,
         page=slist.data[0][2],
@@ -441,7 +441,7 @@ def test_brightness_contrast_palette(
     )
     mlp.run()
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     slist.brightness_contrast(
         brightness=65,
         contrast=65,
@@ -464,7 +464,7 @@ def test_unsharp_bilevel(
     slist = Document(db=temp_db.name)
     import_in_mainloop(slist, [rose_jpg])
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     slist.threshold(
         threshold=20,
         page=slist.data[0][2],
@@ -472,7 +472,7 @@ def test_unsharp_bilevel(
     )
     mlp.run()
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     slist.unsharp(
         radius=1,
         percent=200,
@@ -527,7 +527,7 @@ def test_negate(
         '"confidence":"93","text":"ACCOUNT","bbox":["218","84","401","109"]}]',
     )
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     slist.analyse(
         list_of_pages=[slist.data[0][2]],
         finished_callback=lambda _response: mlp.quit(),
@@ -536,14 +536,14 @@ def test_negate(
     page = get_page_sync(slist.thread, id=1)
     assert min(page.mean) == expected_mean, "mean before"
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     slist.negate(
         page=slist.data[0][2],
         finished_callback=lambda _response: mlp.quit(),
     )
     mlp.run()
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     slist.analyse(
         list_of_pages=[slist.data[0][2]],
         finished_callback=lambda _response: mlp.quit(),
@@ -576,7 +576,7 @@ def test_unsharp_mask(
         '"confidence":"93","text":"ACCOUNT","bbox":["218","84","401","109"]}]',
     )
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     slist.analyse(
         list_of_pages=[slist.data[0][2]],
         finished_callback=lambda _response: mlp.quit(),
@@ -589,7 +589,7 @@ def test_unsharp_mask(
         99.69409937888199,
     ], "mean before"
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     slist.unsharp(
         radius=1,
         percent=200,
@@ -599,7 +599,7 @@ def test_unsharp_mask(
     )
     mlp.run()
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     slist.analyse(
         list_of_pages=[slist.data[0][2]],
         finished_callback=lambda _response: mlp.quit(),
@@ -660,7 +660,7 @@ def test_crop(
     page.import_hocr(hocr)
     set_text_in_mainloop(slist, cast("str", cast("object", 1)), page.text_layer)
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     slist.crop(
         x=10,
         y=10,
@@ -743,7 +743,7 @@ def test_split(
     page.import_hocr(hocr)
     set_text_in_mainloop(slist, cast("str", cast("object", 1)), page.text_layer)
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     slist.split_page(
         direction="v",
         position=35,
@@ -833,7 +833,7 @@ def test_brightness_contrast(
         '"type":"page","depth":0},{"depth":1,"id":"word_1_2","type":"word",'
         '"confidence":"93","text":"ACCOUNT","bbox":["218","84","401","109"]}]',
     )
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     slist.analyse(
         list_of_pages=[slist.data[0][2]],
         finished_callback=lambda _response: mlp.quit(),
@@ -843,7 +843,7 @@ def test_brightness_contrast(
     page = get_page_sync(slist.thread, id=1)
     assert page.mean == mean, "mean before"
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     slist.brightness_contrast(
         brightness=65,
         contrast=65,
@@ -851,7 +851,7 @@ def test_brightness_contrast(
         finished_callback=lambda _response: mlp.quit(),
     )
     mlp.run()
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     slist.analyse(
         list_of_pages=[slist.data[0][2]],
         finished_callback=lambda _response: mlp.quit(),
@@ -881,7 +881,7 @@ def test_race_condition_rotate_save(
 
     # IMMEDIATELY queue a save operation with the same page_id.
     # It will be behind the rotate operation in the DocThread's queue.
-    mlp = safe_mainloop(10000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     error_callback = MagicMock()
 
     slist.save_pdf(
@@ -914,7 +914,7 @@ def test_race_condition_rotate_rotate(
     # The second one will fail if it uses the old page_id.
     slist.rotate(page=page_id, angle=90)
 
-    mlp = safe_mainloop(10000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     error_callback = MagicMock()
 
     slist.rotate(

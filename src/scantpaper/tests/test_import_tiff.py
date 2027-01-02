@@ -14,6 +14,7 @@ import pytest
 from PIL import Image
 
 from scantpaper import config
+from scantpaper.const import REAL_TOOL_WAIT_MS
 from scantpaper.document import Document
 from scantpaper.helpers import exec_command_run
 from scantpaper.loop_helpers import safe_mainloop
@@ -33,7 +34,7 @@ def test_import_tiff(
     """Test importing basic TIFF."""
     slist = Document(db=temp_db.name)
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
 
     slist.import_files(
         paths=[rose_tif],
@@ -64,7 +65,7 @@ def test_import_tiff_with_units(
 
     slist = Document(db=temp_db.name)
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
 
     slist.import_files(
         paths=[temp_tif.name],
@@ -83,7 +84,7 @@ def test_import_tiff_with_error(
     with tempfile.TemporaryDirectory() as dirname:
         slist = Document(dir=dirname)
 
-        mlp = safe_mainloop()
+        mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
 
         asserts = 0
 
@@ -127,7 +128,7 @@ def test_import_multipage_tiff(rose_tif: str, temp_db: object) -> None:
 
         slist = Document(db=temp_db.name)
 
-        mlp = safe_mainloop(2000)
+        mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
 
         slist.import_files(
             paths=[temp_tif2.name],
@@ -150,7 +151,7 @@ def test_import_linked_tiff(
 
         slist = Document(db=temp_db.name)
 
-        mlp = safe_mainloop(2000)
+        mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
 
         slist.import_files(
             paths=[str(temp_tif)],
@@ -173,7 +174,7 @@ def test_import_multiple_tiffs_with_corrupt(
     subprocess.run(["touch", "5.tif"], check=True)
     paths.insert(4, "5.tif")
 
-    mlp = safe_mainloop(4000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
 
     asserts = 0
 
@@ -202,7 +203,7 @@ def test_import_multiple_tiffs_with_corrupt(
 def test_cancel_import_tiff(
     rose_tif: str,
     temp_db: object,
-    import_in_mainloop: Callable[[object, list[str]], None],
+    import_in_mainloop: Callable[..., None],
     get_page_sync: Callable[..., object],
 ) -> None:
     """Test importing TIFF."""
@@ -211,7 +212,7 @@ def test_cancel_import_tiff(
 
     slist = Document(db=temp_db.name)
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
 
     asserts = 0
     finished_cb = MagicMock()
@@ -233,7 +234,7 @@ def test_cancel_import_tiff(
     assert asserts == 1, "all callbacks run"
     assert not finished_cb.called, "no error callback called"
 
-    import_in_mainloop(slist, [rose_tif])
+    import_in_mainloop(slist, [rose_tif], timeout=REAL_TOOL_WAIT_MS)
     page = get_page_sync(slist.thread, id=1)
     assert page.image_object.mode == "RGB", (
         "TIFF imported correctly after cancelling previous import"
@@ -267,7 +268,7 @@ def test_cancel_kills_registered_pidfile_process(temp_db: object) -> None:
     assert pid, "spawn pid written to pidfile"
     assert pidfile in slist.thread.running_pids, "pidfile registered while running"
 
-    mlp = safe_mainloop(3000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     cancelled = []
 
     def cancelled_callback(_response: object) -> None:

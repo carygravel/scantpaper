@@ -29,6 +29,7 @@ from PIL import Image, ImageDraw, ImageFont
 from scantpaper import config
 from scantpaper.app_window import _attach_selection_css
 from scantpaper.basethread import BaseThread
+from scantpaper.const import IN_PROCESS_WAIT_MS
 from scantpaper.deprecations import deprecated_symbol, is_allowed
 from scantpaper.dialog.sane import SaneScanDialog
 from scantpaper.frontend import enums
@@ -176,8 +177,8 @@ def load_font_from(
 
 
 def pytest_configure(config: pytest.Config) -> None:
-    """Globals."""
-    config.timeout = 10000
+    """Validate the test font override, if any."""
+    del config  # Only the hook signature needs the config argument now.
     override = os.environ.get(_FONT_ENV)
     if override is not None:
         try:
@@ -192,19 +193,34 @@ def test_font_path() -> str | None:
     return resolve_test_font_path()
 
 
-@pytest.fixture(autouse=True)
-def quit_lingering_threads() -> Generator[None, None, None]:
-    """Quit any BaseThread still alive after a test, releasing its resources."""
-    yield
-    BaseThread.quit_all_live_threads()
+_TEARDOWN_JOIN_TIMEOUT_S = 2
+
+
+def _stop_lingering_threads() -> None:
+    """Cancel queued work, stop lingering workers, and release their resources."""
+    threads = list(BaseThread.LiveThreads)
+    for thread in threads:
+        thread.drain_cancelled_requests()
+        if thread.is_alive():
+            BaseThread.send(thread, "quit")
+    for thread in threads:
+        if thread.is_alive():
+            thread.join(timeout=_TEARDOWN_JOIN_TIMEOUT_S)
     # A worker can still have responses or pending sources after the test that
     # created it. Release its sources and pipe descriptors directly and drop
     # any queued responses so the next test starts clean.
-    for thread in list(BaseThread.LiveThreads):
+    for thread in threads:
         thread.release_resources()
         while not thread.responses.empty():
             with contextlib.suppress(queue.Empty):
                 thread.responses.get_nowait()
+
+
+@pytest.fixture(autouse=True)
+def quit_lingering_threads() -> Generator[None, None, None]:
+    """Quit any BaseThread still alive after a test, releasing its resources."""
+    yield
+    _stop_lingering_threads()
 
 
 @pytest.fixture
@@ -553,11 +569,13 @@ def infinite_reloads_scan_mocks() -> SimpleNamespace:
 
 
 @pytest.fixture
-def import_in_mainloop() -> Callable[[object, list[str]], None]:
+def import_in_mainloop() -> Callable[..., None]:
     """Import paths in a blocking mainloop."""
 
-    def anonymous(slist: object, paths: list[str]) -> None:
-        mlp = safe_mainloop()
+    def anonymous(
+        slist: object, paths: list[str], *, timeout: int = IN_PROCESS_WAIT_MS
+    ) -> None:
+        mlp = safe_mainloop(timeout)
         slist.import_files(
             paths=paths,
             finished_callback=lambda _response: mlp.quit(),
@@ -571,8 +589,14 @@ def import_in_mainloop() -> Callable[[object, list[str]], None]:
 def set_saved_in_mainloop() -> Callable[..., None]:
     """set_saved in a blocking mainloop."""
 
-    def anonymous(slist: object, page_id: str, *, saved: bool = True) -> None:
-        mlp = safe_mainloop()
+    def anonymous(
+        slist: object,
+        page_id: str,
+        *,
+        saved: bool = True,
+        timeout: int = IN_PROCESS_WAIT_MS,
+    ) -> None:
+        mlp = safe_mainloop(timeout)
         slist.thread.send(
             "set_saved", page_id, saved, finished_callback=lambda _response: mlp.quit()
         )
@@ -585,8 +609,14 @@ def set_saved_in_mainloop() -> Callable[..., None]:
 def set_text_in_mainloop() -> Callable[[object, str, str], None]:
     """set_text in a blocking mainloop."""
 
-    def anonymous(slist: object, page_id: str, text: str) -> None:
-        mlp = safe_mainloop()
+    def anonymous(
+        slist: object,
+        page_id: str,
+        text: str,
+        *,
+        timeout: int = IN_PROCESS_WAIT_MS,
+    ) -> None:
+        mlp = safe_mainloop(timeout)
         slist.thread.send(
             "set_text", page_id, text, finished_callback=lambda _response: mlp.quit()
         )
@@ -599,8 +629,14 @@ def set_text_in_mainloop() -> Callable[[object, str, str], None]:
 def set_annotations_in_mainloop() -> Callable[[object, str, object], None]:
     """set_annotations in a blocking mainloop."""
 
-    def anonymous(slist: object, page_id: str, annotations: object) -> None:
-        mlp = safe_mainloop()
+    def anonymous(
+        slist: object,
+        page_id: str,
+        annotations: object,
+        *,
+        timeout: int = IN_PROCESS_WAIT_MS,
+    ) -> None:
+        mlp = safe_mainloop(timeout)
         slist.thread.send(
             "set_annotations",
             page_id,
@@ -616,8 +652,15 @@ def set_annotations_in_mainloop() -> Callable[[object, str, object], None]:
 def set_resolution_in_mainloop() -> Callable[[object, str, float, float], None]:
     """set_resolution in a blocking mainloop."""
 
-    def anonymous(slist: object, page_id: str, xres: float, yres: float) -> None:
-        mlp = safe_mainloop()
+    def anonymous(
+        slist: object,
+        page_id: str,
+        xres: float,
+        yres: float,
+        *,
+        timeout: int = IN_PROCESS_WAIT_MS,
+    ) -> None:
+        mlp = safe_mainloop(timeout)
         slist.thread.send(
             "set_resolution",
             page_id,
@@ -634,10 +677,15 @@ def set_resolution_in_mainloop() -> Callable[[object, str, float, float], None]:
 def get_page_sync() -> Callable[..., object]:
     """Get a page synchronously via async send()."""
 
-    def anonymous(thread: BaseThread, **kwargs: object) -> object:
+    def anonymous(
+        thread: BaseThread,
+        *,
+        timeout: int = IN_PROCESS_WAIT_MS,
+        **kwargs: object,
+    ) -> object:
         result = [None]
         error = [None]
-        mlp = safe_mainloop()
+        mlp = safe_mainloop(timeout)
 
         def on_finished(response: Response) -> None:
             result[0] = response.info
@@ -664,14 +712,12 @@ def get_page_sync() -> Callable[..., object]:
 
 
 @pytest.fixture
-def mainloop_with_timeout(
-    request: pytest.FixtureRequest,
-) -> Callable[[], _MainLoopWrapper]:
-    """Start a mainloop with a timeout."""
+def mainloop_with_timeout() -> Callable[..., _MainLoopWrapper]:
+    """Start a mainloop with a wait budget."""
 
-    def anonymous() -> _MainLoopWrapper:
+    def anonymous(*, timeout: int = IN_PROCESS_WAIT_MS) -> _MainLoopWrapper:
         wrapper = _MainLoopWrapper(GLib.MainLoop())
-        wrapper.install_timeout(request.config.timeout)
+        wrapper.install_timeout(timeout)
         return wrapper
 
     return anonymous
@@ -684,7 +730,7 @@ def wait_until() -> Callable[..., None]:
     def anonymous(
         predicate: Callable[[], bool],
         *,
-        timeout: int = 2000,
+        timeout: int = IN_PROCESS_WAIT_MS,
         description: str | None = None,
     ) -> None:
         name = description or getattr(predicate, "__qualname__", repr(predicate))
@@ -722,12 +768,17 @@ def wait_until() -> Callable[..., None]:
 
 @pytest.fixture
 def set_device_wait_reload(
-    mainloop_with_timeout: Callable[[], _MainLoopWrapper],
+    mainloop_with_timeout: Callable[..., _MainLoopWrapper],
 ) -> Callable[[SaneScanDialog, str], None]:
     """Set the device and wait for the options to load."""
 
-    def anonymous(dialog: SaneScanDialog, device: str) -> None:
-        loop = mainloop_with_timeout()
+    def anonymous(
+        dialog: SaneScanDialog,
+        device: str,
+        *,
+        timeout: int = IN_PROCESS_WAIT_MS,
+    ) -> None:
+        loop = mainloop_with_timeout(timeout=timeout)
         signal = None
 
         def reloaded_scan_options_cb(_arg: object) -> None:
@@ -746,12 +797,18 @@ def set_device_wait_reload(
 
 @pytest.fixture
 def set_option_in_mainloop(
-    mainloop_with_timeout: Callable[[], _MainLoopWrapper],
+    mainloop_with_timeout: Callable[..., _MainLoopWrapper],
 ) -> Callable[[SaneScanDialog, str, object], bool]:
     """Set the given option, and wait for it to finish."""
 
-    def anonymous(dialog: SaneScanDialog, name: str, value: object) -> bool:
-        loop = mainloop_with_timeout()
+    def anonymous(
+        dialog: SaneScanDialog,
+        name: str,
+        value: object,
+        *,
+        timeout: int = IN_PROCESS_WAIT_MS,
+    ) -> bool:
+        loop = mainloop_with_timeout(timeout=timeout)
         callback_ran = False
 
         def callback(
@@ -775,12 +832,17 @@ def set_option_in_mainloop(
 
 @pytest.fixture
 def set_paper_in_mainloop(
-    mainloop_with_timeout: Callable[[], _MainLoopWrapper],
+    mainloop_with_timeout: Callable[..., _MainLoopWrapper],
 ) -> Callable[[SaneScanDialog, str | None], bool]:
     """Set the given paper, and wait for it to finish."""
 
-    def anonymous(dialog: SaneScanDialog, paper: str | None) -> bool:
-        loop = mainloop_with_timeout()
+    def anonymous(
+        dialog: SaneScanDialog,
+        paper: str | None,
+        *,
+        timeout: int = IN_PROCESS_WAIT_MS,
+    ) -> bool:
+        loop = mainloop_with_timeout(timeout=timeout)
         callback_ran = False
 
         def changed_paper(_widget: object, _paper: object) -> None:

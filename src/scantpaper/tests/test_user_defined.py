@@ -9,7 +9,13 @@ from typing import TYPE_CHECKING, cast
 import pytest
 
 from scantpaper import config
-from scantpaper.const import A4_HEIGHT_MM, A4_WIDTH_MM, MM_PER_INCH
+from scantpaper.const import (
+    A4_HEIGHT_MM,
+    A4_WIDTH_MM,
+    IN_PROCESS_WAIT_MS,
+    MM_PER_INCH,
+    REAL_TOOL_WAIT_MS,
+)
 from scantpaper.document import Document
 from scantpaper.loop_helpers import safe_mainloop
 
@@ -58,7 +64,7 @@ def test_udt(
         '"confidence":"93","text":"ACCOUNT","bbox":["218","84","401","109"]}]',
     )
 
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.user_defined(
         page=slist.data[0][2],
         command="convert %i -negate %o",
@@ -66,7 +72,7 @@ def test_udt(
     )
     mlp.run()
 
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     slist.analyse(
         list_of_pages=[slist.data[0][2]],
         finished_callback=lambda _response: mlp.quit(),
@@ -94,7 +100,7 @@ def test_udt_in_place(
 
     import_in_mainloop(slist, [temp_pnm.name])
 
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.user_defined(
         page=slist.data[0][2],
         command="convert %i -negate %i",
@@ -102,7 +108,7 @@ def test_udt_in_place(
     )
     mlp.run()
 
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     slist.analyse(
         list_of_pages=[slist.data[0][2]],
         finished_callback=lambda _response: mlp.quit(),
@@ -140,7 +146,7 @@ def test_udt_page_size(
     page = get_page_sync(slist.thread, id=1)
     assert page.resolution[0] == MM_PER_INCH, "Resolution of imported image"
 
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.user_defined(
         page=slist.data[0][2],
         command="convert %i tmp.pbm;mv tmp.pbm %i",
@@ -151,7 +157,7 @@ def test_udt_page_size(
     page = get_page_sync(slist.thread, id=1)
     assert page.resolution[0] == MM_PER_INCH, "Resolution of image after udt"
 
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.save_pdf(
         path=temp_pdf.name,
         list_of_pages=[slist.data[0][2]],
@@ -184,7 +190,7 @@ def test_udt_resolution(
     import_in_mainloop(slist, [temp_pnm.name])
     set_resolution_in_mainloop(slist, cast("str", cast("object", 1)), 10, 10)
 
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.user_defined(
         page=slist.data[0][2],
         command="convert %i tmp.ppm;mv tmp.ppm %i",
@@ -222,7 +228,7 @@ def test_udt_error(
         )
         asserts += 1
 
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.user_defined(
         page=slist.data[0][2],
         command="echo error > /dev/stderr;convert %i -negate %i",
@@ -231,7 +237,7 @@ def test_udt_error(
     )
     mlp.run()
 
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     slist.analyse(
         list_of_pages=[slist.data[0][2]],
         finished_callback=lambda _response: mlp.quit(),
@@ -264,7 +270,7 @@ def test_udt_batch(
     set_text_in_mainloop(slist, cast("str", cast("object", 1)), "[{'page':1}]")
     orig_res = get_page_sync(slist.thread, id=1).resolution[0]
 
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.user_defined(
         pages=[cast("int", slist.data[0][2]), cast("int", slist.data[1][2])],
         command="mogrify -negate %i",
@@ -272,7 +278,7 @@ def test_udt_batch(
     )
     mlp.run()
 
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     slist.analyse(
         list_of_pages=[slist.data[0][2], slist.data[1][2]],
         finished_callback=lambda _response: mlp.quit(),
@@ -307,7 +313,7 @@ def test_udt_batch_rejects_per_page_only(
         mlp.quit()
 
     for command in ("convert %i %o", "convert %i %r"):
-        mlp = safe_mainloop(5000)
+        mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
         slist.user_defined(
             pages=[cast("int", slist.data[0][2])],
             command=command,
@@ -337,7 +343,7 @@ def test_udt_batch_no_changes(
         if isinstance(info, dict):
             messages.append(cast("str", info["info"]))
 
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.user_defined(
         pages=[cast("int", slist.data[0][2])],
         command="echo nothing",
@@ -367,7 +373,7 @@ def test_udt_batch_undo(
         return cast("int", page.image_object.convert("L").getpixel((0, 0)))
 
     pages = [cast("int", slist.data[0][2]), cast("int", slist.data[1][2])]
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.begin_undo_batch()
     slist.user_defined(
         pages=pages,
@@ -380,14 +386,14 @@ def test_udt_batch_undo(
     assert luma(1) == 0, "batch negated both pages"
     assert luma(2) == 0, "batch negated both pages"
 
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     slist.undo(finished_callback=mlp.quit)
     mlp.run()
 
     assert luma(1) == 255, "single undo restores both pages"
     assert luma(2) == 255, "single undo restores both pages"
 
-    mlp = safe_mainloop(5000)
+    mlp = safe_mainloop(IN_PROCESS_WAIT_MS)
     slist.unundo(finished_callback=mlp.quit)
     mlp.run()
 

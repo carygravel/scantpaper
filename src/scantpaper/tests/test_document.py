@@ -24,7 +24,7 @@ from PIL import Image
 
 from scantpaper import config
 from scantpaper.basethread import Request
-from scantpaper.const import VERSION
+from scantpaper.const import REAL_TOOL_WAIT_MS, VERSION
 from scantpaper.dialog.scan import Scan
 from scantpaper.docthread import DocThread
 from scantpaper.document import Document, _extract_metadata
@@ -1673,7 +1673,7 @@ def test_document(rose_tif: str) -> None:
             )  # copy-paste page 1->2
 
         slist.import_files(paths=[rose_tif], finished_callback=finished_callback)
-        mlp = safe_mainloop(5000)
+        mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
         mlp.run()
         assert ran_callback, "ran finished callback"
 
@@ -1711,7 +1711,7 @@ def test_delete_all_pages_undo_redo(rose_tif: str) -> None:
             slist.delete_all_pages(finished_callback=after_clear)
 
         slist.import_files(paths=[rose_tif], finished_callback=after_import)
-        mlp = safe_mainloop(5000)
+        mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
         mlp.run()
         assert ran_callback, "ran finished callback"
 
@@ -1751,7 +1751,7 @@ def test_issue_74_new_file_then_scan_edit_undo(rose_tif: str) -> None:
             slist.delete_all_pages(finished_callback=after_clear)
 
         slist.import_files(paths=[rose_tif], finished_callback=after_import_a)
-        mlp = safe_mainloop(10000)
+        mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
         mlp.run()
         assert ran_callback, "ran finished callback"
 

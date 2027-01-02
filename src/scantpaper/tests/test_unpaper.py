@@ -15,6 +15,7 @@ from scantpaper.const import (
     A4_WIDTH_MM,
     DIALOG_ROW_SPACING,
     POINTS_PER_INCH,
+    REAL_TOOL_WAIT_MS,
 )
 from scantpaper.dialog import Dialog
 from scantpaper.document import Document
@@ -237,7 +238,7 @@ def test_unpaper(
             assert True, "Triggered display callback"
             asserts += 1
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.unpaper(
         page=slist.data[0][2],
         options={"command": unpaper.get_cmdline()},
@@ -312,7 +313,7 @@ def test_unpaper2(
             assert True, "Triggered display callback"
             asserts += 1
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.unpaper(
         page=slist.data[0][2],
         options={"command": unpaper.get_cmdline()},
@@ -406,7 +407,7 @@ def test_unpaper3(
             assert True, "Triggered display callback"
             asserts += 1
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.unpaper(
         page=slist.data[0][2],
         options={"command": unpaper.get_cmdline()},
@@ -468,7 +469,7 @@ def test_unpaper_rtl(
             assert True, "Triggered display callback"
             asserts += 1
 
-    mlp = safe_mainloop(2000)
+    mlp = safe_mainloop(REAL_TOOL_WAIT_MS)
     slist.unpaper(
         page=slist.data[0][2],
         options={
