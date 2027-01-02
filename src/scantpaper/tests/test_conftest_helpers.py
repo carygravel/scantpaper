@@ -511,11 +511,12 @@ def test_previous_worker_log_does_not_reach_next_test(
     project = tmp_path / "project"
     project.mkdir()
     (project / "test_stray.py").write_text(_STRAY_WORKER_TESTS, encoding="utf-8")
+    repo_root = pathlib.Path(__file__).resolve().parents[3]
     env = dict(os.environ)
     env.pop("PYTEST_ADDOPTS", None)
     env["PYTHONPATH"] = os.pathsep.join(
         [
-            str(pathlib.Path(__file__).resolve().parents[3] / "src"),
+            str(repo_root / "src"),
             env.get("PYTHONPATH", ""),
         ]
     ).rstrip(os.pathsep)
@@ -525,6 +526,8 @@ def test_previous_worker_log_does_not_reach_next_test(
             "-m",
             "pytest",
             "-q",
+            "-c",
+            str(repo_root / "pyproject.toml"),
             "-p",
             "scantpaper.conftest",
             "-o",
